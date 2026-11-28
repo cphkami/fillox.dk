@@ -174,14 +174,16 @@ export function Footer() {
 
         {/* Footer links + legal. Not prefetched (still client-side navigation): they are on every
             page, and prefetching them all on scroll costs more mobile data than the rare click saves. */}
-        {/* When the links and the legal line wrap onto two rows (1024–1279px), 28px between the rows
-            keeps their 44px hit areas from overlapping. */}
-        <div className="flex flex-col gap-[22px] lg:flex-row lg:flex-wrap lg:items-baseline lg:justify-between lg:gap-x-4 lg:gap-y-7 lg:pt-7">
+        {/* From lg: two centred rows, the links and under them the legal line, over the centred
+            Trustpilot strip (owner 2026-11-28: the footer's second menu "kan godt gøres bedre … måske
+            align center"; it was links left, legal right). 28px between the rows keeps their 44px hit
+            areas from overlapping. */}
+        <div className="flex flex-col gap-[22px] lg:items-center lg:gap-y-7 lg:pt-7">
           {/* Below lg the links are 44px rows (touch targets) with no gap; the padding above and the
               negative margin below keep the first and last line where the design has them. From lg
               (one row) an invisible after: box enlarges each link's hit area to 44px high and 8px wider on each side. */}
           <nav aria-label={layoutCopy.footer.navLabel} className="max-lg:-mb-[11px]">
-            <ul className="grid grid-cols-2 gap-x-4 border-t border-footer-line pt-[7px] text-ui-sm text-on-footer md:grid-cols-3 lg:flex lg:flex-wrap lg:gap-7 lg:border-0 lg:pt-0">
+            <ul className="grid grid-cols-2 gap-x-4 border-t border-footer-line pt-[7px] text-ui-sm text-on-footer md:grid-cols-3 lg:flex lg:flex-wrap lg:justify-center lg:gap-7 lg:border-0 lg:pt-0">
               {footerNav.map((l) => (
                 <li key={l.href}>
                   <NavLink
@@ -195,7 +197,7 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <div className="text-[12px] leading-[1.8] text-footer-body lg:flex lg:flex-wrap lg:gap-6 lg:text-small lg:leading-normal">
+          <div className="text-[12px] leading-[1.8] text-footer-body lg:flex lg:flex-wrap lg:justify-center lg:gap-6 lg:text-small lg:leading-normal">
             <p>{copyright}</p>
             <nav aria-label={layoutCopy.footer.legalLabel}>
               {/* 44px touch targets below lg; the negative margin keeps the line where it was. Below

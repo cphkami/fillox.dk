@@ -5,37 +5,30 @@ import { withBookingLinks } from "@/lib/booking";
  * Facts (addresses, opening hours, notes) are from the live site, fillox.dk/kontakt
  * (checked 1 October 2026). Day labels must be listed in content/seo.ts `openingDays` so the
  * structured data (JSON-LD) can read them; mobile spells them out via content/pages/clinics.ts
- * `card.daysLong`. Sunday is shown as closed at every clinic (`closedSunday`); the structured data
- * leaves closed days out (schema.org: a day without hours is closed).
+ * `card.daysLong`. A closed day is simply not listed (schema.org: a day without hours is closed):
+ * all four clinics are closed on Sundays. On 2026-11-27 Sunday was written out as "Søn lukket"
+ * (Alberte: "City2 og Amager skal begge stå som lukket om søndagen"); the owner, 2026-11-28: "Søn
+ * lukket behøvess ikke a tskriv det, hvis ikke det er det så er det fordi det lukket", so it is
+ * gone again. An `OpeningHours` entry can still carry `closed: true` (shown as closed, left out of
+ * the structured data, check:market rule 8) if a market wants a closed day written out.
  */
-
-/**
- * Sunday, closed, at all four clinics. Alberte 2026-11-26 (forwarded by the owner): "City2 og Amager
- * skal begge stå som lukket om søndagen"; Frederiksberg and Østerbro are closed on Sundays too
- * (fillox.dk/kontakt: "Søndag: Lukket"; the owner on 25 November: "søndag er der lukket"), so every
- * clinic says it the same way. Until 2026-11-27 the closed day was simply not listed. `closed`: the
- * structured data skips it (components/seo/OrganizationJsonLd.tsx), check:market rule 8 too.
- */
-// TODO: copy review (2026-11-27, Alberte)
-const closedSunday: OpeningHours = { days: "Søn", hours: "lukket", closed: true };
 
 /**
  * City2 and Amager Centret (shopping centres) share their hours. fillox.dk/kontakt:
  * "Hverdage: 10 – 19", "Weekend: 10 – 17". (The live site's mobile-only City2 block says
  * "Weekend: 10 – 19"; the desktop block, kept here, says 10 – 17 like Amager Centret.)
  * Closed on Sundays since Alberte 2026-11-26 (forwarded by the owner): "City2 og Amager skal begge
- * stå som lukket om søndagen" (was "Lør–søn 10–17"), shown as "Søn lukket" (`closedSunday`).
+ * stå som lukket om søndagen" (was "Lør–søn 10–17"), so Sunday is not listed.
  */
 // City2 confirmed by the owner, 2026-11-27: "City2: Hverdage: 10 – 19, Weekend: 10 – 17" (so Saturday
 // is 10–17, not the mobile block's 10–19).
 // TODO: owner to confirm Sunday at City2: that answer says "Weekend 10–17", Alberte (2026-11-26) says
-// closed on Sundays. Shown as closed until they say which (README). Amager Centret's Saturday hours
+// closed on Sundays. Not listed (= closed) until they say which (README). Amager Centret's Saturday hours
 // are not confirmed either (it shares City2's).
 // TODO: copy review (2026-11-26, Alberte)
 const centreHours: OpeningHours[] = [
   { days: "Man–fre", hours: "10–19" },
   { days: "Lør", hours: "10–17" },
-  closedSunday,
 ];
 
 /**
@@ -43,7 +36,7 @@ const centreHours: OpeningHours[] = [
  * 8–16 · Lør 9–17"). Was fillox.dk/kontakt's "Hverdage 10–19 · Weekend 10–17": with Sunday closed,
  * the weekend is Saturday only.
  */
-const centreHoursSummary = "Man–fre 10–19 · Lør 10–17 · Søn lukket";
+const centreHoursSummary = "Man–fre 10–19 · Lør 10–17";
 
 /**
  * Frederiksberg and Østerbro share their hours. Alberte 2026-11-26 (forwarded by the owner):
@@ -59,9 +52,8 @@ const streetHours: OpeningHours[] = [
   { days: "Man–tir", hours: "8–20" },
   { days: "Ons–fre", hours: "8–16" },
   { days: "Lør", hours: "9–17" },
-  closedSunday,
 ];
-const streetHoursSummary = "Man–tir 8–20 · Ons–fre 8–16 · Lør 9–17 · Søn lukket";
+const streetHoursSummary = "Man–tir 8–20 · Ons–fre 8–16 · Lør 9–17";
 
 /**
  * Clinics in display order (design 6kl / footer).

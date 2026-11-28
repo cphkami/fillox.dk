@@ -1314,10 +1314,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       centrets egen adresse) — og Amager Centrets lørdagstid (sitet viser 10–17 som i City2;
       amagercentret.dk, uge 48, siger lør 10–18).
 - [x] **Søndag lukket** (Alberte 26/11-2026: "City2 og Amager skal begge stå som lukket om
-      søndagen"): City2 og Amager Centret viser man–fre 10–19, lør 10–17 og **søn lukket**. Alle fire
-      klinikker skriver nu søndag som lukket ("Søn lukket" i menuerne, footeren og på forsiden,
-      "Søn/Søndag – Lukket" på `/klinikker`); de strukturerede data udelader stadig lukkede dage.
-      Lørdagstiderne: se "City2 og Amager Centret: lørdagstider, City2's adresse".
+      søndagen"): City2 og Amager Centret viser man–fre 10–19 og lør 10–17. Søndag skrives ikke
+      (du, 28/11-2026: "Søn lukket behøvess ikke a tskriv det, hvis ikke det er det så er det fordi
+      det lukket"): en dag, der ikke står der, er lukket, på alle fire klinikker. ("Søn lukket" stod
+      på sitet 27.–28/11.) Lørdagstiderne: se "City2 og Amager Centret: lørdagstider, City2's adresse".
 - [ ] **Afbud og udeblivelse**: live /priser siger 500 kr ved udeblivelse, handelsbetingelserne 100 %
       af bookingen (også ved afbud senere end 6 timer før). Reglen på /priser om, at kun hverdage
       tæller (en mandagstid skal aflyses fredagen før), står ikke på det nye site
@@ -1488,8 +1488,8 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
       "Klinikansvarlig" og Annika "Fagligt ansvarlig" (se "Titler"). Alle behandlerkort viser
       klinikkerne (Frederikke: Østerbro og Frederiksberg). Arbejdsmail og Instagram står på
       Albertes, Annikas og Mikes profiler; Simones og Frederikkes kort viser mailen.
-- [x] **Klinikker**: Østerbro har Frederiksbergs tider (se "Østerbro"), og søndag står som lukket på
-      alle fire (se "Søndag lukket").
+- [x] **Klinikker**: Østerbro har Frederiksbergs tider (se "Østerbro"); søndag skrives ikke (lukket
+      på alle fire, se "Søndag lukket").
 - [x] **Nyhedsbrevet**: "Få nyt fra Fillox" og hendes tekst i footeren, på `/blog` og som formålet i
       afsnit 12 (se "'Tilbud' i nyhedsbrevet").
 - [x] **kontakt@fillox.dk** på `/content-creator` (før Annikas mail) og i afsnit 1 af

@@ -21,8 +21,9 @@ const eyebrowClasses = "text-micro leading-[1.25] font-bold tracking-[.2em] uppe
 
 /**
  * Desktop "Behandlinger" panel (the owner's design v2, design-reference/mega-menu-v2.webp, drawn
- * on the 1180px design canvas): four treatment columns with an "Alle … →" link, a hairline and
- * the "For mænd" tag with its note on the white side; a rose band panel (≈ 26.5% of the width,
+ * on the 1180px design canvas): four treatment columns with an "Alle … →" link and, under them,
+ * the "For mænd" tag with its note in an espresso bar (the men's page's surface; the design had
+ * a hairline and a plum-outlined pill); a rose band panel (≈ 26.5% of the width,
  * at least 272px so its text and button fit at 1024; the design's plum panel in Lys Rosa, Anette's
  * palette of 2026-10-10) flush right, with the button pinned to the bottom, level with the tag.
  *
@@ -89,7 +90,13 @@ export function MegaMenu({ menu, open = true, onNavigate }: MegaMenuProps) {
         </div>
         {/* Pinned to the bottom: level with the band panel's button when that side is the taller one. */}
         <div className="mt-auto pt-6 xl:pt-fluid-24">
-          <div className="flex items-center gap-3.5 border-t border-line pt-5 xl:pt-fluid-20">
+          {/* The men's entry wears the men's page's own surface (components/men/surface.ts): an
+              espresso bar with an offwhite pill and offwhite text, so the menu already looks like the
+              page it opens (owner 2026-11-28: "kan vi gør det sektion i header for mænd sådan brun så
+              den passer til landing page, vigtigt med de typer detaljer"; it was a plum-outlined pill
+              under a hairline). Accent on offwhite 8.8:1, offwhite/80 on espresso 8.9:1; the focus
+              ring turns offwhite inside the bar, as on the page. */}
+          <div className="flex items-center gap-3.5 rounded-[16px] bg-heading py-3 pr-5 pl-3 [&_:focus-visible]:outline-cream">
             {/* A 36px pill; the invisible `after:` box (6px above and below the padding box) makes it a
                 ≥ 44px target without moving it. */}
             <Link
@@ -98,11 +105,11 @@ export function MegaMenu({ menu, open = true, onNavigate }: MegaMenuProps) {
               onClick={onNavigate}
               aria-current={ariaCurrent(tag.href)}
               aria-describedby={`${id}-tag`}
-              className="relative shrink-0 rounded-full border-[1.5px] border-accent px-4 py-2 text-ui-sm leading-[1.25] font-semibold whitespace-nowrap text-accent transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 hover:bg-accent hover:text-on-accent focus-visible:bg-accent focus-visible:text-on-accent active:bg-accent active:text-on-accent xl:px-fluid-16/18"
+              className="relative shrink-0 rounded-full border-[1.5px] border-cream bg-cream px-4 py-2 text-ui-sm leading-[1.25] font-semibold whitespace-nowrap text-accent outline-cream transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 hover:border-sand hover:bg-sand hover:text-accent-deep focus-visible:border-sand focus-visible:bg-sand active:border-sand active:bg-sand xl:px-fluid-16/18"
             >
               {tag.label}
             </Link>
-            <p id={`${id}-tag`} className="text-small leading-[1.5] text-muted">
+            <p id={`${id}-tag`} className="text-small leading-[1.5] text-cream/80">
               {tag.text}
             </p>
           </div>
