@@ -58,7 +58,12 @@ export function MenCare({ copy, people }: { copy: MenPage["care"]; people: MenCa
               image={member.image}
               position={position}
               sizes={cardSizes(drawnWidthScale(member.image, 4 / 5))}
-              className="aspect-[4/5] w-[104px] shrink-0 self-start md:w-full"
+              // Rounded like every other team photo (home 18 / 20px, Om os and /behandlere 18 / 24px).
+              // The portraits were square here only (owner 2026-11-28: "billeder på mænd side er
+              // firkantet mens andre steder er der radius"). Photo sets its radius inline, so a
+              // responsive radius goes through a variable (as in components/home/Results.tsx).
+              radius="var(--photo-radius)"
+              className="aspect-[4/5] w-[104px] shrink-0 self-start [--photo-radius:18px] md:w-full md:[--photo-radius:20px]"
             />
             <div className="min-w-0 md:mt-5 xl:mt-fluid-20">
               <h3 className="font-heading text-[20px] leading-[1.25] tracking-display text-heading md:text-h4">

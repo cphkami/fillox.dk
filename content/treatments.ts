@@ -286,7 +286,7 @@ const kaebelinjeAbout: Pick<Detail, "facts" | "about" | "goodFor" | "faq"> = {
     // ofte 9–12 måneder" (the FAQ below). Was "ca. 12–18 mdr" (the live page). TODO: copy review
     // (2026-11-26, Alberte)
     { label: "Holdbarhed", value: "ca. 9–12 mdr" },
-    { label: "Restitution", value: "Ingen reel" },
+    { label: "Restitution", value: "Stort set ingen" },
   ],
   // Alberte 2026-11-26 (forwarded by the owner), "Kæbelinje › Om behandlingen", her three paragraphs
   // verbatim. Was: "Kæbelinjen definerer maskulinitet hos mænd og giver mere karakter hos kvinder. Med
@@ -343,7 +343,7 @@ const prfHarAbout: Pick<Detail, "facts" | "about" | "goodFor" | "faq"> = {
     { label: "Pris", value: from(lowestListPrice("prf-har")) },
     { label: "Varighed", value: "30–40 min" },
     { label: "Holdbarhed", value: "ca. 6–12 mdr" },
-    { label: "Restitution", value: "Ingen reel" },
+    { label: "Restitution", value: "Stort set ingen" },
   ],
   // No result promised (before: "Det nærer hårsækkene, øger blodcirkulationen og styrker det hår, du
   // har."). Owner 2026-11-26: "ret det hele som du har skrevet til mig. alt fra punkt 1-9"; VEJ
@@ -613,7 +613,7 @@ export const treatments: Treatment[] = [
         { label: "Varighed", value: "35 min" },
         // Her FAQ interval for kindben and kæbelinje (was "ca. 6–12 mdr", the live page).
         { label: "Holdbarhed", value: "ca. 9–12 mdr" },
-        { label: "Restitution", value: "Ingen reel" },
+        { label: "Restitution", value: "Stort set ingen" },
       ],
       about: [
         "Med filler baseret på hyaluronsyre kan vi genskabe tabt volumen i kinderne eller fremhæve kindbenenes naturlige kontur. Målet er at give kindområdet et diskret løft og skabe balance i ansigtet. Ændringen i volumen kan ofte ses med det samme, men hævelse efter behandlingen kan påvirke det første indtryk. Derfor vurderes resultatet bedst, når hævelsen har lagt sig.",
@@ -700,7 +700,7 @@ export const treatments: Treatment[] = [
         { label: "Pris", value: from(lowestListPrice("tear-trough")) },
         { label: "Varighed", value: "ca. 20 min" },
         { label: "Holdbarhed", value: "ca. 6–12 mdr" },
-        { label: "Restitution", value: "Ingen reel" },
+        { label: "Restitution", value: "Stort set ingen" },
       ],
       about: [
         "Med alderen mister ansigtet volumen, og det kan give hulhed og mørke rande mellem det nedre øjenlåg og kinden, de såkaldte trætte øjne. Det er en almindelig gene hos mange over 25 år.",
@@ -1485,7 +1485,7 @@ export const treatments: Treatment[] = [
         { label: "Pris", value: from(lowestListPrice("prf-hud")) },
         { label: "Varighed", value: "30–40 min" },
         { label: "Holdbarhed", value: "ca. 6–12 mdr" },
-        { label: "Restitution", value: "Ingen reel" },
+        { label: "Restitution", value: "Stort set ingen" },
       ],
       about: [
         "PRF (platelet-rich fibrin) er plasma fra dit eget blod. Det indeholder vækstfaktorer, der stimulerer hudens fornyelse, og kan give en naturlig hudforbedring uden kunstige fyldstoffer.",
