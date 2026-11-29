@@ -33,6 +33,8 @@ function Portrait({ member }: { member: { slug: string; image: ImageRef; crops?:
         `${Math.ceil(400 * squareZoom)}px`,
       ].join(", ")}
       className={SLOT}
+      // Hover zoom, as the home team cards; only a card with a profile page is a `group`.
+      imgClassName="transition-transform duration-500 group-hover:[transform:scale(1.03)]"
     />
   );
 }
@@ -52,8 +54,8 @@ function Portrait({ member }: { member: { slug: string; image: ImageRef; crops?:
  *   2026-11-26), as on /behandlere and the home cards.
  * - Type follows the fluid scale from 1280px (name 24 → 28, bio 16 → 18, title 14 → 15, link
  *   14 → 16 at 1600). Names are the heading font in the accent; titles, bios, quotes and links are
- *   Figtree. The quote rule and the link use the accent; the link's underline (from 768px) is the
- *   plum underline of the text links.
+ *   Figtree. The quote rule and the link use the accent; the link has the arrow links' look at
+ *   every width (semibold accent, no underline: ARCHITECTURE → "Arrow links").
  * - `quote` (6om spec note: "et personligt citat") renders as a small blockquote when set; a member
  *   without one simply has a shorter text block, and the links still line up at the bottom of each
  *   row (`mt-auto`).
@@ -76,7 +78,13 @@ export function TeamMemberCard({ member }: { member: TeamRosterMember }) {
   const stretched = "after:absolute after:inset-0 after:rounded-[24px]";
 
   return (
-    <article className="relative flex w-full flex-col rounded-[24px] bg-white px-2.5 pt-2.5 pb-5 max-md:shadow-card md:rounded-none md:bg-transparent md:p-0">
+    <article
+      className={cn(
+        "relative flex w-full flex-col rounded-[24px] bg-white px-2.5 pt-2.5 pb-5 max-md:shadow-card md:rounded-none md:bg-transparent md:p-0",
+        // Hover (photo zoom, underlined name), as on the home page: only when the card links to a profile.
+        profileHref && "group",
+      )}
+    >
       {member.image ? (
         <Portrait member={{ ...member, image: member.image }} />
       ) : (
@@ -84,7 +92,7 @@ export function TeamMemberCard({ member }: { member: TeamRosterMember }) {
       )}
 
       <div className="flex flex-1 flex-col gap-1.5 px-2.5 pt-4 md:gap-0 md:p-0">
-        <h3 className="font-heading text-[22px] tracking-display text-accent md:mt-[22px] md:mb-1 md:text-[24px] xl:text-h3-md">
+        <h3 className="font-heading text-[22px] tracking-display text-accent decoration-1 underline-offset-4 group-hover:underline md:mt-[22px] md:mb-1 md:text-[24px] xl:text-h3-md">
           {!profileHref || ctaIsProfile ? (
             name
           ) : (
@@ -118,7 +126,7 @@ export function TeamMemberCard({ member }: { member: TeamRosterMember }) {
               href={cta.href}
               className={cn(
                 "inline-flex h-11 items-center text-[15px] font-semibold whitespace-nowrap text-accent transition-colors hover:text-accent-deep",
-                "md:inline md:h-auto md:border-b md:border-rule-strong md:pb-[3px] md:text-ui-sm md:font-normal md:hover:border-accent-deep",
+                "md:inline md:h-auto md:text-ui-sm",
                 // A separate CTA gets an invisible 44px hit area from 768px, where the link itself is
                 // only as tall as its text.
                 ctaIsProfile ? stretched : "relative z-10 md:after:absolute md:after:-inset-x-1 md:after:-inset-y-3",

@@ -27,7 +27,7 @@ export function ReviewsSection({ reviews }: { reviews: NonNullable<TreatmentView
       aria-labelledby={copy.sectionIds.reviews}
       className="pb-12 leading-[1.5] md:pb-fluid-96"
     >
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 rounded-[24px] bg-sand px-[22px] py-9 md:gap-10 md:px-10 md:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-center xl:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-fluid-72 lg:px-14 lg:py-fluid-72 xl:px-16 2xl:px-20">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 rounded-[24px] bg-sand px-5 py-9 md:gap-10 md:px-10 md:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-center xl:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-fluid-72 lg:px-14 lg:py-fluid-72 xl:px-16 2xl:px-20">
         <div>
           <Eyebrow>{reviews.eyebrow}</Eyebrow>
           <h2

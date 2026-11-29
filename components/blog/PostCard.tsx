@@ -33,7 +33,7 @@ export function PostCard({ post, variant = "list", headingLevel: Heading = "h3",
         "group relative flex h-full items-center gap-3.5 rounded-[6px]",
         variant === "list" && "max-md:border-b max-md:border-line max-md:pb-3.5",
         cardFocusRing,
-        "md:flex-col md:items-stretch md:gap-0 md:overflow-hidden md:rounded-[20px] md:bg-white md:shadow-card md:transition-shadow md:duration-200 md:hover:shadow-menu",
+        "md:flex-col md:items-stretch md:gap-0 md:overflow-hidden md:rounded-[24px] md:bg-white md:shadow-card md:transition-shadow md:duration-200 md:hover:shadow-menu",
         className,
       )}
     >
@@ -54,7 +54,12 @@ export function PostCard({ post, variant = "list", headingLevel: Heading = "h3",
           {time ? (
             <>
               {copy.separator}
-              <span className="font-semibold text-muted">{time}</span>
+              {/* Below 1180px the card is too narrow for "RYNKEBEHANDLING · 2 MIN LÆSNING" on one
+                  line ("LÆSNING" dropped alone to a second line), so the short form is shown. */}
+              <span className="font-semibold text-muted">
+                <span className="min-[73.75rem]:hidden">{shortReadingTime(post)}</span>
+                <span className="hidden min-[73.75rem]:inline">{time}</span>
+              </span>
             </>
           ) : null}
         </p>

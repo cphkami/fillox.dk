@@ -20,8 +20,8 @@ function Paragraphs({ items, className }: { items: string[]; className?: string 
 // 52ch ≈ 73 characters of Figtree (1ch = the "0" glyph, 0.64em; an average letter is 0.46em) at
 // any font size, under the ~75-character best practice. From 768: the single-column tablet band
 // would otherwise run ≈ 90 characters; from 1024 it has no effect up to the 1180 design width
-// (545px column).
-const text = "grid gap-3.5 text-body leading-[1.7] text-muted md:max-w-[52ch] md:leading-[1.8] md:text-band-body";
+// (545px column). `text-pretty`: no one-word last line.
+const text = "grid gap-3.5 text-body leading-[1.7] text-pretty text-muted md:max-w-[52ch] md:leading-[1.8] md:text-band-body";
 
 /** Heading sizes: an h3 block at the card-title size; an h4 (in a group) one step down. */
 const headingClasses = {
@@ -110,20 +110,22 @@ export function AboutBand({ about }: { about: NonNullable<TreatmentView["about"]
         </div>
 
         {/* "Godt til" list: body size at every width (mobile 16px, the design's 15 raised to the minimum). */}
-        <div className="flex flex-col gap-2 rounded-[18px] bg-white px-5 py-[18px] text-body md:block md:rounded-[20px] md:border md:border-band-line md:bg-transparent md:px-9 md:py-8 md:text-on-band lg:self-start xl:px-fluid-36 xl:py-fluid-32">
+        <div className="flex flex-col gap-2 rounded-[18px] bg-white px-5 py-[18px] text-body md:block md:rounded-[24px] md:border md:border-band-line md:bg-transparent md:px-9 md:py-8 md:text-on-band lg:self-start xl:px-fluid-36 xl:py-fluid-32">
           <Eyebrow className="md:mb-[18px] md:text-band-accent">
             {about.listLabel}
           </Eyebrow>
           <ul className="flex flex-col gap-2 md:gap-3">
             {about.items.map((item) => (
-              <li key={item}>
-                <span aria-hidden="true" className="md:hidden">
-                  ·{" "}
+              // The marker is its own flex column, so a point that needs two lines continues
+              // under its text, not under the marker.
+              <li key={item} className="flex gap-[0.5ch]">
+                <span aria-hidden="true" className="shrink-0 md:hidden">
+                  ·
                 </span>
-                <span aria-hidden="true" className="max-md:hidden">
-                  -{" "}
+                <span aria-hidden="true" className="shrink-0 max-md:hidden">
+                  -
                 </span>
-                {item}
+                <span>{item}</span>
               </li>
             ))}
           </ul>

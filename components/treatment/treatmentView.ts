@@ -375,8 +375,14 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
   const posts: TreatmentView["posts"] = firstPost
     ? {
         eyebrow: copy.posts.eyebrow,
-        title: d?.relatedPostsTitle ?? copy.posts.title(nameInSentence(treatment, title)),
-        intro: d?.relatedPostsIntro ?? copy.posts.intro,
+        title:
+          d?.relatedPostsTitle ??
+          (sharedCategory && firstPost.categorySlug ? copy.posts.categoryTitles[firstPost.categorySlug] : undefined) ??
+          copy.posts.title(nameInSentence(treatment, title)),
+        intro:
+          d?.relatedPostsIntro ??
+          (sharedCategory && firstPost.categorySlug ? copy.posts.categoryIntros[firstPost.categorySlug] : undefined) ??
+          copy.posts.intro,
         link:
           d?.relatedPostsLink ??
           (sharedCategory && firstPost.categorySlug
@@ -403,7 +409,8 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
   const faqIsOwn = Boolean(d?.faq?.length) && !d?.faqShared;
   const faq = d?.faq?.length ? d.faq : longform ? undefined : copy.faq.fallback;
 
-  /* Fallback "Om behandlingen": one-liner + a sentence about its category (or its alias's). */
+  /* Fallback "Om behandlingen": a sentence about its category (or its alias's), after the
+     one-liner unless the hero lead right above is that one-liner (no `detail.lead`). */
   const categoryText =
     (alias && copy.fallbackAbout.categoryText[alias.categorySlug]) ??
     copy.fallbackAbout.categoryText[treatment.categorySlug];
@@ -457,7 +464,7 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
           ? undefined
           : {
               paragraphs: [
-                categoryText ? `${treatment.short} ${categoryText}` : treatment.short,
+                categoryText ? (d?.lead ? `${treatment.short} ${categoryText}` : categoryText) : treatment.short,
                 ...copy.fallbackAbout.paragraphs,
               ],
               listLabel: copy.fallbackAbout.listLabel,

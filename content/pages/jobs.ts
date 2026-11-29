@@ -33,7 +33,7 @@ export const jobsPage: TextPageContent = {
     { type: "h2", text: "Ingen opslag lige nu" },
     {
       type: "paragraph",
-      text: "Vi har ingen ledige stillinger slået op i øjeblikket. Når vi søger nye kolleger, finder du opslagene her på siden.",
+      text: "Når vi søger nye kolleger, finder du opslagene her på siden.",
     },
     { type: "h2", text: "Send en uopfordret ansøgning" },
     {

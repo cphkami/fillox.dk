@@ -52,7 +52,7 @@ export function TeamRow({ members, titleId }: TeamRowProps) {
             const tallScale = drawnWidthScale(tall, teamSlots.row.aspect);
             return (
             <li key={member.slug} className="w-[150px] flex-none snap-start md:w-auto">
-              <Link href={teamMemberHref(member.slug)} className="group block rounded-[18px] md:rounded-[20px]">
+              <Link href={teamMemberHref(member.slug)} className="group block rounded-[18px] md:rounded-[24px]">
                 {/* The visible name and role label the link, so the portrait is decorative here.
                     4 columns in the sand panel: (1536 − 2 × 80 − 3 × 24) / 4 ≈ 326px on the
                     1600px canvas, ≈ 22vw from 768px, 150px cards below; × the crop's zoom. */}
@@ -64,7 +64,7 @@ export function TeamRow({ members, titleId }: TeamRowProps) {
                     `(min-width: 768px) ${Math.ceil(22 * tallScale)}vw`,
                     `${Math.ceil(150 * cardScale)}px`,
                   ].join(", ")}
-                  className="h-[190px] rounded-[18px] md:aspect-[190/268] md:h-auto md:rounded-[20px]"
+                  className="h-[190px] rounded-[18px] md:aspect-[190/268] md:h-auto md:rounded-[24px]"
                   imgClassName="transition-transform duration-500 group-hover:[transform:scale(1.03)]"
                 />
                 <h3 className="mt-2.5 font-heading text-[16px] text-accent md:mt-[18px] md:border-t md:border-accent md:pt-3.5 md:text-h4 md:tracking-display xl:text-[length:clamp(20px,1.5625vw,25px)] md:text-heading md:group-hover:text-accent">

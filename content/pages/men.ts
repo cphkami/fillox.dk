@@ -265,7 +265,7 @@ export const menPage = {
       {
         question: "Gør det ondt?",
         answer:
-          "Det er forskelligt fra person til person, men vi gør det så behageligt som muligt. Laseren har indbygget køling, vores fillers er tilsat et bedøvelsesmiddel, og ved rynkebehandling bruger vi en meget tynd nål.",
+          "Det er forskelligt fra person til person, men vi gør det så behageligt som muligt. Laseren har indbygget køling, vores fillers er tilsat et lokalbedøvende middel, og ved rynkebehandling bruger vi en meget tynd nål.",
       },
       {
         question: "Hvor mange laserbehandlinger skal jeg have?",
@@ -284,10 +284,9 @@ export const menPage = {
       },
       {
         question: "Hvad koster det?",
-        // "Der er også faste pakkepriser …" was "Til mænd er der også …" before 2026-11-26: the
-        // packages are for everyone (the owner, "ret det med priser osv osv.. det ikke mening";
-        // ligestillingsloven § 2, https://www.retsinformation.dk/eli/lta/2025/5). TODO: copy review
-        answer: `Laser hårfjerning koster ${from(priceFrom("laser-for-maend"))} pr. område, og et forløb er typisk 6–8 behandlinger. Der er også faste pakkepriser på kombinerede områder som ryg, skuldre og bryst. PRF mod hårtab koster ${from(priceFrom("hartab-for-maend"))} for én behandling og gives typisk som en kur over flere behandlinger. Kæbelinje koster ${formatPrice(priceFrom("kaebelinje-for-maend"))} for op til 1 ml, men ofte skal der mere filler til, og 3–8 ml kan være nødvendigt. Rynkebehandling koster ${from(priceFrom("rynkebehandling"))} pr. område. Ved konsultationen får du den endelige pris, også på et helt forløb.`,
+        // 2026-11-28 content check: without "Der er også faste pakkepriser på kombinerede områder …"
+        // (the fold-out under the treatment list shows the packages with their prices). TODO: copy review
+        answer: `Laser hårfjerning koster ${from(priceFrom("laser-for-maend"))} pr. område, og et forløb er typisk 6–8 behandlinger. PRF mod hårtab koster ${from(priceFrom("hartab-for-maend"))} for én behandling og gives typisk som en kur over flere behandlinger. Kæbelinje koster ${formatPrice(priceFrom("kaebelinje-for-maend"))} for op til 1 ml, men ofte skal der mere filler til, og 3–8 ml kan være nødvendigt. Rynkebehandling koster ${from(priceFrom("rynkebehandling"))} pr. område. Ved konsultationen får du den endelige pris, også på et helt forløb.`,
       },
     ] satisfies FaqItem[],
   },

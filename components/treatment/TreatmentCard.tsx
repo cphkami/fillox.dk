@@ -37,7 +37,7 @@ export function TreatmentCard({ treatment, title, text }: { treatment: Treatment
       <p className="mt-1 text-[14px] leading-[1.6] text-muted md:mt-2 md:mb-[18px] md:text-body md:leading-[1.7]">
         {text ?? treatment.short}
       </p>
-      <span aria-hidden="true" className="mt-auto self-start border-b border-rule-strong pb-[3px] text-ui-sm max-md:hidden">
+      <span aria-hidden="true" className="mt-auto self-start text-ui-sm font-semibold text-accent max-md:hidden">
         {ui.readMore} →
       </span>
       <span aria-hidden="true" className="absolute top-1/2 right-[18px] -translate-y-1/2 text-[18px] text-accent md:hidden">

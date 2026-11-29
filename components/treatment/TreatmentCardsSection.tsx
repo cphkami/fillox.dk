@@ -37,7 +37,8 @@ export function TreatmentCardsSection({
         <div className="mb-6 flex flex-col gap-2 md:mb-fluid-36 md:flex-row md:items-end md:justify-between md:gap-6">
           <h2
             id={`${id}-title`}
-            className="font-heading text-[28px] leading-[1.15] tracking-display text-balance text-heading md:text-[40px] md:leading-[1.1] xl:text-h2"
+            // Below 360px "Behandlingsområder" is wider than the column at 28px.
+            className="font-heading text-[28px] leading-[1.15] tracking-display text-balance text-heading max-[359px]:text-[26px] md:text-[40px] md:leading-[1.1] xl:text-h2"
           >
             {title}
           </h2>

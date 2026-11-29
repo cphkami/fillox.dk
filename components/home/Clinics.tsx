@@ -29,7 +29,7 @@ export function Clinics({
   /** Find klinik page; each open card links to `${clinicsHref}#${slug}`. */
   clinicsHref: string;
 }) {
-  const card = "flex h-full items-center justify-between gap-3 rounded-[20px] bg-white px-5 py-[18px] shadow-card lg:block lg:p-7 xl:p-fluid-28";
+  const card = "flex h-full items-center justify-between gap-3 rounded-[18px] bg-white px-5 py-[18px] shadow-card lg:block lg:rounded-[24px] lg:p-7 xl:p-fluid-28";
 
   return (
     <Container as="section" aria-labelledby="home-clinics-title" className="pt-14 pb-11 leading-[1.5] lg:py-fluid-84">

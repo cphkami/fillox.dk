@@ -81,9 +81,10 @@ const treatmentLink = (label: string, slug: string): Link => ({ label, href: `${
 // TODO: copy review (link labels)
 const links = {
   lipFiller: treatmentLink("Læs om lip filler", "lip-filler"),
+  fillers: { label: "Se vores fillerbehandlinger", href: routes.fillers },
   skinbooster: treatmentLink("Læs om skinbooster", "skinbooster"),
   profhilo: treatmentLink("Læs om Profhilo", "profhilo"),
-  prices: { label: "Se alle priser", href: `${routes.prices}#fillers` },
+  prices: { label: "Se priser på fillers", href: `${routes.prices}#fillers` },
   skinPrices: { label: "Se priser på hudforbedring", href: `${routes.prices}#hudforbedring` },
   contact: { label: "Kontakt os", href: routes.contact },
   consultation: { label: "Book en gratis konsultation", href: site.booking.href },
@@ -120,7 +121,7 @@ export const allPosts: BlogPost[] = [
     body: [
       {
         type: "lead",
-        text: "Overvejer du lip filler for første gang? Her gennemgår vi, hvordan en behandling hos Fillox foregår, fra konsultationen til kontrollen bagefter, så du ved, hvad du kan forvente.",
+        text: "Overvejer du lip filler for første gang? Her er forløbet hos Fillox, fra konsultationen til kontrollen bagefter.",
       },
       { type: "h2", id: "konsultationen", text: "Først en konsultation" },
       // source: content/treatments.ts → lip-filler about[1] ("Vi starter altid med en konsultation, hvor
@@ -147,12 +148,13 @@ export const allPosts: BlogPost[] = [
         text: "Har du tidligere haft forkølelsessår (herpes), så sig det, før du bliver behandlet. Injektioner i læberne kan få det til at blusse op, og det skal du tale med en læge om inden behandlingen.",
       },
       { type: "h2", id: "selve-behandlingen", text: "Selve behandlingen" },
-      // source: content/treatments.ts → lip-filler facts ("ca. 20 min"), about[0] (hyaluronsyre, findes
-      // naturligt i huden); fillox.dk/fillers/lip-filler FAQ ("Læberne vil derefter blive renset, inden
-      // filleren injiceres med en meget tynd nål")
+      // source: content/treatments.ts → lip-filler facts ("30 min", Alberte 2026-11-26; "cirka 20
+      // minutter" here until 2026-11-28), about[0] (hyaluronsyre, findes naturligt i huden);
+      // fillox.dk/fillers/lip-filler FAQ ("Læberne vil derefter blive renset, inden filleren injiceres
+      // med en meget tynd nål")
       {
         type: "paragraph",
-        text: "Behandlingen tager cirka 20 minutter. Læberne bliver renset, og derefter sprøjter din behandler filleren ind med en meget tynd nål. Filleren er lavet af hyaluronsyre, et stof, der findes naturligt i huden.",
+        text: "Behandlingen tager cirka 30 minutter. Læberne bliver renset, og derefter sprøjter din behandler filleren ind med en meget tynd nål. Filleren er lavet af hyaluronsyre, et stof, der findes naturligt i huden.",
       },
       // source: content/treatments.ts → lip-filler FAQ "Gør behandlingen ondt?", fillerFaq.pain (the
       // local anaesthetic works during the treatment and for a while after; bedøvende creme). Without
@@ -253,10 +255,6 @@ export const allPosts: BlogPost[] = [
         text: `Har du spørgsmål i mellemtiden, er du altid velkommen til at kontakte os. Vi har vagtlæge døgnet rundt på akuttelefonen, ${ON_CALL_PHONE}.`,
       },
       { type: "h2", id: "vil-du-vide-mere", text: "Vil du vide mere?" },
-      {
-        type: "paragraph",
-        text: "På siden om lip filler kan du læse mere om behandlingen og se priserne for de forskellige mængder. Og er du i tvivl, er du velkommen til at booke en gratis konsultation.",
-      },
       { type: "links", items: [links.lipFiller, links.consultation] },
     ],
   },
@@ -270,8 +268,8 @@ export const allPosts: BlogPost[] = [
     // TODO: copy review
     kind: "Guide",
     tags: ["filler", "guides"],
-    readingTime: "3 min læsning",
-    readingMinutes: 3,
+    readingTime: "2 min læsning",
+    readingMinutes: 2,
     date: "2026-11-25",
     // TODO: copy review
     excerpt:
@@ -286,7 +284,7 @@ export const allPosts: BlogPost[] = [
       // source: content/prices.ts → fillers ("Lip filler · Revanesse® 0,3 / 0,5 / 0,7 / 1,0 ml")
       {
         type: "lead",
-        text: "Når du får lip filler, skal der vælges en mængde: 0,3, 0,5, 0,7 eller 1 ml. Men hvordan ved du, hvad der passer til dig? Her er, hvad der afgør valget, og hvorfor du ikke skal beslutte det alene.",
+        text: "Lip filler fås i fire mængder: 0,3 ml, 0,5 ml, 0,7 ml og 1 ml. Her er, hvad der afgør valget, og hvorfor du ikke skal beslutte det alene.",
       },
       { type: "h2", id: "dine-laeber-og-dine-oensker", text: "Det afhænger af dine læber og dine ønsker" },
       // source: fillox.dk/fillers/lip-filler (intro: hvad der er smukke læber, er et spørgsmål om
@@ -324,13 +322,14 @@ export const allPosts: BlogPost[] = [
         hideNoteOnMobile: true,
       },
       { type: "h2", id: "behandlingen", text: "Sådan foregår behandlingen" },
-      // source: content/treatments.ts → lip-filler facts ("ca. 20 min"), FAQ "Gør behandlingen ondt?"
+      // source: content/treatments.ts → lip-filler facts ("30 min", Alberte 2026-11-26; "cirka 20
+      // minutter" here until 2026-11-28), FAQ "Gør behandlingen ondt?"
       // (local anaesthetic, bedøvende creme); fillox.dk/fillers/lip-filler FAQ ("Læberne vil derefter
       // blive renset, inden filleren injiceres med en meget tynd nål"). Without the active substance
       // (before: "tilsat lidocain, et bedøvelsesmiddel"): owner 2026-11-26, as above. TODO: copy review
       {
         type: "paragraph",
-        text: "Selve behandlingen tager cirka 20 minutter. Læberne bliver renset, og filleren sprøjtes ind med en meget tynd nål. Filleren er tilsat et lokalbedøvende middel, og vil du have bedøvende creme før behandlingen, kan du også få det.",
+        text: "Selve behandlingen tager cirka 30 minutter. Læberne bliver renset, og filleren sprøjtes ind med en meget tynd nål. Filleren er tilsat et lokalbedøvende middel, og vil du have bedøvende creme før behandlingen, kan du også få det.",
       },
       { type: "h2", id: "hvis-du-oensker-mere", text: "Hvis du ønsker mere" },
       // source: content/prices.ts → fillers (0,7 and 1,0 ml); content/treatments.ts → lip-filler pricesIntro
@@ -351,7 +350,7 @@ export const allPosts: BlogPost[] = [
       // går mere end 21 dage efter din behandling, bortfalder retten til kontroltiden")
       {
         type: "paragraph",
-        text: "Cirka 14 dage efter behandlingen kan du komme til en gratis kontrol, som er valgfri, og som du selv booker. Her vurderer I resultatet sammen, og eventuelle justeringer bygger altid på en faglig vurdering og på dine ønsker. Bliver I enige om, at mere filler giver mening, er det en ny behandling med sin egen pris. Kontrollen tilbydes én gang pr. behandling og skal ligge inden for 21 dage efter behandlingen.",
+        text: "Cirka 14 dage efter behandlingen kan du komme til en gratis kontrol. Den er valgfri, og du booker den selv. Her vurderer I resultatet sammen, og eventuelle justeringer bygger altid på en faglig vurdering og på dine ønsker. Bliver I enige om, at mere filler giver mening, er det en ny behandling med sin egen pris. Kontrollen tilbydes én gang pr. behandling og skal ligge inden for 21 dage efter behandlingen.",
       },
       // source: content/treatments.ts → lip-filler FAQ "Kan filler opløses igen?"; content/prices.ts →
       // fillers ("Opløsning af filler", "pr. område"). Without the product name (before: "… opløses med
@@ -377,10 +376,6 @@ export const allPosts: BlogPost[] = [
         text: "Priserne er vejledende, og den endelige pris fastlægges ved din konsultation. Konsultation og kontrol er altid gratis.",
       },
       { type: "h2", id: "vil-du-vide-mere", text: "Vil du vide mere?" },
-      {
-        type: "paragraph",
-        text: "På siden om lip filler kan du læse mere om behandlingen, og på prislisten finder du alle vores priser. Er du i tvivl om mængden, så book en gratis konsultation, så finder I ud af det sammen.",
-      },
       { type: "links", items: [links.lipFiller, links.prices, links.consultation] },
     ],
   },
@@ -419,7 +414,7 @@ export const allPosts: BlogPost[] = [
     ],
     relatedPostSlugs: ["lip-filler-for-foerste-gang", "lip-filler-0-5-eller-1-ml", "skinbooster-eller-profhilo"],
     // No booking card in the text: an article about warning signs sells nothing (the closing links
-    // point to the treatment page, contact and booking).
+    // point to the fillers page, contact and booking; the article is about every filler area).
     // TODO: fagligt tjek (læge) + copy review
     body: [
       {
@@ -549,11 +544,7 @@ export const allPosts: BlogPost[] = [
         text: "Cirka 14 dage efter behandlingen kan du komme til en gratis kontrol. Den er valgfri, og du booker den selv. Her kan I tale om, hvordan de første dage er gået, og se på resultatet sammen. Kontrollen tilbydes én gang pr. behandling og skal ligge inden for 21 dage efter behandlingen.",
       },
       { type: "h2", id: "vil-du-vide-mere", text: "Vil du vide mere?" },
-      {
-        type: "paragraph",
-        text: "På behandlingssiderne kan du læse mere om den enkelte behandling og om efterplejen. Har du spørgsmål før en behandling, kan du skrive til os eller booke en gratis konsultation.",
-      },
-      { type: "links", items: [links.lipFiller, links.contact, links.consultation] },
+      { type: "links", items: [links.fillers, links.contact, links.consultation] },
     ],
   },
   {
@@ -583,7 +574,7 @@ export const allPosts: BlogPost[] = [
     body: [
       {
         type: "lead",
-        text: "Skinboosters og Profhilo minder om hinanden: begge er behandlinger med hyaluronsyre, der er rettet mod hudens kvalitet. Men de bruges til lidt forskellige ting, og forløbene er forskellige. Her er forskellen.",
+        text: "Skinboostere og Profhilo minder om hinanden: begge er behandlinger med hyaluronsyre, der er rettet mod hudens kvalitet. Men de bruges til lidt forskellige ting, og forløbene er forskellige. Her er forskellen.",
       },
       { type: "h2", id: "til-faelles", text: "Det har de til fælles" },
       // source: content/treatments.ts → lip-filler about[0] (hyaluronsyre findes naturligt i huden),
@@ -591,12 +582,13 @@ export const allPosts: BlogPost[] = [
       // FAQ; fillox.dk/skinbooster/profhilo and /ejal-40 ("ikke-permanente type … fordel at vedligeholde")
       {
         type: "paragraph",
-        text: "Hyaluronsyre er et stof, der findes naturligt i huden. Ved både skinboosters og Profhilo sprøjtes det ind i huden, og ingen af dem er permanente: kroppen nedbryder hyaluronsyren over tid, så effekten aftager gradvist, og det er en fordel at vedligeholde behandlingen.",
+        text: "Hyaluronsyre er et stof, der findes naturligt i huden. Ved både skinboostere og Profhilo sprøjtes det ind i huden, og ingen af dem er permanente: kroppen nedbryder hyaluronsyren over tid, så effekten aftager gradvist, og det er en fordel at vedligeholde behandlingen.",
       },
-      // source: content/treatments.ts → skinbooster lead ("Vi bruger Ejal 40 og Sunekos"), profhilo
+      // source: content/treatments.ts → skinbooster lead ("Vi bruger Ejal 40 og Sunekos"), profhilo.
+      // "blandt andet" since 2026-11-28: Alberte's skinbooster page also names polynukleotider.
       {
         type: "paragraph",
-        text: "Hos Fillox bruger vi Ejal40 og Sunekos som skinboosters, mens Profhilo er en behandling for sig.",
+        text: "Hos Fillox bruger vi blandt andet Ejal40 og Sunekos som skinboostere, mens Profhilo er en behandling for sig.",
       },
       { type: "h2", id: "skinbooster", text: "Skinbooster: Ejal40 og Sunekos" },
       // source: content/treatments.ts → skinbooster about[0]; fillox.dk/skinbooster/ejal-40 (the "40 mg" on
@@ -682,10 +674,6 @@ export const allPosts: BlogPost[] = [
         text: `Én behandling koster fra ${ejalPrice} med Ejal40, fra ${sunekosPrice} med Sunekos og fra ${profhiloPrice} med Profhilo, og der er pakkepriser, når du køber flere behandlinger. Konsultationen er altid gratis.`,
       },
       { type: "h2", id: "vil-du-vide-mere", text: "Vil du vide mere?" },
-      {
-        type: "paragraph",
-        text: "Læs mere om behandlingerne på siderne om skinbooster og Profhilo. Og vil du have en vurdering af din hud, kan du booke en gratis konsultation.",
-      },
       { type: "links", items: [links.skinbooster, links.profhilo, links.skinPrices, links.consultation] },
     ],
   },
@@ -723,7 +711,7 @@ export const allPosts: BlogPost[] = [
     body: [
       {
         type: "lead",
-        text: "Overvejer du rynkebehandling for første gang? Her gennemgår vi, hvordan et forløb hos Fillox foregår, fra den første konsultation til kontrollen bagefter, så du ved, hvad du kan forvente.",
+        text: "Overvejer du rynkebehandling for første gang? Her er forløbet hos Fillox, fra den første konsultation til kontrollen bagefter.",
       },
       { type: "h2", id: "du-behoever-ikke-vide-det", text: "Du behøver ikke vide, hvad du skal have" },
       // source: content/treatments.ts → rynkebehandling sections "typer-af-rynker" ("Det er ikke alle
@@ -792,10 +780,6 @@ export const allPosts: BlogPost[] = [
         text: "Cirka 14 dage efter behandlingen kan du komme til en kontrol. Den er valgfri, og du booker den selv. Her ser I på resultatet sammen og sikrer, at alt forløber som forventet. Kontrollen tilbydes én gang pr. behandling og skal ligge inden for 21 dage efter behandlingen.",
       },
       { type: "h2", id: "vil-du-vide-mere", text: "Vil du vide mere?" },
-      {
-        type: "paragraph",
-        text: "På siden om rynkebehandling kan du læse om de forskellige typer rynker og om, hvad der sker ved en konsultation. Er du i tvivl om, hvor du skal begynde, kan du bestille en konsultation eller skrive til os.",
-      },
       { type: "links", items: [links.wrinkles, links.wrinkleConsultation, links.contact] },
     ],
   },
@@ -907,7 +891,7 @@ export const allPosts: BlogPost[] = [
       // source: content/treatments.ts → andre-behandlingsmuligheder (mundvige, tyggemuskler, svedtendens)
       {
         type: "paragraph",
-        text: "På siden om rynkebehandling kan du læse mere om de forskellige typer rynker. Handler dit ønske om for eksempel mundvigene, tyggemusklerne eller svedtendens, finder du det under andre behandlingsmuligheder.",
+        text: "Handler dit ønske om for eksempel mundvigene, tyggemusklerne eller svedtendens, finder du det under andre behandlingsmuligheder.",
       },
       { type: "links", items: [links.wrinkles, links.otherOptions, links.wrinkleConsultation] },
     ],
@@ -1025,10 +1009,6 @@ export const allPosts: BlogPost[] = [
         text: "Ring 112, hvis du efter behandlingen får synsforstyrrelser, sløret syn eller nedsat syn, svært ved at trække vejret eller synke, eller hævelse i tungen eller svælget. Fortæl, at du har fået en rynkebehandling, og hvornår.",
       },
       { type: "h2", id: "vil-du-vide-mere", text: "Vil du vide mere?" },
-      {
-        type: "paragraph",
-        text: "På siden om rynkebehandling kan du læse mere om behandlingerne og om, hvad der sker ved en konsultation. Har du spørgsmål før eller efter en behandling, er du altid velkommen til at kontakte os.",
-      },
       { type: "links", items: [links.wrinkles, links.contact] },
     ],
   },

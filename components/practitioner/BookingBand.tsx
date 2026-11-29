@@ -17,15 +17,17 @@ export function BookingBand({ booking, titleId }: BookingBandProps) {
     <Container as="section" gutter="surface" aria-labelledby={titleId} className="max-md:hidden">
       <div
         data-surface="band"
-        className="flex flex-wrap items-center justify-between gap-6 rounded-[24px] bg-band px-10 py-fluid-48 lg:px-14 xl:px-16 2xl:px-20"
+        className="flex items-center justify-between gap-6 rounded-[24px] bg-band px-10 py-fluid-48 lg:px-14 xl:px-16 2xl:px-20"
       >
-        <div>
+        {/* The button always sits on the right: the text column shrinks and wraps (a long text
+            used to push the button under it on some profiles and not on others). */}
+        <div className="min-w-0">
           <h2 id={titleId} className="mb-1.5 font-heading text-[32px] leading-[1.15] tracking-display text-on-band xl:text-h2-sm">
             {booking.title}
           </h2>
-          <p className="text-body leading-[1.75] text-band-body">{booking.text}</p>
+          <p className="max-w-[60ch] text-body leading-[1.75] text-pretty text-band-body">{booking.text}</p>
         </div>
-        <ButtonLink href={booking.cta.href} size="md">
+        <ButtonLink href={booking.cta.href} size="md" className="shrink-0">
           {booking.cta.label}
         </ButtonLink>
       </div>

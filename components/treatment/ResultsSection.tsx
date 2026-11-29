@@ -28,6 +28,8 @@ const gridCols = ["md:grid-cols-1", "md:grid-cols-2", "md:grid-cols-3"] as const
 
 /** The mobile card is 300px wide with 10px padding: its inner width. */
 const MOBILE_INNER = 280;
+/** A single pair's mobile card fills the content column instead (100vw − 2 × 20px, 10px padding). */
+const MOBILE_INNER_SINGLE = "(100vw - 60px)";
 
 /**
  * Card width (one column) from 768px: the content width (the viewport minus the gutters, 40 · 56
@@ -60,7 +62,9 @@ function sideSizes(image: SizedImageRef, cols: number): string {
     `(min-width: 1280px) ${painted(1599, 520)}px`,
     `(min-width: 1024px) ${painted(1279, 400)}px`,
     `(min-width: 768px) ${painted(1023, 300)}px`,
-    `${Math.ceil(Math.max((MOBILE_INNER - 6) / 2, 200 * aspect) * zoom)}px`,
+    cols === 1
+      ? `max(calc((${MOBILE_INNER_SINGLE} - 6px) / 2 * ${zoom}), ${Math.ceil(200 * aspect * zoom)}px)`
+      : `${Math.ceil(Math.max((MOBILE_INNER - 6) / 2, 200 * aspect) * zoom)}px`,
   ].join(", ");
 }
 
@@ -79,7 +83,7 @@ function landscapeSizes(image: SizedImageRef, slotAspect: number, cols: number, 
     `(min-width: 1280px) ${width(1280)}`,
     `(min-width: 1024px) ${width(1024)}`,
     `(min-width: 768px) ${width(768)}`,
-    `${Math.ceil(MOBILE_INNER * k)}px`,
+    cols === 1 ? `calc(${MOBILE_INNER_SINGLE} * ${k.toFixed(3)})` : `${Math.ceil(MOBILE_INNER * k)}px`,
   ].join(", ");
 }
 
@@ -180,9 +184,11 @@ export function ResultsSection({ results }: { results: NonNullable<TreatmentView
         // mobile cards' shadow-card edge; scroll-pl-1 keeps the snapped card on the gutter.
         className="-my-1 -mr-5 -ml-1 snap-x snap-mandatory scroll-pl-1 overflow-x-auto py-1 pl-1 [scrollbar-width:none] md:m-0 md:overflow-visible md:p-0 [&::-webkit-scrollbar]:hidden"
       >
-        <ul className={cn("flex w-max gap-3 pr-5 md:grid md:w-auto md:gap-fluid-24 md:pr-0", gridCols[cols - 1])}>
+        {/* One pair: its card fills the content column (a lone 300px card left an empty strip on
+            the right, as if a second card were missing). Several: 300px cards in a scroll row. */}
+        <ul className={cn("flex w-max gap-3 md:grid md:w-auto md:gap-fluid-24 md:pr-0", cols > 1 && "pr-5", gridCols[cols - 1])}>
           {results.items.map((item, i) => (
-            <li key={i} className="w-[300px] flex-none snap-start md:w-auto">
+            <li key={i} className={cn("flex-none snap-start md:w-auto", cols === 1 ? "w-[calc(100vw-40px)]" : "w-[300px]")}>
               <figure className="rounded-[20px] bg-white p-2.5 max-md:shadow-card md:rounded-none md:bg-transparent md:p-0">
                 <Pair item={item} layout={layout} cols={cols} slotAspect={slotAspect} />
                 <figcaption className="px-1.5 pt-2.5 pb-1 text-small text-muted md:mt-3.5 md:p-0">

@@ -148,7 +148,7 @@ export const megaMenu: MegaMenuContent = {
     {
       eyebrow: "Hud",
       treatmentSlugs: ["skinbooster", "profhilo", "microneedling", "prf-hud"],
-      allLink: { label: "Alle hud", href: categoryHref("hudforbedring") },
+      allLink: { label: "Alle hudbehandlinger", href: categoryHref("hudforbedring") },
     },
     {
       eyebrow: "Laser & hår",

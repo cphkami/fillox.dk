@@ -64,7 +64,9 @@ export function TextPageHero({ hero, titleId }: TextPageHeroProps) {
             sizes={photoSizes(image)}
             priority
             radius="var(--text-hero-radius)"
-            className="mt-4 h-[260px] [--text-hero-radius:22px] md:mt-3 md:h-[380px] md:[--text-hero-radius:24px] lg:mt-0 lg:h-auto lg:min-h-fluid-480 lg:[--text-hero-radius:0px]"
+            // 768–1023px: 4:3 (the share of the photo the phone shows). A fixed 380px strip cut the team
+            // photo's front row at the chin.
+            className="mt-4 h-[260px] [--text-hero-radius:24px] md:mt-3 md:h-auto md:max-lg:aspect-[4/3] lg:mt-0 lg:min-h-fluid-480 lg:[--text-hero-radius:0px]"
           />
         ) : null}
       </div>

@@ -192,7 +192,7 @@ const fillerFaq = {
   aftercare: {
     question: "Hvad skal jeg undgå bagefter?",
     answer:
-      "Rør ikke ved området de første 6 timer, derefter kan du vaske det forsigtigt med vand og sæbe. Undgå sol og solarium, indtil hævelse og rødme er forsvundet, begræns alkohol 24 timer før og efter, og undgå Aspirin, Ibux og Voltaren, som kan give mere blødning og blå mærker.",
+      "Rør ikke ved området de første 6 timer. Derefter kan du vaske det forsigtigt med vand og sæbe. Undgå sol og solarium, indtil hævelse og rødme er forsvundet, begræns alkohol 24 timer før og efter, og undgå Aspirin, Ibux og Voltaren, som kan give mere blødning og blå mærker.",
   },
   /**
    * On every filler page: lip filler, kindben, tear trough, hage, kæbelinje (and kæbelinje for mænd),
@@ -311,7 +311,7 @@ const kaebelinjeAbout: Pick<Detail, "facts" | "about" | "goodFor" | "faq"> = {
     {
       question: "Hvor meget filler skal der til?",
       answer:
-        "Kæbelinjen kræver ofte mere filler end andre områder, og 3–8 ml kan være nødvendigt. Én behandling er normalt nok, men nogle gange er der brug for to, og nogle gange giver det mening også at behandle kinder og hage. Prisen pr. område gælder op til 1 ml, så skal du bruge mere, er ansigtskonturering med 4 ml ofte det bedste valg.",
+        "Kæbelinjen kræver ofte mere filler end andre områder, og 3–8 ml kan være nødvendigt. Én behandling er normalt nok, men nogle gange er der brug for to, og nogle gange giver det mening også at behandle kinder og hage. Prisen pr. område gælder op til 1 ml. Skal du bruge mere, er ansigtskonturering med 4 ml ofte det bedste valg.",
     },
     fillerFaq.results("Det endelige resultat ses efter cirka en uge, når hævelsen har lagt sig."),
     fillerFaq.longevity(CHEEKS_JAW_LAST),
@@ -381,8 +381,10 @@ const laserForMenFaq: FaqItem = {
 
 const laserAbout: Pick<Detail, "about" | "goodFor" | "faq"> = {
   about: [
-    "Vores diodelaser behandler hårsækkene målrettet. Et forløb består typisk af 6–8 behandlinger med 4–8 ugers mellemrum, så vi rammer hårene i den aktive vækstfase. AI-genkendelse hjælper os med at tilpasse indstillingerne til din hudtype og hårstruktur, og den indbyggede køling beskytter huden og gør behandlingen behagelig.",
-    "Alle laserbehandlinger udføres af personale, der er særligt uddannet gennem Fillox Academy. Behandlingen kan udføres på hele kroppen, også i ansigtet og på halsen.",
+    // 2026-11-28 content check: without the course (6–8 behandlinger med 4–8 ugers mellemrum: the fact
+    // tile and the FAQ) and "på hele kroppen, også i ansigtet og på halsen" (the lead and the list).
+    "Vores diodelaser behandler hårsækkene målrettet. AI-genkendelse hjælper os med at tilpasse indstillingerne til din hudtype og hårstruktur, og den indbyggede køling beskytter huden og gør behandlingen behagelig.",
+    "Alle laserbehandlinger udføres af personale, der er særligt uddannet gennem Fillox Academy.",
   ],
   goodFor: ["Ansigt og hals", "Armhuler, arme og ben", "Bikini og brasil", "Ryg, skuldre og bryst"],
   faq: [
@@ -428,7 +430,9 @@ const laserFacts = (price: number) => [
   { label: "Pris", value: from(price) },
   { label: "Varighed", value: "20–30 min" },
   { label: "Behandlinger", value: "6–8" },
-  { label: "Restitution", value: "Ingen, men husk solcreme" },
+  // Was "Ingen, men husk solcreme" (two lines in the fact box, 2026-11-28); the sunscreen advice
+  // stands in the FAQ. TODO: copy review
+  { label: "Restitution", value: "Ingen" },
 ];
 
 /* --------------------------------------------------------------- treatments */
@@ -711,7 +715,7 @@ export const treatments: Treatment[] = [
         {
           question: "Hvorfor er placeringen så vigtig?",
           answer:
-            "Placeres filleren for overfladisk, giver det et flot resultat med det samme, men problemer efter få uger: ujævnheder bliver synlige, området kan hæve, fordi lymfedrænagen blokeres, og huden kan få et hvidligt skær (Tyndall-effekt). Vores behandlere er grundigt uddannet i at placere filleren rigtigt, så risikoen for det bliver så lille som muligt.", // TODO: copy review (no guarantee: "så du undgår det")
+            "Placeres filleren for overfladisk, kan det give problemer efter få uger: ujævnheder bliver synlige, området kan hæve, fordi lymfedrænagen blokeres, og huden kan få et hvidligt skær (Tyndall-effekt). Vores behandlere er grundigt uddannet i at placere filleren rigtigt, så risikoen for det bliver så lille som muligt.", // TODO: copy review (no guarantee: "så du undgår det")
         },
         fillerFaq.results("Det bedste resultat ses efter 2–4 uger."),
         // No interval from Alberte for this area: the page's own "ca. 6–12 mdr" (facts above).
@@ -779,8 +783,9 @@ export const treatments: Treatment[] = [
    * The areas without a page until 2026-11-26. Alberte (forwarded by the owner): "Gør de manglende
    * områder synlige i oversigten. Jeg har samlet marionetlinjer og nasolabiale folder under Linjer og
    * folder og lagt ansigtskonturering under Fillox Signatur, så oversigten fortsat har ni kort."
-   * Each `short` is her card text, verbatim: the hero lead, the first sentence of "Om behandlingen"
-   * and the fillers page's card (content/pages/fillers.ts). Everything else is the template's
+   * Each `short` is her card text, verbatim: the hero lead and the fillers page's card
+   * (content/pages/fillers.ts; until 2026-11-28 also the first sentence of "Om behandlingen", right
+   * under the hero that had just said it). Everything else is the template's
    * fallback for fillers (facts, "Om behandlingen", closing band; content/pages/treatments.ts), and
    * the FAQ is the shared one plus the Revanesse® question (`fillerFaqFallback`): no behandlingstid,
    * holdbarhed or "Hvor længe holder filler?" of their own until Fillox documents them (README; Alberte
@@ -1245,7 +1250,7 @@ export const treatments: Treatment[] = [
       // Ejal40: ca. 20 min, omtrent 12 mdr, 12–24 timer; Sunekos: ca. 30 min, cirka 6 mdr, ingen.
       facts: [
         { label: "Pris", value: from(lowestListPrice("skinbooster")) },
-        { label: "Varighed", value: "ca. 20–30 min" },
+        { label: "Varighed", value: "20–30 min" },
         { label: "Holdbarhed", value: "ca. 6–12 mdr" },
         { label: "Restitution", value: "Op til 24 timer" },
       ],
@@ -1489,7 +1494,7 @@ export const treatments: Treatment[] = [
       ],
       about: [
         "PRF (platelet-rich fibrin) er plasma fra dit eget blod. Det indeholder vækstfaktorer, der stimulerer hudens fornyelse, og kan give en naturlig hudforbedring uden kunstige fyldstoffer.",
-        "PRF bruges især mod fine linjer og rynker, dårlig hudtekstur, akne-ar og pigmentering. For den bedste hudkvalitet anbefaler vi tre behandlinger med en måneds mellemrum.",
+        "For den bedste hudkvalitet anbefaler vi tre behandlinger med en måneds mellemrum.",
       ],
       goodFor: ["Fine linjer og rynker", "Hudtekstur og store porer", "Akne-ar og pigmentering", "Tør eller solskadet hud"],
       faq: [
@@ -1517,7 +1522,7 @@ export const treatments: Treatment[] = [
       // mig. alt fra punkt 1-9"; VEJ 9319/2013 pkt. 6.2 ("Det vil normalt være sjældent, at man kan
       // garantere samme resultat"), https://www.retsinformation.dk/eli/retsinfo/2013/9319.
       // TODO: copy review
-      lead: "Klinisk ansigtsbehandling med Dr. Dennis Gross: peeling, gel-maske og LED-lys for glød, bedre hudstruktur og fugt. Mange oplever en synlig forskel efter første behandling.",
+      lead: "Klinisk ansigtsbehandling med Dr. Dennis Gross: peeling, gel-maske og LED-lys for glød, bedre hudstruktur og fugt.",
       heroImage: categoryImage("hudforbedring"),
       // fillox.dk/hudforbedring/infini-microneedling-copy: ca. 60 min, restitution 1–3 dage, no
       // stated longevity. Its FAQ is the microneedling page's (pen, numbing cream), so it is not used.
@@ -1603,6 +1608,8 @@ export const treatments: Treatment[] = [
       // maskulinitet. Filler kan give en tydeligere overgang mellem hoved og hals, en mere markant
       // profil og et slankere ansigt." TODO: copy review (2026-11-27, Alberte)
       lead: "Med filler kan vi fremhæve kæbelinjen med en tydeligere kæbevinkel og en mere markeret kontur. Målet er et udtryk, der harmonerer med dine naturlige træk.",
+      // "for mænd" stays on one line in the H1 (no-break space), as on the two sister pages.
+      heading: "Kæbelinje for\u00a0mænd",
       heroImage: categoryImage("for-maend"),
       ...kaebelinjeAboutMen,
     },
@@ -1615,9 +1622,13 @@ export const treatments: Treatment[] = [
     mobileMenuName: "Hårtab for mænd (PRF)",
     short: "PRF og mesoterapi i hovedbunden ved hårtab og tyndere hår.",
     detail: {
-      lead: "PRF fra dit eget blodplasma og mesoterapi i hovedbunden, til dig med hårtab eller tyndere hår. Behandlingen passer til både mænd og kvinder.",
+      lead: "PRF fra dit eget blodplasma og mesoterapi i hovedbunden, til dig med hårtab eller tyndere hår.",
+      // "for mænd" stays on one line in the H1 (no-break space; was "Hårtab for / mænd").
+      heading: "Hårtab for\u00a0mænd",
       heroImage: categoryImage("for-maend"),
       ...prfHarAbout,
+      // Without the shared list's last point, "Både mænd og kvinder": this is the men's page.
+      goodFor: ["Hårtab", "Tyndere hår", "Mere glans og styrke"],
     },
   },
   {
@@ -1632,13 +1643,16 @@ export const treatments: Treatment[] = [
       // The treatment room, as on laser hårfjerning and the for-maend category image; the
       // practitioner section shows Alberte. TODO: copy review (image choice)
       heroImage: photos.behandlingsrum,
+      // "for mænd" stays on one line in the H1 (no-break space; was "Laser for / mænd").
+      heading: "Laser for\u00a0mænd",
       facts: laserFacts(lowestListPrice("laser-harfjerning")),
       ...laserAboutMen,
       // Was "Priser for mænd" / "Faste priser på kombinerede områder." (2026-11-26: the packages are
       // for everyone, see LASER_BODY_CARD). TODO: copy review ("de samme for alle")
       pricesTitle: priceCards.find((c) => c.id === LASER_BODY_CARD)?.title,
       pricesIntro: `Faste priser på kombinerede områder, de samme for alle. Enkelte områder koster ${from(lowestListPrice("laser-harfjerning"))} og står på prislisten.`,
-      prices: cardRows(LASER_BODY_CARD),
+      // Cheapest first, as the same list on /behandlinger/for-maend (cardRows returns a new array).
+      prices: cardRows(LASER_BODY_CARD).sort((a, b) => (a.amount ?? 0) - (b.amount ?? 0)),
     },
   },
 ];
@@ -1706,7 +1720,8 @@ export const bestsellers: Bestseller[] = [
     number: "05",
     name: "PRF",
     description: "En regenerativ behandling baseret på kroppens egne ressourcer.",
-    mobileDescription: "Kroppens egne ressourcer.",
+    // Was "Kroppens egne ressourcer.": cut down so far that it no longer said what PRF is. TODO: copy review
+    mobileDescription: "Regenerativ behandling med kroppens egne ressourcer.",
     ...bestsellerTreatment("prf-hud"),
   },
 ];

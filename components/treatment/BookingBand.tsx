@@ -12,7 +12,7 @@ export function BookingBand({ id, title, text, cta }: { id: string; title: strin
     <Container as="section" id={id} gutter="surface" aria-labelledby={`${id}-title`} className="mt-surface leading-[1.5]">
       <div
         data-surface="band"
-        className="flex flex-col gap-3.5 rounded-[24px] bg-band px-[22px] py-9 text-center md:block md:px-10 md:py-fluid-84 lg:px-14"
+        className="flex flex-col gap-3.5 rounded-[24px] bg-band px-5 py-9 text-center md:block md:px-10 md:py-fluid-84 lg:px-14"
       >
         <h2
           id={`${id}-title`}

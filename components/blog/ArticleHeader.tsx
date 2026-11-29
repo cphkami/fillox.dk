@@ -60,7 +60,7 @@ export function ArticleHeader({ view }: { view: ArticleView }) {
 
         {/* 36px from 390px; below that 9.25vw (29.6px at 320), so a long word ("Rynkebehandling") fits
             the 280px column, as TextPageHero. */}
-        <h1 className="font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-pretty break-words text-heading md:text-[48px] md:tracking-hero xl:text-h1-xs">{post.title}</h1>
+        <h1 className="font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-balance break-words text-heading md:text-[48px] md:tracking-hero xl:text-h1-xs">{post.title}</h1>
 
         <div className="flex items-center gap-2.5 md:gap-3">
           {/* The practitioner's portrait, or the Fillox mark for "Fillox-holdet". */}
@@ -91,7 +91,7 @@ export function ArticleHeader({ view }: { view: ArticleView }) {
           6art, 2.4:1 at 1280, 2.32:1 at 1600: 1440 × 620) and shows the same part of the
           picture instead of turning into a strip. */}
       <div className={cn(containerClasses("surface"), "lg:px-12 xl:px-gutter")}>
-        <div className="overflow-hidden rounded-[22px] md:rounded-[24px]">
+        <div className="overflow-hidden rounded-[24px]">
           <Photo
             image={post.image}
             sizes="(min-width: 1600px) 1440px, 100vw"

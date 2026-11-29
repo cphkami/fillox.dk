@@ -43,7 +43,7 @@ export function FinancingBox({ id, eyebrow, title, text, textShort, cta, image }
   return (
     <section id={id} aria-labelledby={titleId} className={cn(containerClasses("surface"), "pt-6 md:pt-0")}>
       <div data-surface="band-md" className="overflow-hidden rounded-[24px] bg-sand md:bg-band lg:grid lg:grid-cols-2">
-        <div className="flex flex-col gap-3 px-[22px] py-7 md:justify-center md:gap-0 md:p-10 lg:px-14 lg:py-fluid-56 xl:px-16 2xl:px-20">
+        <div className="flex flex-col gap-3 px-5 py-7 md:justify-center md:gap-0 md:p-10 lg:px-14 lg:py-fluid-56 xl:px-16 2xl:px-20">
           <Eyebrow tone="band" className="mb-3.5 max-md:hidden">
             {eyebrow}
           </Eyebrow>

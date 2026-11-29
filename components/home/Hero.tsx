@@ -22,7 +22,7 @@ export function Hero({ hero }: { hero: HomePage["hero"] }) {
   return (
     <Container as="section" gutter="surface" aria-labelledby="home-hero-title" className="leading-[1.5]">
       <div className="grid overflow-hidden rounded-[24px] bg-sand lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
-        <div className="flex flex-col justify-center gap-4 px-[22px] pt-7 pb-[30px] md:gap-0 md:px-10 md:pt-12 md:pb-14 lg:pt-[120px] lg:pr-8 lg:pb-[72px] lg:pl-14 xl:pt-[clamp(80px,calc(280px-12.5vw),120px)] xl:pb-[clamp(56px,calc(136px-5vw),72px)] xl:pl-16 2xl:pl-20">
+        <div className="flex flex-col justify-center gap-4 px-5 pt-7 pb-[30px] md:gap-0 md:px-10 md:pt-12 md:pb-14 lg:pt-[120px] lg:pr-8 lg:pb-[72px] lg:pl-14 xl:pt-[clamp(80px,calc(280px-12.5vw),120px)] xl:pb-[clamp(56px,calc(136px-5vw),72px)] xl:pl-16 2xl:pl-20">
           <Eyebrow tone="muted" className="md:mb-[22px] md:text-small md:font-semibold md:tracking-[.2em]">
             {hero.eyebrow}
           </Eyebrow>

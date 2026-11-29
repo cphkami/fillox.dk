@@ -163,8 +163,21 @@ export const treatmentPage = {
     eyebrow: "Fra bloggen",
     /** Heading when `detail.relatedPostsTitle` is missing. */
     title: withName("Læs mere om"),
+    /**
+     * Heading when every related post is in one blog category listed here (by category slug), in
+     * place of `title`. 2026-11-28 content check: nine filler pages show only the aftercare article
+     * ("Hævelse og blå mærker"), which is not about the chin or the temples ("Læs mere om hage").
+     */
+    // TODO: copy review
+    categoryTitles: { efterpleje: "Godt at vide efter behandlingen" } as Record<string, string>,
     // TODO: copy review — the posts are signed "Fillox-holdet" (content/pages/blog.ts → teamAuthor).
     intro: "Det, du gerne vil vide før og efter din behandling, skrevet af Fillox-holdet.",
+    /**
+     * Intro under a `categoryTitles` heading, in place of `intro`: "Godt at vide efter behandlingen"
+     * right above "… før og efter din behandling …" said two different things.
+     */
+    // TODO: copy review
+    categoryIntros: { efterpleje: "Skrevet af Fillox-holdet." } as Record<string, string>,
     readArticle: "Læs artiklen",
     /** Short reading time on mobile cards: "Guide · 4 min". */
     minutes: "min",
@@ -253,8 +266,9 @@ export const treatmentPage = {
 
   /**
    * "Om behandlingen" band for treatments without `detail.about`. The first paragraph is
-   * the treatment's one-liner followed by `categoryText` for its category (for a variant
-   * in `priceAliases`: the category of the treatment it is a variant of); `paragraphs` follow.
+   * `categoryText` for its category (for a variant in `priceAliases`: the category of the
+   * treatment it is a variant of), after the treatment's one-liner when the hero does not show
+   * that already (a page with a `detail.lead`); `paragraphs` follow.
    */
   // TODO: copy review
   fallbackAbout: {
@@ -275,8 +289,10 @@ export const treatmentPage = {
       "for-maend":
         "Mænds hud, muskulatur og ansigtsform er anderledes end kvinders, så vi doserer og planlægger behandlingen efter det. Målet er et naturligt resultat, der passer til dit udtryk.",
     } as Record<string, string>,
+    // 2026-11-28 content check: shortened (was 258 characters). The free consultation and the free
+    // check about 14 days after stand in the list beside it, the fact tiles, the price rows and the FAQ.
     paragraphs: [
-      "Vi starter altid med en gratis konsultation, hvor din behandler vurderer dine ønsker og lægger en plan sammen med dig. Cirka 14 dage efter behandlingen kan du booke en gratis kontrol, og vores vagtlæge kan kontaktes døgnet rundt, hvis du er i tvivl om noget.",
+      "Ved konsultationen vurderer din behandler dine ønsker og lægger en plan sammen med dig. Er du i tvivl om noget efter behandlingen, kan du kontakte vores vagtlæge døgnet rundt.",
     ],
     listLabel: "Sådan foregår det",
     items: ["Gratis konsultation", "En plan tilpasset dig", "Behandling i en af vores klinikker", "Gratis kontrol bagefter"],
@@ -345,8 +361,8 @@ export const treatmentPage = {
     // (fillox.dk/fillers/ansigtskonturering: kindben, hage, kæbelinje …). Listed in the order
     // to show: the treatment's own row (its "fra" price) first.
     kindben: ["Kindben", "Ansigtskonturering · 4 ml"],
-    kaebelinje: ["Kæbelinjer", "Ansigtskonturering · 4 ml"],
-    "kaebelinje-for-maend": ["Kæbelinjer", "Ansigtskonturering · 4 ml"],
+    kaebelinje: ["Kæbelinje", "Ansigtskonturering · 4 ml"],
+    "kaebelinje-for-maend": ["Kæbelinje", "Ansigtskonturering · 4 ml"],
     hage: ["Hage", "Ansigtskonturering · 4 ml"],
     // The most booked areas; the full list (25 areas, the two package cards) is on /priser.
     "laser-harfjerning": [
@@ -357,7 +373,7 @@ export const treatmentPage = {
       "Hele ben (inkl. fødder)",
       "Ryg (inkl. lænd)",
       "Bikinilinje",
-      "Brasil",
+      "Brazilian",
     ],
   } as Record<string, string[]>,
 };
@@ -377,7 +393,7 @@ export const treatmentsOverview = {
     // Fillox Academy (fillox.dk/harfjerning). Fillers and wrinkle treatment: fillox.dk/priser
     // (konsultation v. kosmetisk sygeplejerske, specialist-tillæg v. læge) and /rynkebehandling
     // (sygeplejerske/læge). TODO: copy review — "rynkebehandling" in place of "botox" (2026-10).
-    "Fillers, rynkebehandling, hudforbedring og laser. Fillers og rynkebehandling udføres af læger og sygeplejersker, og vi starter altid med en gratis konsultation.",
+    "Fillers og rynkebehandling udføres af læger og sygeplejersker, og vi starter altid med en gratis konsultation.",
   /** Accessible name of the category jump links. */
   jumpLabel: "Hop til kategori",
   // The clinic's treatment room (content/photos.ts). TODO: copy review (image choice + alt text)
@@ -390,7 +406,7 @@ export const treatmentsOverview = {
       "Find den rette behandling af rynker og fine linjer, og læs om andre kosmetiske og medicinske behandlingsmuligheder.",
     // "kan" (before: "…, der styrker huden."): owner 2026-11-26, VEJ 9319/2013 pkt. 6.2,
     // https://www.retsinformation.dk/eli/retsinfo/2013/9319. TODO: copy review
-    hudforbedring: "Skinboosters, microneedling, PRF og ansigtsbehandlinger, der kan styrke huden.",
+    hudforbedring: "Skinboostere, microneedling, PRF og ansigtsbehandlinger, der kan styrke huden.",
     "laser-harfjerning": "Laser til kvinder og mænd, pr. område eller med en samlet pris for hele kroppen.",
     hartab: "Behandlinger af hovedbunden ved tyndt hår og begyndende hårtab.",
     "for-maend": "Behandlinger doseret efter mænds anatomi, mimik og udtryk.",

@@ -1,4 +1,4 @@
-import { ArrowLink, ButtonLink, Container, Eyebrow, ResponsiveText } from "@/components/ui";
+import { ArrowLink, ButtonLink, Container, Eyebrow, HoursSummary, ResponsiveText, splitHours } from "@/components/ui";
 import { treatmentPage as copy } from "@/content/pages/treatments";
 import { ui } from "@/content/ui";
 import { cn } from "@/lib/cn";
@@ -92,7 +92,12 @@ function PriceRow({ item, firstClass }: { item: PriceItem; firstClass?: string }
       )}
     >
       <dt className="text-body text-ink">
-        <ResponsiveText mobile={item.mobileLabel} desktop={item.label} />
+        {/* Below 768px a label wraps only between its "·" parts and the separator is clipped
+            ("Sunekos Performa" / "3 behandlinger"), so no line ends with a dangling "·". */}
+        <ResponsiveText
+          mobile={<HoursSummary as="span" parts={splitHours(item.mobileLabel ?? item.label)} />}
+          desktop={item.label}
+        />
         {item.note ? (
           <>
             {" "}
@@ -179,7 +184,7 @@ export function PriceSection({ prices }: { prices: NonNullable<TreatmentView["pr
         <div
           data-surface="band"
           className={cn(
-            "flex flex-col justify-between gap-7 bg-band px-[22px] pt-8 pb-7 md:gap-9 md:px-10 md:py-10 lg:px-14 lg:py-fluid-48 xl:px-16 2xl:px-20",
+            "flex flex-col justify-between gap-7 bg-band px-5 pt-8 pb-7 md:gap-9 md:px-10 md:py-10 lg:px-14 lg:py-fluid-48 xl:px-16 2xl:px-20",
             layout.panel,
           )}
         >
@@ -219,7 +224,7 @@ export function PriceSection({ prices }: { prices: NonNullable<TreatmentView["pr
 
         <div
           className={cn(
-            "@container flex flex-col px-[22px] pt-6 pb-7 md:px-10 md:pt-8 md:pb-10 lg:px-14 xl:px-16 2xl:px-20",
+            "@container flex flex-col px-5 pt-6 pb-7 md:px-10 md:pt-8 md:pb-10 lg:px-14 xl:px-16 2xl:px-20",
             layout.rowsPanel,
           )}
         >

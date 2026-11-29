@@ -70,7 +70,7 @@ export function AboutHero({ hero, titleId }: AboutHeroProps) {
             </ButtonLink>
             <Link
               href={hero.teamLink.href}
-              className="relative self-center border-b border-rule-strong pb-[3px] text-ui-sm whitespace-nowrap text-ink transition-colors after:absolute after:-inset-x-1 after:-inset-y-3 hover:border-accent hover:text-accent max-md:mt-1"
+              className="relative self-center border-b border-rule-strong pb-[3px] text-ui whitespace-nowrap text-ink transition-colors after:absolute after:-inset-x-1 after:-inset-y-3 hover:border-accent hover:text-accent max-md:mt-1"
             >
               {hero.teamLink.label} <span aria-hidden="true">↓</span>
             </Link>

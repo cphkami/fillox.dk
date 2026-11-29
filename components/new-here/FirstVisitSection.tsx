@@ -31,6 +31,9 @@ export function FirstVisitSection({ copy }: { copy: NewHerePage["firstVisit"] })
                   size="md"
                   mobileSize="lg"
                   fullWidth="mobile"
+                  // The outline button has a 1px border: a transparent one on the filled button
+                  // makes the two cards' buttons the same height.
+                  className={i === 0 ? "border border-transparent" : undefined}
                 >
                   {block.cta.label}
                 </ButtonLink>

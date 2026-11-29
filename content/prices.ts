@@ -68,7 +68,7 @@ const FREE: PriceValue = { kind: "free", label: "gratis" };
 export const BOTOX_PACKAGE_NOTE = "gælder områderne ovenfor";
 
 /** Live: "Vælg mellem; Kindben, Hage, pre-jowl, nasolabial linjer & kæbelinjer". */
-const AREAS_4ML = "kindben, hage, kæbelinjer m.fl.";
+const AREAS_4ML = "kindben, hage, kæbelinje m.fl.";
 
 /**
  * The price list of the live fillox.dk/priser (fetched 2026-10-01; every amount re-checked
@@ -129,9 +129,9 @@ export const priceCards: PriceCard[] = [
       { label: "Nasolabiale folder", note: "op til 1 ml", ...kr(1699, "linjer-og-folder") },
       { label: "Hage", note: "op til 1 ml", ...kr(1699, "hage") },
       { label: "Pre-jowls", note: "op til 1 ml", ...kr(1699) },
-      { label: "Kæbelinjer", note: "op til 1 ml", ...kr(1699, "kaebelinje") },
+      { label: "Kæbelinje", note: "op til 1 ml", ...kr(1699, "kaebelinje") },
       { label: "Kindben", note: "op til 1 ml", ...kr(1699, "kindben") },
-      { label: "Tear Trough", note: "op til 1 ml", ...kr(1999, "tear-trough") },
+      { label: "Tear trough", note: "op til 1 ml", ...kr(1999, "tear-trough") },
       { label: "Tindinger", note: "op til 1 ml", ...kr(2499, "tindinger") },
       { label: "Næsekorrektion", note: "op til 1 ml, v. Dr. Tom", ...kr(3999, "naesekorrektion") },
     ],
@@ -182,7 +182,7 @@ export const priceCards: PriceCard[] = [
     categorySlug: "hudforbedring",
     rows: [
       { label: "Profhilo · 1\u00a0behandling", ...kr(2499, "profhilo") },
-      { label: "Profhilo · 2\u00a0behandlinger", note: "pakkepris", ...kr(4499, "profhilo") },
+      { label: "Profhilo · 2\u00a0behandlinger", ...kr(4499, "profhilo") },
       { label: "Profhilo Structura 2\u00a0ml · 1\u00a0behandling", ...kr(3250, "profhilo") },
       { label: "Profhilo Structura 2\u00a0ml · 2\u00a0behandlinger", ...kr(5250, "profhilo") },
       { label: "Ejal40 · 1\u00a0behandling", ...kr(1499, "skinbooster") },
@@ -212,8 +212,8 @@ export const priceCards: PriceCard[] = [
       { label: "Microneedling med NCTF 135 HA · 3\u00a0behandlinger", ...kr(4249, "microneedling") },
       { label: "NCTF 135 HA injektion · 1\u00a0behandling", ...kr(1699) },
       { label: "NCTF 135 HA injektion · 3\u00a0behandlinger", ...kr(4249) },
-      { label: "PRF Hud · 1\u00a0behandling", ...kr(2499, "prf-hud") },
-      { label: "PRF Hud · 3\u00a0behandlinger", ...kr(5499, "prf-hud") },
+      { label: "PRF hud · 1\u00a0behandling", ...kr(2499, "prf-hud") },
+      { label: "PRF hud · 3\u00a0behandlinger", ...kr(5499, "prf-hud") },
     ],
   },
   {
@@ -247,7 +247,7 @@ export const priceCards: PriceCard[] = [
       // Bikini
       { label: "Bikinilinje", ...kr(700, "laser-harfjerning") },
       { label: "Baller", ...kr(1000, "laser-harfjerning") },
-      { label: "Brasil", ...kr(1100, "laser-harfjerning") },
+      { label: "Brazilian", ...kr(1100, "laser-harfjerning") },
       // Overkrop
       { label: "Navle og ned", ...kr(500, "laser-harfjerning") },
       { label: "Mellem bryster", ...kr(500, "laser-harfjerning") },
@@ -266,7 +266,7 @@ export const priceCards: PriceCard[] = [
     // (the lower one, which is also below its single areas added up), no amount changed or invented,
     // no price tied to gender. Open for Fillox (README): three rows here still cost more than their
     // single areas added up, if "Ryg" is "Ryg (inkl. lænd)" and "arme" "Hele arme": Ryg / skuldre /
-    // arme 3.400 (1.200 + 850 + 1.200 = 3.250), Ryg / skulder / nakke 2.700 (1.200 + 850 + 600 =
+    // arme 3.400 (1.200 + 850 + 1.200 = 3.250), Ryg / skuldre / nakke 2.700 (1.200 + 850 + 600 =
     // 2.650), Ryg / skuldre / bryst 3.100 (1.200 + 850 + 900 = 2.950). Ligestillingsloven (LBK nr. 5 af
     // 06/01/2025, https://www.retsinformation.dk/eli/lta/2025/5) § 1 a, nr. 2 (anyone who provides
     // services available to the public) and § 2 (no direct or indirect discrimination on grounds
@@ -287,7 +287,7 @@ export const priceCards: PriceCard[] = [
       { label: "Ryg / skuldre", ...kr(2000, "laser-harfjerning") },
       { label: "Nakke / skæglinje", ...kr(1000, "laser-harfjerning") },
       { label: "Ryg / nakke", ...kr(1800, "laser-harfjerning") },
-      { label: "Ryg / skulder / nakke", ...kr(2700, "laser-harfjerning") },
+      { label: "Ryg / skuldre / nakke", ...kr(2700, "laser-harfjerning") },
       { label: "Ryg / skuldre / bryst", ...kr(3100, "laser-harfjerning") },
       { label: "Ryg / skuldre / mave / bryst", ...kr(3500, "laser-harfjerning") },
     ],
@@ -323,8 +323,8 @@ export const priceCards: PriceCard[] = [
     chipLabel: "Hår",
     categorySlug: "hartab",
     rows: [
-      { label: "PRF Hår · 1\u00a0behandling", ...kr(2499, "prf-har") },
-      { label: "PRF Hår · 3\u00a0behandlinger", ...kr(5499, "prf-har") },
+      { label: "PRF hår · 1\u00a0behandling", ...kr(2499, "prf-har") },
+      { label: "PRF hår · 3\u00a0behandlinger", ...kr(5499, "prf-har") },
       { label: "PolyPhil Hair · 1\u00a0behandling", ...kr(1800, "polyphil-hair") },
       { label: "PolyPhil Hair · 4\u00a0behandlinger", ...kr(6299, "polyphil-hair") },
     ],
@@ -381,7 +381,7 @@ export const pricesPage = {
     id: "finansiering",
     eyebrow: "Finansiering",
     title: "Del betalingen op i rater",
-    text: "Spørg i klinikken eller ved booking, vi hjælper dig med en løsning, der passer.",
+    text: "Spørg i klinikken eller ved booking, så hjælper vi dig med en løsning, der passer.",
     textShort: "Spørg i klinikken eller vælg det ved booking.",
     cta: { label: "Book tid", href: site.booking.href } satisfies Link,
     // A practitioner reading a leaflet (content/photos.ts; hidden below 768px).

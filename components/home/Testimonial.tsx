@@ -23,7 +23,7 @@ export function Testimonial({ testimonial }: { testimonial: HomePage["testimonia
       <div className="grid overflow-hidden rounded-[24px] bg-white max-lg:shadow-card lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:bg-band">
         {/* data-surface: the band's text selection from 1024px for the rotator AND the link under it
             (the accent focus ring needs no override: 6.4:1 on the band). */}
-        <div data-surface="band-lg" className="flex flex-col justify-center px-[22px] py-8 lg:px-14 lg:py-fluid-84 xl:px-16 2xl:px-20">
+        <div data-surface="band-lg" className="flex flex-col justify-center px-5 py-8 lg:px-14 lg:py-fluid-84 xl:px-16 2xl:px-20">
           <ReviewRotator
             reviews={toReviewSlides(testimonial.reviews)}
             label={testimonial.label}

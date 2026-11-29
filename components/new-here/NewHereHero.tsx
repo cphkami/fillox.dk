@@ -38,7 +38,7 @@ export function NewHereHero({ hero, titleId }: { hero: NewHerePage["hero"]; titl
             </ButtonLink>
             <Link
               href={hero.secondaryCta.href}
-              className="relative self-center border-b border-rule-strong pb-[3px] text-ui-sm text-ink transition-colors after:absolute after:-inset-x-1 after:-inset-y-3 hover:border-accent hover:text-accent md:self-auto"
+              className="relative self-center border-b border-rule-strong pb-[3px] text-ui text-ink transition-colors after:absolute after:-inset-x-1 after:-inset-y-3 hover:border-accent hover:text-accent md:self-auto"
             >
               {hero.secondaryCta.label} <span aria-hidden="true">↓</span>
             </Link>

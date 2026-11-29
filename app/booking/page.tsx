@@ -40,7 +40,7 @@ export default function BookingPage() {
   return (
     <>
       <Container as="section" gutter="surface" aria-labelledby="booking-title">
-        <div className="rounded-[24px] bg-sand px-[22px] pt-9 pb-8 md:px-14 md:pt-16 md:pb-14 lg:px-[72px] lg:pt-fluid-64 lg:pb-fluid-56 xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end xl:gap-fluid-64/96 xl:px-16 2xl:px-20">
+        <div className="rounded-[24px] bg-sand px-5 pt-9 pb-8 md:px-14 md:pt-16 md:pb-14 lg:px-[72px] lg:pt-fluid-64 lg:pb-fluid-56 xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end xl:gap-fluid-64/96 xl:px-16 2xl:px-20">
           <div>
             <Eyebrow>{copy.eyebrow}</Eyebrow>
             <h1

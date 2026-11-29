@@ -26,7 +26,7 @@ export function ClosingBand({ copy }: { copy: NewHerePage["closing"] }) {
           sizes="(min-width: 1600px) 700px, (min-width: 1024px) 44vw, 100vw"
           className="h-[200px] md:h-[300px] lg:order-last lg:h-auto lg:min-h-fluid-440/520"
         />
-        <div className="flex flex-col px-[22px] pt-8 pb-9 md:px-10 md:pt-10 md:pb-12 lg:justify-center lg:px-14 lg:py-fluid-72 xl:px-16 2xl:px-20">
+        <div className="flex flex-col px-5 pt-8 pb-9 md:px-10 md:pt-10 md:pb-12 lg:justify-center lg:px-14 lg:py-fluid-72 xl:px-16 2xl:px-20">
           <h2
             id={titleId}
             className="font-heading text-[28px] leading-[1.15] text-balance tracking-display text-on-band md:text-[40px] md:leading-[1.1] xl:text-h2"

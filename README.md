@@ -1417,10 +1417,17 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
   - [ ] **Gecko og fillox.dk**: bookingen i Gecko (og live /priser) har stadig de gamle laserpakker:
         listen "Mænd" og "Mave + bryst" 1.700, "Ryg + skuldre" 2.750 og "Ryg + skuldre + mave + bryst"
         3.900 kr. Ret dem i Gecko før lanceringen (pakkerne uden "mænd", de tre dyre pakker fjernet),
-        så bookingen viser de samme navne og priser som sitet.
+        så bookingen viser de samme navne og priser som sitet. Fire rækkenavne på sitets prisliste
+        blev stavet ens med resten af sitet 28/11-2026 (ingen beløb ændret): "Ryg / skuldre / nakke"
+        (før "Ryg / skulder / nakke"), "Tear trough" (før "Tear Trough"), "PRF hud" og "PRF hår"
+        (før "PRF Hud" og "PRF Hår"). Efter gennemgangen for småfejl 29/11-2026 hedder to rækker
+        det samme som på resten af sitet: "Kæbelinje" (før "Kæbelinjer") og "Brazilian" i
+        laser-kortet (før "Brasil"; pakkerne ved siden af hed allerede "Brazilian"), og noten
+        "pakkepris" på "Profhilo · 2 behandlinger" er væk (den stod kun på én af tretten
+        pakkerækker). Skal navnene stå bogstav for bogstav som i Gecko, så sig til.
   - [ ] **Laserpakker dyrere end enkeltområderne**: tre rækker på "Laserpakker, overkrop" koster mere
         end områderne hver for sig: Ryg / skuldre / arme 3.400 kr (Ryg inkl. lænd 1.200 + Skuldre 850 +
-        Hele arme 1.200 = 3.250), Ryg / skulder / nakke 2.700 kr (1.200 + 850 + Nakke 600 = 2.650) og
+        Hele arme 1.200 = 3.250), Ryg / skuldre / nakke 2.700 kr (1.200 + 850 + Nakke 600 = 2.650) og
         Ryg / skuldre / bryst 3.100 kr (1.200 + 850 + Bryst 900 = 2.950). Er det en fejl, eller dækker
         pakkerne mere (fx ryg uden lænd)? Beløbene er ikke ændret.
   - [ ] Copy review: "Laserpakker, overkrop" har også ryg, skuldre, arme, nakke og skæglinje, mens
@@ -1467,6 +1474,58 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       giver 404 med store bogstaver (fx `/Priser`, og `/Priser/` → 308 → `/Priser` → 404), hvor
       WordPress svarede 200. Skal det rettes, kan en lille `proxy.ts` sende enhver adresse med store
       bogstaver videre (308) til samme adresse med små.
+
+### Gennemgang for småfejl 28.–29/11-2026
+
+Ejerens ønske 28/11: "alt sådan noget burde ikke være der. tjek det hele igennem" (billeder med
+firkantede hjørner ét sted og runde et andet, etiketter som "Ingen reel"). Hele sitet er målt på
+mobil, tablet og computer. Reglerne står i `ARCHITECTURE.md` (Radius, Arrow links, Like for like).
+
+Rettet (ingen beløb eller fakta ændret):
+
+- **Hjørner:** kort og billeder har 18 px under 768 px og 24 px derfra på alle sider (før 16–24 px
+  alt efter side).
+- **Pile-links:** "Læs mere →", "Læs artiklen →" og "Se hvad Alberte tilbyder →" ser ens ud overalt
+  (fed, bordeaux, uden understregning). Teamkortene på Om os og Behandlere reagerer på musen som
+  forsidens.
+- **Faktabokse:** "Restitution: Ingen" på laser (før "Ingen, men husk solcreme" på to linjer; rådet
+  står i FAQ'en) og "20–30 min" på skinbooster (før "ca. 20–30 min").
+- **Prisnavne:** "Kæbelinje", "Brazilian" (se Gecko-punktet ovenfor); pakkerne på Laser for mænd står
+  fra billigst til dyrest.
+- **Overskrifter og knapper:** "Rynkebehandling" på /behandlinger blev skåret af på små skærme;
+  "Laser for mænd" og "Hårtab for mænd" bryder ikke længere med "mænd" alene; bookingbåndet på
+  behandlerprofilerne har altid knappen til højre; "Book en konsultation" og "Dr. Tom" skrives ens.
+- **Mobil:** forsidens PRF-række ("Regenerativ behandling med kroppens egne ressourcer."), ét
+  før/efter-kort fylder bredden, kontaktkortenes pile, "Godt til"-listernes indrykning, 320 px.
+- **Footer:** adresserne står på to linjer i alle fire kolonner; streg mellem logo og kontaktkort
+  også på sider uden nyhedsbrev. **Ledige stillinger** på tablet viser hele teambilledet.
+
+Åbent, kræver ejerens eller klinikkens svar (intet er gættet):
+
+- [ ] **Billeder:** blogartiklernes topbillede og flere store billeder er uskarpe på computer og
+      MacBook, fordi filerne er små (782–1135 px brede). Der skal originalfiler til: liggende
+      topbilleder mindst 2880 px brede, stående mindst 1600 px.
+- [ ] **Samme billede flere steder:** alle fire klinikkort på /klinikker viser samme billede, og ni
+      fillersider åbner med samme sprøjtebillede. Ét billede pr. klinik (liggende, mindst 1600 px)
+      og gerne flere behandlingsbilleder.
+- [ ] **Faktabokse på fem sider** (Hage, Tindinger, Linjer og folder, Fillox Signatur, PolyPhil
+      Hair) viser "Konsultation: Gratis · Vagtlæge: 24/7 · Finansiering: Mulig", hvor de andre viser
+      varighed, holdbarhed og restitution. Tallene mangler (står også under Albertes rettelser).
+- [ ] **Udsagn, der modsiger hinanden:** (1) priskortet "Konsultation & kontrol" hedder "Altid
+      gratis", men har rækken "Specialist-tillæg … Efter aftale"; (2) båndet på /priser siger "Kun
+      læger & sygeplejersker" over en liste med laser og hudbehandlinger; (3) kortet "Vagtlæge 24/7"
+      viser samme nummer som telefonen, der har åbningstid; (4) både Annika (titel) og Dr. Tom
+      (bånd på Om os) kaldes "fagligt ansvarlig".
+- [ ] **Navne:** "Traptox" uden forklaring; "Fillox Signatur" (fillerpakke) og "Signatur
+      ansigtsbehandling"; "PolyPhil eye / classic" ved siden af "PolyPhil Hair"; "Grå og blød hud";
+      City2-kortet nævner plan 3 to gange; "v. Dr. Tom" og "Specialist-tillæg (behandling v. læge)";
+      "/" i det ene laserkort og "+" i det andet.
+- [ ] **Smagssager:** priskort strækkes til nabokortets højde (tom hvid flade under korte lister);
+      Albertes profil har ikke kortet "Gratis kontrol" som Annikas og Mikes; teamkortene har citat
+      på Om os, men ikke på Behandlere; blogkort hedder "Guide · 3 min" på behandlingssider og
+      "Filler · 3 min" på /blog; telefon- og e-mailkort står to gange på /kontakt (side og footer);
+      "Udføres af: Kosmetisk sygeplejerske" fylder to linjer på Lip filler (Albertes ordlyd);
+      Laser for mænd siger "fra 500 kr", mens listen på siden starter ved 1.000 kr.
 
 ### Albertes rettelser 26.–27/11-2026
 
@@ -1585,12 +1644,14 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
   - Laser hårfjerning: passer "diodelaser" med "AI-genkendelse" og "indbygget køling" på jeres
     laser? (Påstanden om køling: se "Løfter om resultater".)
   - Traptox: se "Priser" under "Botox og markedsføring".
-- [ ] **Artiklen "Skinbooster eller Profhilo"** siger stadig "Hos Fillox bruger vi Ejal40 og
-      Sunekos som skinboosters" (polynukleotider mangler) og "Ejal40 … stimulerer dannelsen af nyt
+- [ ] **Artiklen "Skinbooster eller Profhilo"** siger stadig "Ejal40 … stimulerer dannelsen af nyt
       kollagen og elastin" (står ikke længere på skinboostersiden). Retter vi den efter hendes tekst?
-- [ ] **Albertes priskort "Skinbooster"** (hendes profil): "Dybdegående fugt med Profhilo, Sunekos
-      eller Ejal40 for frisk, strammere hud." Profhilo har sin egen side, polynukleotider mangler, og
-      "strammere hud" er en påstand. Skal kortet følge hendes skinbooster-tekst?
+      (Rettet 28/11-2026: "Hos Fillox bruger vi blandt andet Ejal40 og Sunekos som skinboostere",
+      så sætningen ikke udelukker polynukleotider.)
+- [x] **Albertes priskort "Skinbooster"** (hendes profil; rettet 28/11-2026): kortet viser nu
+      skinboostersidens egen linje, "Fugt, glød og forbedring af hudens kvalitet.", som på Annikas
+      profil. Før: "Dybdegående fugt med Profhilo, Sunekos eller Ejal40 for frisk, strammere hud."
+      (Profhilo har sin egen side, og "strammere hud" var en påstand.)
 - [ ] **"Alle botoxbehandlinger"** (mega-menuen) og "Se alle botoxbehandlinger" (mobilmenuen): er
       linkteksten OK? Siderne hedder "Rynkebehandling" og "Andre behandlingsmuligheder".
 - [ ] **Instagram for Simone og Frederikke** ("kommer snart"): sig til, når fillox.simone og

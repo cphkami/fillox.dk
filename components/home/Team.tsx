@@ -17,7 +17,7 @@ import { drawnWidthScale, framedPortrait, hasProfilePage, teamMemberHref, teamSl
 function TeamLink({ link, className }: { link: HomePage["team"]["link"]; className: string }) {
   return (
     <p className={className}>
-      <ArrowLink href={link.href} className="max-lg:text-[15px] lg:font-normal">
+      <ArrowLink href={link.href} className="max-lg:text-[15px]">
         {link.label}
       </ArrowLink>
     </p>
@@ -25,7 +25,7 @@ function TeamLink({ link, className }: { link: HomePage["team"]["link"]; classNa
 }
 
 /** The photo slot of a card: 4:5 in the mobile row, 33:34 in the grid; the placeholder's too. */
-const SLOT = "aspect-[4/5] rounded-[18px] md:aspect-[33/34] md:rounded-[20px]";
+const SLOT = "aspect-[4/5] rounded-[18px] md:aspect-[33/34] md:rounded-[24px]";
 
 /**
  * A member's portrait in its two crops (the visible name and role label the card, so the photo is
@@ -153,7 +153,7 @@ export function Team({ copy, members }: { copy: HomePage["team"]; members: TeamR
                 className={cn("w-[150px] flex-none snap-start md:col-span-2 md:w-auto", teamGridStart(i, members.length, 3, "md"))}
               >
                 {hasProfilePage(member) ? (
-                  <Link href={teamMemberHref(member.slug)} className="group block rounded-[18px] pb-1.5 md:rounded-[20px]">
+                  <Link href={teamMemberHref(member.slug)} className="group block rounded-[18px] pb-1.5 md:rounded-[24px]">
                     {card}
                   </Link>
                 ) : (

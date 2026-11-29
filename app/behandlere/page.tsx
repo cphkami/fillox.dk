@@ -24,9 +24,9 @@ export const metadata: Metadata = pageMetadata(copy.meta, PATH);
  * card spans two). A card links to /behandlere/<slug> when the member has a profile page; a member
  * without one (no texts or photo yet) is the same card without a link, with the portrait
  * placeholder while the photo is missing (PractitionerCard).
- * Team order, so Dr. Tom (fagligt ansvarlig læge) comes first. Gaps: 16px between
- * the white mobile cards; from 768px 28px between columns (32 from 1536px) and 48px between rows,
- * growing to 56px at 1600.
+ * Team order, so Dr. Tom (fagligt ansvarlig læge) comes first. Gaps as on /om-os
+ * (components/about/TeamSection): 16px between the white mobile cards; from 768px 28px between
+ * columns and 48px between rows; from 1280px 32px and 56px; from 1536px 40px between columns.
  * Closes with the "Fagligt ansvarlig" band from /om-os (desktop only, as there).
  */
 export default function PractitionersIndexPage() {
@@ -43,7 +43,7 @@ export default function PractitionersIndexPage() {
           </h1>
         </div>
 
-        <ul className="grid grid-cols-1 gap-4 max-[560px]:mx-auto max-[560px]:max-w-[26rem] min-[560px]:grid-cols-4 md:gap-x-7 md:gap-y-12 lg:grid-cols-6 xl:gap-y-[clamp(48px,calc(16px+2.5vw),56px)] 2xl:gap-x-8">
+        <ul className="grid grid-cols-1 gap-4 max-[560px]:mx-auto max-[560px]:max-w-[26rem] min-[560px]:grid-cols-4 md:gap-x-7 md:gap-y-12 lg:grid-cols-6 xl:gap-x-8 xl:gap-y-14 2xl:gap-x-10">
           {teamRoster.map((member, i) => {
             const twoColumns = teamGridStart(i, teamRoster.length, 2, "min-[560px]");
             return (

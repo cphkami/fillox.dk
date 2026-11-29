@@ -11,7 +11,7 @@ export const layoutCopy = {
   meta: {
     /** Used when a page sets no title of its own. */
     // TODO: copy review (not in the design)
-    defaultTitle: "Fillox · Æstetiske behandlinger udført af læger og sygeplejersker",
+    defaultTitle: "Fillox · Æstetiske behandlinger hos læger og sygeplejersker",
     /** `%s` is replaced by the page title. */
     titleTemplate: "%s · Fillox",
     // TODO: copy review (expanded from the mf hero lead; not in the design). "Rynkebehandling" in
@@ -214,7 +214,7 @@ export const layoutCopy = {
     metaTitle: "Siden blev ikke fundet",
     eyebrow: "Fejl 404",
     title: "Siden findes ikke",
-    text: "Vi kan desværre ikke finde den side, du leder efter. Den kan være flyttet eller slettet. Prøv at gå til forsiden, eller book en tid direkte.",
+    text: "Vi kan ikke finde den side, du leder efter. Gå til forsiden, eller book en tid direkte.",
     homeCta: "Til forsiden",
   },
 
@@ -226,7 +226,7 @@ export const layoutCopy = {
     eyebrow: "Online booking",
     title: "Book tid",
     intro:
-      "Vælg klinik, behandling og tidspunkt i kalenderen herunder. Du starter altid med en konsultation, hvor din behandler gennemgår dine ønsker og lægger en plan sammen med dig.",
+      "Vælg klinik, behandling og tidspunkt i kalenderen herunder. Du starter altid med en konsultation.",
     /**
      * Under the intro. BEK nr. 834 af 27/06/2014 om kosmetisk behandling § 3: no cosmetic treatment of
      * persons under 18. Owner 2026-11-26 ("tilføj 18 år", to the proposed "Vi udfører kun kosmetiske

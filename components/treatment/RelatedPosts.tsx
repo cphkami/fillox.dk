@@ -117,7 +117,7 @@ export function RelatedPosts({ posts }: { posts: NonNullable<TreatmentView["post
                       excerpt's 18px at 1600), as the /blog featured card does; ≤ 1280 unchanged. */}
                   <h3
                     className={cn(
-                      "mt-1 font-heading text-[16px] leading-[1.4] text-heading md:mt-0 md:mb-[18px] md:text-h4 md:leading-[1.3] md:tracking-display",
+                      "mt-1 font-heading text-[16px] leading-[1.4] text-balance text-heading md:mt-0 md:mb-[18px] md:text-h4 md:leading-[1.3] md:tracking-display",
                       single && "xl:mb-fluid-18 xl:text-[length:clamp(20px,calc(-4px+1.875vw),26px)]",
                     )}
                   >
@@ -131,7 +131,7 @@ export function RelatedPosts({ posts }: { posts: NonNullable<TreatmentView["post
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "self-start border-b border-rule-strong pb-[3px] text-ui-sm max-md:hidden",
+                      "self-start text-ui-sm font-semibold text-accent max-md:hidden",
                       !single && "mt-auto",
                     )}
                   >

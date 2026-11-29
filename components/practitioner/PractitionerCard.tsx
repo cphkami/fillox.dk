@@ -38,10 +38,10 @@ function Portrait({
     <CropPhoto
       mobile={square}
       desktop={portrait}
-      // Card widths on the 1600px canvas: (1440 − 2 × 32) / 3 ≈ 459px; 3 columns from 1024px
+      // Card widths on the 1600px canvas: (1440 − 2 × 40) / 3 ≈ 454px; 3 columns from 1024px
       // (≈ 30vw), 2 from 560px, 1 below (at most 26rem = 416px). × the crop's zoom.
       sizes={[
-        `(min-width: 1600px) ${Math.ceil(459 * zoom)}px`,
+        `(min-width: 1600px) ${Math.ceil(454 * zoom)}px`,
         `(min-width: 1024px) ${Math.ceil(30 * zoom)}vw`,
         `(min-width: 768px) ${Math.ceil(48 * zoom)}vw`,
         `(min-width: 560px) ${Math.ceil(48 * squareZoom)}vw`,
@@ -49,6 +49,8 @@ function Portrait({
       ].join(", ")}
       priority={priority}
       className={SLOT}
+      // Hover zoom, as the home team cards; only a card with a profile page is a `group`.
+      imgClassName="transition-transform duration-500 group-hover:[transform:scale(1.03)]"
     />
   );
 }
@@ -81,7 +83,13 @@ export function PractitionerCard({ member, headingLevel: Heading = "h2", priorit
   const name = member.fullName ?? member.name;
 
   return (
-    <article className="relative flex w-full flex-col rounded-[24px] bg-white px-2.5 pt-2.5 pb-5 max-md:shadow-card md:bg-transparent md:p-0">
+    <article
+      className={cn(
+        "relative flex w-full flex-col rounded-[24px] bg-white px-2.5 pt-2.5 pb-5 max-md:shadow-card md:bg-transparent md:p-0",
+        // Hover (photo zoom, underlined name), as on the home page: only when the card links to a profile.
+        href && "group",
+      )}
+    >
       {member.image ? (
         <Portrait member={{ ...member, image: member.image }} priority={priority} />
       ) : (
@@ -89,7 +97,7 @@ export function PractitionerCard({ member, headingLevel: Heading = "h2", priorit
       )}
 
       <div className="flex flex-1 flex-col gap-1.5 px-2.5 pt-4 md:gap-0 md:p-0">
-        <Heading className="font-heading text-[22px] tracking-display text-accent md:mt-[22px] md:mb-1 md:text-[24px] xl:text-h3-md">
+        <Heading className="font-heading text-[22px] tracking-display text-accent decoration-1 underline-offset-4 group-hover:underline md:mt-[22px] md:mb-1 md:text-[24px] xl:text-h3-md">
           {name}
         </Heading>
         <div className="flex flex-col gap-0.5 md:mb-3.5">
@@ -113,8 +121,8 @@ export function PractitionerCard({ member, headingLevel: Heading = "h2", priorit
               className={cn(
                 "inline-flex h-11 items-center text-[15px] font-semibold whitespace-nowrap text-accent transition-colors hover:text-accent-deep",
                 "after:absolute after:inset-0 after:rounded-[24px]",
-                // The site's text link from 768px: plum underline (Button textLink).
-                "md:inline md:h-auto md:border-b md:border-rule-strong md:pb-[3px] md:text-ui-sm md:font-normal md:hover:border-accent-deep",
+                // The arrow links' look at every width: semibold accent, no underline.
+                "md:inline md:h-auto md:text-ui-sm",
               )}
             >
               {label}

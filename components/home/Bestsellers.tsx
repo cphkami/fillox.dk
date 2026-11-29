@@ -57,9 +57,9 @@ export function Bestsellers({ copy, items }: { copy: HomePage["bestsellers"]; it
         className="mb-4 md:mb-10 lg:mb-fluid-50"
       />
 
-      {/* 1024–1279 (design): every row is its own grid, 56px 1.1fr 1.4fr auto 48px.
-          From xl the rows share one grid (subgrid through <li> and <a>), so name,
-          description and price start on the same edge in every row, and the columns are
+      {/* From 1024px the rows share one grid (subgrid through <li> and <a>), so name,
+          description and price start on the same edge in every row: 56px 1.1fr 1.4fr auto 48px
+          (the design's columns) at 1024–1279; from xl the columns are
           rebalanced (0.65fr / 1.85fr) so the description gets the extra width instead of
           the short treatment names (the longest description stays on one line from 1280).
           Every row reaches into the panel padding (56 / 64 / 80px) and pads back by the same
@@ -72,18 +72,17 @@ export function Bestsellers({ copy, items }: { copy: HomePage["bestsellers"]; it
           566px with 20px padding and 582px with 28px. */}
       <ul
         data-surface="band-lg"
-        className="flex flex-col gap-2.5 lg:gap-0 lg:rounded-[24px] lg:bg-band lg:px-14 lg:py-7 xl:grid xl:grid-cols-[56px_minmax(0,0.65fr)_minmax(0,1.85fr)_auto_48px] xl:gap-x-6 xl:px-16 2xl:px-20"
+        className="flex flex-col gap-2.5 lg:grid lg:grid-cols-[56px_minmax(0,1.1fr)_minmax(0,1.4fr)_auto_48px] lg:gap-x-6 lg:gap-y-0 lg:rounded-[24px] lg:bg-band lg:px-14 lg:py-7 xl:grid-cols-[56px_minmax(0,0.65fr)_minmax(0,1.85fr)_auto_48px] xl:px-16 2xl:px-20"
       >
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
-            <li key={item.number} className="xl:col-span-full xl:grid xl:grid-cols-subgrid">
+            <li key={item.number} className="lg:col-span-full lg:grid lg:grid-cols-subgrid">
               <Link
                 href={item.href}
                 className={cn(
-                  "group relative flex items-center gap-3.5 rounded-[20px] bg-white py-[18px] pr-[18px] pl-5 max-lg:shadow-card",
-                  "lg:grid lg:grid-cols-[56px_1.1fr_1.4fr_auto_48px] lg:gap-6 lg:py-fluid-28",
-                  "xl:col-span-full xl:grid-cols-subgrid",
+                  "group relative flex items-center gap-3.5 rounded-[18px] bg-white py-[18px] pr-[18px] pl-5 max-lg:shadow-card",
+                  "lg:col-span-full lg:grid lg:grid-cols-subgrid lg:gap-6 lg:rounded-[20px] lg:py-fluid-28",
                   "lg:-mx-7 lg:bg-transparent lg:px-7 xl:-mx-9 xl:px-9 2xl:-mx-13 2xl:px-13",
                   fade,
                   "lg:hover:bg-band-highlight lg:focus-visible:bg-band-highlight lg:active:bg-band-highlight",

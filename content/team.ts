@@ -465,14 +465,14 @@ function faceCrop(image: ImageRef & { width: number; height: number }, face: Fac
 
 /**
  * The price list's "Specialist-tillæg (behandling v. læge) · valgfrit · efter aftale"
- * (content/prices.ts → konsultation), said wherever Dr. Tom's "fra" prices are shown: under his
- * offers (every width) and in his booking band. Not for næsekorrektion: its price-list row is
+ * (content/prices.ts → konsultation), said where Dr. Tom's "fra" prices are shown: under his
+ * offers (every width). Not for næsekorrektion: its price-list row is
  * already the price with him ("Næsekorrektion · op til 1 ml, v. Dr. Tom · 3.999 kr"; live
  * fillox.dk/priser: "Næsekorrektion — Udføres af Dr. Tom"). The owner (2026-11-26), asked whether
  * the surcharge also applies to næsekorrektion: "lad 9 bliv som det er medmindre det står i
  * priserne". Before: "Behandling hos læge har et specialist-tillæg efter aftale." (read as if it
- * applied to all three of his offers). "hos læge", not his name: the booking band says it right
- * after "Du møder Dr. Tom …". TODO: copy review
+ * applied to all three of his offers). "hos læge", not his name (until 2026-11-28 the booking
+ * band said it too, right after "Du møder Dr. Tom …"). TODO: copy review
  */
 const DOCTOR_SURCHARGE =
   "Prisen på næsekorrektion gælder behandling hos læge. Ved de andre behandlinger har behandling hos læge et specialist-tillæg efter aftale.";
@@ -501,15 +501,24 @@ const members: TeamRosterMember[] = [
       height: 1286,
       share: { src: "/images/team/og-tom-2026.jpg", width: 1200, height: 628 },
     },
-    // Also the "Din behandler" text on /behandlinger/naesekorrektion (no practitionerText there).
-    bio: "Tom er uddannet læge i Oslo, grundlægger af Fillox og daglig leder i Fillox-kæden. Hans specialområde er ansigtskonturering samt næse- og hagekorrektioner med hyaluronsyrefillere. Han er fagligt ansvarlig læge i Fillox, og næsekorrektioner udføres af ham.",
+    // Also the "Din behandler" text on /behandlinger/naesekorrektion (no practitionerText there)
+    // and his card on / and /behandlere. Shortened 2026-11-28 (owner: "føler tekst på om os er
+    // for langt … minimere det med 10-20%"; his was the long card in the /om-os team grid): the
+    // same six facts, "Fillox" once in place of three times; previous wording in git at b29c5df.
+    // The other members' bio and bioShort are under 200 characters and unchanged.
+    // TODO: copy review (2026-11-28, shortened)
+    bio: "Tom er uddannet læge i Oslo, grundlægger af Fillox, daglig leder i kæden og fagligt ansvarlig læge. Hans specialområde er ansigtskonturering samt næse- og hagekorrektioner med hyaluronsyrefillers. Næsekorrektioner udføres af ham.",
+    // Below 768px. Shortened 2026-11-28 with the bio: it was four lines at 390px (the other cards
+    // have two) with "hagekorrektioner." alone on the last; the specialty now reads as on his
+    // profile's fact card ("Ansigtskonturering, næse & hage"). Previous wording in git at b29c5df.
+    // TODO: copy review (2026-11-28, shortened)
     bioShort:
-      "Uddannet læge i Oslo, grundlægger af Fillox og fagligt ansvarlig læge. Specialområde: ansigtskonturering samt næse- og hagekorrektioner.",
+      "Uddannet læge i Oslo, grundlægger af Fillox og fagligt ansvarlig læge. Specialområde: ansigtskonturering, næse og hage.",
     link: { label: "Se hvad Dr. Tom tilbyder", href: profileHref("tom") },
     bookingHref: bookWith("tom"),
     profile: {
       intro:
-        "Tom er uddannet læge i Oslo, grundlægger af Fillox og daglig leder i Fillox-kæden. Hans specialområde er ansigtskonturering samt næse- og hagekorrektioner med hyaluronsyrefillere, og han er fagligt ansvarlig læge i Fillox.",
+        "Tom er uddannet læge i Oslo, grundlægger af Fillox og daglig leder i Fillox-kæden. Hans specialområde er ansigtskonturering samt næse- og hagekorrektioner med hyaluronsyrefillers.",
       introShort:
         "Tom er uddannet læge i Oslo, grundlægger og daglig leder af Fillox. Specialområde: ansigtskonturering samt næse- og hagekorrektioner.",
       primaryCta: { label: "Book tid hos Dr. Tom", href: bookWith("tom") },
@@ -526,12 +535,12 @@ const members: TeamRosterMember[] = [
       // at udtrykke sig både kunstnerisk og æstetisk", "personligt tilpasset din ansigtsanatomi og
       // dine forventninger til et smukt resultat", "en solid vurdering forud for behandlingen".
       approach: {
-        eyebrow: "Sådan arbejder Tom",
-        title: "Det kan du regne med hos Tom",
+        eyebrow: "Sådan arbejder Dr. Tom",
+        title: "Det kan du regne med hos Dr. Tom",
         items: [
           {
             title: "Faglighed og æstetik",
-            text: "Et godt æstetisk resultat kræver både stærk faglig kompetence og sans for det kunstneriske og æstetiske.",
+            text: "Et godt resultat kræver både stærk faglig kompetence og sans for det æstetiske.",
             textShort: "Stærk faglig kompetence og sans for det æstetiske.",
           },
           {
@@ -548,8 +557,8 @@ const members: TeamRosterMember[] = [
       },
       // His specialty on /om-os. Prices are "fra": a doctor's treatment has the price list's
       // specialist-tillæg on top ("efter aftale"), except næsekorrektion, whose price is already his
-      // (DOCTOR_SURCHARGE), said under the cards (`note`, every width) and in the booking band
-      // (hidden below 768px). Hage and the contouring areas are unlinked (see "Offers" in the header).
+      // (DOCTOR_SURCHARGE), said under the cards (`note`, every width). Hage and the contouring
+      // areas are unlinked (see "Offers" in the header).
       offers: {
         ...offersCopy("Dr. Tom"),
         note: DOCTOR_SURCHARGE,
@@ -593,8 +602,9 @@ const members: TeamRosterMember[] = [
       },
       booking: {
         title: "Book tid hos Dr. Tom",
-        // TODO: copy review
-        text: `${meetAt("Dr. Tom", worksAt.tom)} ${DOCTOR_SURCHARGE}`,
+        // 2026-11-28 content check: without DOCTOR_SURCHARGE (it stands under the price cards,
+        // offers.note; this band shows no prices). TODO: copy review
+        text: meetAt("Dr. Tom", worksAt.tom),
         cta: { label: "Book tid hos Dr. Tom", href: bookWith("tom") },
       },
     },
@@ -644,7 +654,7 @@ const members: TeamRosterMember[] = [
     bookingHref: bookWith("alberte"),
     profile: {
       intro:
-        "Alberte holder sig konstant orienteret inden for den nyeste viden og de seneste fremskridt i den kosmetiske verden. Hendes drivkraft er at hjælpe mennesker med at blive den bedste version af sig selv, med resultater der forbedrer frem for at forandre.",
+        "Alberte holder sig konstant orienteret inden for den nyeste viden og de seneste fremskridt i den kosmetiske verden. Hendes drivkraft er at hjælpe mennesker med at blive den bedste version af sig selv, med resultater, der forbedrer frem for at forandre.",
       introShort:
         "Alberte holder sig altid orienteret i den nyeste viden. Hendes drivkraft er resultater, der forbedrer frem for at forandre.",
       // No `heroImage`: the design's s6alb-hero crop was for her old photo; the hero frames the new
@@ -699,10 +709,10 @@ const members: TeamRosterMember[] = [
             description: "Diodelaser tilpasset din hudtype og hårstruktur, fra overlæbe til hel krop.",
           }),
           treatmentOffer("microneedling"),
-          // "fra 1.499" is Ejal40 (Profhilo from 2.499, Sunekos Performa from 1.599).
-          treatmentOffer("skinbooster", {
-            description: "Dybdegående fugt med Profhilo, Sunekos eller Ejal40 for frisk, strammere hud.",
-          }),
+          // "fra 1.499" is Ejal40 (Profhilo from 2.499, Sunekos Performa from 1.599). The page's own
+          // one-liner since 2026-11-28, as on Annika's profile: the design's text named Profhilo (a
+          // treatment of its own, from 2.499 kr) and promised "strammere hud".
+          treatmentOffer("skinbooster"),
           treatmentOffer("signatur-ansigtsbehandling", { description: "Peeling, maske og LED med Dr. Dennis\u00a0Gross." }),
           treatmentOffer("prf-hud"),
           // Lip filler and fillers: her reviews; rynkebehandling: the owner (see the comment at
@@ -754,10 +764,11 @@ const members: TeamRosterMember[] = [
     link: { label: "Se hvad Annika tilbyder", href: profileHref("annika") },
     bookingHref: bookWith("annika"),
     profile: {
+      // One intro at every width since 2026-11-28 (as Mike's): the old `introShort` ("… Hun brænder
+      // for et naturligt resultat.") was no shorter than this and said what the first "Sådan
+      // arbejder jeg" card says.
       intro:
-        "Annika er uddannet kosmetisk sygeplejerske i Fillox af Dr. Tom og har stor viden inden for det æstetiske felt. Hun brænder for et naturligt resultat, og hendes behandlinger bygger på solid viden, kvalitet og professionalisme.",
-      introShort:
-        "Annika er kosmetisk sygeplejerske, uddannet i Fillox af Dr. Tom. Hun brænder for et naturligt resultat.",
+        "Annika er uddannet kosmetisk sygeplejerske i Fillox af Dr. Tom og har stor viden inden for det æstetiske felt.",
       primaryCta: { label: "Book tid hos Annika", href: bookWith("annika") },
       secondaryCta: seeTreatments,
       // Three cards, as in 6alb ("Arbejder i" first). Her clinics (the owner), /om-os ("uddannet
@@ -838,10 +849,10 @@ const members: TeamRosterMember[] = [
     link: { label: "Se hvad Mike tilbyder", href: profileHref("mike") },
     bookingHref: bookWith("mike"),
     profile: {
+      // One intro at every width since 2026-11-28: what he goes for is in the "Sådan arbejder jeg"
+      // cards below.
       intro:
-        "Mike er kvalificeret kosmetisk sygeplejerske og har udvidet sin ekspertise gennem løbende uddannelse. Han tilpasser behandlingen til dine ønsker og behov, og hans mål er et naturligt smukt resultat, der fremhæver din naturlige skønhed.",
-      introShort:
-        "Mike er kosmetisk sygeplejerske og tilpasser behandlingen til dine ønsker og behov, med et naturligt resultat som mål.",
+        "Mike er kvalificeret kosmetisk sygeplejerske og har udvidet sin ekspertise gennem løbende uddannelse.",
       primaryCta: { label: "Book tid hos Mike", href: bookWith("mike") },
       secondaryCta: seeTreatments,
       // Three cards, as in 6alb ("Arbejder i" first). His clinics (the owner) and his quote

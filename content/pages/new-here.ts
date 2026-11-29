@@ -16,8 +16,9 @@ import { photos } from "../photos";
  * (anette@rent.no, 2026-10-08). The draft is written in Norwegian; this is a faithful Danish
  * translation (same meaning, nothing added), in the site's words ("du", "konsultation",
  * "behandler", "book", "rødme", "hævelse", "blå mærker", "betænkningstid"). The author's
- * [button placeholders] are the links and buttons below; "Skinboostere" / "Fillere" are the
- * site's "Skinboosters" / "Fillers".
+ * [button placeholders] are the links and buttons below; "Fillere" is the site's "Fillers".
+ * "Skinboostere" is the draft's own plural and Alberte's on the skinbooster page (it read
+ * "Skinboosters" here until 2026-11-28).
  *
  * The author's five recommendations for the page, and how they are met:
  * 1. Max two clicks to booking: every need card has "Book tid" (the booking calendar) next to
@@ -262,9 +263,9 @@ export const newHerePage = {
         link: treatmentLink("Læs om laser hårfjerning", "laser-harfjerning"),
       },
       {
-        title: "Skinboosters",
+        title: "Skinboostere",
         text: "Injektionsbehandlinger, der bruges til at forbedre hudkvaliteten. Forskellige produkter har forskellige egenskaber og anvendelsesområder.",
-        link: treatmentLink("Læs om skinboosters", "skinbooster"),
+        link: treatmentLink("Læs om skinboostere", "skinbooster"),
       },
       {
         title: "Fillers",
@@ -400,7 +401,8 @@ export const newHerePage = {
   /** Fixed book bar below 768px (components/treatment/MobileBookBar): the page title + "Book tid". */
   bookBar: {
     name: title,
-    cta: { label: ui.bookCta, href: site.booking.href } satisfies Link,
+    // The page's own button ("Book konsultation"), as in its seven other places.
+    cta: consultationCta,
   },
 };
 

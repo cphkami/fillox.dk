@@ -115,7 +115,7 @@ export function PractitionerHero({ profile, titleId }: PractitionerHeroProps) {
           </p>
 
           {profile.intro ? (
-            <p className="text-[16px] leading-[1.7] text-muted md:mb-[30px] md:max-w-[44ch] md:text-lead md:leading-[1.75] xl:mb-fluid-30/44">
+            <p className="text-[16px] leading-[1.7] text-pretty text-muted md:mb-[30px] md:max-w-[44ch] md:text-lead md:leading-[1.75] xl:mb-fluid-30/44">
               <ResponsiveText mobile={profile.introShort} desktop={profile.intro} />
             </p>
           ) : null}
@@ -153,7 +153,7 @@ export function PractitionerHero({ profile, titleId }: PractitionerHeroProps) {
           {profile.facts.map((fact) => (
             <div
               key={fact.label}
-              className="flex justify-between gap-3 rounded-2xl bg-white shadow-card px-[18px] py-3.5 text-[15px] md:flex-col md:justify-start md:gap-0 md:rounded-[24px] md:px-6 md:py-6 lg:px-[30px] lg:py-7 xl:px-fluid-30 xl:py-fluid-28"
+              className="flex justify-between gap-3 rounded-[18px] bg-white shadow-card px-[18px] py-3.5 text-[15px] md:flex-col md:justify-start md:gap-0 md:rounded-[24px] md:px-6 md:py-6 lg:px-[30px] lg:py-7 xl:px-fluid-30 xl:py-fluid-28"
             >
               {/* Below 768px label and value share a row: the label keeps its width (never "Arbejder" /
                   "i"), the value wraps in balanced lines (two clinics break between them). */}

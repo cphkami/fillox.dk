@@ -21,7 +21,18 @@ if (!doctorPhoto) throw new Error(`about: no team member "${doctorSlug}"`);
  *
  * Source (October 2026): the owner's new "Om Fillox" text from their content agency (Google Drive
  * › Fillox › Fillox.dk › "Om Fillox og klinikker", tab "Om Fillox"). Every visible text below is
- * that text VERBATIM, in its order, split into the page's fields:
+ * that text, in its order, split into the page's fields. It was VERBATIM until 2026-11-28, when
+ * the running text of every section was shortened by 13–16% (the owner: "føler tekst på om os er
+ * for langt. i alle sektioner.. måske kan vi minimere det med 10-20%?"): repetition, filler and
+ * sentences that restate the heading went, short paragraphs were joined; every fact, promise and
+ * the order of the argument stayed. Running text in characters, source → now: hero 539 → 467,
+ * academy 929 → 790, doctor 615 → 526, consistency 578 → 496, methods 669 → 571, value 634 → 548,
+ * team intro 186 → 157, welcome 106 → 92. Headings, eyebrows and buttons are still the source's
+ * words. The team CARDS under the intro are not part of this: they come from content/team.ts
+ * (only Dr. Tom's long bio was shortened; the others are 115–154 characters of facts), so the
+ * team section as a whole is about 3% shorter. Each shortened text is marked
+ * "TODO: copy review (2026-11-28, shortened)"; the previous wording (the source verbatim) is in
+ * git at b29c5df. The fields:
  * - `title` = the source's headings; `statement` = the sentences the source sets in bold (shown as
  *   pull statements); `lead` = a section's opening paragraph where the page sets it larger;
  * - inline bold in a paragraph is a `{ strong: true }` run ("Fillox Academy", "Dr. Tom Haugland",
@@ -54,10 +65,17 @@ export const aboutPage = {
      * instead of overflowing into the photo.
      */
     title: "Ekspert­behandling skal være for alle.",
-    /** First paragraph, set as the hero's lead. */
-    lead: "Det var en af tankerne bag Fillox fra begyndelsen. At gøre avancerede æstetiske behandlinger tilgængelige for flere\u00A0– med høj medicinsk kvalitet, kompetente behandlere og priser, der er til at betale.",
+    /**
+     * First paragraph, set as the hero's lead. Without the source's "fra begyndelsen" ("… tankerne
+     * bag Fillox fra begyndelsen"): with it the lead stayed four lines from 768px, with only "til
+     * at betale." on the fourth, so the shortening did not show in the hero.
+     */
+    // TODO: copy review (2026-11-28, shortened)
+    lead: "Det var en af tankerne bag Fillox: avancerede æstetiske behandlinger til flere\u00A0– med høj medicinsk kvalitet, kompetente behandlere og priser, der er til at betale.",
     paragraphs: [
-      "Vi mener ikke, at en professionel æstetisk klinik behøver at være eksklusiv eller dyr for at være blandt de bedste. Til gengæld mener vi, at du skal kunne stille høje krav til den faglige kvalitet.",
+      // TODO: copy review (2026-11-28, shortened)
+      "Vi mener ikke, at en æstetisk klinik behøver at være eksklusiv eller dyr for at være blandt de bedste. Til gengæld skal du kunne stille høje krav til fagligheden.",
+      // The source's words (unchanged).
       "Hos Fillox skal du møde dygtige mennesker, få ærlig rådgivning og føle dig velkommen. Uanset hvem du er, og hvilken behandling du overvejer.",
     ],
     /**
@@ -87,25 +105,35 @@ export const aboutPage = {
   academy: {
     id: "fillox-academy",
     title: "Vi uddanner vores egne specialister",
-    // Updated in the agency's Drive doc on 2026-10-15.
+    // Updated in the agency's Drive doc on 2026-10-15. Shortened 2026-11-28 (owner: "føler tekst
+    // på om os er for langt … minimere det med 10-20%"); previous wording in git at b29c5df.
+    // TODO: copy review (2026-11-28, shortened)
     statement:
-      "Et godt resultat kræver den rette behandling. Men endnu vigtigere er behandlerens kompetence til at vælge og udføre den korrekt.",
+      "Et godt resultat kræver den rette behandling. Endnu vigtigere er en behandler, der kan vælge og udføre den korrekt.",
     paragraphs: [
-      // The source's sentence with "rynkebehandling" in place of "botox", the rest verbatim: the
-      // owner's Botox rule (2026-11-25: no prescription-medicine name in visible copy, also on the
-      // clinic's own site) and their answer of 2026-11-26 ("ret det hele som du har skrevet til mig.
-      // alt fra punkt 1-9"); lægemiddelloven § 66, https://www.retsinformation.dk/eli/lta/2023/339.
-      // TODO: copy review
-      "Det er let at finde en klinik, der tilbyder rynkebehandling, filler, laser eller hudforbedrende behandlinger. Men det kræver erfaring og faglig forståelse at vide, hvilken behandling der er den rigtige\u00A0– og hvornår en anden løsning vil give et bedre resultat.",
-      "Derfor investerer vi målrettet i vores behandleres kompetencer.",
+      // The source's sentence with "rynkebehandling" in place of "botox": the owner's Botox rule
+      // (2026-11-25: no prescription-medicine name in visible copy, also on the clinic's own
+      // site) and their answer of 2026-11-26 ("ret det hele som du har skrevet til mig. alt fra
+      // punkt 1-9"); lægemiddelloven § 66, https://www.retsinformation.dk/eli/lta/2023/339.
+      // Shortened 2026-11-28 (owner: "føler tekst på om os er for langt … minimere det med
+      // 10-20%"), the list of treatments untouched; previous wording in git at b29c5df.
+      // TODO: copy review (2026-11-28, shortened)
+      "Det er let at finde en klinik, der tilbyder rynkebehandling, filler, laser eller hudforbedrende behandlinger. Men det kræver erfaring og faglig forståelse at vide, hvilken der er den rigtige\u00A0– og hvornår en anden løsning giver et bedre resultat.",
+      // Two of the source's paragraphs in one ("Derfor investerer vi målrettet i vores behandleres
+      // kompetencer." + "Gennem vores eget uddannelsesprogram, Fillox Academy, arbejder vi …"): the
+      // programme is the investment, and the heading says the rest. The list of subjects is the
+      // source's.
+      // TODO: copy review (2026-11-28, shortened)
       [
-        "Gennem vores eget uddannelsesprogram, ",
+        "Derfor har vi vores eget uddannelsesprogram, ",
         { text: "Fillox Academy", strong: true },
-        ", arbejder vi systematisk med faglig udvikling, anatomi, behandlingsmetoder, produktforståelse, risikovurdering og praktiske færdigheder.",
+        ", hvor vi arbejder systematisk med faglig udvikling, anatomi, behandlingsmetoder, produktforståelse, risikovurdering og praktiske færdigheder.",
       ],
-      "Vi uddanner ikke kun vores behandlere i at udføre behandlinger. Vi lærer dem også at vurdere, sammenligne og vælge mellem forskellige muligheder.",
-      "For når du kommer til Fillox, skal du ikke være nødt til selv at vide, hvilken behandling du har brug for.",
-      "Det skal vi kunne hjælpe dig med.",
+      // TODO: copy review (2026-11-28, shortened)
+      "Vores behandlere lærer ikke kun at udføre behandlinger, men også at vurdere, sammenligne og vælge mellem dem.",
+      // Two of the source's paragraphs in one.
+      // TODO: copy review (2026-11-28, shortened)
+      "For når du kommer til Fillox, behøver du ikke selv vide, hvilken behandling du har brug for. Det hjælper vi dig med.",
     ] satisfies RichText[],
   },
 
@@ -135,15 +163,25 @@ export const aboutPage = {
       zoom: undefined,
     } satisfies ImageRef,
     title: "En læge, der er en del af hverdagen",
+    /** The source's words (unchanged, 77 characters). */
     lead: "Hos Fillox er den medicinsk ansvarlige læge ikke blot et navn på hjemmesiden.",
+    // Shortened 2026-11-28 (owner: "føler tekst på om os er for langt … minimere det med 10-20%");
+    // previous wording in git at b29c5df. His roles and what he does are all still there.
     paragraphs: [
+      // TODO: copy review (2026-11-28, shortened)
       [
         { text: "Dr. Tom Haugland", strong: true, href: teamMemberHref(doctorSlug) },
-        " er grundlægger af Fillox og har en central rolle i den faglige udvikling af vores behandlere og klinikker.",
+        " er grundlægger af Fillox og har en central rolle i den faglige udvikling af behandlere og klinikker.",
       ],
-      "Han arbejder tæt sammen med vores behandlere, står for intern undervisning og bidrager med medicinsk sparring, vurderinger og udvikling af behandlingsmetoder.",
-      "Tom har omfattende erfaring med medicinsk æstetik, både som behandler og international underviser.",
-      "Det betyder, at vores medarbejdere har adgang til medicinsk ekspertise som en integreret del af deres arbejde\u00A0– ikke kun når de deltager i eksterne kurser.",
+      // "tæt med" and "underviser internt" (the source: "tæt sammen med vores behandlere, står for
+      // intern undervisning"): the same things he does, in fewer words. The list is the source's
+      // with "udvikling af behandlingsmetoder" first: as the last item it left the long word
+      // "behandlingsmetoder." alone on the last line at 768 and 1024px.
+      // TODO: copy review (2026-11-28, shortened)
+      "Han arbejder tæt med behandlerne, underviser internt og bidrager med udvikling af behandlingsmetoder, medicinsk sparring og vurderinger.",
+      // Two of the source's paragraphs in one.
+      // TODO: copy review (2026-11-28, shortened)
+      "Tom har stor erfaring med medicinsk æstetik, både som behandler og international underviser. Det giver medarbejderne adgang til medicinsk ekspertise i det daglige\u00A0– ikke kun på eksterne kurser.",
     ] satisfies RichText[],
   },
 
@@ -151,43 +189,67 @@ export const aboutPage = {
   consistency: {
     id: "samme-kompetence",
     title: "Samme kompetence. Uanset hvilken Fillox du besøger.",
+    // Shortened 2026-11-28 (owner: "føler tekst på om os er for langt … minimere det med 10-20%");
+    // previous wording in git at b29c5df.
     paragraphs: [
-      "Fillox er en klinikkæde med klinikker i både Norge og Danmark.",
-      "For os er det afgørende, at kvaliteten ikke afhænger af, hvilken klinik du vælger.",
-      "Derfor arbejder vi med fælles faglige standarder, struktureret oplæring og løbende kompetenceudvikling på tværs af vores klinikker.",
-      "Vores behandlere lærer af hinanden, deler erfaringer og udvikler deres faglige færdigheder som en del af et større fællesskab.",
+      // Two of the source's paragraphs in one.
+      // TODO: copy review (2026-11-28, shortened)
+      "Fillox er en kæde med klinikker i Norge og Danmark. Kvaliteten må ikke afhænge af, hvilken klinik du vælger.",
+      // TODO: copy review (2026-11-28, shortened)
+      "Derfor har vi fælles faglige standarder, struktureret oplæring og løbende kompetenceudvikling på tværs af klinikkerne.",
+      // TODO: copy review (2026-11-28, shortened)
+      "Vores behandlere lærer af hinanden, deler erfaringer og udvikler sig fagligt i et større fællesskab.",
     ],
+    /** The clinic's promise, in the source's words (unchanged). */
     statement:
       "Du skal kunne forvente den samme høje faglige standard, uanset hvilken Fillox-klinik du besøger.",
-    /** The paragraph after the bold sentence. */
-    closing: "Det er ambitionen bag Fillox Academy og måden, vi bygger vores klinikker på.",
+    /**
+     * The paragraph after the bold sentence. Without the source's "vores" ("… vi bygger vores
+     * klinikker på") it is one line from 768px; with it, "klinikker på." sat alone on a second.
+     */
+    // TODO: copy review (2026-11-28, shortened)
+    closing: "Det er ambitionen bag Fillox Academy og måden, vi bygger klinikker på.",
   },
 
   /** "Den rigtige behandling kræver mere end ét værktøj" (a rose band). */
   methods: {
     id: "mere-end-et-vaerktoej",
     title: "Den rigtige behandling kræver mere end ét værktøj",
+    // Shortened 2026-11-28 (owner: "føler tekst på om os er for langt … minimere det med 10-20%");
+    // previous wording in git at b29c5df. The "måske" keeps every example a possibility.
     paragraphs: [
-      "Forestil dig, at du ønsker at forbedre din hudkvalitet.",
-      "Måske er en professionel peeling den bedste løsning. Måske vil en laserbehandling, microneedling eller en injektionsbehandling være mere relevant. Og måske vil en kombination af behandlinger give det bedste resultat over tid.",
+      // Two of the source's paragraphs in one.
+      // TODO: copy review (2026-11-28, shortened)
+      "Forestil dig, at du vil forbedre din hudkvalitet. Måske er en professionel peeling den bedste løsning. Måske er laser, microneedling eller en injektionsbehandling mere relevant. Og måske giver en kombination det bedste resultat over tid.",
+      // The source's words (unchanged).
       "Det afhænger af din hud, dine ønsker og en faglig vurdering.",
-      "Vi arbejder derfor med et bredt udvalg af dokumenterede behandlingsmetoder og moderne teknologi. Ikke fordi alle skal tilbydes det hele, men fordi vores behandlere skal have forskellige muligheder at vælge imellem.",
+      // TODO: copy review (2026-11-28, shortened)
+      "Derfor arbejder vi med et bredt udvalg af dokumenterede behandlingsmetoder og moderne teknologi. Ikke fordi alle skal tilbydes det hele, men fordi vores behandlere skal kunne vælge.",
     ],
-    statement:
-      "Vi vil hellere være eksperter i at vælge den rigtige behandling end eksperter i at sælge én bestemt behandling.",
+    // TODO: copy review (2026-11-28, shortened)
+    statement: "Vi vil hellere være eksperter i at vælge den rigtige behandling end i at sælge én bestemt.",
   },
 
   /** "Høj kvalitet behøver ikke komme med en høj pris". */
   value: {
     id: "kvalitet-og-pris",
     title: "Høj kvalitet behøver ikke komme med en høj pris",
+    // Shortened 2026-11-28 (owner: "føler tekst på om os er for langt … minimere det med 10-20%");
+    // previous wording in git at b29c5df.
     paragraphs: [
-      "Hos Fillox bruger vi vores ressourcer på det, vi mener har størst betydning for resultatet: dygtige behandlere, uddannelse, medicinsk udstyr og gode produkter.",
-      "Vi ønsker at tilbyde avancerede behandlinger i en prisklasse, hvor flere har mulighed for at være med.",
-      "Det betyder ikke, at vi går på kompromis med kvaliteten. Tværtimod.",
-      "Vores ambition er at kombinere høj faglig standard med fornuftige priser og en god kundeoplevelse.",
-      "Og du behøver ikke føle dig hjemme i en eksklusiv luksusklinik for at føle dig hjemme hos os.",
-      "Vi ønsker en afslappet, venlig og imødekommende atmosfære, hvor både nye og erfarne kunder føler sig velkomne.",
+      // TODO: copy review (2026-11-28, shortened)
+      "Vi bruger vores ressourcer på det, vi mener betyder mest for resultatet: dygtige behandlere, uddannelse, medicinsk udstyr og gode produkter.",
+      // Two of the source's paragraphs in one (the second, "Det betyder ikke … Tværtimod.", in
+      // the source's words).
+      // TODO: copy review (2026-11-28, shortened)
+      "Vi vil tilbyde avancerede behandlinger til en pris, hvor flere kan være med. Det betyder ikke, at vi går på kompromis med kvaliteten. Tværtimod.",
+      // The source's three parts as a plain list ("at kombinere høj faglig standard med fornuftige
+      // priser og en god kundeoplevelse").
+      // TODO: copy review (2026-11-28, shortened)
+      "Vores ambition er høj faglig standard, fornuftige priser og en god kundeoplevelse.",
+      // Two of the source's paragraphs in one.
+      // TODO: copy review (2026-11-28, shortened)
+      "Og du behøver ikke føle dig hjemme i en luksusklinik for at føle dig hjemme hos os. Vi ønsker en afslappet og venlig atmosfære, hvor både nye og erfarne kunder føler sig velkomne.",
     ],
   },
 
@@ -197,8 +259,11 @@ export const aboutPage = {
     id: aboutTeamAnchor,
     title: "Mød menneskene bag Fillox",
     paragraphs: [
+      // The source's words (unchanged).
       "Bag hver behandling står et menneske med sin egen erfaring, faglige interesse og personlighed.",
-      "Mød vores behandlere, lær dem lidt bedre at kende, og find den, du gerne vil booke tid hos.",
+      // Without the source's "lær dem lidt bedre at kende" (the cards under it do that).
+      // TODO: copy review (2026-11-28, shortened)
+      "Mød vores behandlere, og find den, du gerne vil booke tid hos.",
     ],
   },
 
@@ -206,7 +271,9 @@ export const aboutPage = {
   welcome: {
     id: "velkommen",
     title: "Velkommen til Fillox",
-    text: "Vi glæder os til at vise dig, hvad vi kan\u00A0– og hjælpe dig med at finde den behandling, der passer til dig.",
+    // "den rette behandling" for the source's "den behandling, der passer til dig".
+    // TODO: copy review (2026-11-28, shortened)
+    text: "Vi glæder os til at vise dig, hvad vi kan\u00A0– og hjælpe dig med at finde den rette behandling.",
     clinicsCta: { label: "Find din klinik", href: routes.clinics } satisfies Link,
     bookingCta: { label: "Book en konsultation", href: site.booking.href } satisfies Link,
   },
@@ -219,7 +286,7 @@ export const aboutPage = {
   responsible: {
     eyebrow: "Fagligt ansvarlig",
     name: "Æstetisk læge Tom Haugland",
-    cta: { label: "Book konsultation", href: site.booking.href } satisfies Link,
+    cta: { label: "Book en konsultation", href: site.booking.href } satisfies Link,
   },
 };
 

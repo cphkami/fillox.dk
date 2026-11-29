@@ -46,7 +46,7 @@ export function ContactChannels({ channels, label }: ContactChannelsProps) {
             <ChannelCard
               href={channel.href}
               className={cn(
-                "group relative flex items-center justify-between gap-4 rounded-[20px] px-5 py-[18px] transition-colors md:flex-wrap md:gap-y-1 md:px-7 md:py-[22px] xl:px-fluid-28 xl:py-fluid-22",
+                "group relative flex items-center justify-between gap-4 rounded-[18px] px-5 py-[18px] transition-colors md:flex-wrap md:gap-y-1 md:rounded-[24px] md:px-7 md:py-[22px] xl:px-fluid-28 xl:py-fluid-22",
                 accent ? "bg-sand md:bg-band" : "bg-white shadow-card",
                 // Hover: the band a shade deeper (8% on-band mixed in; the band text stays ≥ 5:1).
                 accent && linked && "md:hover:bg-[color-mix(in_oklab,var(--color-band)_92%,var(--color-on-band))]",
@@ -79,7 +79,12 @@ export function ContactChannels({ channels, label }: ContactChannelsProps) {
               {linked ? (
                 <span
                   aria-hidden="true"
-                  className="flex size-11 shrink-0 items-center justify-center rounded-full bg-sand text-accent md:hidden"
+                  // The accent card is sand itself below 768px, so its badge is white (a sand badge
+                  // disappeared and left a bare arrow).
+                  className={cn(
+                    "flex size-11 shrink-0 items-center justify-center rounded-full text-accent md:hidden",
+                    accent ? "bg-white" : "bg-sand",
+                  )}
                 >
                   →
                 </span>

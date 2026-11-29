@@ -44,7 +44,7 @@ const legalLinkClasses =
   "hover:text-on-footer hover:underline hover:decoration-1 hover:underline-offset-[3px] max-lg:inline-flex max-lg:min-h-11 max-lg:items-center lg:relative lg:after:absolute lg:after:-inset-x-2 lg:after:inset-y-[calc(50%-22px)]";
 
 const cardClasses =
-  "group block rounded-[18px] bg-footer-card px-5 py-4 transition-colors hover:bg-footer-card-hover focus-visible:bg-footer-card-hover lg:rounded-[20px] lg:px-7 lg:py-[22px]";
+  "group block rounded-[18px] bg-footer-card px-5 py-4 transition-colors hover:bg-footer-card-hover focus-visible:bg-footer-card-hover lg:rounded-[24px] lg:px-7 lg:py-[22px]";
 
 function ContactCardLink({ card }: { card: ContactCard }) {
   const content = (
@@ -108,12 +108,13 @@ export function Footer() {
         data-surface="footer"
         className="flex flex-col gap-[22px] border-t border-footer-line pt-9 pb-7 text-footer-body lg:block lg:pt-fluid-64 lg:pb-8"
       >
-        {/* Newsletter (hidden on /blog, which has its own band right above the footer). Below lg
-            the dividers above and below set it apart from the logo and the contact cards. */}
-        <FooterNewsletter className="border-y border-footer-line py-7 lg:mb-10 lg:border-t-0 lg:pt-0 lg:pb-10" />
+        {/* Newsletter (hidden on /blog, which has its own band right above the footer). Below lg a
+            divider above it sets it apart from the logo; the divider under it belongs to the
+            contact cards, so a page without the newsletter still has one line there. */}
+        <FooterNewsletter className="border-t border-footer-line pt-7 lg:mb-10 lg:border-t-0 lg:border-b lg:pt-0 lg:pb-10" />
 
         {/* Contact band: three equal cards (phone, e-mail, online booking), stacked below 768px. */}
-        <ul className="flex flex-col gap-2.5 md:grid md:grid-cols-3 lg:mb-10 lg:gap-6 lg:border-b lg:border-footer-line lg:pb-10">
+        <ul className="flex flex-col gap-2.5 max-lg:border-t max-lg:border-footer-line max-lg:pt-7 md:grid md:grid-cols-3 lg:mb-10 lg:gap-6 lg:border-b lg:border-footer-line lg:pb-10">
           {contactCards.map((card) => (
             <li key={card.href} className="flex flex-col *:flex-1">
               <ContactCardLink card={card} />
@@ -121,8 +122,10 @@ export function Footer() {
           ))}
         </ul>
 
-        {/* Brand + clinics. Below lg the wrapper dissolves so the brand can move above the contact band. */}
-        <div className="contents lg:grid lg:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))] lg:gap-10 lg:border-b lg:border-footer-line lg:pb-10">
+        {/* Brand + clinics. Below lg the wrapper dissolves so the brand can move above the contact band.
+            1024–1279px: narrower gaps and a narrower brand column, so every clinic column fits its
+            street on one line ("Nordre Frihavnsgade 13A") and the four columns stay the same height. */}
+        <div className="contents lg:grid lg:grid-cols-[minmax(0,1fr)_repeat(4,minmax(0,1.08fr))] lg:gap-6 lg:border-b lg:border-footer-line lg:pb-10 xl:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))] xl:gap-10">
           <div className="order-first flex flex-col gap-[22px] text-small leading-[1.6] lg:order-none lg:gap-5 lg:leading-[1.7]">
             {/* The dark logo (the header's). In Windows high contrast it keeps a white plate (a dark
                 canvas would swallow it), as in the header. */}
@@ -140,7 +143,7 @@ export function Footer() {
 
           <ul
             aria-label={layoutCopy.footer.clinicsLabel}
-            className="flex flex-col md:grid md:grid-cols-2 md:gap-x-10 lg:col-span-4 lg:grid-cols-4"
+            className="flex flex-col md:grid md:grid-cols-2 md:gap-x-10 lg:col-span-4 lg:grid-cols-4 lg:gap-x-6 xl:gap-x-10"
           >
             {clinics.map((c) => (
               <li

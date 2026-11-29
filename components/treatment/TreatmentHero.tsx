@@ -153,8 +153,8 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
           <p
             className={
               hasIntro
-                ? "order-3 text-[16px] leading-[1.7] text-muted md:mb-4 md:max-w-[44ch] md:text-lead md:leading-[1.75] xl:mb-fluid-16"
-                : "order-3 text-[16px] leading-[1.7] text-muted md:mb-[30px] md:max-w-[44ch] md:text-lead md:leading-[1.75] xl:mb-fluid-30"
+                ? "order-3 text-[16px] leading-[1.7] text-pretty text-muted md:mb-4 md:max-w-[44ch] md:text-lead md:leading-[1.75] xl:mb-fluid-16"
+                : "order-3 text-[16px] leading-[1.7] text-pretty text-muted md:mb-[30px] md:max-w-[44ch] md:text-lead md:leading-[1.75] xl:mb-fluid-30"
             }
           >
             <ResponsiveText mobile={hero.mobileLead} desktop={hero.lead} />

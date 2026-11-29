@@ -55,7 +55,7 @@ export default function TreatmentsOverviewPage() {
             <h1 className="font-heading text-[36px] leading-[1.08] tracking-display text-heading md:mb-[22px] md:text-h1 md:leading-[1.02] md:tracking-hero">
               {copy.title}
             </h1>
-            <p className="text-[16px] leading-[1.7] text-muted md:mb-[30px] md:max-w-[48ch] md:text-lead md:leading-[1.75]">
+            <p className="text-[16px] leading-[1.7] text-pretty text-muted md:mb-[30px] md:max-w-[48ch] md:text-lead md:leading-[1.75]">
               {copy.intro}
             </p>
             <nav aria-label={copy.jumpLabel}>
@@ -126,12 +126,17 @@ export default function TreatmentsOverviewPage() {
                   <div>
                     <h2
                       id={`${category.slug}-title`}
-                      className="font-heading text-[28px] leading-[1.15] tracking-display text-heading md:mb-3 md:text-[40px] md:leading-[1.1] xl:text-h2"
+                      // Beside its cards (1024–1279px) the heading's column is 288px wide: 32px keeps
+                      // the longest name ("Rynkebehandling") inside it. From 1280px the H2 fits again.
+                      className={cn(
+                        "font-heading text-[28px] leading-[1.15] tracking-display text-heading md:mb-3 md:text-[40px] md:leading-[1.1] xl:text-h2",
+                        side && "lg:text-[32px]",
+                      )}
                     >
                       {category.name}
                     </h2>
                     {intro ? (
-                      <p className="max-w-[52ch] text-body leading-[1.7] text-muted md:leading-[1.75]">{intro}</p>
+                      <p className="max-w-[52ch] text-body leading-[1.7] text-pretty text-muted md:leading-[1.75]">{intro}</p>
                     ) : null}
                   </div>
                   {/* The category's own page (Fillers) and its /priser card: one row, 24px apart, so

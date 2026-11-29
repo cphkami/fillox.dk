@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <Container as="section" gutter="surface" aria-labelledby="not-found-title">
-      <div className="rounded-[24px] bg-sand px-[22px] py-16 text-center md:px-14 md:py-28 lg:py-fluid-112">
+      <div className="rounded-[24px] bg-sand px-5 py-16 text-center md:px-14 md:py-28 lg:py-fluid-112">
         <Eyebrow>{copy.eyebrow}</Eyebrow>
         <h1
           id="not-found-title"

@@ -153,7 +153,7 @@ public/images/                 fillox/ (the clinic's mood photos), resultater/ (
 | `/` | `6a` / `mf` |
 | (header mega menu, mobile menu) | `mega-menu-v2.webp` (replaces `6menu`) / `mm1`, `mm2`, `mm3` |
 | (header "Priser" dropdown) | no design: dropdown like "Find klinik", built from `content/prices.ts` (nav item kind `"prices"`); a plain link in the mobile menu |
-| `/om-os` | `6om` / `mo` for the hero and the team grid; the rest follows the owner's new "Om Fillox" text (agency, 2026-10, verbatim in `content/pages/about.ts`, except "rynkebehandling" for "botox" in the Academy paragraph, 2026-11-26): hero (sand panel; "Mød vores team" jumps to `#behandlere`) · Fillox Academy (`SplitSection`) · the doctor (`DoctorSection`, sand panel with his portrait) · "Samme kompetence" (`CenteredSection`) · "mere end ét værktøj" (`MethodsBand`, rose band) · quality and price (`SplitSection`) · the team (`TeamSection`, anchor `behandlere`) · "Velkommen til Fillox" (`WelcomeBand`, rose band with "Find din klinik" + "Book en konsultation"). The hero photo is the clinic's group photo (four practitioners, unnamed), with a desktop crop in content (`hero.imagePositionDesktop`, 50% 30% from 1024px); the doctor section shows `doctor.image` (`DoctorSection` → `OwnPhoto`): Dr. Tom's team photo uncropped at full height (head to hands, the plant, the panelled wall), where his team card further down is a head-and-shoulders close-up (it is the only photo of him, 2026-11-25). The sand "Fagligt ansvarlig" band (`ResponsibleBand`) now closes `/behandlere` only |
+| `/om-os` | `6om` / `mo` for the hero and the team grid; the rest follows the owner's new "Om Fillox" text (agency, 2026-10; verbatim in `content/pages/about.ts` until 2026-11-28, when the running text of every section was shortened by 13–16% at the owner's request, see the file's header; "rynkebehandling" for "botox" in the Academy paragraph, 2026-11-26): hero (sand panel; "Mød vores team" jumps to `#behandlere`) · Fillox Academy (`SplitSection`) · the doctor (`DoctorSection`, sand panel with his portrait) · "Samme kompetence" (`CenteredSection`) · "mere end ét værktøj" (`MethodsBand`, rose band) · quality and price (`SplitSection`) · the team (`TeamSection`, anchor `behandlere`) · "Velkommen til Fillox" (`WelcomeBand`, rose band with "Find din klinik" + "Book en konsultation"). The hero photo is the clinic's group photo (four practitioners, unnamed), with a desktop crop in content (`hero.imagePositionDesktop`, 50% 30% from 1024px); the doctor section shows `doctor.image` (`DoctorSection` → `OwnPhoto`): Dr. Tom's team photo uncropped at full height (head to hands, the plant, the panelled wall), where his team card further down is a head-and-shoulders close-up (it is the only photo of him, 2026-11-25). The sand "Fagligt ansvarlig" band (`ResponsibleBand`) now closes `/behandlere` only |
 | `/behandlere/[slug]` | `6alb` / `ma` (Alberte is the example). Anette's palette: the name (H1) takes `text-emphasis` (plum); the closing "Book tid hos …" band (the design's powder) is the Lys Rosa `band`, because a beige panel reads as one block with the Sandbeige footer right under it |
 | `/priser` | `6b` / `mp` (mobile unfolded at the owner's request: open cards with the label under the title, no chip current at rest; the mobile menu is unchanged). Laser has three cards: single areas, "Laserpakker, overkrop" (`laser-overkrop`, chip "Laser overkrop": the live "Mænd" list, for everyone since 2026-11-26) and "Laserpakker"; each area combination has one price, and no card or row ties a price to gender (owner 2026-11-26; ligestillingsloven § 2). The package rows link to laser hårfjerning |
 | `/behandlinger` | overview built from existing components (no dedicated design). A category with a page of its own either keeps its section, with a link to the page beside "Se priser" (`content/pages/treatments.ts` → `treatmentsOverview.categoryPageLinks`: Fillers, "Læs om fillers"; its jump chip stays an in-page jump), or gets a teaser and a chip that opens the page (For mænd, below) |
@@ -855,8 +855,8 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   Maria's place. No treatment page had Kubra as "Din behandler".
 - **Offers** (`profile.offers`, "Det tilbyder … dig") — what each practitioner is documented to
   perform (sources in the team.ts header): Dr. Tom his specialty on /om-os (with `offers.note`, the doctor's
-  specialist surcharge, under the cards at every width: his booking band, which says it too, is
-  hidden below 768px; `DOCTOR_SURCHARGE` leaves out næsekorrektion, whose price-list row is
+  specialist surcharge, under the cards at every width (his booking band no longer repeats it,
+  2026-11-28); `DOCTOR_SURCHARGE` leaves out næsekorrektion, whose price-list row is
   already the price with him, owner 2026-11-26); Annika and Mike what
   their reviews name; Alberte her profile's skin treatments (laser, microneedling, skinbooster,
   ansigtsbehandling, PRF hud; kept on the owner's answer, 2026-11-25: "ved ikke tjek hvad vi har
@@ -1240,7 +1240,11 @@ component ported from an older branch or from fillox-no).
 | `shadow-[0_10px_30px_rgba(107,56,64,.10)]` | `shadow-photo` (the accent at 10%, a `color-mix` of `--color-accent`) |
 
 - Shape: pill buttons (radius 100px; 52px high on mobile, secondary taps ≥ 44px),
-  cards 18–24px radius, 12px margin on surfaces, 20px side margin on text (mobile).
+  12px margin on surfaces, 20px side margin on text (mobile; panels pad their text 20px too).
+- Radius, one rule: cards and photos 18px below 768px and 24px from 768px; hero photos, hero
+  panels and rounded bands 24px at every width. Exceptions are nested shapes only (a thumbnail or
+  hover fill inside a card: 14–20px). `Photo` sets its radius inline, so a `rounded-*` class on
+  it does nothing: use its `radius` prop, with a CSS variable when it changes by breakpoint.
 - Behaviour: sticky header, fullscreen mobile menu with accordions, horizontal scroll
   for practitioners/results/chips on mobile, fixed book bar on mobile treatment pages.
 - Desktop design canvas is 1180px wide; mobile is 390px. The 1180px canvas is the
@@ -1407,6 +1411,12 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
   area where the text must not move (`ArrowLink` has one built in: 12px above and below).
 - Contrast WCAG AA: 4.5:1 for text (3:1 from 24px, or 18.66px bold). `taupe` and
   `placeholder` were darkened for this.
+- Arrow links: a link that ends in "→" has one look at every width, also inside cards
+  (`ArrowLink`: semibold accent, no underline; "Læs mere →", "Læs artiklen →", "Se hvad
+  Alberte tilbyder →"). The underlined text link (`Button` textLink) is only the secondary link
+  beside a hero button ("Se priser", "Mød vores team ↓") and links inside running text.
+- Like for like: the same kind of element looks the same on every page (team cards, blog
+  cards, price rows, fact boxes). Fact values are whole, short phrases that fit one line.
 - Hover states are hover states: an element the design shows highlighted once in a list (the
   Skinbooster bestseller row, an underlined nav item) is a hover / current state, never a
   permanent highlight. Tailwind's `hover:` only applies on devices that can hover.

@@ -27,7 +27,7 @@ const bodyText = "text-body-lg leading-[1.7] text-muted md:max-w-[48ch] md:leadi
 function Block({ block }: { block: BlogBlock }) {
   switch (block.type) {
     case "lead":
-      return <p className="text-[18px] leading-[1.65] text-ink md:max-w-[43ch] md:text-[19px] md:leading-[1.7] xl:text-title">{block.text}</p>;
+      return <p className="text-[18px] leading-[1.65] text-pretty text-ink md:max-w-[43ch] md:text-[19px] md:leading-[1.7] xl:text-title">{block.text}</p>;
 
     case "paragraph":
       return (

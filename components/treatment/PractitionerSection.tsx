@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { CropPhoto } from "@/components/practitioner/CropPhoto";
-import { ButtonLink, Container, Eyebrow, ResponsiveText } from "@/components/ui";
+import { ArrowLink, ButtonLink, Container, Eyebrow, ResponsiveText } from "@/components/ui";
 import { treatmentPage as copy } from "@/content/pages/treatments";
 import type { ImageRef } from "@/content/types";
 import type { TreatmentView } from "./treatmentView";
@@ -97,13 +96,9 @@ export function PractitionerSection({ practitioner: p }: { practitioner: NonNull
             <p>{copy.practitioner.quote(p.quote)}</p>
           </blockquote>
         ) : null}
-        <Link
-          href={p.link.href}
-          // Invisible hit area (12px above and below) as on ArrowLink: a 44px target, the line doesn't move.
-          className="relative inline-block border-b border-rule-strong pb-[3px] text-ui-sm text-ink transition-colors after:absolute after:-inset-x-1 after:-inset-y-3 hover:border-accent hover:text-accent max-md:hidden"
-        >
-          {p.link.label} <span aria-hidden="true">→</span>
-        </Link>
+        <ArrowLink href={p.link.href} className="max-md:hidden">
+          {p.link.label}
+        </ArrowLink>
         <ButtonLink href={p.mobileCta.href} size="lg" fullWidth className="md:hidden">
           {p.mobileCta.label}
         </ButtonLink>
