@@ -326,7 +326,8 @@ export function MobileMenu({ items, categories, clinics, navLabel, homeLabel }: 
                                   <>
                                     {/* Lines break only between the address lines and the hours parts. */}
                                     <JoinedLines parts={c.address} separator=", " />
-                                    <HoursSummary as="span" parts={c.hours} />
+                                    {/* Hours in the accent, as the Find klinik dropdown and the footer. */}
+                                    <HoursSummary as="span" parts={c.hours} className="text-accent" />
                                   </>
                                 )}
                               </div>

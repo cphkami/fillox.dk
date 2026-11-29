@@ -73,7 +73,8 @@ export function PractitionerHero({ profile, titleId }: PractitionerHeroProps) {
         />
 
         <div className="flex flex-col gap-4 px-2 pt-7 md:justify-center md:gap-0 md:px-10 md:py-14 lg:px-14 lg:py-fluid-72 xl:px-16 2xl:px-20">
-          <nav aria-label={breadcrumb.label} className="text-[13px] text-muted md:mb-[18px] md:text-small xl:mb-fluid-18/26">
+          {/* `text-small` at every width, as the treatment pages' breadcrumb (the design's ma had 13px). */}
+          <nav aria-label={breadcrumb.label} className="text-small text-muted md:mb-[18px] xl:mb-fluid-18/26">
             <ol>
               {breadcrumb.items.map((item, i) => (
                 <li key={item.href} className="inline">

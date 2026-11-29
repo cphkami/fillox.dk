@@ -30,7 +30,7 @@ export function ClinicMap({ label, image, pins, clinics, className }: ClinicMapP
     <div
       role="group"
       aria-label={label}
-      className={cn("relative aspect-[350/220] max-h-[260px] w-full overflow-hidden rounded-[22px] bg-sand", className)}
+      className={cn("relative aspect-[350/220] max-h-[260px] w-full overflow-hidden rounded-[24px] bg-sand", className)}
     >
       <div className="absolute inset-x-0 top-[45%] aspect-[350/220] -translate-y-[45%]">
         {/* The map is the mobile LCP of /klinikker, so it is fetched at high priority. */}

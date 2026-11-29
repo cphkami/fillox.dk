@@ -38,7 +38,7 @@ export function ClosingBand({ copy }: { copy: NewHerePage["closing"] }) {
             <ButtonLink href={copy.primaryCta.href} size="md" mobileSize="lg" fullWidth="mobile">
               {copy.primaryCta.label}
             </ButtonLink>
-            <ArrowLink href={copy.secondaryCta.href} tone="band" className="self-start text-pretty md:self-auto">
+            <ArrowLink href={copy.secondaryCta.href} tone="band" className="self-start md:self-auto">
               {copy.secondaryCta.label}
             </ArrowLink>
           </div>

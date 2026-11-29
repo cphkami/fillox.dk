@@ -45,7 +45,7 @@ export function MenCare({ copy, people }: { copy: MenPage["care"]; people: MenCa
         >
           {copy.title}
         </h2>
-        <p className="mt-4 max-w-[44ch] text-body leading-[1.7] text-muted md:leading-[1.75]">{copy.intro}</p>
+        <p className="mt-4 max-w-[44ch] text-body leading-[1.7] text-pretty text-muted md:leading-[1.75]">{copy.intro}</p>
         <ArrowLink href={copy.teamLink.href} className="mt-6">
           {copy.teamLink.label}
         </ArrowLink>
@@ -58,7 +58,7 @@ export function MenCare({ copy, people }: { copy: MenPage["care"]; people: MenCa
               image={member.image}
               position={position}
               sizes={cardSizes(drawnWidthScale(member.image, 4 / 5))}
-              // Rounded like every other team photo (home 18 / 20px, Om os and /behandlere 18 / 24px).
+              // Rounded like every other team photo (home, Om os and /behandlere: 18 / 24px).
               // The portraits were square here only (owner 2026-11-28: "billeder på mænd side er
               // firkantet mens andre steder er der radius"). Photo sets its radius inline, so a
               // responsive radius goes through a variable (as in components/home/Results.tsx).

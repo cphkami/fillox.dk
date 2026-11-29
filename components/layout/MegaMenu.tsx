@@ -27,19 +27,22 @@ const eyebrowClasses = "text-micro leading-[1.25] font-bold tracking-[.2em] uppe
  * at least 272px so its text and button fit at 1024; the design's plum panel in Lys Rosa, Anette's
  * palette of 2026-10-10) flush right, with the button pinned to the bottom, level with the tag.
  *
- * Width (DesktopNav): the canvas's surface band, as in the design, up to 1280px (from 1328px
- * viewport), centred. Type follows the site's type scale like the page text: links and "Alle"
+ * Width (DesktopNav): the canvas's surface band, as in the design, below 1408px; from 1408px the
+ * content width (the logo → "Book tid" line: 1280px wide at 1408, 1440px from 1600). Type
+ * follows the site's type scale like the page text: links and "Alle"
  * links `text-ui-sm` (14 → 16px, always smaller than the 15 → 17px nav), eyebrows `text-micro`,
  * the heading `text-h3` (Poppins, `font-heading`), the panel text `text-body-sm`, the tag note
  * `text-small`. Everything but the heading is Figtree. Links sit on a
  * pitch of 2.35 × their size (33 → 38px; the line height, so each row is a full-width target
- * with no gaps). Paddings and gaps are the design's at ≤ 1280 and grow ×1.2 to 1600.
+ * with no gaps). Paddings and gaps are the design's at ≤ 1280 and grow ×1.2 to 1600; the columns
+ * are 24px apart at 1024–1279 (the design's 32px from 1280), so the four "… →" links fit at 1024.
  *
  * Columns share the width equally, but never get narrower than their longest unbroken line
- * (`minmax(min-content, 1fr)`: the links and "Alle …" are set on one line): since 2026-11-27 the
- * rynkebehandling column's "Alle botoxbehandlinger →" (≈ 165px at 1024; its eyebrow is "BOTOX") is
- * wider than an equal quarter at 1024px (≈ 132px) and up to 1600 (≈ 183px), so that column takes
- * its width and the other three share the rest (≈ 121px each at 1024; their widest line is 105px).
+ * (`minmax(min-content, 1fr)`: the links and "Alle …" are set on one line). At 1024px three
+ * columns are as wide as their link ("Alle botoxbehandlinger →" ≈ 165px, "Alle hudbehandlinger →"
+ * ≈ 152px, "Se alle behandlinger →" ≈ 145px) and Fillers takes the rest (≈ 89px, its widest line
+ * is 80px), with ≈ 10px to spare; from ≈ 1155px the four are equal. A longer label anywhere needs
+ * measuring at 1024.
  */
 export function MegaMenu({ menu, open = true, onNavigate }: MegaMenuProps) {
   const prefetch = open ? null : false;
@@ -49,7 +52,7 @@ export function MegaMenu({ menu, open = true, onNavigate }: MegaMenuProps) {
   return (
     <div className="flex overflow-hidden rounded-[20px] bg-white shadow-menu">
       <div className="flex min-w-0 flex-1 flex-col px-10 py-9 xl:px-fluid-40/48 xl:py-fluid-36/42">
-        <div className="grid grid-cols-[repeat(4,minmax(min-content,1fr))] gap-8 xl:gap-fluid-32/38">
+        <div className="grid grid-cols-[repeat(4,minmax(min-content,1fr))] gap-6 xl:gap-fluid-32/38">
           {columns.map((col, i) => (
             <div key={col.eyebrow}>
               <p id={`${id}-${i}`} className={`${eyebrowClasses} mb-[11px] text-accent xl:mb-fluid-11/13`}>

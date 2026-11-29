@@ -80,9 +80,7 @@ export function TeamRow({ members, titleId }: TeamRowProps) {
         </ScrollRow>
 
         <p className="text-[15px] leading-[44px] md:mt-fluid-48 md:text-center md:text-ui-sm md:leading-normal">
-          <ArrowLink href={copy.link.href} className="max-md:text-[15px]">
-            {copy.link.label}
-          </ArrowLink>
+          <ArrowLink href={copy.link.href}>{copy.link.label}</ArrowLink>
         </p>
       </div>
     </Container>

@@ -81,7 +81,7 @@ export function Bestsellers({ copy, items }: { copy: HomePage["bestsellers"]; it
               <Link
                 href={item.href}
                 className={cn(
-                  "group relative flex items-center gap-3.5 rounded-[18px] bg-white py-[18px] pr-[18px] pl-5 max-lg:shadow-card",
+                  "group relative flex items-center gap-3.5 rounded-[18px] bg-white py-[18px] pr-[18px] pl-5 max-lg:shadow-card md:rounded-[24px]",
                   "lg:col-span-full lg:grid lg:grid-cols-subgrid lg:gap-6 lg:rounded-[20px] lg:py-fluid-28",
                   "lg:-mx-7 lg:bg-transparent lg:px-7 xl:-mx-9 xl:px-9 2xl:-mx-13 2xl:px-13",
                   fade,
@@ -105,7 +105,7 @@ export function Bestsellers({ copy, items }: { copy: HomePage["bestsellers"]; it
                   </h3>
                   <p
                     className={cn(
-                      "text-[13px] leading-[1.5] text-muted lg:text-body lg:text-band-body",
+                      "text-[13px] leading-[1.5] text-pretty text-muted lg:text-body lg:text-band-body",
                       fade,
                       "lg:group-hover:text-muted lg:group-focus-visible:text-muted lg:group-active:text-muted",
                     )}

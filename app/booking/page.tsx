@@ -24,8 +24,8 @@ export const metadata: Metadata = pageMetadata(
  * TIMMA reservation page on fillox.no).
  * Wide (≥1280px): the intro band spans the surface band with the help block beside the
  * intro (hairline on its left) instead of under it; type and padding grow with the viewport.
- * The band's side padding matches the other heroes (64px at 1280, 80px from 1536px), so its
- * text lines up with the footer. The help block reads as a secondary call to action: from
+ * The band's side padding matches the other heroes at every width (20 · 40 · 56 · 64px at 1280 ·
+ * 80px from 1536px), so its text lines up with theirs and with the footer. The help block reads as a secondary call to action: from
  * 1280 its title grows 15 → 18px, above its 16 → 17px pills (44 → 48px high); its text keeps
  * `text-small` (14 → 15px, one line). The help block is capped at 440px (480px at 1600,
  * growing with its text), so longer help copy (other markets) wraps instead of squeezing the
@@ -40,7 +40,7 @@ export default function BookingPage() {
   return (
     <>
       <Container as="section" gutter="surface" aria-labelledby="booking-title">
-        <div className="rounded-[24px] bg-sand px-5 pt-9 pb-8 md:px-14 md:pt-16 md:pb-14 lg:px-[72px] lg:pt-fluid-64 lg:pb-fluid-56 xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end xl:gap-fluid-64/96 xl:px-16 2xl:px-20">
+        <div className="rounded-[24px] bg-sand px-5 pt-9 pb-8 md:px-10 md:pt-16 md:pb-14 lg:px-14 lg:pt-fluid-64 lg:pb-fluid-56 xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end xl:gap-fluid-64/96 xl:px-16 2xl:px-20">
           <div>
             <Eyebrow>{copy.eyebrow}</Eyebrow>
             <h1
@@ -49,7 +49,7 @@ export default function BookingPage() {
             >
               {copy.title}
             </h1>
-            <p className="mt-4 max-w-[50ch] text-[16px] leading-[1.7] text-muted md:mt-5 md:text-lead md:leading-[1.75]">
+            <p className="mt-4 max-w-[50ch] text-[16px] leading-[1.7] text-pretty text-muted md:mt-5 md:text-lead md:leading-[1.75]">
               {copy.intro}
             </p>
             <p className="mt-3 max-w-[50ch] text-small leading-[1.6] text-muted md:mt-4">{copy.ageNote}</p>
@@ -58,7 +58,7 @@ export default function BookingPage() {
             <p className="text-body-sm font-semibold xl:text-[length:clamp(15px,calc(3px+0.9375vw),18px)]">
               {copy.helpTitle}
             </p>
-            <p className="mt-1 text-small leading-[1.6] text-muted">{copy.helpText}</p>
+            <p className="mt-1 text-small leading-[1.6] text-pretty text-muted">{copy.helpText}</p>
             <div className="mt-4 flex flex-wrap gap-2.5 xl:mt-fluid-16/20">
               <ButtonLink href={site.contact.phoneHref} variant="white" size="compact" className={contactPill}>
                 {site.contact.phone}

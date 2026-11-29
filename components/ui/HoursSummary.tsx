@@ -3,10 +3,13 @@ import { cn } from "@/lib/cn";
 /**
  * Opening hours as one line joined by "·", e.g. ["Man–tir 8–20", "Ons–fre 8–16", "Lør 9–17"]
  * (Clinic.hours formatted) or ["Hverdage 10–19", "Weekend 10–17"] (Clinic.hoursSummary split
- * on " · "). A part never breaks inside, so a narrow column only wraps between parts; and when
- * a part wraps, its "·" (drawn in the column gap) falls outside the box and is clipped, so no
- * line starts or ends with a dangling separator. `lg:flex-col` in className stacks the parts
- * one per line from lg (the separators are clipped the same way).
+ * on " · "). A narrow column wraps between parts: a part moves to the next line as a whole and
+ * only breaks inside (balanced) when it alone is wider than the box ("Microneedling med NCTF 135
+ * HA" on a 320px screen was cut off while parts never wrapped). When a part wraps, its "·" (drawn
+ * in the column gap) falls outside the box and is clipped, so no line starts or ends with a
+ * dangling separator. `lg:flex-col` in className stacks the parts one per line from lg (the
+ * separators are clipped the same way). Also used for price labels ("Sunekos Performa · 3
+ * behandlinger": components/treatment/PriceSection, components/prices/PriceCategories).
  */
 export function HoursSummary({
   parts,
@@ -24,8 +27,10 @@ export function HoursSummary({
   return (
     <Tag className={cn("flex flex-wrap gap-x-[.75em] overflow-hidden", className)}>
       {parts.map((part, i) => (
-        <span key={i} className="whitespace-nowrap">
-          {i > 0 ? <span className="-ml-[.75em] inline-block w-[.75em] text-center">·</span> : null}
+        <span key={i} className="min-w-0 text-balance">
+          {/* Inline text (no-break spaces around the dot, about .75em wide), not an inline-block:
+              the hover underline of a link around the label then runs through the separator. */}
+          {i > 0 ? <span className="-ml-[.75em]">{"\u00a0·\u00a0"}</span> : null}
           {part}
         </span>
       ))}

@@ -26,7 +26,7 @@ export function BookingCard({ treatmentSlug, eyebrow, note, hideNoteOnMobile }: 
   return (
     <aside
       aria-label={eyebrow}
-      className="flex flex-col gap-3 rounded-[20px] bg-sand p-5 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-5 md:px-7 md:py-6 xl:px-fluid-28 xl:py-fluid-24"
+      className="flex flex-col gap-3 rounded-[18px] bg-sand p-5 md:rounded-[24px] md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-5 md:px-7 md:py-6 xl:px-fluid-28 xl:py-fluid-24"
     >
       <div>
         <Eyebrow className="md:mb-1.5">{eyebrow}</Eyebrow>

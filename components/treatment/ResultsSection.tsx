@@ -189,7 +189,7 @@ export function ResultsSection({ results }: { results: NonNullable<TreatmentView
         <ul className={cn("flex w-max gap-3 md:grid md:w-auto md:gap-fluid-24 md:pr-0", cols > 1 && "pr-5", gridCols[cols - 1])}>
           {results.items.map((item, i) => (
             <li key={i} className={cn("flex-none snap-start md:w-auto", cols === 1 ? "w-[calc(100vw-40px)]" : "w-[300px]")}>
-              <figure className="rounded-[20px] bg-white p-2.5 max-md:shadow-card md:rounded-none md:bg-transparent md:p-0">
+              <figure className="rounded-[18px] bg-white p-2.5 max-md:shadow-card md:rounded-none md:bg-transparent md:p-0">
                 <Pair item={item} layout={layout} cols={cols} slotAspect={slotAspect} />
                 <figcaption className="px-1.5 pt-2.5 pb-1 text-small text-muted md:mt-3.5 md:p-0">
                   <ResponsiveText mobile={item.mobileCaption} desktop={item.caption} />

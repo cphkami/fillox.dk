@@ -133,9 +133,9 @@ export function ClinicCard({ clinic, copy, comingSoon, priorityPhoto }: ClinicCa
 
             {/* As in mk: 1fr 1fr (not minmax(0,1fr)), so the longer label gets the wider pill. Both
                 pills are 52px high (border-box), per the mobile spec. From 768px "Rutevejledning →" is
-                a text link with an invisible ≥ 48px-high hit area (after:) that leaves the underline
-                in place, at the pill's size and in the textLink button's colours (ink over a
-                plum underline, accent on hover), as beside a pill on /. */}
+                an arrow link (ARCHITECTURE → "Arrow links": semibold accent, no underline, the
+                arrow moves on hover, as `ArrowLink`) with an invisible 44px-high hit area (after:).
+                It was the underlined text link, which is kept for the link beside a hero button. */}
             <div className="grid grid-cols-[1fr_1fr] items-start gap-2 md:mt-auto md:flex md:flex-wrap md:items-center md:gap-x-[18px] md:gap-y-3">
               <Link
                 href={clinic.bookingHref ?? site.booking.href}
@@ -155,11 +155,14 @@ export function ClinicCard({ clinic, copy, comingSoon, priorityPhoto }: ClinicCa
                   href={clinic.directionsHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-[52px] items-center justify-center rounded-full border border-accent px-[26px] text-[15px] max-[374px]:px-4 whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-on-accent focus-visible:bg-accent focus-visible:text-on-accent active:bg-accent active:text-on-accent md:inline-block md:h-auto md:rounded-none md:border-0 md:border-b md:border-rule-strong md:relative md:px-0 md:pb-[3px] md:text-ui md:text-ink md:after:absolute md:after:-inset-x-1 md:after:-inset-y-3 md:hover:bg-transparent md:hover:border-accent md:hover:text-accent md:focus-visible:bg-transparent md:focus-visible:border-accent md:focus-visible:text-accent md:active:bg-transparent md:active:border-accent md:active:text-accent"
+                  className="group flex h-[52px] items-center justify-center rounded-full border border-accent px-[26px] text-[15px] whitespace-nowrap text-accent transition-colors hover:bg-accent hover:text-on-accent focus-visible:bg-accent focus-visible:text-on-accent active:bg-accent active:text-on-accent max-[374px]:px-4 md:relative md:inline-block md:h-auto md:rounded-none md:border-0 md:px-0 md:text-ui-sm md:font-semibold md:after:absolute md:after:-inset-x-1 md:after:-inset-y-3 md:hover:bg-transparent md:hover:text-accent-deep md:focus-visible:bg-transparent md:focus-visible:text-accent-deep md:active:bg-transparent md:active:text-accent-deep"
                 >
-                  {copy.directions}
-                  <span aria-hidden="true" className="max-md:hidden">
-                    {" →"}
+                  {copy.directions}{" "}
+                  <span
+                    aria-hidden="true"
+                    className="inline-block leading-none transition-transform duration-200 group-hover:translate-x-0.5 max-md:hidden"
+                  >
+                    →
                   </span>
                   <span className="sr-only">{copy.directionsContext(clinic.fullName)}</span>
                 </a>

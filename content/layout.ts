@@ -45,11 +45,13 @@ export const layoutCopy = {
     /**
      * Extra route prefixes that mark a top-level nav item as active
      * (keyed by the nav item's href). E.g. practitioner profiles live under "Om os".
+     * Only pages the item's menu leads to: /content-creator is linked from the footer alone, so
+     * it underlines nothing (as /blog and the legal pages).
      */
     activePrefixes: {
       [routes.treatments]: [routes.treatments],
       [routes.clinics]: [routes.clinics],
-      [routes.about]: [routes.about, routes.practitioners, routes.contact, routes.jobs, routes.creator],
+      [routes.about]: [routes.about, routes.practitioners, routes.contact, routes.jobs],
     } as Record<string, string[]>,
     /** Desktop "Priser" dropdown (categories, trust points and financing copy come from content/prices.ts). */
     pricesMenu: {
@@ -189,7 +191,8 @@ export const layoutCopy = {
      */
     // TODO: copy review (owner's request, not in the design)
     trust: {
-      summary: "{score} ud af 5 · {count} anmeldelser på Trustpilot",
+      // A no-break space after {count}: a 320px screen broke "172 / anmeldelser".
+      summary: "{score} ud af 5 · {count}\u00a0anmeldelser på Trustpilot",
     },
   },
 

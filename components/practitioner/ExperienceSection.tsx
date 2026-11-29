@@ -18,7 +18,7 @@ export function ExperienceSection({ experience, titleId }: ExperienceSectionProp
       >
         <h2
           id={titleId}
-          className="font-heading text-[28px] leading-[1.15] tracking-display text-on-band md:text-[40px] md:leading-[1.1] xl:text-h2"
+          className="font-heading text-[28px] leading-[1.15] tracking-display text-balance text-on-band md:text-[40px] md:leading-[1.1] xl:text-h2"
         >
           {experience.title}
         </h2>
@@ -31,7 +31,7 @@ export function ExperienceSection({ experience, titleId }: ExperienceSectionProp
               <dt className="w-[6.5em] flex-none font-semibold text-band-accent md:w-auto md:text-on-band">
                 <ResponsiveText mobile={item.periodShort} desktop={item.period} />
               </dt>
-              <dd className="text-on-band md:text-band-body">
+              <dd className="text-pretty text-on-band md:text-band-body">
                 <ResponsiveText mobile={item.textShort} desktop={item.text} />
               </dd>
             </div>

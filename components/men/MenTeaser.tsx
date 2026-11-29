@@ -27,10 +27,13 @@ export function MenTeaser({ copy, id }: { copy: MenPage["teaser"]; id: string })
         >
           {copy.title}
         </h2>
-        <p className="mt-3 max-w-[52ch] text-body leading-[1.7] text-cream/80 md:leading-[1.75]">{copy.text}</p>
+        <p className="mt-3 max-w-[52ch] text-body leading-[1.7] text-pretty text-cream/80 md:leading-[1.75]">{copy.text}</p>
       </div>
       <Link href={copy.cta.href} className={cn(kremButton({ size: "md", mobileSize: "lg", fullWidth: "mobile" }), "max-[359px]:px-4! md:shrink-0")}>
-        {copy.cta.label}&nbsp;<span aria-hidden="true">→</span>
+        {/* One span: the pill's flex gap would otherwise open between the label and the arrow. */}
+        <span>
+          {copy.cta.label}&nbsp;<span aria-hidden="true">→</span>
+        </span>
       </Link>
     </section>
   );

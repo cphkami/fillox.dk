@@ -36,7 +36,7 @@ export function ReviewsSection({ reviews }: { reviews: NonNullable<TreatmentView
           >
             {reviews.title}
           </h2>
-          <p className="mt-3 text-body leading-[1.7] text-muted md:mt-4 md:max-w-[52ch]">{reviews.intro}</p>
+          <p className="mt-3 text-body leading-[1.7] text-pretty text-muted md:mt-4 md:max-w-[52ch]">{reviews.intro}</p>
           <TrustpilotScore className="mt-6 md:mt-8 md:max-w-[28rem]" />
         </div>
 

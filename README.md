@@ -538,7 +538,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     - Siderne for mænd taler ikke længere til kvinder: Kæbelinje for mænd uden "… og giver mere
       karakter hos kvinder" og "… eller feminine træk"; Laser for mænd har "Godt til" ryg og
       skuldre, bryst og mave, nakke og skæglinje, armhuler, arme og ben (fra pakkerne på
-      overkroppen), ikke "Bikini og brasil", og ikke FAQ'en "Kan mænd også få laser hårfjerning?".
+      overkroppen), ikke "Bikinilinje og Brazilian" (før "Bikini og brasil"), og ikke FAQ'en "Kan mænd også få laser hårfjerning?".
     - "Lip filler" staves sådan overalt (før "Lip Filler" i sidens overskrift, brødkrumme,
       bookingknapper, `/behandlinger`-kortet, `/ny-hos-fillox` og bookingkortet i artiklerne).
     - Lip filler-introen: "Vi doserer konservativt, så du altid kan bygge på senere." (kommafejl);
@@ -892,13 +892,13 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       kun adresse, åbningstider, booking og rutevejledning. Enten viser klinikkortene "Behandlere
       her: …" (det står allerede i `clinicSlugs`, `content/team.ts`), eller bureauet ændrer
       sætningen, fx "Se adresser, åbningstider og book en konsultation." Hvad vælger I?
-- [ ] **Mega-menuen** (`content/navigation.ts`, ejerens design v2): hud-kolonnens link hedder
-      "Alle hud →" ("Alle hud" er ikke korrekt dansk), mens mobilmenuen siger "Se alle
-      hudbehandlinger". Forslag: "Alle hudbehandlinger →" (en kolonne bliver nu mindst så bred som
-      sin længste linje; om de fire kolonner så stadig er der ved 1024 px, skal måles).
-      Rynke-kolonnen hedder siden 27/11-2026 "Botox" med "Alle botoxbehandlinger →" (Alberte, se
-      "Kendt § 66-risiko"), og "Alle fillers →" åbner fillersiden `/behandlinger/fillers`. Hvad
-      foretrækker du for hud?
+- [ ] **Mega-menuen** (`content/navigation.ts`, ejerens design v2): hud-kolonnens link hed "Alle
+      hud →" i designet ("Alle hud" er ikke korrekt dansk) og hedder siden 29/11-2026 "Alle
+      hudbehandlinger →", som mobilmenuens "Se alle hudbehandlinger" (målt ved 1024 px: de fire
+      kolonner er 89 / 165 / 152 / 145 px brede, og intet løber over). Rynke-kolonnen hedder siden
+      27/11-2026 "Botox" med "Alle botoxbehandlinger →" (Alberte, se "Kendt § 66-risiko"), og
+      "Alle fillers →" åbner fillersiden `/behandlinger/fillers`. Er "Alle hudbehandlinger →" i
+      orden, eller skal der stå noget andet?
 - [ ] **Om os** (`content/pages/about.ts`, bureauets nye tekst): (1) "Og du behøver ikke føle dig
       hjemme i en eksklusiv luksusklinik for at føle dig hjemme hos os." står ordret, men lyder
       oversat — bed bureauet se på den. (2) ~~Dr. Toms titel~~: løst 25/11-2026 ("lidt mere end
@@ -1433,7 +1433,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
   - [ ] Copy review: "Laserpakker, overkrop" har også ryg, skuldre, arme, nakke og skæglinje, mens
         "Overkrop" på live /priser kun er overskriften for maven og brystet. Et bredere navn kunne være
         "Laserpakker, ryg og overkrop".
-- [ ] **"Kun læger & sygeplejersker"** (trust-chippen på `/priser`) og "udført af læger og
+- [ ] **"Kun læger og sygeplejersker"** (trust-chippen på `/priser`, skrevet med "&" indtil
+      29/11-2026) og "udført af læger og
       sygeplejersker" (sitets titel og beskrivelse, `content/layout.ts`, forsiden): gælder det også
       laser hårfjerning? Ellers skal formuleringen ændres (af jer eller bureauet). (Alberte er
       kosmetisk sygeplejerske, du 25/11-2026, så for hende passer det.)
@@ -1500,6 +1501,70 @@ Rettet (ingen beløb eller fakta ændret):
 - **Footer:** adresserne står på to linjer i alle fire kolonner; streg mellem logo og kontaktkort
   også på sider uden nyhedsbrev. **Ledige stillinger** på tablet viser hele teambilledet.
 
+Rettet 29/11 (anden runde, tolv fund fra første gennemgang; ingen tekster, beløb eller fakta ændret):
+
+- **Brødkrummer** ("Behandlinger → Fillers → Lip filler") ser ens ud på behandlingssider,
+  behandlerprofiler og artikler: grå, almindelig vægt, den aktuelle side i bordeaux. Før var de
+  bordeaux og fede på behandlingssiderne og 13 px på profilerne på mobil.
+- **Menuen Behandlinger:** kolonnen "Laser & hår" slutter nu også med et link ("Se alle
+  behandlinger →", samme ord som i mobilmenuen). Fra 1408 px flugter menuen med logoet og "Book
+  tid" (før stod den 16 px inde ved 1440 px).
+- **Footer:** "RING TIL OS", "SKRIV TIL OS" og "BOOK ONLINE" er skrevet som alle andre små
+  etiketter; de juridiske links bliver bordeaux ved musen som menulinkene; på tablet står
+  Trustpilot-mærket til venstre som resten af footeren.
+- **Åbningstider** er bordeaux alle steder, hvor klinikkerne står på en liste (før grå i
+  mobilmenuen og på forsidens klinikkort på mobil).
+- **Artikler:** mellemoverskrifter på mobil har samme linjeafstand som på tekstsiderne; datoen på
+  mobil skrives "25. nov. 2026" som anmeldelsernes datoer (før "25. nov 2026"); topbilledet flugter
+  med logoet og "Book tid" ved 1024–1279 px.
+- **Content creator** markerer ikke længere "Om os" i menuen (siden står ikke i den menu).
+
+Rettet 29/11 (tredje runde: fire uafhængige kontroller af første gennemgang; ingen beløb eller
+fakta ændret):
+
+- **Tekst, der blev skåret af:** prisrækken "Microneedling med NCTF 135 HA" på små mobiler
+  (320–375 px) bryder nu til flere linjer i stedet for at blive klippet.
+- **Et ord alene på sidste linje:** overskrifter deles nu i lige lange linjer, og løbende tekst
+  undgår et enkelt ord til sidst. Det gælder bl.a. forsidens "Fremhæv din / naturlige skønhed" på
+  tablet, "Vi hjælper / dig gerne" på /kontakt, "Det kan du regne / med hos Dr. Tom" (før "… hos
+  Dr." / "Tom"), profilernes "Tre ting, jeg / altid går efter", For mænd-overskriften ("Uden
+  dikkedarer." på én linje), blogartiklernes mellemoverskrifter, 404-siden, footerens "Æstetiske
+  behandlinger udført / af læger og sygeplejersker" og "172 anmeldelser" i Trustpilot-linjen.
+  Også de korte tekster på behandlingssiderne (anmeldelser, pris, "Din behandler", "Klar til at
+  booke?"), kortene på /behandlinger og fillersiden, /booking, /klinikker, finansieringsboksen på
+  /priser og For mænd-siden: fx "… vores kunder / på Trustpilot." (før "… på / Trustpilot.") og
+  "Under øjnene / (tear trough)". "Dr. Tom" deles heller ikke længere over to linjer i Annikas
+  tekster.
+- **Pile-links:** samme størrelse på mobil overalt (15 px; før 14 og 15 px på samme side), pilen
+  står aldrig alene på en linje, og "Rutevejledning →" på /klinikker ser ud som de andre pile-links
+  (før understreget). Pilen flytter sig ved musen i alle kort, også teamkortene på Om os og
+  Behandlere; "For mænd →" og "Se behandlinger til mænd →" har ét mellemrum før pilen (før tre).
+- **Hjørner:** forsidens kort og footerens kontaktkort skifter til 24 px ved 768 px som resten
+  (før først ved 1024 px); kortene i artikler og på tekstsider (bookingkort, "Skrevet af",
+  sidekort, firmakort), før/efter-kortet, faktakortene øverst på behandlingssiderne og "Din
+  behandler"-billedet har 18 px på mobil; kortet på /klinikker 24 px som andre topbilleder.
+  Trustpilot-kortet på behandlingssiderne følger samme regel (før 20 px).
+- **Blogkort på behandlingssider** ser ud som kortene på /blog (billede, titel, luft, grå
+  læsetid); "3 min" og "3 min læsning" står ikke længere på samme skærm, hverken på /blog eller
+  på behandlingssiderne ("3 min" under 1180 px, "3 min læsning" derfra).
+- **Priser:** på /priser står "·" ikke længere sidst på en linje ("Microneedling med NCTF 135 HA" /
+  "1 behandling"), og en lang linje deles mellem navn og antal i alle bredder (før "Microneedling
+  med NCTF / 135 HA · 3 behandlinger" ved 1024 px; på Skinbooster-siden stod "Sunekos Performa ·"
+  alene på en linje på en stående iPad, 800–824 px). Kortenes overskrifter står ens ved
+  1024–1179 px, et link i listen bliver bordeaux ved musen, og linkene viser igen den ramme, man
+  ser, når man går gennem siden med tastaturet (den manglede på mobil ved navne i to dele). Laser
+  hårfjerning siger "Bikinilinje og Brazilian" som prislisten (før "Bikini og brasil").
+- **Ny hos Fillox:** knapperne i de to kort under "Hvad skal jeg booke første gang?" står på
+  samme linje på tablet.
+- **Småting:** bookingbåndet på Mikes profil er igen én linje fra 1100 px; /booking-toppen flugter
+  med de andre sider på tablet; "Kun læger og sygeplejersker" skrives ens (før "&" på /priser);
+  firmaoplysningerne på Privatlivspolitik og Handelsbetingelser skrives ens ("CVR-nr.:",
+  "Cityringen 20, 242" — adressen venter stadig på jeres bekræftelse); billedteksterne under
+  forsidens tre billeder reagerer på musen som de andre kort. På Rynkebehandling, Andre
+  behandlingsmuligheder og fillersiden er der igen luft mellem overskrift og tekst på computer
+  (overskriften stod helt op ad teksten, 3 px ved 1180 px). For mænd-sidens brødkrumme ser ud som
+  de andre (ingen streg ved musen; på mobil kun "Behandlinger").
+
 Åbent, kræver ejerens eller klinikkens svar (intet er gættet):
 
 - [ ] **Billeder:** blogartiklernes topbillede og flere store billeder er uskarpe på computer og
@@ -1513,7 +1578,7 @@ Rettet (ingen beløb eller fakta ændret):
       varighed, holdbarhed og restitution. Tallene mangler (står også under Albertes rettelser).
 - [ ] **Udsagn, der modsiger hinanden:** (1) priskortet "Konsultation & kontrol" hedder "Altid
       gratis", men har rækken "Specialist-tillæg … Efter aftale"; (2) båndet på /priser siger "Kun
-      læger & sygeplejersker" over en liste med laser og hudbehandlinger; (3) kortet "Vagtlæge 24/7"
+      læger og sygeplejersker" over en liste med laser og hudbehandlinger; (3) kortet "Vagtlæge 24/7"
       viser samme nummer som telefonen, der har åbningstid; (4) både Annika (titel) og Dr. Tom
       (bånd på Om os) kaldes "fagligt ansvarlig".
 - [ ] **Navne:** "Traptox" uden forklaring; "Fillox Signatur" (fillerpakke) og "Signatur
@@ -1526,6 +1591,47 @@ Rettet (ingen beløb eller fakta ændret):
       "Filler · 3 min" på /blog; telefon- og e-mailkort står to gange på /kontakt (side og footer);
       "Udføres af: Kosmetisk sygeplejerske" fylder to linjer på Lip filler (Albertes ordlyd);
       Laser for mænd siger "fra 500 kr", mens listen på siden starter ved 1.000 kr.
+- [ ] **To kort hedder "Laserpakker":** i prismenuen og på /priser står "Laserpakker, overkrop" og
+      "Laserpakker" ved siden af hinanden, og de små etiketter over dem, "Kombinerede områder" og
+      "Flere områder", siger næsten det samme. Det første kort er ryg, skuldre, arme, mave, bryst og
+      nakke; det andet er ben, bikinilinje, armhuler og hel krop. Forslag til etiketter: "Ryg,
+      skuldre, bryst m.m." og "Ben, bikini, armhuler m.m." Må vi bruge dem, eller hvad skal der stå?
+- [ ] **Linket under "Laser & hår" i menuen Behandlinger:** dit menudesign havde ikke et link dér.
+      Nu står der "Se alle behandlinger →" (til oversigten), mens de tre andre kolonner siger
+      "Alle fillers →", "Alle botoxbehandlinger →" og "Alle hudbehandlinger →". Skal det blive,
+      hedde "Alle behandlinger →", eller væk igen?
+- [ ] **Faktabokse på behandlerprofilerne:** Dr. Toms "Specialområde: Ansigtskonturering, næse &
+      hage" fylder to linjer på mobil og på bærbar op til 1430 px (Albertes boks ved 768–1190 px);
+      de andre fylder én ("Arbejder i" med to klinikker deles bevidst mellem kliniknavnene på
+      smalle skærme). Det kan kun løses med kortere tekst. Forslag: "Ansigtskonturering" (næse
+      og hage står i hans intro og i hans tre kort) og for Alberte fx "Naturlig harmoni". Hvad
+      skal der stå?
+- [ ] **"Dr. Tom" eller "Tom":** overskrifter og knapper siger "Dr. Tom", men sætninger siger
+      "Tom" ("Næsekorrektioner udføres af Tom.", "Tom er uddannet læge i Oslo …"); på Annikas
+      profil står der "Dr. Tom" midt i sætningen. Skal sætningerne også sige "Dr. Tom"?
+- [ ] **Det andet link øverst på siden, på mobil:** tre udseender. Forsidens "Se priser" er fed
+      bordeaux uden streg; "Mød vores team ↓" (Om os), Ny hos Fillox og For mænd er almindelig
+      tekst med streg; behandlingssidernes "Gratis konsultation" er en knap i fuld bredde. Fra
+      768 px er de ens. Hvilket skal gælde på mobil?
+- [ ] **Forsiden på tablet og mobil:** de tre billeder under "Vi forbedrer, vi forandrer ikke"
+      passer ikke til tablet (det tredje skæres af ved 768–800 px, og ved 900–1023 px står de til
+      venstre med tom flade ved siden af). Må de stå som tre lige brede kolonner fra 768 px? Og
+      teksten under "I trygge hænder fra første møde" er centreret over 7 linjer på mobil, mens
+      teksten lige under er venstrestillet. Må den venstrestilles?
+- [ ] **Overskrifter og knapper, der stadig bryder skævt** (kræver et valg): "Samme kompetence.
+      Uanset / hvilken Fillox du besøger." på Om os (forslag: brud mellem de to sætninger);
+      "Filler hos / Fillox" ved 1024–1179 px; "Book din / konsultation" i sidekortet på
+      Handelsbetingelser og Privatlivspolitik; knappen "Book Signatur ansigtsbehandling · / fra
+      999 kr" på små mobiler (prikken står sidst på linjen); og de store sideoverskrifter har tre
+      størrelser på tablet (52, 56 og 64 px). Må vi rette dem?
+- [ ] **Samme slags element, to udseender** (alle kommer fra designet, så de er ikke rørt):
+      teamkortene på Om os og Behandlere har 24 px hjørner på mobil (andre kort 18 px); det mørke
+      "For mænd"-kort på /behandlinger er smallere end det rosa bånd lige under; prisrækkerne på
+      /priser er mindre og har brune versaler ("1.699 KR"), mens behandlingssiderne har større
+      rækker med mørk pris ("1.699 kr"), og "PRISER" over overskriften er brun, hvor andre sider
+      har bordeaux; telefon- og e-mailkortene på /kontakt og i footeren er sat i to skrifttyper;
+      "Find en tid →" i footeren er ikke bordeaux som andre pile-links; artikler slutter tættere
+      på footeren (48 px) end andre sider (80–116 px). Hvilke skal ensrettes?
 
 ### Albertes rettelser 26.–27/11-2026
 

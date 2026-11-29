@@ -37,7 +37,7 @@ export function FooterNewsletter({ className }: { className?: string }) {
         >
           {copy.title}
         </h2>
-        <p id={ids.text} className="text-body leading-[1.6] text-footer-body">
+        <p id={ids.text} className="text-body leading-[1.6] text-pretty text-footer-body">
           {copy.text}
         </p>
       </div>

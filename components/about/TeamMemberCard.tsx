@@ -125,15 +125,20 @@ export function TeamMemberCard({ member }: { member: TeamRosterMember }) {
             <Link
               href={cta.href}
               className={cn(
-                "inline-flex h-11 items-center text-[15px] font-semibold whitespace-nowrap text-accent transition-colors hover:text-accent-deep",
-                "md:inline md:h-auto md:text-ui-sm",
+                "group/cta inline-flex h-11 items-center text-[15px] font-semibold whitespace-nowrap text-accent transition-colors hover:text-accent-deep",
+                "md:inline-block md:h-auto md:text-ui-sm",
                 // A separate CTA gets an invisible 44px hit area from 768px, where the link itself is
                 // only as tall as its text.
                 ctaIsProfile ? stretched : "relative z-10 md:after:absolute md:after:-inset-x-1 md:after:-inset-y-3",
               )}
             >
               {cta.label}
-              <span aria-hidden="true">&nbsp;→</span>
+              {/* The arrow moves 2px when the link is hovered, as on every arrow link (the whole card, when
+                  the link covers it). */}
+              <span aria-hidden="true">
+                {"\u00a0"}
+                <span className="inline-block transition-transform duration-200 group-hover/cta:translate-x-0.5">→</span>
+              </span>
             </Link>
           </div>
         ) : null}

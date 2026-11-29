@@ -99,7 +99,8 @@ export function SectionHeading({
       {intro ? (
         <p
           className={cn(
-            "max-w-[52ch] text-body leading-[1.75]",
+            // No single short word alone on the last line ("… fra start til / slut.").
+            "max-w-[52ch] text-body leading-[1.75] text-pretty",
             introGaps[introGap],
             centered && "mx-auto",
             t.intro,

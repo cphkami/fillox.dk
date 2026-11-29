@@ -172,12 +172,11 @@ export const blogArticle = {
 
   /** "12. september 2026" (desktop byline, JSON-LD uses the ISO date). */
   formatDate: (iso: string) => longDate.format(new Date(iso)),
-  /** "12. sep 2026" (mobile byline; the design writes the month without a period). */
-  formatDateShort: (iso: string) =>
-    shortDate
-      .formatToParts(new Date(iso))
-      .map((part) => (part.type === "month" ? part.value.replace(/\.$/, "") : part.value))
-      .join(""),
+  /**
+   * "12. sep. 2026" (mobile byline): the short month as the locale writes it, with its full stop,
+   * like the review dates (lib/reviews.ts). The design wrote "12. sep 2026".
+   */
+  formatDateShort: (iso: string) => shortDate.format(new Date(iso)),
 
   /**
    * Inline booking card for posts that have no `body` yet (excerpt-only posts). Posts

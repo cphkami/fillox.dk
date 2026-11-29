@@ -37,7 +37,7 @@ import { photos } from "../photos";
  * 4. "fra" prices from each treatment's `priceFrom` (the price list), never typed here, and only
  *    where the treatment has one; see `pricesHiddenFor` for the exception.
  * 5. Mobile first: tap targets ≥ 44px, full-width buttons, and the treatment pages' fixed book
- *    bar ("Book tid") below 768px until the closing band.
+ *    bar ("Book konsultation") below 768px until the closing band.
  *
  * Compliance (prescription medicine, lægemiddellovens § 66): the draft names no prescription
  * medicine and this page names none (product names appear only as treatment page names, e.g.
@@ -398,7 +398,7 @@ export const newHerePage = {
     image: photos.behandlingsrum satisfies ImageRef,
   },
 
-  /** Fixed book bar below 768px (components/treatment/MobileBookBar): the page title + "Book tid". */
+  /** Fixed book bar below 768px (components/treatment/MobileBookBar): the page title + "Book konsultation". */
   bookBar: {
     name: title,
     // The page's own button ("Book konsultation"), as in its seven other places.

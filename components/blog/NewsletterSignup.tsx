@@ -38,7 +38,7 @@ export function NewsletterSignup() {
           >
             <Responsive mobile={copy.titleShort} desktop={copy.title} />
           </h2>
-          <p id={ids.text} className="text-body leading-[1.7] text-band-body md:leading-[1.75]">
+          <p id={ids.text} className="text-body leading-[1.7] text-pretty text-band-body md:leading-[1.75]">
             <Responsive mobile={copy.textShort} desktop={copy.text} />
           </p>
         </div>

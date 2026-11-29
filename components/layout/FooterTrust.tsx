@@ -11,9 +11,10 @@ import { fillTemplate } from "@/lib/template";
  * trustpilot (as shown on the profile; update them together), the label is ui.trustpilotLabel,
  * the line content/layout.ts → footer.trust.summary.
  *
- * One link to the Trustpilot profile (new tab, rel="noopener"): a translucent white pill on the
- * beige (the contact cards' white), at least 44px high, centred; below 768px a full-width card
- * like the contact cards, with the summary on a second line. The stars are the hero's (`TrustpilotRating`): five green squares, the last one partly
+ * One link to the Trustpilot profile (new tab, rel="noopener"): a `footer-card` pill, at least
+ * 44px high, aligned like the footer's rows above it: centred from 1024px (centred link rows),
+ * left at 768–1023px (everything above it starts on the left gutter there); below 768px a
+ * full-width card like the contact cards, with the summary on a second line. The stars are the hero's (`TrustpilotRating`): five green squares, the last one partly
  * filled in half steps (4.7 → 4.5). They are decorative here: the link text says the score.
  */
 export function FooterTrust({ className }: { className?: string }) {
@@ -27,7 +28,7 @@ export function FooterTrust({ className }: { className?: string }) {
   const shown = Math.round(score * 2) / 2;
 
   return (
-    <div className={cn("flex justify-center", className)}>
+    <div className={cn("flex justify-center md:max-lg:justify-start", className)}>
       <a
         href={url}
         target="_blank"

@@ -367,7 +367,7 @@ export const pricesPage = {
     "Alle priser er vejledende. Den endelige pris fastlægges altid ved din konsultation, og vi behandler kun, når det giver mening. Konsultation og kontrol er altid gratis.",
   introShort: "Alle priser er vejledende. Konsultation og kontrol er altid gratis.",
   /** Plum trust band under the hero (desktop). */
-  trustChips: ["Gratis konsultation", "Kun læger & sygeplejersker", "Vagtlæge 24/7", "Finansiering mulig"],
+  trustChips: ["Gratis konsultation", "Kun læger og sygeplejersker", "Vagtlæge 24/7", "Finansiering mulig"],
   /** Accessible name of the mobile jump-chip row. */
   chipsLabel: "Hop til kategori",
   /**

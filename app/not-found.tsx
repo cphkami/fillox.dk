@@ -21,11 +21,12 @@ export default function NotFound() {
         <Eyebrow>{copy.eyebrow}</Eyebrow>
         <h1
           id="not-found-title"
-          className="mt-4 font-heading text-[36px] leading-[1.08] tracking-display text-heading md:mt-5 md:text-h1 md:leading-[1.02] md:tracking-hero"
+          // Below 390px the size follows the screen and the lines are balanced, as the text pages' H1.
+          className="mt-4 font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-balance text-heading md:mt-5 md:text-h1 md:leading-[1.02] md:tracking-hero"
         >
           {copy.title}
         </h1>
-        <p className="mx-auto mt-5 max-w-[46ch] text-[16px] leading-[1.7] text-muted md:mt-6 md:text-lead md:leading-[1.75]">
+        <p className="mx-auto mt-5 max-w-[46ch] text-[16px] leading-[1.7] text-balance text-muted md:mt-6 md:text-lead md:leading-[1.75]">
           {copy.text}
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 md:mt-9 md:flex-row md:gap-[18px]">

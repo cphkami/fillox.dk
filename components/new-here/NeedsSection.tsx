@@ -86,7 +86,7 @@ export function NeedsSection({ copy, needs }: { copy: NewHerePage["needs"]; need
                 <ButtonLink href={need.bookCta.href} size="mdTight" mobileSize="lg" fullWidth="mobile">
                   {need.bookCta.label}
                 </ButtonLink>
-                <ArrowLink href={need.more.href} className="self-start text-pretty">
+                <ArrowLink href={need.more.href} className="self-start">
                   {need.more.label}
                 </ArrowLink>
               </div>

@@ -26,11 +26,13 @@ export default function ContactPage() {
         <div className="md:rounded-[24px] md:bg-sand md:px-10 md:py-14 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-10 lg:px-10 lg:py-fluid-80 min-[73.75rem]:gap-fluid-56 min-[73.75rem]:px-14 xl:px-16 2xl:px-20">
           <div className="flex flex-col gap-4 px-5 pt-6 pb-8 md:block md:p-0">
             <Eyebrow className="mb-[18px] max-md:hidden xl:mb-fluid-18">{hero.eyebrow}</Eyebrow>
-            {/* Poppins 500 with the relaxed tracking is ~4px wider than the 350px column at 390
-                (mc fitted it on one line), so phones get two lines: balanced, not "… dig / gerne". */}
+            {/* Balanced at every width, not "… dig / gerne": Poppins 500 with the relaxed tracking
+                is ~4px wider than the 350px column at 390 (mc fitted it on one line), and from
+                1024px the half-width column breaks it too ("Vi hjælper / dig gerne", as the
+                thank-you page's "Tak for / din besked"). */}
             <h1
               id="kontakt-title"
-              className="font-heading text-[36px] leading-[1.08] tracking-display text-heading max-md:text-balance md:mb-[22px] md:text-[52px] md:leading-[1.02] md:tracking-hero lg:text-h1 xl:mb-fluid-22"
+              className="font-heading text-[36px] leading-[1.08] tracking-display text-balance text-heading md:mb-[22px] md:text-[52px] md:leading-[1.02] md:tracking-hero lg:text-h1 xl:mb-fluid-22"
             >
               {hero.title}
             </h1>

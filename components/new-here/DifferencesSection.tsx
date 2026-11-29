@@ -27,7 +27,7 @@ export function DifferencesSection({ copy }: { copy: NewHerePage["differences"] 
         <ul className="mt-8 grid gap-9 md:mt-10 md:grid-cols-2 md:gap-x-10 md:gap-y-12 lg:grid-cols-3 xl:mt-fluid-48">
           {copy.items.map((item) => (
             <li key={item.title} className="flex flex-col border-t-2 border-rule pt-5 xl:pt-fluid-20">
-              <h3 className="font-heading text-[20px] leading-[1.25] tracking-display text-heading md:text-h4">{item.title}</h3>
+              <h3 className="font-heading text-[20px] leading-[1.25] tracking-display text-balance text-heading md:text-h4">{item.title}</h3>
               <p className="mt-2 mb-5 text-body leading-[1.7] text-pretty text-muted">{item.text}</p>
               <ArrowLink href={item.link.href} className="mt-auto self-start">
                 {item.link.label}

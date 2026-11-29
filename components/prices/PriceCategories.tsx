@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { buttonClasses, forcedColorsSelected } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { HoursSummary, splitHours } from "@/components/ui/HoursSummary";
 import { revealFocusedItem } from "@/components/ui/ScrollRow";
 import { cn } from "@/lib/cn";
 
@@ -147,8 +148,11 @@ export function PriceCategories({ categories, chipsLabel }: PriceCategoriesProps
                 className="rounded-[18px] bg-white px-5 pt-[22px] pb-1.5 shadow-card focus:outline-none md:rounded-[24px] md:px-9 md:py-8 xl:px-fluid-36/48 xl:py-fluid-32/40"
               >
                 {/* Mobile: label always under the title (mp's header shape), so every card header
-                    has the same form whatever the title length; from 768px a baseline row (6b). */}
-                <div className="mb-0.5 flex flex-wrap items-baseline justify-between gap-x-4 border-b border-heading pb-3 max-md:flex-col max-md:items-start max-md:gap-y-1 md:mb-1.5 md:pb-3.5">
+                    has the same form whatever the title length; from 768px a baseline row (6b).
+                    At 1024–1179px (two narrow columns) the row does not fit the longest titles
+                    ("Laserpakker, overkrop"), so there every header is stacked like on mobile:
+                    the header rules and first rows of two cards side by side stay level. */}
+                <div className="mb-0.5 flex flex-wrap items-baseline justify-between gap-x-4 border-b border-heading pb-3 max-md:flex-col max-md:items-start max-md:gap-y-1 md:mb-1.5 md:pb-3.5 lg:max-[73.75rem]:flex-col lg:max-[73.75rem]:items-start lg:max-[73.75rem]:gap-y-1">
                   <h2 id={titleId} className="font-heading text-[20px] tracking-display text-heading md:text-h3">
                     {c.title}
                   </h2>
@@ -156,41 +160,59 @@ export function PriceCategories({ categories, chipsLabel }: PriceCategoriesProps
                 </div>
 
                 <dl>
-                  {c.rows.map((row) => (
-                    <div
-                      key={`${row.label} ${row.note ?? ""}`}
-                      className="relative flex justify-between gap-3 border-b border-line py-[13px] text-ui-sm leading-[1.5] last:border-b-0"
-                    >
-                      <dt>
-                        {row.href ? (
-                          // On touch screens the whole 48px row is the tap target (a 21px text line alone is too small).
-                          <Link
-                            href={row.href}
-                            className="decoration-rule-strong decoration-1 underline-offset-[3px] hover:underline pointer-coarse:after:absolute pointer-coarse:after:inset-0"
-                          >
-                            {row.label}
-                            {row.linkContext ? <span className="sr-only">{row.linkContext}</span> : null}
-                          </Link>
-                        ) : (
-                          row.label
-                        )}
-                        {row.note ? (
-                          <>
-                            {" "}
-                            {/* Never split a note next to its label (from 768px); on mobile it gets its own
-                                line under the label, which fits it at the normal text size even at 320px
-                                (content/prices.ts), and wraps only when it cannot (user text spacing, WCAG 1.4.12). */}
-                            {/* 12px up to 1280, then 12 → 14px at 1600 so the note keeps the design's
-                                note / row ratio (12 / 14) next to the 14 → 16px row (no token has this step). */}
-                            <span className="text-micro text-taupe max-md:mt-0.5 max-md:block md:whitespace-nowrap xl:text-[clamp(12px,calc(4px+0.625vw),14px)]">
-                              {row.note}
-                            </span>
-                          </>
-                        ) : null}
-                      </dt>
-                      <dd className="font-bold whitespace-nowrap text-taupe uppercase">{row.price}</dd>
-                    </div>
-                  ))}
+                  {c.rows.map((row) => {
+                    // A label in parts ("Sunekos Performa · 3 behandlinger") never leaves a "·" at the
+                    // end of a line: at every width a label longer than its line wraps between its
+                    // parts (a part breaks inside only when it alone is wider than the box) and the
+                    // separator is clipped, as
+                    // on the treatment pages (HoursSummary). `multi` makes the link (or span) around
+                    // it an inline-block at every width: a display:inline link that holds the flex
+                    // box got no focus ring (Chrome outlines its empty line fragments; WCAG 2.4.7).
+                    const parts = splitHours(row.label);
+                    const multi = parts.length > 1 ? "inline-block" : undefined;
+                    const label = parts.length > 1 ? <HoursSummary as="span" parts={parts} /> : row.label;
+                    return (
+                      <div
+                        key={`${row.label} ${row.note ?? ""}`}
+                        className="relative flex justify-between gap-3 border-b border-line py-[13px] text-ui-sm leading-[1.5] last:border-b-0"
+                      >
+                        <dt>
+                          {row.href ? (
+                            // On touch screens the whole 48px row is the tap target (a 21px text line alone is too small).
+                            // Hover: accent and underlined, as the other links in a list.
+                            <Link
+                              href={row.href}
+                              className={cn(
+                                "decoration-rule-strong decoration-1 underline-offset-[3px] transition-colors hover:text-accent hover:underline pointer-coarse:after:absolute pointer-coarse:after:inset-0",
+                                multi,
+                              )}
+                            >
+                              {label}
+                              {row.linkContext ? <span className="sr-only">{row.linkContext}</span> : null}
+                            </Link>
+                          ) : multi ? (
+                            <span className={multi}>{label}</span>
+                          ) : (
+                            label
+                          )}
+                          {row.note ? (
+                            <>
+                              {" "}
+                              {/* Never split a note next to its label (from 768px); on mobile it gets its own
+                                  line under the label, which fits it at the normal text size even at 320px
+                                  (content/prices.ts), and wraps only when it cannot (user text spacing, WCAG 1.4.12). */}
+                              {/* 12px up to 1280, then 12 → 14px at 1600 so the note keeps the design's
+                                  note / row ratio (12 / 14) next to the 14 → 16px row (no token has this step). */}
+                              <span className="text-micro text-taupe max-md:mt-0.5 max-md:block md:whitespace-nowrap xl:text-[clamp(12px,calc(4px+0.625vw),14px)]">
+                                {row.note}
+                              </span>
+                            </>
+                          ) : null}
+                        </dt>
+                        <dd className="font-bold whitespace-nowrap text-taupe uppercase">{row.price}</dd>
+                      </div>
+                    );
+                  })}
                 </dl>
               </section>
             );

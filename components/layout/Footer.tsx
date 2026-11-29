@@ -41,15 +41,16 @@ const contactCards: ContactCard[] = [
  * hit area 8px wider on each side and 44px high, centred on the text (the text does not move).
  */
 const legalLinkClasses =
-  "hover:text-on-footer hover:underline hover:decoration-1 hover:underline-offset-[3px] max-lg:inline-flex max-lg:min-h-11 max-lg:items-center lg:relative lg:after:absolute lg:after:-inset-x-2 lg:after:inset-y-[calc(50%-22px)]";
+  "hover:text-footer-accent hover:underline hover:decoration-1 hover:underline-offset-[3px] max-lg:inline-flex max-lg:min-h-11 max-lg:items-center lg:relative lg:after:absolute lg:after:-inset-x-2 lg:after:inset-y-[calc(50%-22px)]";
 
 const cardClasses =
-  "group block rounded-[18px] bg-footer-card px-5 py-4 transition-colors hover:bg-footer-card-hover focus-visible:bg-footer-card-hover lg:rounded-[24px] lg:px-7 lg:py-[22px]";
+  "group block rounded-[18px] bg-footer-card px-5 py-4 transition-colors hover:bg-footer-card-hover focus-visible:bg-footer-card-hover md:rounded-[24px] lg:px-7 lg:py-[22px]";
 
 function ContactCardLink({ card }: { card: ContactCard }) {
   const content = (
     <>
-      <span className="mb-1 block text-micro font-semibold tracking-[.12em] text-footer-accent uppercase lg:mb-1.5">
+      {/* The eyebrow look (Eyebrow `sm`: bold, +2px), as "NYHEDSBREV" above the cards. */}
+      <span className="mb-1 block text-micro font-bold tracking-[2px] text-footer-accent uppercase lg:mb-1.5">
         {card.label}
       </span>
       <span className="block text-[19px] font-semibold break-words text-on-footer lg:text-h3 lg:tracking-[-.01em]">
@@ -59,7 +60,7 @@ function ContactCardLink({ card }: { card: ContactCard }) {
             {" "}
             <span
               aria-hidden="true"
-              className="inline-block leading-none transition-transform duration-200 group-hover:translate-x-1 group-focus-visible:translate-x-1"
+              className="inline-block leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5"
             >
               →
             </span>
@@ -138,7 +139,8 @@ export function Footer() {
               // 24px mobile · 28px desktop · 28 → 30px from 1280 (in proportion to the 22 / 30 → 32px header logo).
               className="h-6 w-auto self-start forced-colors:bg-white forced-colors:forced-color-adjust-none lg:h-7 xl:h-[clamp(28px,calc(20px+0.625vw),30px)]"
             />
-            <p className="max-w-[30ch] max-lg:max-w-none">{layoutCopy.footer.tagline}</p>
+            {/* Balanced: the last word never stands alone ("… læger og / sygeplejersker."). */}
+            <p className="max-w-[30ch] text-balance max-lg:max-w-none">{layoutCopy.footer.tagline}</p>
           </div>
 
           <ul

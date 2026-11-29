@@ -22,7 +22,7 @@ export const metadata: Metadata = pageMetadata(copy.meta, copy.path, copy.hero.i
  * samtale". Surfaces alternate: sand hero panel, cream, sand panel, cream, sand panel, cream,
  * rose closing band.
  *
- * Below 768px the treatment pages' book bar ("Book tid") follows the page until the closing band.
+ * Below 768px the treatment pages' book bar ("Book konsultation") follows the page until the closing band.
  */
 export default function NewHerePage() {
   const needs = needViews(copy);

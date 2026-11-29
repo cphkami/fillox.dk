@@ -226,12 +226,14 @@ function formProcessorItem(kind: keyof FormsConfig): RichSpan[] {
 const companyLines: TextBlock = {
   type: "lines",
   card: true,
-  // Company name and CVR number from config/site.ts (same text as the live page).
+  // Company name and CVR number from config/site.ts. The live page writes "CVR-nr: …" and
+  // "Cityringen 20 242, …" here; the punctuation follows the privacy policy's own card
+  // ("CVR-nr.: …", "Cityringen 20, 242, …"), which is on the same page, so the two cards agree.
   // TODO: Fillox to confirm the registered address (the City2 clinic is at Cityringen 2, content/clinics.ts).
   lines: [
     [{ text: site.legalName, strong: true }],
-    `CVR-nr: ${site.company.registrationNumber}`,
-    "Cityringen 20 242, 2630 Taastrup",
+    `CVR-nr.: ${site.company.registrationNumber}`,
+    "Cityringen 20, 242, 2630 Taastrup",
   ],
 };
 

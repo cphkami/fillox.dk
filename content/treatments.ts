@@ -386,7 +386,7 @@ const laserAbout: Pick<Detail, "about" | "goodFor" | "faq"> = {
     "Vores diodelaser behandler hårsækkene målrettet. AI-genkendelse hjælper os med at tilpasse indstillingerne til din hudtype og hårstruktur, og den indbyggede køling beskytter huden og gør behandlingen behagelig.",
     "Alle laserbehandlinger udføres af personale, der er særligt uddannet gennem Fillox Academy.",
   ],
-  goodFor: ["Ansigt og hals", "Armhuler, arme og ben", "Bikini og brasil", "Ryg, skuldre og bryst"],
+  goodFor: ["Ansigt og hals", "Armhuler, arme og ben", "Bikinilinje og Brazilian", "Ryg, skuldre og bryst"],
   faq: [
     {
       question: "Er resultatet permanent?",
@@ -408,7 +408,7 @@ const laserAbout: Pick<Detail, "about" | "goodFor" | "faq"> = {
 };
 
 /**
- * "Laser for mænd": the same text and FAQ without "Bikini og brasil" and without the question
+ * "Laser for mænd": the same text and FAQ without "Bikinilinje og Brazilian" and without the question
  * whether men can have it. The list names the areas of the body-area packages
  * (content/prices.ts → laser-overkrop, for everyone) and the general list's "Armhuler, arme og
  * ben". TODO: copy review

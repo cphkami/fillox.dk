@@ -77,6 +77,17 @@ function toColumns(groups: PriceGroup[]): PriceGroup[][] {
 }
 
 /**
+ * A row's label. In parts ("Sunekos Performa · 3 behandlinger") it is a HoursSummary: a block below
+ * 768px (the note sits under it) and an inline-flex box from 768px, so the note follows on the
+ * same line and the price stays on the label's first baseline when the label wraps (an
+ * inline-block would put it on the last).
+ */
+function RowLabel({ text }: { text: string }) {
+  const parts = splitHours(text);
+  return parts.length > 1 ? <HoursSummary as="span" parts={parts} className="md:inline-flex" /> : text;
+}
+
+/**
  * One price row: label and price on a two-column grid, the price right-aligned in tabular figures
  * on the label's first baseline; the note (14px taupe) under the label below 768px, after it from
  * 768px as one unbroken piece (it wraps inside itself only when it is longer than the line).
@@ -92,11 +103,12 @@ function PriceRow({ item, firstClass }: { item: PriceItem; firstClass?: string }
       )}
     >
       <dt className="text-body text-ink">
-        {/* Below 768px a label wraps only between its "·" parts and the separator is clipped
-            ("Sunekos Performa" / "3 behandlinger"), so no line ends with a dangling "·". */}
+        {/* A label wraps only between its "·" parts and the separator is clipped ("Sunekos
+            Performa" / "3 behandlinger"), so no line ends with a dangling "·": at every width
+            (from 768px the plain text broke after the "·" at 800–824px on Skinbooster). */}
         <ResponsiveText
-          mobile={<HoursSummary as="span" parts={splitHours(item.mobileLabel ?? item.label)} />}
-          desktop={item.label}
+          mobile={item.mobileLabel ? <RowLabel text={item.mobileLabel} /> : undefined}
+          desktop={<RowLabel text={item.label} />}
         />
         {item.note ? (
           <>
@@ -197,7 +209,7 @@ export function PriceSection({ prices }: { prices: NonNullable<TreatmentView["pr
               {prices.title}
             </h2>
             {prices.intro ? (
-              <p className="mt-3 text-body leading-[1.7] text-band-body md:mt-4 md:max-w-[52ch]">
+              <p className="mt-3 text-body leading-[1.7] text-pretty text-band-body md:mt-4 md:max-w-[52ch]">
                 <ResponsiveText mobile={prices.mobileIntro} desktop={prices.intro} />
               </p>
             ) : null}

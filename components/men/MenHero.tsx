@@ -7,9 +7,10 @@ import { espresso, espressoTextLink, kremButton } from "./surface";
 /**
  * Breadcrumb links: ≥ 44px tap area without moving the line (as TreatmentHero): vertical
  * padding, horizontal padding cancelled by the negative margin; `relative` lifts the link above
- * the H1's text box.
+ * the H1's text box. Hover changes the colour only (offwhite 75 % → 100 %), as the other
+ * breadcrumbs turn accent; the current page shows from 768px, as on the treatment pages.
  */
-const crumbLink = "relative -mx-1 px-1 py-[13px] underline-offset-4 hover:text-cream hover:underline md:py-3";
+const crumbLink = "relative -mx-1 px-1 py-[13px] transition-colors hover:text-cream md:py-3";
 
 /**
  * Hero of /behandlinger/for-maend: an espresso band on the surface margin (rounded like every
@@ -35,16 +36,17 @@ export function MenHero({ copy }: { copy: Pick<MenPage, "hero" | "breadcrumb" | 
       >
         <nav aria-label={copy.breadcrumbLabel} className="text-small text-cream/75">
           <ol>
-            {parents.map((crumb) => (
+            {parents.map((crumb, i) => (
               <li key={crumb.href} className="inline">
+                {i > 0 ? <span aria-hidden="true"> → </span> : null}
                 <Link href={crumb.href} className={crumbLink}>
                   {crumb.label}
                 </Link>
-                <span aria-hidden="true"> → </span>
               </li>
             ))}
             {current ? (
-              <li className="inline">
+              <li className="inline max-md:hidden">
+                {parents.length ? <span aria-hidden="true"> → </span> : null}
                 <span aria-current="page" className="text-cream">
                   {current.label}
                 </span>
@@ -54,7 +56,10 @@ export function MenHero({ copy }: { copy: Pick<MenPage, "hero" | "breadcrumb" | 
         </nav>
 
         <div className="lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-fluid-64">
-          <h1 className="mt-10 font-heading text-[36px] leading-[1.08] tracking-display text-cream md:mt-16 md:text-[56px] md:leading-[1.04] md:tracking-hero lg:mt-fluid-64 lg:text-h1 lg:leading-[1.02]">
+          {/* Two taglines, each on its own line(s): the size follows the narrow columns so the second
+              never breaks after its first word (below 390px as the text pages' H1; 56px up to the
+              1180px design canvas, where the column is too narrow for it at 64px). */}
+          <h1 className="mt-10 font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-cream md:mt-16 md:text-[56px] md:leading-[1.04] md:tracking-hero lg:mt-fluid-64 lg:leading-[1.02] min-[73.75rem]:text-h1">
             <span className="block text-balance">{hero.title}</span>
             <span className="block text-balance text-rule">{hero.titleAccent}</span>
           </h1>
@@ -71,7 +76,7 @@ export function MenHero({ copy }: { copy: Pick<MenPage, "hero" | "breadcrumb" | 
             ) : null}
             <p
               className={cn(
-                "text-[16px] leading-[1.7] text-cream/80 md:max-w-[46ch] md:text-lead md:leading-[1.75]",
+                "text-[16px] leading-[1.7] text-pretty text-cream/80 md:max-w-[46ch] md:text-lead md:leading-[1.75]",
                 hero.leadHook.length ? "mt-3" : "mt-5 md:mt-6 lg:mt-0",
               )}
             >
@@ -105,7 +110,7 @@ export function MenHero({ copy }: { copy: Pick<MenPage, "hero" | "breadcrumb" | 
                 className="border-b border-cream/15 py-4 last:border-b-0 last:pb-0 md:py-5 md:last:pb-0 lg:border-b-0 lg:border-l lg:px-fluid-24 lg:pt-fluid-20 lg:pb-0 lg:first:border-l-0 lg:first:pl-0! lg:last:pr-0!"
               >
                 <p className="font-heading text-[18px] tracking-display text-cream md:text-h4">{fact.title}</p>
-                <p className="mt-1 text-small text-cream/75 md:text-body-sm">{fact.text}</p>
+                <p className="mt-1 text-small text-pretty text-cream/75 md:text-body-sm">{fact.text}</p>
               </li>
             ))}
           </ul>

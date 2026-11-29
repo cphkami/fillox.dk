@@ -77,7 +77,7 @@ export function PractitionerSection({ practitioner: p }: { practitioner: NonNull
         desktop={p.image}
         sm={p.smCrop}
         sizes={photoSizes(p.image)}
-        className="h-[400px] shrink-0 rounded-[24px] md:h-[440px] lg:h-fluid-520/640"
+        className="h-[400px] shrink-0 rounded-[18px] md:h-[440px] md:rounded-[24px] lg:h-fluid-520/640"
       />
       <div className="flex flex-col gap-4 md:block">
         <Eyebrow className="md:mb-[18px]">{copy.practitioner.eyebrow}</Eyebrow>
@@ -88,7 +88,7 @@ export function PractitionerSection({ practitioner: p }: { practitioner: NonNull
           <ResponsiveText mobile={p.member.name} desktop={p.heading} />
         </h2>
         {p.mobileTitle ? <p className="-mt-2 text-[14px] text-muted md:hidden">{p.mobileTitle}</p> : null}
-        <p className="text-body leading-[1.7] text-muted md:mb-[18px] md:max-w-[52ch] md:leading-[1.75]">
+        <p className="text-body leading-[1.7] text-pretty text-muted md:mb-[18px] md:max-w-[52ch] md:leading-[1.75]">
           <ResponsiveText mobile={p.mobileText} desktop={p.text} />
         </p>
         {p.quote ? (

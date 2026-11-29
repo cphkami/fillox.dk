@@ -17,9 +17,7 @@ import { drawnWidthScale, framedPortrait, hasProfilePage, teamMemberHref, teamSl
 function TeamLink({ link, className }: { link: HomePage["team"]["link"]; className: string }) {
   return (
     <p className={className}>
-      <ArrowLink href={link.href} className="max-lg:text-[15px]">
-        {link.label}
-      </ArrowLink>
+      <ArrowLink href={link.href}>{link.label}</ArrowLink>
     </p>
   );
 }
@@ -92,7 +90,7 @@ function Portrait({ member }: { member: { slug: string; image: ImageRef; crops?:
  *
  * Line height 1.5 on the section: the design's "normal" in Poppins (Figtree's is 1.2). The card
  * link has 6px of padding under the role label, so the focus ring's rounded corner (radius 18 /
- * 20px + 3px offset) clears its first letter instead of crossing it.
+ * 24px + 3px offset) clears its first letter instead of crossing it.
  */
 export function Team({ copy, members }: { copy: HomePage["team"]; members: TeamRosterMember[] }) {
   return (

@@ -119,14 +119,19 @@ export function PractitionerCard({ member, headingLevel: Heading = "h2", priorit
             <Link
               href={href}
               className={cn(
-                "inline-flex h-11 items-center text-[15px] font-semibold whitespace-nowrap text-accent transition-colors hover:text-accent-deep",
+                "group/cta inline-flex h-11 items-center text-[15px] font-semibold whitespace-nowrap text-accent transition-colors hover:text-accent-deep",
                 "after:absolute after:inset-0 after:rounded-[24px]",
                 // The arrow links' look at every width: semibold accent, no underline.
-                "md:inline md:h-auto md:text-ui-sm",
+                "md:inline-block md:h-auto md:text-ui-sm",
               )}
             >
               {label}
-              <span aria-hidden="true">&nbsp;→</span>
+              {/* The arrow moves 2px when the link is hovered, as on every arrow link (here the whole card:
+                  the link covers it). */}
+              <span aria-hidden="true">
+                {"\u00a0"}
+                <span className="inline-block transition-transform duration-200 group-hover/cta:translate-x-0.5">→</span>
+              </span>
             </Link>
           </div>
         ) : (

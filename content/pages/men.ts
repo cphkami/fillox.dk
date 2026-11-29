@@ -186,7 +186,8 @@ export const menPage = {
       title: laserCard.title,
       /** After the title in the closed row: "8 pakker · fra 1.000 kr". */
       summary: (count: number, fromAmount: string) => `${count} pakker · fra ${fromAmount}`,
-      intro: `Faste priser på kombinerede områder. Enkeltområder koster ${from(priceFrom("laser-for-maend"))} og står på prislisten. Et forløb er typisk 6–8 behandlinger.`,
+      // A word joiner (\u2060) after the dash: the range broke as "6–" / "8 behandlinger" at 360–480px.
+      intro: `Faste priser på kombinerede områder. Enkeltområder koster ${from(priceFrom("laser-for-maend"))} og står på prislisten. Et forløb er typisk 6–\u20608 behandlinger.`,
       rows: laserCard.rows,
     },
     pricesLink: { label: "Se alle priser", href: routes.prices } satisfies Link,
@@ -213,7 +214,8 @@ export const menPage = {
       },
       {
         title: "Behandling",
-        text: "I en af vores klinikker. Selve behandlingen tager typisk 20–40 minutter, og bagefter kan du som regel tage direkte tilbage på arbejde.",
+        // A word joiner (\u2060) after the dash: the range broke as "20–" / "40 minutter" at 320, 480 and 1280px.
+        text: "I en af vores klinikker. Selve behandlingen tager typisk 20–\u206040 minutter, og bagefter kan du som regel tage direkte tilbage på arbejde.",
       },
       {
         title: "Kontrol",

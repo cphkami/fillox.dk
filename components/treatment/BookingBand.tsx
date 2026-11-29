@@ -16,15 +16,15 @@ export function BookingBand({ id, title, text, cta }: { id: string; title: strin
       >
         <h2
           id={`${id}-title`}
-          className="font-heading text-[28px] leading-[1.15] tracking-display text-on-band md:mb-3.5 md:py-[.2em] md:text-[40px] md:leading-[1.1] xl:text-h2"
+          className="font-heading text-[28px] leading-[1.15] tracking-display text-balance text-on-band md:mb-3.5 md:py-[.2em] md:text-[40px] md:leading-[1.1] xl:text-h2"
         >
           {title}
         </h2>
         {typeof text === "string" ? (
-          <p className="text-body leading-[1.7] text-band-body md:mb-7 md:leading-[1.5]">{text}</p>
+          <p className="text-body leading-[1.7] text-balance text-band-body md:mb-7 md:leading-[1.5]">{text}</p>
         ) : (
           // Several paragraphs: centred at a readable measure, 1.6 between their lines.
-          <div className="mx-auto grid max-w-[52ch] gap-2 text-body leading-[1.6] text-band-body md:mb-7">
+          <div className="mx-auto grid max-w-[52ch] gap-2 text-body leading-[1.6] text-balance text-band-body md:mb-7">
             {text.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

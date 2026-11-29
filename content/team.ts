@@ -535,8 +535,9 @@ const members: TeamRosterMember[] = [
       // at udtrykke sig både kunstnerisk og æstetisk", "personligt tilpasset din ansigtsanatomi og
       // dine forventninger til et smukt resultat", "en solid vurdering forud for behandlingen".
       approach: {
-        eyebrow: "Sådan arbejder Dr. Tom",
-        title: "Det kan du regne med hos Dr. Tom",
+        // A no-break space in "Dr.\u00a0Tom": the 40px heading broke as "… hos Dr." / "Tom" at 768–799px.
+        eyebrow: "Sådan arbejder Dr.\u00a0Tom",
+        title: "Det kan du regne med hos Dr.\u00a0Tom",
         items: [
           {
             title: "Faglighed og æstetik",
@@ -757,10 +758,12 @@ const members: TeamRosterMember[] = [
       share: { src: "/images/team/og-annika-2026.jpg", width: 976, height: 511 },
     },
     clinicSlugs: worksAt.annika,
-    bio: "Annika er uddannet kosmetisk sygeplejerske i Fillox af Dr. Tom og har stor viden om det æstetiske felt og de forskellige behandlinger og muligheder.",
-    bioShort: "Uddannet i Fillox af Dr. Tom, med stor viden om behandlinger og muligheder.",
+    // "Dr.\u00a0Tom" with a no-break space in her running texts: "… af Dr." / "Tom og har …" broke
+    // on her profile (448–1296px) and on the team cards (928–976px).
+    bio: "Annika er uddannet kosmetisk sygeplejerske i Fillox af Dr.\u00a0Tom og har stor viden om det æstetiske felt og de forskellige behandlinger og muligheder.",
+    bioShort: "Uddannet i Fillox af Dr.\u00a0Tom, med stor viden om behandlinger og muligheder.",
     quote: "“Jeg er først tilfreds, når du er glad og tilfreds.”",
-    authorBio: "Kosmetisk sygeplejerske, uddannet i Fillox af Dr. Tom.",
+    authorBio: "Kosmetisk sygeplejerske, uddannet i Fillox af Dr.\u00a0Tom.",
     link: { label: "Se hvad Annika tilbyder", href: profileHref("annika") },
     bookingHref: bookWith("annika"),
     profile: {
@@ -768,7 +771,7 @@ const members: TeamRosterMember[] = [
       // for et naturligt resultat.") was no shorter than this and said what the first "Sådan
       // arbejder jeg" card says.
       intro:
-        "Annika er uddannet kosmetisk sygeplejerske i Fillox af Dr. Tom og har stor viden inden for det æstetiske felt.",
+        "Annika er uddannet kosmetisk sygeplejerske i Fillox af Dr.\u00a0Tom og har stor viden inden for det æstetiske felt.",
       primaryCta: { label: "Book tid hos Annika", href: bookWith("annika") },
       secondaryCta: seeTreatments,
       // Three cards, as in 6alb ("Arbejder i" first). Her clinics (the owner), /om-os ("uddannet

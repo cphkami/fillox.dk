@@ -72,13 +72,15 @@ export default function TreatmentsOverviewPage() {
                       variant="white"
                       size="chip"
                     >
-                      {category.name}
-                      {/* A page of its own, not a jump within this page (as the teaser's button). */}
-                      {!hasSection(category.slug) ? (
-                        <>
-                          &nbsp;<span aria-hidden="true">→</span>
-                        </>
-                      ) : null}
+                      {hasSection(category.slug) ? (
+                        category.name
+                      ) : (
+                        // A page of its own, not a jump within this page (as the teaser's button).
+                        // One span: the chip's flex gap would otherwise open before the arrow.
+                        <span>
+                          {category.name}&nbsp;<span aria-hidden="true">→</span>
+                        </span>
+                      )}
                     </ButtonLink>
                   </li>
                 ))}

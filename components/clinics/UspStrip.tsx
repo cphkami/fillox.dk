@@ -21,7 +21,7 @@ export function UspStrip({ items, label, className }: UspStripProps) {
         {items.map((item) => (
           <li key={item.title}>
             <h2 className="mb-2.5 text-micro font-bold tracking-[2px] text-band-accent uppercase">{item.title}</h2>
-            <p className="text-body leading-[1.75]">{item.text}</p>
+            <p className="text-body leading-[1.75] text-pretty">{item.text}</p>
           </li>
         ))}
       </ul>

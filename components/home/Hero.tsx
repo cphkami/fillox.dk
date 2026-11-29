@@ -29,9 +29,14 @@ export function Hero({ hero }: { hero: HomePage["hero"] }) {
 
           <h1
             id="home-hero-title"
-            className="font-heading text-[36px] leading-[1.08] tracking-display text-heading md:mb-[30px] md:text-[56px] md:leading-[1.02] md:tracking-hero lg:text-h1"
+            className="font-heading text-[36px] leading-[1.08] tracking-display text-balance text-heading md:mb-[30px] md:text-[56px] md:leading-[1.02] md:tracking-hero lg:text-h1"
           >
-            <span className="md:whitespace-nowrap">{hero.title}</span>{" "}
+            {/* "Fremhæv din" stays on one line wherever it fits (the balanced H1 otherwise broke as
+                "Fremhæv / din naturlige / skønhed" at 320–380px and "… naturlige / skønhed" at
+                480–990px). An inline-block, not `whitespace-nowrap`: when the two words are wider
+                than the column (a user's enlarged text spacing at 320px, WCAG 1.4.12) they wrap
+                inside it instead of being cut off by the panel. */}
+            <span className="inline-block">{hero.title}</span>{" "}
             <span className="text-emphasis lg:block">
               {hero.titleAccent.map((word, i) => (
                 <Fragment key={word}>

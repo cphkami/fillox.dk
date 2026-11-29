@@ -47,7 +47,7 @@ export function MenPrices({
         </span>
       </summary>
       <div className={cn("pb-6 md:pb-8", indent)}>
-        <p className="max-w-[52ch] text-body-sm leading-[1.7] text-muted">{copy.intro}</p>
+        <p className="max-w-[52ch] text-body-sm leading-[1.7] text-pretty text-muted">{copy.intro}</p>
         <dl className="mt-4 border-t border-line">
           {rows.map((row) => (
             <div

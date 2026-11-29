@@ -85,12 +85,13 @@ export function ArticleHeader({ view }: { view: ArticleView }) {
         </div>
       </div>
 
-      {/* 6art: 48px inset on the 1180px canvas. From 1280px the photo sits on the content
-          gutter, in line with the logo and the "Læs også" cards. Its height grows 480 → 620px
+      {/* From 1024px the photo sits on the content gutter, in line with the logo, "Book tid" and
+          the "Læs også" cards (6art: 48px inset on the 1180px canvas, which left it 8px outside
+          that line at 1024–1279px). Its height grows 480 → 620px
           (1280 → 1600px) with its width, so the photo keeps the design's shape (2.26:1 in
           6art, 2.4:1 at 1280, 2.32:1 at 1600: 1440 × 620) and shows the same part of the
           picture instead of turning into a strip. */}
-      <div className={cn(containerClasses("surface"), "lg:px-12 xl:px-gutter")}>
+      <div className={cn(containerClasses("surface"), "lg:px-gutter")}>
         <div className="overflow-hidden rounded-[24px]">
           <Photo
             image={post.image}

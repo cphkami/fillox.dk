@@ -15,7 +15,7 @@ export function BookingUnavailable() {
       <p className="font-heading text-[22px] leading-[1.2] tracking-display text-balance text-heading md:text-h3">
         {copy.title}
       </p>
-      <p className="mt-3 text-body leading-[1.7] text-muted">{copy.text}</p>
+      <p className="mt-3 text-body leading-[1.7] text-balance text-muted">{copy.text}</p>
       <div className="mt-6 flex flex-wrap justify-center gap-2.5">
         <ButtonLink href={site.contact.phoneHref} size="compact">
           {site.contact.phone}

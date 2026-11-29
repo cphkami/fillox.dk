@@ -155,7 +155,7 @@ public/images/                 fillox/ (the clinic's mood photos), resultater/ (
 | (header "Priser" dropdown) | no design: dropdown like "Find klinik", built from `content/prices.ts` (nav item kind `"prices"`); a plain link in the mobile menu |
 | `/om-os` | `6om` / `mo` for the hero and the team grid; the rest follows the owner's new "Om Fillox" text (agency, 2026-10; verbatim in `content/pages/about.ts` until 2026-11-28, when the running text of every section was shortened by 13–16% at the owner's request, see the file's header; "rynkebehandling" for "botox" in the Academy paragraph, 2026-11-26): hero (sand panel; "Mød vores team" jumps to `#behandlere`) · Fillox Academy (`SplitSection`) · the doctor (`DoctorSection`, sand panel with his portrait) · "Samme kompetence" (`CenteredSection`) · "mere end ét værktøj" (`MethodsBand`, rose band) · quality and price (`SplitSection`) · the team (`TeamSection`, anchor `behandlere`) · "Velkommen til Fillox" (`WelcomeBand`, rose band with "Find din klinik" + "Book en konsultation"). The hero photo is the clinic's group photo (four practitioners, unnamed), with a desktop crop in content (`hero.imagePositionDesktop`, 50% 30% from 1024px); the doctor section shows `doctor.image` (`DoctorSection` → `OwnPhoto`): Dr. Tom's team photo uncropped at full height (head to hands, the plant, the panelled wall), where his team card further down is a head-and-shoulders close-up (it is the only photo of him, 2026-11-25). The sand "Fagligt ansvarlig" band (`ResponsibleBand`) now closes `/behandlere` only |
 | `/behandlere/[slug]` | `6alb` / `ma` (Alberte is the example). Anette's palette: the name (H1) takes `text-emphasis` (plum); the closing "Book tid hos …" band (the design's powder) is the Lys Rosa `band`, because a beige panel reads as one block with the Sandbeige footer right under it |
-| `/priser` | `6b` / `mp` (mobile unfolded at the owner's request: open cards with the label under the title, no chip current at rest; the mobile menu is unchanged). Laser has three cards: single areas, "Laserpakker, overkrop" (`laser-overkrop`, chip "Laser overkrop": the live "Mænd" list, for everyone since 2026-11-26) and "Laserpakker"; each area combination has one price, and no card or row ties a price to gender (owner 2026-11-26; ligestillingsloven § 2). The package rows link to laser hårfjerning |
+| `/priser` | `6b` / `mp` (mobile unfolded at the owner's request: open cards with the label under the title, no chip current at rest; the mobile menu is unchanged). At 1024–1179px (two narrow columns) every card header is stacked like on mobile, so the header rules of two cards side by side stay level. Laser has three cards: single areas, "Laserpakker, overkrop" (`laser-overkrop`, chip "Laser overkrop": the live "Mænd" list, for everyone since 2026-11-26) and "Laserpakker"; each area combination has one price, and no card or row ties a price to gender (owner 2026-11-26; ligestillingsloven § 2). The package rows link to laser hårfjerning |
 | `/behandlinger` | overview built from existing components (no dedicated design). A category with a page of its own either keeps its section, with a link to the page beside "Se priser" (`content/pages/treatments.ts` → `treatmentsOverview.categoryPageLinks`: Fillers, "Læs om fillers"; its jump chip stays an in-page jump), or gets a teaser and a chip that opens the page (For mænd, below) |
 | `/behandlinger/fillers` | no design: "Filler hos Fillox" (Alberte, 2026-11-26: "Opret Filler som underside under Behandlinger"; see "Alberte's corrections"). Static route (`routes.fillers`, wins over `[slug]`, rule 12); page `app/behandlinger/fillers/page.tsx`, copy `content/pages/fillers.ts`. The treatment hero (`TreatmentHero` takes a `TreatmentHeroView`, the hero's part of a TreatmentView: breadcrumb Behandlinger → Fillers, H1 "Filler hos Fillox – vi forbedrer, vi forandrer ikke", her lead, "Book en konsultation", a jump to the cards, the fillers category photo) → "Hvad er filler?" (a long-form plain section, `LongformSections`) → "Behandlingsområder" (`components/treatment/TreatmentCardsSection`: the /behandlinger `TreatmentCard` with the page's own `title` / `text`, her nine cards in her order, each with its treatment's "fra" price and "Læs mere"; 1 / 2 / 3 columns from 0 / 768 / 1024px, an odd last card spans both at 768–1023; "Se alle priser →" to the /priser fillers card) → the closing `BookingBand` ("Book en konsultation"). Structured data: `TreatmentCollectionJsonLd` (CollectionPage + ItemList of the nine pages + BreadcrumbList; no FAQ, no reviews). The module throws when a fillers-category treatment has no card or two cards, or a card's treatment has no `priceFrom`, so the category and this page list the same nine. `content/navigation.ts` → `categoryPages.fillers`: the mega menu's "Alle fillers", the mobile menu's "Se alle fillers", every filler page's breadcrumb (and BreadcrumbList), the home "Filler" bestseller row and /ny-hos-fillox's fillers links go here |
 | `/behandlinger/[slug]` | template `6c` / Lip filler `mb`. The Botox design (`6bx`) is retired: that page became the rynkebehandling hub (next row). The design's before/after section (`ResultsSection`, "Før og efter") shows the clinic's own pairs on Hage only (moved from Kæbelinje 2026-11-26; see "Photos" → "Before/after"); the design's lip filler pairs were one stock photo with invented captions and are gone. The fillers category has nine pages since 2026-11-26: three of them (`tindinger`, `linjer-og-folder`, `ansigtskonturering`) have only Alberte's card text and the template's fallbacks (see "Alberte's corrections") |
@@ -396,7 +396,10 @@ rows and their "fra" price from `priceFrom`, a "Læs mere" link and "Book tid"; 
 card shows no prices — `pricesHiddenFor` — and says "Book konsultation") → the differences between
 the treatments → what to book the first time → what happens at a consultation → FAQ (FAQPage
 JSON-LD, `NewHereJsonLd`) → the rose closing band. Below 768px the treatment pages' book bar follows
-the page until the closing band. The author's five recommendations and how they are met are listed
+the page until the closing band. Cards side by side share the rows of the list's grid (`subgrid`):
+the need cards three rows (text · treatments · buttons), the two "Hvad skal jeg booke første
+gang?" cards two (text · actions), so the buttons of a row of cards start on one line at every
+width, also where a link wraps under its button. The author's five recommendations and how they are met are listed
 in the content file's header.
 
 Navigation: "Ny hos Fillox?" is the second item of the "Om os" menu (`content/navigation.ts` →
@@ -843,8 +846,9 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   Klinikansvarlig" / "· Fagligt ansvarlig" (/om-os, /behandlere, the profile and its `jobTitle`,
   the men's page) and `responsibility`, which the home cards show as a line of its own under
   `role`; a treatment page's "Din behandler" heading takes the part before " · ". Two-part titles
-  render through `components/practitioner/TitleParts` (HoursSummary's wrapping: a part never breaks
-  inside, and a part that wraps drops its "·"): the profile hero, the /om-os, /behandlere and men's
+  render through `components/practitioner/TitleParts` (HoursSummary's wrapping: a part moves to the
+  next line whole, breaks inside only when it alone is wider than the box, and a part that wraps
+  drops its "·"): the profile hero, the /om-os, /behandlere and men's
   page cards. A profile's `<title>` turns " · " into ", " with the second part lower-cased
   (`content/pages/practitioner.ts` → `meta.title`: "Annika – Kosmetisk sygeplejerske, fagligt
   ansvarlig · Fillox", 60 characters); the page and its structured data keep the full title. Maria and
@@ -1102,7 +1106,8 @@ links to `/booking`) next to phone and e-mail. The sticky header keeps "Book tid
 "Vi bruger kun din e-mail til nyhedsbrevet, og du kan altid afmelde dig. Læs vores
 privatlivspolitik." right from 1024px; stacked below, after the logo) and ends with a Trustpilot strip (`components/layout/FooterTrust`: "Fremragende", the hero's
 green squares, "4,7 ud af 5 · 172 anmeldelser på Trustpilot" from `config/site.ts` → `trustpilot`,
-one link to the profile in a new tab, a `footer-card` pill ≥ 44px, a full-width card below 768px).
+one link to the profile in a new tab, a `footer-card` pill ≥ 44px, aligned like the rows above it:
+centred from 1024px, on the left gutter at 768–1023px; a full-width card below 768px).
 - The form is `components/ui/NewsletterForm` (client), shared with the /blog band
   (`components/blog/NewsletterSignup`, `tone="band"`): inline validation, focus to the field on an
   error, `role="alert"` on a failed request, a focused `role="status"` on success. It sends `email`,
@@ -1245,6 +1250,13 @@ component ported from an older branch or from fillox-no).
   panels and rounded bands 24px at every width. Exceptions are nested shapes only (a thumbnail or
   hover fill inside a card: 14–20px). `Photo` sets its radius inline, so a `rounded-*` class on
   it does nothing: use its `radius` prop, with a CSS variable when it changes by breakpoint.
+  The step is always at 768px, never at 1024px (the home treatment, photo and clinic cards and
+  the footer's contact cards had it at 1024px). The treatment hero's fact tiles are
+  free-standing white cards below 768px (18px) and nested in the sand panel from 768px (16px);
+  the /klinikker map is that page's hero image on phones (24px); the sand and white cards in
+  articles and on the text pages (booking card, author box, tip, side card, company card) and
+  the white card in a treatment page's band (the reviews band's Trustpilot score, "Godt til") are
+  cards like any other (they were 20px).
 - Behaviour: sticky header, fullscreen mobile menu with accordions, horizontal scroll
   for practitioners/results/chips on mobile, fixed book bar on mobile treatment pages.
 - Desktop design canvas is 1180px wide; mobile is 390px. The 1180px canvas is the
@@ -1272,7 +1284,7 @@ value lives in `app/globals.css`; to change the whole site's width, edit **one**
 | `--canvas-max` | `1600px` | `max-w-canvas` (also `w-canvas`) |
 | `--gutter-content` | 20 · 40 (md) · 56 (lg) · 64 (xl) · 80px (2xl) | `px-gutter`, `-mx-gutter`, `scroll-px-gutter`, `pl-gutter` … |
 | `--gutter-surface` | 12 · 24 (md) · 32px (2xl) | `px-surface`, `p-surface`, `inset-x-surface` … |
-| — | N px ≤ 1280 → N × 1.2 at 1600 | `p-fluid-N`, `px-`, `py-`, `pt-`, `pb-`, `mt-`, `mb-`, `gap-`, `h-`, `min-h-fluid-N` |
+| — | N px ≤ 1280 → N × 1.2 at 1600 | `p-fluid-N`, `px-`, `py-`, `pt-`, `pb-`, `mt-`, `mb-`, `gap-`, `gap-x-`, `h-`, `min-h-fluid-N` |
 | — | N px ≤ 1280 → M px at 1600 | the same utilities with a modifier: `min-h-fluid-720/800`, `xl:px-fluid-30/34` |
 
 ### Type scale
@@ -1287,7 +1299,7 @@ tracking stay as they are. All tokens follow one formula, a → b:
 | 11, 12 | `text-micro` | 13 | eyebrows (`Eyebrow`), uppercase labels, badges, price notes (11 is raised to 12; the /priser card notes grow 12 → 14 instead, to keep the design's note / row ratio next to the 14 → 16 rows) |
 | 13 | `text-fine` | 14 | fine print: consent, form help / errors, newsletter note |
 | 14, passive | `text-small` | 15 | addresses, captions, meta, footer text, legal, breadcrumbs, Trustpilot label |
-| 14, actionable | `text-ui-sm` | 16 | text you act on: `ArrowLink`, price rows, form labels, footer nav links |
+| 14, actionable | `text-ui-sm` | 16 | text you act on: `ArrowLink` (15px below 768px), price rows, form labels, footer nav links |
 | 13 / 14, pill or nav | `text-ui` | 17 | nav triggers, every `Button` size, chips, the textLink button (15px below 1280, 16 at 1280) |
 | 15 | `text-body-sm` | 16 | the design's 15px copy, desktop newsletter input |
 | 16 | `text-body` | 18 | body, intros (`SectionHeading`), card text, captions, FAQ answers, inputs |
@@ -1351,7 +1363,10 @@ tracking stay as they are. All tokens follow one formula, a → b:
 | `scroll-padding-top` | 88px | 106px | 108 → 113px |
 
 - Nav triggers have an invisible `before:` hit area (≥ 44px high) that leaves the underline
-  in place; the underline marks the current section / open menu, not hover.
+  in place; the underline marks the current section / open menu, not hover. A page belongs to a
+  section when that item's menu leads to it, or it sits under one that does (profiles under
+  "Vores behandlere"): `content/layout.ts` → `header.activePrefixes`. A page linked from the
+  footer alone (/content-creator, /blog, the legal pages) underlines nothing.
 - The three logo `<Image>`s pass `sizes={logoSizes(…heights)}` (`components/layout/logoSizes.ts`,
   widths from the PNG's proportions), so the srcset picks a ≈ 128–384px file, not 640 / 1440px.
 - **The dropdowns do not scale.** From 1024px the Priser, Find klinik and Om os panels use
@@ -1361,20 +1376,28 @@ tracking stay as they are. All tokens follow one formula, a → b:
   sits 2px under the header (dropdowns: `pt-[34px] xl:pt-fluid-35/36`).
 - Mega menu (the owner's design v2, `design-reference/mega-menu-v2.webp`, drawn on the 1180px
   canvas; copy in `content/navigation.ts` → `megaMenu`): four columns (uppercase eyebrow,
-  up to 4 treatments — "Botox" has the two wrinkle pages — "Alle … →"), the "For mænd" pill tag + note in an espresso bar (the men's page's surface, `bg-heading` with an offwhite pill and offwhite text; owner 2026-11-28: brown "så den passer til landing page"; the design had a hairline and a plum-outlined pill), and a rose band panel
+  up to 4 treatments — "Botox" has the two wrinkle pages — and a link: "Alle … →", and under
+  "Laser & hår", which spans two categories, the mobile menu's "Se alle behandlinger →" to the
+  overview; the design left that column without one), the "For mænd" pill tag + note in an espresso bar (the men's page's surface, `bg-heading` with an offwhite pill and offwhite text; owner 2026-11-28: brown "så den passer til landing page"; the design had a hairline and a plum-outlined pill), and a rose band panel
   (`bg-band`, the design's plum panel; 26.5% of the width, ≥ 272px; eyebrow, heading, text,
   accent button pinned to the bottom)
   flush right. It follows the type scale like the page text: links + "Alle" `text-ui-sm`
   (always smaller than the nav), eyebrows `text-micro` +.2em, heading `text-h3` (Poppins,
   `font-heading`), band text `text-body-sm`, note `text-small`; links on a 2.35em pitch (the line height). Paddings
-  40 / 32px, 36px top and bottom, columns 32px apart (×1.2 at 1600, `*-fluid-*`). Columns share the
+  40 / 32px, 36px top and bottom, columns 32px apart from 1280 (×1.2 at 1600, `*-fluid-*`) and 24px
+  apart at 1024–1279, so the four links fit at 1024. Columns share the
   width (`repeat(4, minmax(min-content, 1fr))`) but never get narrower than their longest line:
-  since 2026-11-26 the "Botox" column ("Alle botoxbehandlinger →") is ≈ 165px at 1024 and the
-  other three ≈ 121px (their widest line is 105px); a longer label anywhere needs measuring at 1024.
+  at 1024 three columns are as wide as their link ("Alle botoxbehandlinger →" ≈ 165px, "Alle
+  hudbehandlinger →" ≈ 152px, "Se alle behandlinger →" ≈ 145px) and Fillers takes the rest (≈ 89px;
+  its widest line is 80px), with ≈ 10px to spare; from ≈ 1155px the four are equal. A longer label
+  anywhere needs measuring at 1024.
   "Alle fillers →" opens `/behandlinger/fillers`; the Fillers column lists four of the nine pages
-  (the mobile menu lists all nine). Width: the
-  surface band (as in the design) up to 1280px, centred on the canvas (a full 1536px band at
-  1600 left the columns half empty). Panel height: 343px at 1024–1280, 368 at 1440, 393 at 1600.
+  (the mobile menu lists all nine). Width: its edges are always on one of the page's two lines:
+  the surface band (as in the design) below 1408px, and from 1408px the content gutter, under the
+  logo and "Book tid" (`min-[1408px]:inset-x-gutter`; 1408 = 1280 + 2 × 64, so the panel is 1280px
+  wide there, 1312 at 1440 and 1440 from 1600; a full 1536px band at 1600 left the columns half
+  empty). Until 2026-11-29 it was the band capped at 1280px and centred, which put it 16px inside
+  the logo line at 1440. Panel height: 346px at 1024–1280, 369 at 1440, 392 at 1600.
 - Dropdowns: Priser 760px, Find klinik 360px, Om os ≥ 240px (Om Fillox, Ny hos Fillox?, Vores
   behandlere, Ledige stillinger, Kontakt; the mobile menu's "Om os" accordion lists the same).
 
@@ -1413,10 +1436,66 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
   `placeholder` were darkened for this.
 - Arrow links: a link that ends in "→" has one look at every width, also inside cards
   (`ArrowLink`: semibold accent, no underline; "Læs mere →", "Læs artiklen →", "Se hvad
-  Alberte tilbyder →"). The underlined text link (`Button` textLink) is only the secondary link
-  beside a hero button ("Se priser", "Mød vores team ↓") and links inside running text.
+  Alberte tilbyder →", and from 768px "Rutevejledning →" on the clinic cards, a pill below).
+  One size per width: 15px below 768px, `text-ui-sm` from 768px (the team cards' links and
+  "Mød hele teamet →" too). The arrow moves 2px to the right on hover, also where the whole card
+  is the link (treatment cards, blog cards, team cards). A label too long for its line wraps in balanced
+  lines, and a no-break space ties the arrow to the last word, so neither the arrow nor one
+  short word stands alone. In a pill, the label and the arrow share one `<span>`: the pill's
+  flex gap must not open between them ("For mænd →", "Se behandlinger til mænd →"). The
+  underlined text link (`Button` textLink) is only the secondary link beside a hero button
+  ("Se priser", "Mød vores team ↓") and links inside running text.
 - Like for like: the same kind of element looks the same on every page (team cards, blog
   cards, price rows, fact boxes). Fact values are whole, short phrases that fit one line.
+  Uppercase labels on cards are the eyebrow (`text-micro`, bold, +2px), also in the footer's
+  contact cards. Opening hours in a list of clinics are the accent (footer, Find klinik dropdown,
+  mobile menu, home cards), the address muted. Text links in the footer (menu, legal, clinic
+  names) turn `footer-accent` with an underline on hover. A short date keeps the month's full
+  stop ("25. nov. 2026": article byline on mobile, review dates).
+  Blog cards in columns on a treatment page (`treatment/RelatedPosts`) are the /blog card
+  (`blog/PostCard`): its paddings, 19 → 22px title, two-tone meta line (accent label, muted
+  semibold reading time) and, in three columns, its 340 × 220 photo shape; only the label
+  differs (the post's kind there, its category on /blog). The reading time reads "3 min" below
+  the 1180px design canvas and "3 min læsning" from there on every card of a screen, the /blog
+  featured card included, and the treatment pages' one- and two-card layouts. A price label in
+  parts ("Sunekos Performa · 3 behandlinger") never leaves a "·" at the end of a line, on /priser
+  and on the treatment pages: a label longer than its line wraps between its parts with the
+  separator clipped (`HoursSummary`; a part breaks inside only when it alone is wider than the
+  box, never cut off), at every width ("Microneedling med NCTF 135 HA" / "3 behandlinger" on
+  /priser at 1024px, not "… NCTF" / "135 HA · 3 behandlinger"; "Sunekos Performa" / "3
+  behandlinger" on Skinbooster at 800–824px, where the plain text ended a line with "·"). On
+  /priser the link around such a label is an inline-block, so its focus ring surrounds the label;
+  on the treatment pages the label is an inline-flex box from 768px, which keeps the price on the
+  label's first baseline when it wraps. A linked row on /priser turns accent
+  with its underline on hover, as the other links in
+  a list. The same line in two cards is spelled the same ("CVR-nr.:", the registered address on
+  the legal pages; "Kun læger og sygeplejersker").
+- Line breaks: headings are balanced (`text-balance`: section H2s and H3s, card titles, every
+  page H1 that can wrap), running text is `text-pretty` (the `SectionHeading` intro, hero leads,
+  card texts, section intros on the treatment pages and the men's page, article and text-page
+  prose), and a short text that `text-pretty` cannot fix, or a centred one, is
+  balanced too (the /blog and 404 intros, the footer tagline, the text-page side card, the text of
+  a centred closing band), so no
+  heading, intro or link ends with one short word alone where the browser can avoid it (a long
+  last word, "… til naturlig / hudforbedring.", stays). Words
+  that belong together carry a no-break space in content ("Dr.\u00a0Tom" in a heading and in the
+  running texts where it broke, "{count}\u00a0anmeldelser"; a number range that broke after its
+  dash carries a word joiner, "20–\u206040 minutter" on the men's page); a text that also feeds a
+  meta description is given plain spaces there (`app/behandlere/[slug]/page.tsx`). The home H1 keeps
+  "Fremhæv din" on one line and is balanced ("Fremhæv din / naturlige skønhed" where it takes two
+  lines, 384–620px and 768–990px, never "… naturlige / skønhed" there; "Fremhæv din / naturlige /
+  skønhed" below 384px, where the two accent words do not fit one line, and from 1024px; never
+  "Fremhæv / din …"). The two words
+  are an inline-block, not `whitespace-nowrap`: wider than the column (a user's enlarged text
+  spacing at 320px, WCAG 1.4.12) they wrap instead of being cut off. The
+  men's H1 is two taglines, each unbroken after its first word: `min(36px, 9.25vw)` below
+  390px (the text pages' and the 404 page's phone H1), 56px up to the 1180px design canvas,
+  `text-h1` from there.
+- Breadcrumbs: one look on treatment pages, profiles and articles: `text-small`, muted, regular
+  weight; links turn accent on hover; the current page (shown from 768px where the trail names
+  it) is accent. The men's page has the same on its espresso surface (offwhite 75 %; links turn
+  offwhite on hover, no underline; the current page, from 768px, is offwhite). The design's 6c
+  had the whole trail plum semibold.
 - Hover states are hover states: an element the design shows highlighted once in a list (the
   Skinbooster bestseller row, an underlined nav item) is a hover / current state, never a
   permanent highlight. Tailwind's `hover:` only applies on devices that can hover.
@@ -1428,7 +1507,8 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
   "surface")` from `components/ui` on elements that can't be a Container. Hand-rolled
   gutters (`px-5 md:px-10 lg:px-14`, `px-3 md:px-6`) become `px-gutter` / `px-surface`.
 - The header logo, page text and footer align: text sits on the content gutter, rounded
-  bands (hero panels, rose bands, footer) on the surface margin.
+  bands (hero panels, rose bands, footer) on the surface margin. A hero panel pads its
+  left-aligned text 20 · 40 (md) · 56 (lg) · 64 (xl) · 80px (2xl), /booking included.
 - Grids **fill** the canvas: `fr` columns / `flex-1`, never fixed-width items floating
   in the middle. Photos keep their proportions as they grow (`aspect-*`, or
   `h-fluid-N`), so they never turn into letterboxes. Hero split panels keep the column

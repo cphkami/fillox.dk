@@ -26,6 +26,9 @@ export function generateStaticParams() {
   return team.map((member) => ({ slug: member.slug }));
 }
 
+/** Search snippets and JSON-LD take plain spaces: the page's texts tie words with no-break spaces ("Dr.\u00a0Tom"). */
+const plain = (text: string) => text.replace(/\u00a0/g, " ");
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const member = getTeamMember(slug);
@@ -38,8 +41,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // person, so it wins when it fits (team bios, ~115 characters); a profile's desktop intro
   // runs ~240 characters, so profiles use their short (mobile) intro.
   const fits = (s?: string) => !!s && s.length >= 70 && s.length <= 160;
-  const description =
-    [profile.intro, profile.introShort].find(fits) ?? profile.introShort ?? profile.intro ?? profile.title;
+  const description = plain(
+    [profile.intro, profile.introShort].find(fits) ?? profile.introShort ?? profile.intro ?? profile.title,
+  );
   const href = teamMemberHref(member.slug);
 
   return {
@@ -86,7 +90,7 @@ export default async function PractitionerPage({ params }: Props) {
         "@id": `${url}#person`,
         name: profile.displayName,
         jobTitle: profile.title,
-        description: profile.intro,
+        description: profile.intro && plain(profile.intro),
         image: absoluteUrl(profile.desktopImage.src),
         url,
         worksFor: { "@id": ORGANIZATION_ID },

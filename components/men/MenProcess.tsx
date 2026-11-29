@@ -28,7 +28,7 @@ export function MenProcess({ copy }: { copy: MenPage["process"] }) {
               {copy.title}
             </h2>
           </div>
-          <p className="mt-4 max-w-[44ch] text-body leading-[1.7] text-muted md:leading-[1.75] lg:mt-0">{copy.intro}</p>
+          <p className="mt-4 max-w-[44ch] text-body leading-[1.7] text-pretty text-muted md:leading-[1.75] lg:mt-0">{copy.intro}</p>
         </div>
         <ol className="mt-8 grid gap-8 md:mt-10 md:grid-cols-2 md:gap-x-10 md:gap-y-12 lg:grid-cols-4 xl:mt-fluid-48">
           {copy.steps.map((step, i) => (
@@ -37,7 +37,7 @@ export function MenProcess({ copy }: { copy: MenPage["process"] }) {
                 {number(i)}
               </span>
               <h3 className="mt-2 font-heading text-[20px] leading-[1.25] tracking-display text-heading md:text-h4">{step.title}</h3>
-              <p className="mt-2 text-body leading-[1.7] text-muted md:max-w-[34ch] lg:max-w-none">{step.text}</p>
+              <p className="mt-2 text-body leading-[1.7] text-pretty text-muted md:max-w-[34ch] lg:max-w-none">{step.text}</p>
             </li>
           ))}
         </ol>

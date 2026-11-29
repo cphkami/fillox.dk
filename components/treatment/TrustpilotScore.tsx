@@ -26,7 +26,7 @@ export function TrustpilotScore({ className }: { className?: string }) {
   const label = t.label(ui.trustpilotLabel);
 
   return (
-    <div className={cn("rounded-[20px] bg-white px-5 pt-5 pb-4 md:px-6 md:pt-6 md:pb-5 xl:px-fluid-28 xl:pt-fluid-24", className)}>
+    <div className={cn("rounded-[18px] bg-white px-5 pt-5 pb-4 md:rounded-[24px] md:px-6 md:pt-6 md:pb-5 xl:px-fluid-28 xl:pt-fluid-24", className)}>
       <p className="sr-only">
         {count ? t.accessible(ui.trustpilotLabel, scoreText, count) : `${label}: ${scoreText} ${t.outOf}`}
       </p>

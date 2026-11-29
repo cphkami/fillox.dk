@@ -275,7 +275,7 @@
 /*
  * Fluid spacing and heights: `*-fluid-N` is N px up to 1280px and grows linearly to
  * N × 1.2 at 1600px (section paddings, card paddings, photo heights). Utilities: p-, px-,
- * py-, pt-, pb-, mt-, mb-, gap-, h-, min-h-fluid-N. `*-fluid-N/M` grows from N to
+ * py-, pt-, pb-, mt-, mb-, gap-, gap-x-, h-, min-h-fluid-N. `*-fluid-N/M` grows from N to
  * M instead (e.g. lg:min-h-fluid-720/800 for a hero). Numbers are px, integers only.
  * Formula: clamp(N, N·(0.2px + 0.0625vw), 1.2N) — 0.0625vw = 20% of N per 320px.
  * The explicit /M form: clamp(N, (N − 4(M−N))px + (M−N)·0.3125vw, M).
@@ -311,6 +311,12 @@
 @utility gap-fluid-* {
   gap: clamp(calc(--value(integer) * 1px), calc(--value(integer) * (0.2px + 0.0625vw)), calc(--value(integer) * 1.2px));
   gap: clamp(calc(--value(integer) * 1px), calc((--value(integer) - 4 * (--modifier(integer) - --value(integer))) * 1px + (--modifier(integer) - --value(integer)) * 0.3125vw), calc(--modifier(integer) * 1px));
+}
+/* Column gap only, for a grid whose rows have their own spacing (the long-form treatment
+   sections' heading and text columns, the "Ny hos Fillox?" first-visit cards). */
+@utility gap-x-fluid-* {
+  column-gap: clamp(calc(--value(integer) * 1px), calc(--value(integer) * (0.2px + 0.0625vw)), calc(--value(integer) * 1.2px));
+  column-gap: clamp(calc(--value(integer) * 1px), calc((--value(integer) - 4 * (--modifier(integer) - --value(integer))) * 1px + (--modifier(integer) - --value(integer)) * 0.3125vw), calc(--modifier(integer) * 1px));
 }
 @utility h-fluid-* {
   height: clamp(calc(--value(integer) * 1px), calc(--value(integer) * (0.2px + 0.0625vw)), calc(--value(integer) * 1.2px));

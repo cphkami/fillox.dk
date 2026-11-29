@@ -37,7 +37,7 @@ export type MenCarePerson = {
 /**
  * Note of the price-list row that sets a treatment's "fra" price: the cheapest row tagged with
  * the treatment (or the treatment it is a variant of, treatmentPage.priceAliases), e.g.
- * "Kæbelinjer · op til 1 ml" for kaebelinje-for-maend.
+ * "Kæbelinje · op til 1 ml" for kaebelinje-for-maend.
  */
 function priceListNote(slug: string, amount: number): string | undefined {
   const source = treatmentPage.priceAliases[slug] ?? slug;

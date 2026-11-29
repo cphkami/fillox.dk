@@ -21,8 +21,12 @@ export function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
   return blocks.map((block, i) => <Block key={i} block={block} />);
 }
 
-/** Body copy: 17px (19px at 1600), capped at a 48ch line (≤ ~72 Figtree characters) from 768px. */
-const bodyText = "text-body-lg leading-[1.7] text-muted md:max-w-[48ch] md:leading-[1.75]";
+/**
+ * Body copy: 17px (19px at 1600), capped at a 48ch line (≤ ~72 Figtree characters) from 768px.
+ * Headings are balanced and prose is `text-pretty` (no single word alone on the last line), as on
+ * the text pages (components/text-page/TextBlocks).
+ */
+const bodyText = "text-body-lg leading-[1.7] text-pretty text-muted md:max-w-[48ch] md:leading-[1.75]";
 
 function Block({ block }: { block: BlogBlock }) {
   switch (block.type) {
@@ -38,14 +42,14 @@ function Block({ block }: { block: BlogBlock }) {
 
     case "h2":
       return (
-        <h2 id={block.id} className="mt-3 font-heading text-[22px] tracking-display text-heading md:mt-[22px] md:text-[28px] md:leading-[1.2] xl:mt-fluid-22 xl:text-h3-lg">
+        <h2 id={block.id} className="mt-3 font-heading text-[22px] leading-[1.2] tracking-display text-balance text-heading md:mt-[22px] md:text-[28px] xl:mt-fluid-22 xl:text-h3-lg">
           {block.text}
         </h2>
       );
 
     case "h3":
       return (
-        <h3 id={block.id} className="mt-2 font-heading text-[19px] leading-[1.3] tracking-[-.01em] text-heading md:mt-3 md:text-[21px] xl:mt-fluid-12 xl:text-title-lg">
+        <h3 id={block.id} className="mt-2 font-heading text-[19px] leading-[1.3] tracking-[-.01em] text-balance text-heading md:mt-3 md:text-[21px] xl:mt-fluid-12 xl:text-title-lg">
           {block.text}
         </h3>
       );
@@ -55,7 +59,7 @@ function Block({ block }: { block: BlogBlock }) {
       return (
         <List
           className={cn(
-            "grid gap-2 pl-5 text-body-lg leading-[1.6] text-muted md:max-w-[48ch]",
+            "grid gap-2 pl-5 text-body-lg leading-[1.6] text-pretty text-muted md:max-w-[48ch]",
             block.style === "number" ? "list-decimal" : "list-disc",
           )}
         >
@@ -78,7 +82,7 @@ function Block({ block }: { block: BlogBlock }) {
 
     case "tip":
       return (
-        <aside className="rounded-[20px] bg-sand p-5 md:px-7 md:py-6 xl:px-fluid-28 xl:py-fluid-24">
+        <aside className="rounded-[18px] bg-sand p-5 md:rounded-[24px] md:px-7 md:py-6 xl:px-fluid-28 xl:py-fluid-24">
           {block.title ? <Eyebrow className="mb-2">{block.title}</Eyebrow> : null}
           <p className="text-body leading-[1.7] text-ink">{block.text}</p>
         </aside>
@@ -87,7 +91,7 @@ function Block({ block }: { block: BlogBlock }) {
     case "image":
       return (
         <figure className="my-2">
-          <div className="overflow-hidden rounded-[20px]">
+          <div className="overflow-hidden rounded-[18px] md:rounded-[24px]">
             <Photo image={block.image} sizes="(min-width: 800px) 720px, 100vw" className="aspect-[16/10]" />
           </div>
           {block.caption ? <figcaption className="mt-2.5 text-small leading-[1.6] text-muted">{block.caption}</figcaption> : null}

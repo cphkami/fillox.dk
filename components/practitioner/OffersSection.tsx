@@ -42,7 +42,7 @@ export function OffersSection({ offers, bookingHref, id, titleId }: OffersSectio
         <Eyebrow className="mb-3.5 max-md:hidden">{offers.eyebrow}</Eyebrow>
         <h2
           id={titleId}
-          className="font-heading text-[28px] leading-[1.15] tracking-display text-heading md:text-[40px] md:leading-[1.1] xl:text-h2"
+          className="font-heading text-[28px] leading-[1.15] tracking-display text-balance text-heading md:text-[40px] md:leading-[1.1] xl:text-h2"
         >
           {offers.title}
         </h2>
@@ -81,7 +81,7 @@ export function OffersSection({ offers, bookingHref, id, titleId }: OffersSectio
                 </h3>
                 <p className="text-[14px] text-muted md:hidden">{price}</p>
               </div>
-              <p className="mb-[22px] text-body leading-[1.75] text-muted max-md:hidden">{offer.description}</p>
+              <p className="mb-[22px] text-body leading-[1.75] text-pretty text-muted max-md:hidden">{offer.description}</p>
               <div className="shrink-0 md:mt-auto md:flex md:flex-wrap md:items-center md:justify-between md:gap-3">
                 <span className="text-body font-semibold whitespace-nowrap max-md:hidden">{price}</span>
                 <Link

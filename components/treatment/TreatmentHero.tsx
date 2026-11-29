@@ -25,8 +25,12 @@ const h1Size = {
  * doesn't move the line, the horizontal part is cancelled by the negative margin). `relative`
  * lifts the link above the H1, whose text box (taller than its 1.02 line height) reaches up into
  * the padding and would otherwise take those taps.
+ *
+ * One breadcrumb look on every page (treatment, profile, article): `text-small`, muted, regular
+ * weight, links turn accent on hover and the current page is accent (the design's 6c / 6bx had
+ * the whole line plum semibold with the page in ink; the profile and the article were grey).
  */
-const crumbLink = "relative -mx-1 px-1 py-[13px] hover:text-accent md:py-3 md:hover:text-accent-deep";
+const crumbLink = "relative -mx-1 px-1 py-[13px] transition-colors hover:text-accent md:py-3";
 
 /**
  * Photo slot height `sizes` assumes at 1024–1599px. The slot is as tall as the text column, at
@@ -106,7 +110,7 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
       <div className="flex flex-col gap-4 px-5 pt-5 pb-12 max-md:@container md:grid md:grid-cols-1 md:gap-0 md:overflow-hidden md:rounded-[24px] md:bg-sand md:p-0 lg:grid-cols-2">
         <div className="contents md:flex md:flex-col md:justify-center md:px-10 md:py-14 md:@container lg:px-14 lg:py-fluid-72 xl:px-16 2xl:px-20">
           {/* Stack gaps (breadcrumb 18, H1 22, lead and facts 30) grow ×1.2 from 1280 with the type. */}
-          <nav aria-label={copy.breadcrumbLabel} className="order-1 text-small text-muted md:mb-[18px] md:font-semibold md:text-accent xl:mb-fluid-18">
+          <nav aria-label={copy.breadcrumbLabel} className="order-1 text-small text-muted md:mb-[18px] xl:mb-fluid-18">
             <ol>
               <li className="inline">
                 <Link href={view.overviewLink.href} className={crumbLink}>
@@ -123,7 +127,7 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
               ) : null}
               <li className="inline max-md:hidden">
                 <span aria-hidden="true"> → </span>
-                <span aria-current="page" className="text-ink">
+                <span aria-current="page" className="text-accent">
                   {view.title}
                 </span>
               </li>
@@ -170,7 +174,13 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
           {hero.facts.length ? (
             <dl className="order-5 grid grid-cols-2 gap-2 md:mb-[30px] md:gap-2.5 xl:mb-fluid-30">
               {hero.facts.map((fact) => (
-                <div key={fact.label} className="rounded-2xl bg-white px-4 py-3.5 max-md:shadow-card md:p-[18px] xl:p-fluid-18">
+                // Below 768px a free-standing white card (18px, as the profiles' fact rows); from
+                // 768px a nested shape inside the sand panel (16px). Below 340px the side padding
+                // is 10px, so "Dr. Dennis Gross" stays on one line in a 320px screen's tile.
+                <div
+                  key={fact.label}
+                  className="rounded-[18px] bg-white px-4 py-3.5 max-md:shadow-card max-[339px]:px-2.5 md:rounded-2xl md:p-[18px] xl:p-fluid-18"
+                >
                   {/* 12px (the design's 11, raised to the minimum); tracking 1px below 375px so
                       "KONSULTATION" fits a 320px screen's tile. */}
                   <dt className="text-[12px] tracking-[1.5px] text-muted uppercase max-[374px]:tracking-[1px] md:mb-1.5 md:text-micro md:font-bold md:tracking-[2px] md:text-accent">

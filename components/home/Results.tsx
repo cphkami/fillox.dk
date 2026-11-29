@@ -75,15 +75,15 @@ export function Results({ copy }: { copy: HomePage["results"] }) {
               key={item.caption}
               className="w-[230px] flex-none snap-start lg:w-[calc((100%-64px)/3)] lg:max-w-[max(300px,calc((100%-168px)/3))] xl:w-auto xl:max-w-none"
             >
-              <Link href={item.href} className="group block rounded-[18px] lg:rounded-[24px]">
+              <Link href={item.href} className="group block rounded-[18px] md:rounded-[24px]">
                 <Photo
                   image={item.image}
                   sizes={photoSizes(item.image)}
                   radius="var(--photo-radius)"
-                  className="h-[280px] [--photo-radius:18px] lg:aspect-[5/6] lg:h-auto lg:shadow-photo lg:[--photo-radius:24px]"
+                  className="h-[280px] [--photo-radius:18px] md:[--photo-radius:24px] lg:aspect-[5/6] lg:h-auto lg:shadow-photo"
                   imgClassName="transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <span className="mt-2 block text-[14px] text-muted lg:mt-3.5 lg:px-1.5 lg:text-body lg:italic">
+                <span className="mt-2 block text-[14px] text-muted decoration-1 underline-offset-4 transition-colors group-hover:text-accent group-hover:underline lg:mt-3.5 lg:px-1.5 lg:text-body lg:italic">
                   {item.caption}
                 </span>
               </Link>

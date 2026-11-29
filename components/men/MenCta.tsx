@@ -27,7 +27,7 @@ export function MenCta({ copy }: { copy: MenPage["cta"] }) {
           >
             {copy.title}
           </h2>
-          <p className="mt-3 max-w-[44ch] text-body leading-[1.7] text-cream/80 max-md:mx-auto">{copy.text}</p>
+          <p className="mt-3 max-w-[44ch] text-body leading-[1.7] text-pretty text-cream/80 max-md:mx-auto">{copy.text}</p>
         </div>
         <div className="flex w-full flex-col items-center gap-5 md:w-auto md:shrink-0 md:items-end">
           <Link href={copy.primaryCta.href} className={kremButton({ size: "md", mobileSize: "lg", fullWidth: "mobile" })}>

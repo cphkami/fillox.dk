@@ -15,9 +15,10 @@ import { ArrowCircle } from "./ArrowCircle";
  * change alone was barely visible. Line height 1.5 on the section: the design's "normal" in
  * Poppins (Figtree's is 1.2).
  *
- * The opening hours (from lg) and the opening note are the accent, as 6a sets them in the plum
- * and as the Find klinik dropdown sets the hours. The accent and the muted address are close
- * (1.2:1 apart), so from lg the hours are medium weight to stand apart from the address above.
+ * The opening hours and the opening note are the accent at every width, as 6a sets them in the
+ * plum and as the Find klinik dropdown, the mobile menu and the footer set the hours (mf had
+ * them grey below lg). The accent and the muted address are close (1.2:1 apart), so from lg the
+ * hours are medium weight to stand apart from the address above.
  */
 export function Clinics({
   copy,
@@ -29,7 +30,7 @@ export function Clinics({
   /** Find klinik page; each open card links to `${clinicsHref}#${slug}`. */
   clinicsHref: string;
 }) {
-  const card = "flex h-full items-center justify-between gap-3 rounded-[18px] bg-white px-5 py-[18px] shadow-card lg:block lg:rounded-[24px] lg:p-7 xl:p-fluid-28";
+  const card = "flex h-full items-center justify-between gap-3 rounded-[18px] bg-white px-5 py-[18px] shadow-card md:rounded-[24px] lg:block lg:p-7 xl:p-fluid-28";
 
   return (
     <Container as="section" aria-labelledby="home-clinics-title" className="pt-14 pb-11 leading-[1.5] lg:py-fluid-84">
@@ -63,7 +64,7 @@ export function Clinics({
                     <HoursSummary
                       // "Man–fre 10–19 · Lør 10–17"
                       parts={splitHours(clinic.hoursSummary)}
-                      className="lg:mt-2 lg:leading-[1.5] lg:font-medium lg:text-accent"
+                      className="text-accent lg:mt-2 lg:leading-[1.5] lg:font-medium"
                     />
                   ) : null}
                 </>

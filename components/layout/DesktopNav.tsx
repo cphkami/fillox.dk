@@ -278,12 +278,15 @@ export function DesktopNav({ items, label, megaMenu, clinics, clinicsHref, price
           className={cn(
             "absolute z-40 duration-200 ease-out",
             placement === "mega"
-              ? // Positioned against the header's canvas box (the <li> and <ul> are static): the canvas's
-                // surface band (the rounded bands' margins, as in the design), at most 1280px wide and
-                // centred on the canvas, not on the nav (the logo and "Book tid" differ in width, so the
-                // nav sits off-centre); level with the other dropdowns. The gap above is a margin, not
-                // padding, so it never covers the logo or "Book tid": the trigger's hover bridge spans it.
-                "inset-x-surface top-full mx-auto mt-0.5 max-w-[1280px]"
+              ? // Positioned against the header's canvas box (the <li> and <ul> are static), not the nav
+                // (the logo and "Book tid" differ in width, so the nav sits off-centre). Its edges are
+                // always on one of the page's two lines: the surface band (the rounded bands' margins,
+                // as in the design) below 1408px, and from 1408px the content gutter, under the logo and
+                // "Book tid" (1408 = 1280 + 2 × 64: the panel is 1280px wide there, 1440px from 1600).
+                // It was the band capped at 1280px and centred, which left it 16px inside the logo line
+                // at 1440. Level with the other dropdowns. The gap above is a margin, not padding, so it
+                // never covers the logo or "Book tid": the trigger's hover bridge spans it.
+                "inset-x-surface top-full mt-0.5 min-[1408px]:inset-x-gutter"
               : // The padding bridges the gap under the header; it puts the dropdown 2px under the header,
                 // level with the mega panel (the header grows from 1280, so it grows too).
                 "top-full left-1/2 -translate-x-1/2 pt-[34px] xl:pt-fluid-35/36",

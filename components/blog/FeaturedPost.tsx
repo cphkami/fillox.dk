@@ -27,6 +27,7 @@ function photoSizes(image: ImageRef): string {
  */
 export function FeaturedPost({ post }: { post: BlogPost }) {
   const author = postAuthor(post);
+  const time = readingTime(post);
 
   return (
     <article
@@ -44,10 +45,16 @@ export function FeaturedPost({ post }: { post: BlogPost }) {
 
       <div className="flex flex-col gap-2.5 px-5 pt-[22px] pb-6 md:justify-center md:gap-4 md:p-10 lg:p-14 xl:px-fluid-64/80">
         <Eyebrow>
-          <Responsive
-            mobile={joinMeta(post.category, post.kind, shortReadingTime(post))}
-            desktop={joinMeta(post.category, post.kind, readingTime(post))}
-          />
+          {joinMeta(post.category, post.kind)}
+          {time ? (
+            <>
+              {copy.separator}
+              {/* "3 min" below the 1180px design canvas, "3 min læsning" from there: the cards'
+                  breakpoint (PostCard), so one screen never shows both wordings. */}
+              <span className="min-[73.75rem]:hidden">{shortReadingTime(post)}</span>
+              <span className="hidden min-[73.75rem]:inline">{time}</span>
+            </>
+          ) : null}
         </Eyebrow>
 
         <h2 className="font-heading text-[24px] leading-[1.2] tracking-display text-balance text-heading md:text-[36px] md:leading-[1.12] xl:text-h2-md">
