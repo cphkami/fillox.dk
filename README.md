@@ -1784,6 +1784,15 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
 
 - [ ] **Domæneskiftet** (lanceringsdagen, først): formularerne væk fra Netlify, primært domæne,
       nyt deploy og de tre tjek i "Domæneskiftet" ovenfor. Indtil det er gjort, er hele fillox.dk blokeret for søgemaskiner.
+- [ ] **Talintervaller og enheder, der deles over to linjer** (set i gennemgangen 29/11-2026, ikke
+      rettet): ca. 14 tekster bryder efter tankestregen ("1–" / "2 uger" på microneedling, "12–" /
+      "24 timer" på Profhilo), og 6 tekster skiller tal og enhed ("0,5" / "ml" i lip filler-
+      prisintroen ved 1024 px). Kun de to intervaller på mændenes side er holdt sammen (word joiner
+      i `content/pages/men.ts`). En samlet løsning skal holde sammenføjningen ude af JSON-LD, titler
+      og metabeskrivelser, som flere af teksterne også bruges i (ARCHITECTURE → "Line breaks").
+- [ ] **Forstørret tekstafstand (WCAG 1.4.12) ved 320 px**: /priser ruller sidelæns (355 > 320,
+      `components/prices/PricesHero.tsx`), og forsidens tal-række bliver 12 px bredere end panelet.
+      Begge fandtes før gennemgangen 29/11-2026 og er ikke rettet.
 - [ ] **Første Netlify-deploy (preview)**: alt ovenfor er målt på `next start`. På Netlify kører
       billeder gennem Netlify Image CDN og HTML/JS gennem Netlifys edge, så tjek på preview-URL'en:
       Lighthouse mobil + desktop på de vigtigste sider; at `/_next/image` svarer med `image/avif`
