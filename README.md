@@ -386,8 +386,10 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
   uændret.
 - **"OX"-mærket ved "Fillox-holdet"** er væk (du skrev: "det der ox giver ikke mening"): i
   artiklens byline, på det fremhævede indlæg på `/blog` og i "Skrevet af"-boksen står navnet nu
-  alene. Faviconet og app-ikonet viser stadig "OX": skal de også ændres? (se "Favicon og
-  app-ikon").
+  alene.
+- **Favicon og app-ikon** viser nu det fulde logo (du skrev: "favicon skal være det fulde logo"):
+  lyst logo på bordeaux, så det kan ses i både lyse og mørke browserfaner. I fanen er logoet meget
+  lille (ca. 14 px bredt). Laves af `scripts/make-icons.py`.
 
 ### Alle åbne punkter
 
@@ -1916,8 +1918,8 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
       linkteksten OK? Siderne hedder "Rynkebehandling" og "Andre behandlingsmuligheder".
 - [ ] **Instagram for Simone og Frederikke** ("kommer snart"): sig til, når fillox.simone og
       fillox.frederikke er oprettet, så kommer de på kortene (`content/team.ts` → `instagram`).
-- [ ] **Favicon og app-ikon** (du): de er stadig et sandfarvet "OX" på plum. Skal de også have
-      logoets bordeaux?
+- [x] **Favicon og app-ikon** (du): de var et sandfarvet "OX" på plum. Afgjort 30/11-2026 ("favicon
+      skal være det fulde logo"): det fulde logo, lyst på bordeaux (`scripts/make-icons.py`).
 - [ ] **Nyhedsbrevets indhold** (du): tilmeldingen lover nu "det seneste nyt om vores behandlinger,
       produktnyheder og særlige invitationer", og samtykket dækker kun det. Nyhedsbrevet må stadig
       ikke have tilbud, rabatter, gaver eller konkurrencer, og produktnyheder aldrig om receptpligtig

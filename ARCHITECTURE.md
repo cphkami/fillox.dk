@@ -123,6 +123,8 @@ scripts/check-market.mjs       `npm run check:market` (runs as prebuild): routes
                                profile page → photo, share image, face row) and where practitioners
                                work (clinicSlugs: open clinics, texts agree; "Team" below)
 scripts/ts-hooks.mjs           lets check-market import the site's .ts modules (no build step)
+scripts/make-icons.py          rebuilds app/favicon.ico, icon.png, apple-icon.png from the logo
+                               (Python 3 + Pillow; "Favicon and app icons" below)
 components/
   layout/                      Header (DesktopNav, MegaMenu, DropdownMenu, MobileMenu), Footer
   booking/                     BookingEmbed (switches on the booking provider), GeckoEmbed, TimmaEmbed
@@ -530,7 +532,7 @@ aspect over the slot's when it is wider), from the measured column widths (conte
   (`content/pages/blog.ts` → `blogArticle.teamAuthor`), shown by name only: no portrait and no
   avatar (`AuthorAvatar` renders nothing without `image`) in the article byline, the /blog
   featured post and the "Skrevet af" box (the "OX" mark was removed at the owner's request,
-  2026-11-30; the favicon / app icons still show OX, README: favicon colour); the article's JSON-LD
+  2026-11-30; the favicon and app icons show the full logo since the same day); the article's JSON-LD
   names the organisation. A published post never names a practitioner (`check:market`; BEK
   253/2025 § 10: no health professional endorsing a product in an ad).
 - **On hold**: `published: false` keeps a post's data but gives it no page (404) and leaves it out
@@ -1100,8 +1102,16 @@ a single sample gave ≈ `#622930`). The file is the former espresso logo (`#3B2
 choice of 2026-11-25) with every pixel's colour set to `#6A242F` and its alpha kept, so size (603 ×
 155) and anti-aliasing are unchanged; the espresso file is deleted. Contrast: 10.5:1 on offwhite,
 11.0 on white, 9.0 on sand, 8.1 on secondary, 7.7 on the band. If the brand files give another hex,
-re-colour the file the same way. `fillox-logo-sand.png` and the icons (`app/favicon.ico`,
-`app/icon.png`, `app/apple-icon.png`: a sand "OX" on plum) are unchanged (README: favicon colour).
+re-colour the file the same way. `fillox-logo-sand.png` is unchanged.
+
+**Favicon and app icons.** `app/favicon.ico` (16 / 32 / 48), `app/icon.png` (512, rounded tile; also
+the manifest icon) and `app/apple-icon.png` (180, a full square: iOS rounds it) show the full logo
+in offwhite `#FAFAF8` on a `#6A242F` tile, 90% of the tile wide (the owner, 2026-11-30: "favicon
+skal være det fulde logo"; they replaced a sand "OX" on plum). Offwhite on bordeaux was chosen over
+the bordeaux logo on offwhite (vanishes in a light tab bar) and sand on plum (too little contrast
+at 16px). At 16px the wordmark is only about 14 × 4px. `scripts/make-icons.py` (Python 3 +
+Pillow) rebuilds all three from `fillox-logo-bordeaux.png`'s shape; run it again if the logo or
+its colour changes.
 
 **Not changed by the palette (yet).** The stock photos with salmon backdrops are gone (November
 2026: the clinic's own photos, see "Photos"; their rose-beige walls sit well with Lys Rosa). The

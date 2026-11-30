@@ -63,8 +63,9 @@ export const metadata: Metadata = {
   ...(site.verification?.facebook
     ? { verification: { other: { "facebook-domain-verification": site.verification.facebook } } }
     : {}),
-  // Favicons come from the app/favicon.ico (16/32/48, made from icon.png), app/icon.png and
-  // app/apple-icon.png file conventions; app/manifest.ts links the web app manifest.
+  // Favicons come from the app/favicon.ico (16/32/48), app/icon.png and app/apple-icon.png file
+  // conventions: the full logo on a bordeaux tile, made by scripts/make-icons.py (owner 2026-11-30).
+  // app/manifest.ts links the web app manifest.
 };
 
 export const viewport: Viewport = {
