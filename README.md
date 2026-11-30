@@ -380,6 +380,14 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
 - **`/behandlere`** slutter med det rosa bånd som de andre sider (før sandfarvet).
 - **Forsiden på tablet** (768–1023 px): de tre billeder under "Vi forbedrer, vi forandrer ikke" står
   som tre lige brede kolonner (før blev det tredje skåret af, eller der var tom plads til højre).
+- **Blogartiklernes tekst** er nu lige så bred som kortet "Behandlingen i artiklen" (du skrev: "ca
+  20% bredere. måske lige så bred som det sektion med behandling i artiklen sektion"): indledning,
+  afsnit og lister fylder hele artikelkolonnen (720 px) fra 768 px, før ca. 510 px. Mobilen er
+  uændret.
+- **"OX"-mærket ved "Fillox-holdet"** er væk (du skrev: "det der ox giver ikke mening"): i
+  artiklens byline, på det fremhævede indlæg på `/blog` og i "Skrevet af"-boksen står navnet nu
+  alene. Faviconet og app-ikonet viser stadig "OX": skal de også ændres? (se "Favicon og
+  app-ikon").
 
 ### Alle åbne punkter
 
@@ -1313,10 +1321,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       timer efter en rynkebehandling"; se "Botox og markedsføring" ovenfor). Alle fakta (priser,
       mængder, forløb, vagttelefon) kommer fra sitets eget indhold eller fra fillox.dk; kilden står
       ved hver blok i `content/blog.ts`. Artiklerne har ingen navngiven forfatter og intet portræt
-      (Fillox-mærket i stedet; de strukturerede data nævner Fillox som forfatter), og bloggen viser
-      ingen af behandlernes portrætter: Skinbooster-artiklen har sprøjtebilledet, rynkeartiklerne
-      behandlingsrummet, spejlet og vinduesbilledet. Filterknappen "Botox" hedder nu
-      "Rynkebehandling".
+      (kun navnet "Fillox-holdet", uden ikon, siden 30/11-2026; de strukturerede data nævner Fillox
+      som forfatter), og bloggen viser ingen af behandlernes portrætter: Skinbooster-artiklen har
+      sprøjtebilledet, rynkeartiklerne behandlingsrummet, spejlet og vinduesbilledet. Filterknappen
+      "Botox" hedder nu "Rynkebehandling".
   - [ ] **Fagligt tjek af en læge** før lancering (alle syv artikler; aftalt med ejeren 25/11-2026,
         afventer): alle blokke markeret `TODO: fagligt tjek
         (læge)` (bl.a. hævelse, blå mærker og hvornår man skal ringe; rynkeartiklerne: se "Botox og
@@ -1934,8 +1942,10 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
 - [ ] **Talintervaller og enheder, der deles over to linjer** (set i gennemgangen 29/11-2026, ikke
       rettet): ca. 14 tekster bryder efter tankestregen ("1–" / "2 uger" på microneedling, "12–" /
       "24 timer" på Profhilo), og 6 tekster skiller tal og enhed ("0,5" / "ml" i lip filler-
-      prisintroen ved 1024 px). Kun de to intervaller på mændenes side er holdt sammen (word joiner
-      i `content/pages/men.ts`). En samlet løsning skal holde sammenføjningen ude af JSON-LD, titler
+      prisintroen ved 1024 px). Holdt sammen (word joiner) er kun de to intervaller på mændenes side
+      (`content/pages/men.ts`) og, siden 30/11-2026, alle intervaller i blogartiklernes brødtekst
+      (`content/blog.ts`; den bredere tekst brød "12–" / "24 timer" og "1–" / "2 ugers"). En samlet
+      løsning for resten skal holde sammenføjningen ude af JSON-LD, titler
       og metabeskrivelser, som flere af teksterne også bruges i (ARCHITECTURE → "Line breaks").
 - [ ] **Forstørret tekstafstand (WCAG 1.4.12) ved 320 px**: /priser ruller sidelæns (355 > 320,
       `components/prices/PricesHero.tsx`), og forsidens tal-række bliver 12 px bredere end panelet.

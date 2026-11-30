@@ -29,6 +29,11 @@ import { formatPrice } from "@/lib/format";
  * `published: false` puts a post on hold (content/types.ts → BlogPost.published); none is on hold
  * now. check:market then makes sure nothing links it.
  *
+ * Every number range in the body text has a word joiner after its dash ("12–⁠24 timer"). The
+ * prose fills the 720px article column (owner 2026-11-30), and without the joiner "12–" / "24 timer"
+ * broke at some widths. Titles, excerpts and other meta text keep the plain dash, because they also
+ * go into the JSON-LD and meta tags. Only ArticleBody renders the body.
+ *
  * Images: the clinic's own mood photos (content/photos.ts; the design's were stock), one per post,
  * all different. Never the team portraits (public/images/team/, content/team.ts; owner 2026-11-25:
  * their mood copies are deleted) and never a person who is named on the same page; syringe photos
@@ -181,7 +186,7 @@ export const allPosts: BlogPost[] = [
       // typisk 1–3 dage"); fillox.dk/fillers/lip-filler ("hævelse er almindelig i 1-3 dage")
       {
         type: "paragraph",
-        text: "Du kan se resultatet med det samme, men læberne vil være hævede. Læber hæver ofte lidt mere end andre områder, typisk i 1–3 dage. Det endelige resultat ser du efter cirka en uge, når hævelsen har lagt sig.",
+        text: "Du kan se resultatet med det samme, men læberne vil være hævede. Læber hæver ofte lidt mere end andre områder, typisk i 1–\u20603 dage. Det endelige resultat ser du efter cirka en uge, når hævelsen har lagt sig.",
       },
       // source: content/treatments.ts → lip-filler FAQ "Er der bivirkninger?" (hævelse, ømhed, rødme, kløe
       // og blå mærker, op til en uge; "Kontakt en læge hurtigst muligt, hvis en betændelsesreaktion varer
@@ -237,7 +242,7 @@ export const allPosts: BlogPost[] = [
       // https://www.retsinformation.dk/eli/lta/2023/339. TODO: copy review
       {
         type: "paragraph",
-        text: "Typisk 6–9 måneder, men det varierer fra person til person. Kroppen nedbryder hyaluronsyren gradvist, så resultatet aftager langsomt, og du bestemmer selv, om du vil bygge på igen. Filler af hyaluronsyre kan også opløses igen, hvis der bliver brug for det.",
+        text: "Typisk 6–\u20609 måneder, men det varierer fra person til person. Kroppen nedbryder hyaluronsyren gradvist, så resultatet aftager langsomt, og du bestemmer selv, om du vil bygge på igen. Filler af hyaluronsyre kan også opløses igen, hvis der bliver brug for det.",
       },
       { type: "h2", id: "kontrol", text: "Kontrol og spørgsmål bagefter" },
       // source: content/prices.ts → konsultation ("Kontrol efter behandling", "valgfri, ca. 14 dage efter",
@@ -340,7 +345,7 @@ export const allPosts: BlogPost[] = [
       // source: content/treatments.ts → lip-filler FAQ "Hvor længe holder resultatet?"
       {
         type: "paragraph",
-        text: "Du kan også bygge op over flere gange. Resultatet holder typisk 6–9 måneder, men det varierer fra person til person, og kroppen nedbryder hyaluronsyren gradvist.",
+        text: "Du kan også bygge op over flere gange. Resultatet holder typisk 6–\u20609 måneder, men det varierer fra person til person, og kroppen nedbryder hyaluronsyren gradvist.",
       },
       { type: "h2", id: "kontrollen", text: "Brug kontrollen til at tage stilling" },
       // source: content/prices.ts → konsultation ("Kontrol efter behandling", "valgfri, ca. 14 dage efter",
@@ -458,7 +463,7 @@ export const allPosts: BlogPost[] = [
       // spørgsmål 7 ("Injektioner i læberne kan forårsage mere hævelse og blå mærker")
       {
         type: "paragraph",
-        text: "Læberne hæver ofte lidt mere end andre områder og får lettere blå mærker. Hævelsen varer typisk 1–3 dage, og det endelige resultat ser du efter cirka en uge, når den har lagt sig. Vent derfor med at vurdere resultatet til da.",
+        text: "Læberne hæver ofte lidt mere end andre områder og får lettere blå mærker. Hævelsen varer typisk 1–\u20603 dage, og det endelige resultat ser du efter cirka en uge, når den har lagt sig. Vent derfor med at vurdere resultatet til da.",
       },
       // source: fillox.dk/fillers/faq-om-fillers-behandling, spørgsmål 4 (herpes kan blusse op; tal med
       // lægen før behandlingen)
@@ -471,7 +476,7 @@ export const allPosts: BlogPost[] = [
       // 12–24 timer, blå mærker; Sunekos omkring øjnene 24–72 timer), profhilo FAQ (samme)
       {
         type: "paragraph",
-        text: "Efter Ejal40 og Profhilo kan stikkene ligne myggestik. De forsvinder normalt inden for 12–24 timer, og der kan komme et par blå mærker. Efter Sunekos omkring øjnene kan der være hævelse i 24–72 timer.",
+        text: "Efter Ejal40 og Profhilo kan stikkene ligne myggestik. De forsvinder normalt inden for 12–\u206024 timer, og der kan komme et par blå mærker. Efter Sunekos omkring øjnene kan der være hævelse i 24–\u206072 timer.",
       },
       { type: "h2", id: "pas-paa-omraadet", text: "Sådan passer du på området" },
       { type: "paragraph", text: "Et par råd til tiden omkring en behandling med filler:" },
@@ -609,8 +614,8 @@ export const allPosts: BlogPost[] = [
         type: "list",
         style: "bullet",
         items: [
-          "Ejal40 tager cirka 20 minutter. Behandlingen gentages 2–3 uger efter den første og vedligeholdes derefter 1–2 gange om året. Resultatet viser sig efter cirka 1–2 uger og holder omtrent 12 måneder.",
-          "Sunekos tager cirka 30 minutter og gives som et forløb på 3–4 behandlinger med 1–2 ugers mellemrum, derefter en opfølgning cirka hver 6. måned. Resultatet holder cirka 6 måneder.",
+          "Ejal40 tager cirka 20 minutter. Behandlingen gentages 2–\u20603 uger efter den første og vedligeholdes derefter 1–\u20602 gange om året. Resultatet viser sig efter cirka 1–\u20602 uger og holder omtrent 12 måneder.",
+          "Sunekos tager cirka 30 minutter og gives som et forløb på 3–\u20604 behandlinger med 1–\u20602 ugers mellemrum, derefter en opfølgning cirka hver 6. måned. Resultatet holder cirka 6 måneder.",
         ],
       },
       { type: "h2", id: "profhilo", text: "Profhilo" },
@@ -627,7 +632,7 @@ export const allPosts: BlogPost[] = [
       // https://www.retsinformation.dk/eli/retsinfo/2013/9319). TODO: copy review
       {
         type: "paragraph",
-        text: "Behandlingen tager cirka 20 minutter. Produktet sprøjtes ind i 5 punkter på hver side af ansigtet, 1 ml på hver side. Mange ser en effekt med det samme, og resultatet holder cirka 12 måneder. Behandlingen gentages 4–6 uger efter den første, og derefter er det en fordel at vedligeholde 1–2 gange om året.",
+        text: "Behandlingen tager cirka 20 minutter. Produktet sprøjtes ind i 5 punkter på hver side af ansigtet, 1 ml på hver side. Mange ser en effekt med det samme, og resultatet holder cirka 12 måneder. Behandlingen gentages 4–\u20606 uger efter den første, og derefter er det en fordel at vedligeholde 1–\u20602 gange om året.",
       },
       { type: "h2", id: "efter-behandlingen", text: "Under og efter behandlingen" },
       // source: content/treatments.ts → skinbooster and profhilo FAQ "Gør det ondt?"
@@ -643,7 +648,7 @@ export const allPosts: BlogPost[] = [
       // 24-72 timer). TODO: fagligt tjek (læge): do the 12 hours cover the second sentence too?
       {
         type: "paragraph",
-        text: "Bagefter kan stikkene ligne myggestik. De forsvinder normalt inden for 12–24 timer, og der kan komme et par blå mærker, men du kan som udgangspunkt gå på arbejde dagen efter. De første 12 timer skal du lade være med at gnide eller massere området og undgå makeup og hudcreme, sauna, træning og stærk kulde eller varme. Efter Sunekos er der ingen egentlig restitutionstid, men omkring øjnene kan der være hævelse i 24–72 timer.",
+        text: "Bagefter kan stikkene ligne myggestik. De forsvinder normalt inden for 12–\u206024 timer, og der kan komme et par blå mærker, men du kan som udgangspunkt gå på arbejde dagen efter. De første 12 timer skal du lade være med at gnide eller massere området og undgå makeup og hudcreme, sauna, træning og stærk kulde eller varme. Efter Sunekos er der ingen egentlig restitutionstid, men omkring øjnene kan der være hævelse i 24–\u206072 timer.",
       },
       // source: content/pages/contact.ts → on-call ("Vagtlæge 24/7", "Akuttelefon" = site.contact.phone),
       // as in the filler articles. TODO: copy review
@@ -753,7 +758,7 @@ export const allPosts: BlogPost[] = [
       // rynkebehandling intro (sundhedsfaglig baggrund, fælles faglige standarder, Fillox Academy)
       {
         type: "paragraph",
-        text: "Selve behandlingen tager typisk 20–40 minutter. Hos Fillox møder du behandlere med sundhedsfaglig baggrund, som arbejder efter fælles faglige standarder og får løbende undervisning gennem Fillox Academy.",
+        text: "Selve behandlingen tager typisk 20–\u206040 minutter. Hos Fillox møder du behandlere med sundhedsfaglig baggrund, som arbejder efter fælles faglige standarder og får løbende undervisning gennem Fillox Academy.",
       },
       { type: "h2", id: "efter-behandlingen", text: "Efter behandlingen" },
       // source: fillox.dk/rynkebehandling ("RESTITUTIONSTID Let træning: 2t / Hård træning: 24t");

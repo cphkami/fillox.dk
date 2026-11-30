@@ -527,8 +527,10 @@ aspect over the slot's when it is wider), from the measured column widths (conte
   that a `/blog/<slug>#id` link lands on a heading of that post. Every article that mentions the
   follow-up check states the live policy's conditions (once per treatment, within 21 days).
 - **Author**: a post without `authorSlug` is signed by the team, "Fillox-holdet"
-  (`content/pages/blog.ts` → `blogArticle.teamAuthor`), with the Fillox mark
-  (`components/blog/TeamMark`, via `AuthorAvatar`) in place of a portrait; the article's JSON-LD
+  (`content/pages/blog.ts` → `blogArticle.teamAuthor`), shown by name only: no portrait and no
+  avatar (`AuthorAvatar` renders nothing without `image`) in the article byline, the /blog
+  featured post and the "Skrevet af" box (the "OX" mark was removed at the owner's request,
+  2026-11-30; the favicon / app icons still show OX, README: favicon colour); the article's JSON-LD
   names the organisation. A published post never names a practitioner (`check:market`; BEK
   253/2025 § 10: no health professional endorsing a product in an ad).
 - **On hold**: `published: false` keeps a post's data but gives it no page (404) and leaves it out
@@ -1351,14 +1353,19 @@ tracking stay as they are. All tokens follow one formula, a → b:
 - Headings the design sets with `line-height: normal` use `leading-[1.1] py-[.2em]` (single
   line identical, a wrapped heading keeps a 1.1 gap); `SectionHeading leading="normal"` does
   this.
-- Line length: body copy stays ≤ ~75 characters. `ch` max widths scale with the font
-  (`max-w-[52ch]`, the `SectionHeading` intro default); article prose sets its own measure (`components/blog/ArticleBody`), text-page
+- Line length: body copy stays ≤ ~75 characters, except the blog articles (below). `ch` max
+  widths scale with the font (`max-w-[52ch]`, the `SectionHeading` intro default); text-page
   prose uses `md:max-w-[52ch]` (see below). Figtree sets ≈ 1.42 characters per `ch` (Poppins
   ≈ 1.29), so a Poppins-era `ch` width holds ≈ 10% more characters in Figtree (58ch ≈ 82). Re-derived so far: text pages
   (`components/text-page`) `md:max-w-[52ch]` (≈ 74 characters, all widths ≥ 768), the /booking
-  intro `max-w-[50ch]` (≈ 71), the article body (`components/blog/ArticleBody`) paragraphs and
-  lists `md:max-w-[48ch]`, its lead `md:max-w-[43ch]` (same right edge at 19 vs 17px; ≤ 72
-  characters, all widths ≥ 768), the /blog featured excerpt `md:max-w-[50ch]` + `text-pretty`.
+  intro `max-w-[50ch]` (≈ 71), the /blog featured excerpt `md:max-w-[50ch]` + `text-pretty`.
+  **Article prose has no measure of its own**: at the owner's request (2026-11-30: "ca 20%
+  bredere. måske lige så bred som det sektion med behandling i artiklen sektion") the lead,
+  paragraphs and lists fill the 720px reading column (`components/blog/ArticleHeader` →
+  `readingColumn`; 688px at 768) like the headings, the "Behandlingen i artiklen" card, figures,
+  tips and the author box, so every block shares one right edge from 768px (before: 48ch ≈ 510px,
+  lead 43ch). A body line holds ≈ 83–93 characters (median over all articles: 89 at 768, 93 at
+  1024–1280, 87 at 1440, 83 at 1600 as the text grows 17 → 19px; the lead 74–85).
 - Card paddings grow at `xl` with `xl:p-fluid-N` / `xl:px-fluid-N`.
 
 ### Site chrome (components/layout)
@@ -1491,7 +1498,8 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
   last word, "… til naturlig / hudforbedring.", stays). Words
   that belong together carry a no-break space in content ("{count}\u00a0anmeldelser", "1\u00a0ml";
   a number range that broke after its dash carries a word joiner, "20–\u206040 minutter" on the
-  men's page). The home H1 keeps
+  men's page, and so does every range in the blog articles' body text, "12–\u206024 timer" in
+  content/blog.ts; titles, excerpts and meta text keep the plain dash). The home H1 keeps
   "Fremhæv din" on one line and is balanced ("Fremhæv din / naturlige skønhed" where it takes two
   lines, 384–620px and 768–990px, never "… naturlige / skønhed" there; "Fremhæv din / naturlige /
   skønhed" below 384px, where the two accent words do not fit one line, and from 1024px; never

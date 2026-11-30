@@ -6,8 +6,8 @@ import type { PostAuthor } from "./postView";
 /**
  * "Skrevet af" card at the end of an article (6art: 72px portrait, name, one-line bio,
  * link to the practitioner's profile; mar: 60px portrait, no bio). The team author
- * ("Fillox-holdet") shows the Fillox mark in place of a portrait and links to the team on
- * /om-os. From 1280px the avatar grows 72 → 84px with the text (1600px).
+ * ("Fillox-holdet") has no portrait, so its box is the text alone, and links to the team on
+ * /om-os. From 1280px the portrait grows 72 → 84px with the text (1600px).
  */
 export function AuthorBox({ author }: { author: PostAuthor }) {
   const titleId = `author-${author.id}`;

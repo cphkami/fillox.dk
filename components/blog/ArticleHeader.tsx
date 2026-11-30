@@ -9,8 +9,9 @@ import { Responsive } from "./Responsive";
 
 /**
  * Width of the reading column (720px from 800px up, side gutters below). It stays 720px on
- * the wide canvas too: the prose inside it keeps a 48ch measure (ArticleBody), so lines
- * stay ≤ ~72 characters as the text grows from 17px to 19px (1280 → 1600px).
+ * the wide canvas too. Every block of the article fills it, prose included (ArticleBody; the
+ * owner's request of 2026-11-30): body lines hold ≈ 83–93 characters (median; 89 at 768px, 93 at
+ * 1024–1280, 87 at 1440 and 83 at 1600, as the text grows from 17px to 19px).
  */
 export const readingColumn = "mx-auto w-full max-w-[800px] px-5 md:px-10";
 
@@ -63,7 +64,7 @@ export function ArticleHeader({ view }: { view: ArticleView }) {
         <h1 className="font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-balance break-words text-heading md:text-[48px] md:tracking-hero xl:text-h1-xs">{post.title}</h1>
 
         <div className="flex items-center gap-2.5 md:gap-3">
-          {/* The practitioner's portrait, or the Fillox mark for "Fillox-holdet". */}
+          {/* The practitioner's portrait; "Fillox-holdet" has none, so the row starts with the name. */}
           <AuthorAvatar author={author} sizes="44px" className="size-10 md:size-11" />
           <p className="text-[13px] leading-[1.5] text-muted md:text-small md:leading-normal">
             <span className="font-semibold text-ink">{author.name}</span>

@@ -190,9 +190,9 @@ export const blogArticle = {
 
   /**
    * The team as author: every post without an `authorSlug` (content/blog.ts) is signed
-   * "Fillox-holdet" (owner, 2026-11-25). No person's portrait: the bylines and the author box show
-   * the Fillox mark (components/blog/TeamMark.tsx). Structured data names the organisation
-   * (site.name) as the author.
+   * "Fillox-holdet" (owner, 2026-11-25). No person's portrait and no avatar: the bylines and the
+   * author box show the name alone (the "OX" mark was removed at the owner's request, 2026-11-30).
+   * Structured data names the organisation (site.name) as the author.
    */
   teamAuthor: {
     name: "Fillox-holdet",

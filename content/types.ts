@@ -625,8 +625,8 @@ export type BlogPost = {
   image: ImageRef;
   /**
    * A practitioner (content/team.ts) as the named author. Without it the post is signed by the
-   * team, "Fillox-holdet" (content/pages/blog.ts → blogArticle.teamAuthor), with the Fillox mark
-   * in place of a portrait. A published post never names a practitioner (check:market).
+   * team, "Fillox-holdet" (content/pages/blog.ts → blogArticle.teamAuthor), shown by name only (no
+   * portrait, no avatar). A published post never names a practitioner (check:market).
    */
   authorSlug?: string;
   /**

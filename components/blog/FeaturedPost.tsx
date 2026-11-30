@@ -69,7 +69,7 @@ export function FeaturedPost({ post }: { post: BlogPost }) {
           <Responsive mobile={post.excerptShort} desktop={post.excerpt} />
         </p>
 
-        {/* The practitioner (portrait, name, role) or the team (the Fillox mark and its name). */}
+        {/* The practitioner (portrait, name, role) or the team (its name only, no avatar). */}
         <div className="flex items-center gap-2.5 md:mt-1.5 md:gap-3">
           <AuthorAvatar author={author} sizes="44px" className="size-9 md:size-11" />
           <p className="text-[13px] md:text-small">

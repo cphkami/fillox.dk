@@ -12,26 +12,29 @@ import { Responsive } from "./Responsive";
  * the same visual language. The parent sets the vertical rhythm (gap 16px / 18px, growing
  * to ~22px at 1600 with the type, like the space above H2s and H3s).
  *
- * Prose keeps one reading measure from 768px: paragraphs and lists 48ch (Figtree sets ≈ 1.42
- * characters per ch, so ≤ ~72 characters a line), the lead 43ch, which is the same width at its
- * larger size (48 × 17/19 ≈ 43), so lead and body share one right edge. Headings, cards and
- * figures use the full 720px column.
+ * Every block fills the reading column (ArticleHeader.tsx → readingColumn: 720px from 800px up,
+ * the viewport minus 2 × 40px at 768–799), so lead, paragraphs, lists, headings, quotes, tip
+ * boxes, figures and the booking card share one right edge. The owner asked for the text to be
+ * as wide as the "Behandlingen i artiklen" card (2026-11-30); until then paragraphs and lists
+ * were capped at 48ch (≈ 510px, ≤ ~72 characters) and the lead at 43ch. A body line now holds
+ * ≈ 83–93 characters (median; see readingColumn), wider than the site's ~75-character rule, on
+ * purpose.
  */
 export function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
   return blocks.map((block, i) => <Block key={i} block={block} />);
 }
 
 /**
- * Body copy: 17px (19px at 1600), capped at a 48ch line (≤ ~72 Figtree characters) from 768px.
- * Headings are balanced and prose is `text-pretty` (no single word alone on the last line), as on
- * the text pages (components/text-page/TextBlocks).
+ * Body copy: 17px (19px at 1600), the full width of the reading column. Headings are balanced and
+ * prose is `text-pretty` (no single word alone on the last line), as on the text pages
+ * (components/text-page/TextBlocks).
  */
-const bodyText = "text-body-lg leading-[1.7] text-pretty text-muted md:max-w-[48ch] md:leading-[1.75]";
+const bodyText = "text-body-lg leading-[1.7] text-pretty text-muted md:leading-[1.75]";
 
 function Block({ block }: { block: BlogBlock }) {
   switch (block.type) {
     case "lead":
-      return <p className="text-[18px] leading-[1.65] text-pretty text-ink md:max-w-[43ch] md:text-[19px] md:leading-[1.7] xl:text-title">{block.text}</p>;
+      return <p className="text-[18px] leading-[1.65] text-pretty text-ink md:text-[19px] md:leading-[1.7] xl:text-title">{block.text}</p>;
 
     case "paragraph":
       return (
@@ -59,7 +62,7 @@ function Block({ block }: { block: BlogBlock }) {
       return (
         <List
           className={cn(
-            "grid gap-2 pl-5 text-body-lg leading-[1.6] text-pretty text-muted md:max-w-[48ch]",
+            "grid gap-2 pl-5 text-body-lg leading-[1.6] text-pretty text-muted",
             block.style === "number" ? "list-decimal" : "list-disc",
           )}
         >

@@ -14,7 +14,7 @@ export { postFilterSlugs };
 /**
  * Who signed a post, as the bylines, the author box and the structured data show it: a
  * practitioner (`authorSlug`, content/team.ts) or the team ("Fillox-holdet",
- * content/pages/blog.ts → blogArticle.teamAuthor), which has no portrait (the Fillox mark).
+ * content/pages/blog.ts → blogArticle.teamAuthor), which has no portrait and shows no avatar.
  */
 export type PostAuthor = {
   /** "annika" for a practitioner, "team" for the team: the author box's heading id. */
@@ -28,7 +28,7 @@ export type PostAuthor = {
   bio?: string;
   /** The author box's link: the practitioner's profile, or the team on /om-os. */
   link: Link;
-  /** Portrait; undefined for the team (components/blog/AuthorAvatar.tsx draws the Fillox mark). */
+  /** Portrait; undefined for the team (components/blog/AuthorAvatar.tsx then renders nothing). */
   image?: ImageRef;
   /** The practitioner (structured data: Person); undefined for the team (the Organization). */
   member?: TeamMember;
