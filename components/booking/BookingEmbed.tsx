@@ -1,11 +1,42 @@
 import { site } from "@/config/site";
 import { openClinics } from "@/content/clinics";
 import { layoutCopy } from "@/content/layout";
+import { team } from "@/content/team";
 import { timmaReservationUrl } from "@/lib/booking";
 import { cn } from "@/lib/cn";
+import { formatChoice } from "@/lib/format";
 import { BookingUnavailable } from "./BookingUnavailable";
+import { ClinicHint, type ClinicHints } from "./ClinicHint";
 import { GeckoEmbed } from "./GeckoEmbed";
 import { TimmaEmbed, type TimmaClinic } from "./TimmaEmbed";
+
+/**
+ * Gecko ticks its first behandlingssted ("Fillox - City2") whatever the link says, so a clinic link
+ * without a Gecko calendar id, and a practitioner link of someone who does not work in every clinic,
+ * get a line naming the clinic(s) to pick (ClinicHint; copy: content/layout.ts → booking.clinicHint).
+ */
+function geckoClinicHints(): ClinicHints {
+  const { clinicHint, params } = layoutCopy.booking;
+  // A clinic name never breaks inside ("Fillox Amager / Centret" at 390px); the hint breaks between them.
+  const keepTogether = (name: string) => name.replace(/ /g, " ");
+  const clinicName = (slug: string) => {
+    const name = openClinics.find((c) => c.slug === slug)?.fullName;
+    return name ? keepTogether(name) : undefined;
+  };
+  return {
+    [params.clinic]: Object.fromEntries(
+      openClinics.filter((c) => !c.booking?.geckoCalendarId).map((c) => [c.slug, clinicHint(keepTogether(c.fullName))]),
+    ),
+    [params.practitioner]: Object.fromEntries(
+      team.flatMap((member) => {
+        const slugs = member.clinicSlugs ?? [];
+        if (!slugs.length || openClinics.every((c) => slugs.includes(c.slug))) return [];
+        const names = slugs.flatMap((slug) => clinicName(slug) ?? []);
+        return [[member.slug, clinicHint(formatChoice(names))]];
+      }),
+    ),
+  };
+}
 
 /**
  * The online booking on /booking for the market's provider (config/site.ts → booking):
@@ -17,6 +48,7 @@ import { TimmaEmbed, type TimmaClinic } from "./TimmaEmbed";
  *   (Safari 26) zooms the content without growing its viewport, so the prices, the chevrons
  *   and the "Videre" button are cut off; a `transform: scale()` would need its own height
  *   bookkeeping around Gecko's height script and its scroll-into-view (`geckoCalcScrollTo`) on load.
+ *   Above it, after a clinic or practitioner link, `ClinicHint` names the clinic(s) to tick.
  * - timma (fillox.no): a clinic picker + that clinic's TIMMA reservation page at full width.
  *   Only open clinics with a TIMMA id are offered (`npm run check:market` fails without one).
  * Adding a provider = a variant in config/types.ts (BookingConfig) + a case here.
@@ -31,7 +63,13 @@ export function BookingEmbed({ className }: { className?: string }) {
   switch (booking.provider) {
     case "gecko":
       return (
-        <div className={cn("min-h-[640px]", className)}>
+        <div className={cn("group/booking min-h-[640px]", className)}>
+          {/* Hidden while the card shows BookingUnavailable (GeckoEmbed's status region has content):
+              there is no calendar to pick in. */}
+          <ClinicHint
+            hints={geckoClinicHints()}
+            className="mx-auto px-3 pt-3 pb-1 text-center text-body-sm font-semibold text-pretty text-accent group-has-[[role=status]:not(:empty)]/booking:hidden md:px-0 md:pt-0 md:pb-4 xl:max-w-[1184px]"
+          />
           <GeckoEmbed
             host={booking.geckoHost}
             icCode={booking.geckoIcCode}

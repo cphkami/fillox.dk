@@ -229,7 +229,8 @@ const companyLines: TextBlock = {
   // Company name and CVR number from config/site.ts. The live page writes "CVR-nr: …" and
   // "Cityringen 20 242, …" here; the punctuation follows the privacy policy's own card
   // ("CVR-nr.: …", "Cityringen 20, 242, …"), which is on the same page, so the two cards agree.
-  // TODO: Fillox to confirm the registered address (the City2 clinic is at Cityringen 2, content/clinics.ts).
+  // The registered address is confirmed (the owner, 2026-11-30; the City2 clinic is at Cityringen 2,
+  // content/clinics.ts).
   lines: [
     [{ text: site.legalName, strong: true }],
     `CVR-nr.: ${site.company.registrationNumber}`,
@@ -509,7 +510,7 @@ export const privacyPage: TextPageContent = {
         // (kontakt@fillox.dk) since 2026-11-27, was info@fillox.dk (the live page). Alberte
         // 2026-11-26 (forwarded by the owner): "Under content creator og kontakt oplysninger skal
         // henvendelse sendes til kontakt@fillox.dk"; the whole site now gives one address.
-        // TODO: Fillox to confirm the registered address. TODO: copy review (2026-11-27, Alberte)
+        // Registered address confirmed by the owner, 2026-11-30. TODO: copy review (2026-11-27, Alberte)
         [{ text: site.legalName, strong: true }],
         `CVR-nr.: ${site.company.registrationNumber}`,
         "Adresse: Cityringen 20, 242, 2630 Taastrup",

@@ -21,7 +21,7 @@ type ContactLinksProps = {
  * below, as the hero's "Se behandlinger ↓") makes it a 44px target. It reaches up over the label,
  * which is not interactive, and the items are 32px apart, so two targets never overlap. A long
  * address may break anywhere rather than overflow a narrow card. Renders nothing without links
- * (Dr. Tom).
+ * (Tom).
  */
 export function ContactLinks({ name, links, className }: ContactLinksProps) {
   if (!links.length) return null;

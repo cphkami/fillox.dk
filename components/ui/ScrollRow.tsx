@@ -4,8 +4,9 @@ import type { ComponentPropsWithoutRef, FocusEvent } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Horizontal scroll row used below 1024px (practitioners, results): CSS scroll-snap,
- * no visible scrollbar. From lg the caller switches the row to a grid / wrapping flex.
+ * Horizontal scroll row used below 1024px (practitioners) / 768px (results): CSS scroll-snap,
+ * no visible scrollbar. From lg the row stops scrolling and the caller switches it to a grid /
+ * wrapping flex (the results row does both from md).
  *
  * The 6px padding (cancelled by a negative margin) keeps the links' focus rings from
  * being clipped by the scroll container; `scroll-pl` keeps the snap position unchanged.

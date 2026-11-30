@@ -16,13 +16,13 @@ type PractitionerHeroProps = { profile: ResolvedProfile; titleId: string };
  * - Mobile: portrait card on top, then breadcrumb, title as eyebrow, H1, short intro,
  *   full-width CTA, work contact and the facts as label/value rows.
  * - Work contact (ContactLinks; Alberte, 2026-11-26): the practitioner's work e-mail and Instagram
- *   under the buttons, each under a label in the fact cards' style. None for Dr. Tom.
+ *   under the buttons, each under a label in the fact cards' style. None for Tom.
  * - From 1280px the type grows with the fluid scale (breadcrumb 14 → 15, fact labels 12 → 13,
  *   fact values 22 → 25, H1 64 → 76 at 1600px) and so do the fact card paddings. The text
  *   column's gaps grow too (breadcrumb 18 → 26, H1 8 → 14, title 22 → 32, intro 30 → 44px), so
  *   the text keeps its share of the panel as the portrait grows from 620 to 800px high.
  * - H1 leading: the design's 1.02 as a box, so a single line sits exactly as designed, but
- *   6px more between lines when a name wraps ("Dr. Tom Haugland": 1.1 at 76px, 1.14 at 52px):
+ *   6px more between lines when a name wraps ("Tom Haugland" at 768–1279px; 1.1 at 76px, 1.14 at 52px):
  *   line-height 1.02em + 6px with −3px margins. Whole px, not em, so the line box stays on
  *   Chrome's 1/64px layout grid and a single line renders pixel-identical.
  * - Type and colour (Anette's palette, 2026-10-10): the name is the page's accent, as in the design

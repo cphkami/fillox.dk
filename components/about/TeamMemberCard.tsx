@@ -41,7 +41,7 @@ function Portrait({ member }: { member: { slug: string; image: ImageRef; crops?:
 
 /**
  * One team member on /om-os. Every member gets the same card (the owner: all side by side in
- * rows of 3, Dr. Tom no longer a wide block on top), so the grid reads as one team.
+ * rows of 3, Tom no longer a wide block on top), so the grid reads as one team.
  *
  * - Portrait: framed from the face table (content/team.ts → framedPortrait), so faces sit on one
  *   line and at one size in every card: the 4:5 team-card crop (`crops.about`) from 768px, the

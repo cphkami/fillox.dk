@@ -132,7 +132,8 @@ på sitet, skal værten med i CSP'en (begge filer).
 
 1. Forbind repoet i Netlify → build-indstillingerne læses fra `netlify.toml`.
 2. Domæne: `fillox.dk` (+ `www`) → Netlify, HTTPS via Let's Encrypt. **Følg "Domæneskiftet"
-   nedenfor**: apex som primært domæne og et nyt deploy bagefter, ellers bliver sitet ikke indekseret.
+   nedenfor**: mailposterne først, apex som primært domæne og et nyt deploy før DNS'en, ellers
+   stopper mailen, eller sitet bliver ikke indekseret.
 3. Gamle WordPress-URL'er sendes videre med 308 (`content/redirects.ts`, via `next.config.ts`).
    WordPress' sitemaps sender videre til `/sitemap.xml` (indekset) og `/legacy-sitemap.xml` (de to
    undersitemaps): `public/legacy-sitemap.xml` lister de 44 gamle adresser, der nu redirecter, så
@@ -147,26 +148,59 @@ hvor Netlifys primære domæne (`URL`) er præcis `https://fillox.dk` (`config/s
 indekserbart. Buildet på `fillox-dk.netlify.app` svarer `Disallow: /` i robots.txt og har
 `noindex, nofollow` på alle sider, og begge dele ligger færdige i buildet. Peger man blot domænet om,
 fortsætter præcis det build på fillox.dk, og hele sitet er blokeret for søgemaskiner (også de gamle
-adressers 308-viderestillinger), indtil nogen deployer igen. Derfor, i denne rækkefølge:
+adressers 308-viderestillinger), indtil nogen deployer igen. Derfor, i denne rækkefølge (DNS-trinene
+tilføjet 30/11-2026 efter lanceringstjekket):
 
+0. **Mailen først (i dag, dagen før, hos Nordicway).** fillox.dk's DNS og mail ligger hos Nordicway på
+   samme server som WordPress (176.9.90.24). MX-posten for fillox.dk peger på `fillox.dk` selv, og
+   `mail.fillox.dk` er en CNAME til `fillox.dk`. Flyttes A-posten for fillox.dk til Netlify uden
+   andet, holder **al mail til @fillox.dk** op med at komme frem (Netlify tager ikke imod mail), også
+   kontakt@fillox.dk, som sitet viser overalt. I Nordicways DNS (cPanel → Zone Editor):
+   - `mail.fillox.dk`: fra CNAME (`fillox.dk`) til en A-post `176.9.90.24`;
+   - MX for `fillox.dk`: fra `fillox.dk` til `mail.fillox.dk` (prioritet 0);
+   - lad `webmail`, `cpanel`, `ftp`, `smooth`, SPF-posten (TXT), `default._domainkey` og `_dmarc`
+     stå som de er;
+   - sæt TTL på `fillox.dk` og `www.fillox.dk` ned til 300 sekunder, så skiftet (og en evt. vej
+     tilbage) slår igennem på 5 minutter i stedet for en time;
+   - opret samtidig en **domæne-ejendom** for fillox.dk i Google Search Console og læg den TXT-post
+     ind, Google viser: den overlever skiftet (det gamle sites bekræftelse forsvinder med WordPress).
+
+   Vent en time (den gamle TTL), og send en testmail udefra til kontakt@fillox.dk. Mailprogrammer, der
+   har `fillox.dk` som server, skal bruge `mail.fillox.dk`. Behold DNS og webhotellet hos Nordicway
+   (mailen ligger dér), og vælg "external DNS" i Netlify, ikke "Netlify DNS".
 1. **Formularerne stopper ikke længere skiftet.** Indtil 27/11-2026 fejlede det nye
    production-build, hvis en formular lå hos Netlify Forms. Det gør det ikke mere (du, 27/11-2026:
    "glem alt det med data mm og bare sat formspree op"): buildet skriver kun en note. Nyhedsbrevet
    går altså live hos Netlify Forms (tilmeldinger gemmes hos Netlify, Inc. i USA, som afsnit 12 i
    privatlivspolitikken siger), og kontaktformularen hos Formspree (se "Før lancering" →
-   "Formularerne væk fra Netlify"). Send testbeskeden til Formspree fra preview'et, før domænet
-   peges om.
-2. Netlify → **Domain management**: tilføj `fillox.dk`, og sæt **`fillox.dk` (apex) som primært
-   domæne**; `www.fillox.dk` er et alias, der viderestiller dertil. Bliver www primært (Netlify kan
-   foreslå det), er `URL` `https://www.fillox.dk`: sitet bliver aldrig indekserbart, og alle
-   canonicals peger på et domæne, der viderestiller.
+   "Formularerne væk fra Netlify"). Send testbeskeden til Formspree fra preview'et **før trin 2**
+   (bagefter kan preview'et sende videre til fillox.dk).
+2. Netlify → **Domain management**: tilføj `fillox.dk` (vælg external DNS), og sæt **`fillox.dk`
+   (apex) som primært domæne**; `www.fillox.dk` er et alias, der viderestiller dertil. Bliver www
+   primært (Netlify kan foreslå det), er `URL` `https://www.fillox.dk`: sitet bliver aldrig
+   indekserbart, og alle canonicals peger på et domæne, der viderestiller. Beder Netlify om at
+   bekræfte domænet (`smooth.fillox.dk` peger allerede på et andet Netlify-site), så læg den
+   TXT-post, Netlify viser, ind hos Nordicway, og lad `smooth` stå, som den er.
 3. **Deploys → Trigger deploy → "Deploy site"** ("Clear cache and deploy site" skader ikke): et nyt
-   production-build, der ser det nye primære domæne.
-4. Tjek bagefter:
+   production-build, der ser det nye primære domæne. Vent, til det står som "Published". fillox.dk
+   viser stadig WordPress; men fordi buildet er klar før DNS'en, står noindex-buildet aldrig på
+   fillox.dk.
+4. **DNS hos Nordicway** (på et roligt tidspunkt): A-posten for `fillox.dk` fra `176.9.90.24` til den
+   IP, Netlify viser under Domain management (i dag `75.2.60.5`); `www.fillox.dk` er allerede en CNAME
+   til `fillox.dk` og følger med (eller ret den til `fillox-dk.netlify.app`, hvis Netlify beder om
+   det). Rør ikke mailposterne fra trin 0. Vejen tilbage er at sætte A-posten til `176.9.90.24` igen.
+5. **Straks efter: HTTPS.** Netlify → Domain management → HTTPS → "Verify DNS configuration" →
+   "Provision certificate". Netlify kan først lave certifikatet, når DNS'en peger på Netlify, og
+   fillox.dk står på browsernes HSTS-liste: indtil certifikatet er der, får besøgende, der allerede
+   ser Netlify, en certifikatfejl, de ikke kan klikke sig forbi.
+6. Tjek bagefter:
+   - `curl -sI https://fillox.dk/` giver 200 uden certifikatfejl;
    - `curl -s https://fillox.dk/robots.txt` viser `Allow: /` og `Sitemap: https://fillox.dk/sitemap.xml`;
    - `curl -s https://fillox.dk/ | grep -o '<meta name="robots"[^>]*>'` viser kun
      `max-image-preview:large` (intet `noindex`);
-   - `curl -sI https://www.fillox.dk/` giver 301 til `https://fillox.dk/`.
+   - `curl -sI https://www.fillox.dk/` giver 301 til `https://fillox.dk/`;
+   - en testmail udefra til kontakt@fillox.dk kommer frem, og én testbesked fra
+     `https://fillox.dk/kontakt` når Formspree og mailboksen.
 
 ## Formularer
 
@@ -258,10 +292,17 @@ og for mulighederne bagefter.
   `booking.unavailable`). Beskeden forsvinder, så snart kalenderen kommer.
 - Klinik-links ("Book →" i menuerne, klinikkortene) bygges af `lib/booking.ts`:
   - med et Gecko-kalender-id: `/booking?geckoCalendarId=12`, og Gecko vælger klinikken på forhånd;
-  - uden: `/booking?klinik=<slug>` (kalenderen åbner uden filter).
-- Behandler-links er `/booking?behandler=<slug>` (Gecko læser dem ikke; de er til statistik).
+  - uden: `/booking?klinik=<slug>`. Gecko læser det ikke og sætter altid flueben ved sit første
+    behandlingssted, "Fillox - City2" (set 30/11-2026), så `/booking` skriver over kalenderen fx
+    "Vælg Fillox Østerbro under “Dit behandlingssted” i kalenderen."
+    (`components/booking/ClinicHint.tsx`, teksten i `content/layout.ts` → `booking.clinicHint`).
+- Behandler-links er `/booking?behandler=<slug>` (Gecko læser dem heller ikke). Arbejder behandleren
+  ikke på alle klinikker, skriver `/booking` hans eller hendes klinikker over kalenderen på samme
+  måde ("Vælg Fillox Østerbro eller Fillox City2 …").
 - Kalender-id'erne sættes pr. klinik i `content/clinics.ts` → `booking: { geckoCalendarId: "12" }`
-  (id'et findes i Gecko-admin; `"12.13"` for flere kalendere).
+  (id'et findes i Gecko-admin; `"12.13"` for flere kalendere). Behandlingsstedernes numre i
+  kalenderen (Amager Centret 9466, City2 10524, Frederiksberg 14334, Østerbro 14667) virker **ikke**
+  som kalender-id: med `&kal=14667` står City2 stadig valgt (testet 30/11-2026).
 - Kalenderens udseende (skrift, farver, knapper) er et CSS-tema, der sættes ind **i Gecko**:
   `integrations/gecko/fillox-booking-theme.css`, vejledning i `integrations/gecko/README.md`.
   Temaet følger hjemmesidens farver og skrifter; ændres de, skal temaet opdateres og sættes ind
@@ -269,10 +310,83 @@ og for mulighederne bagefter.
 
 ## Før lancering
 
+### Lanceringstjekliste 1/12-2026
+
+Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne spørgsmål, der kan vente
+("Rettet 30/11-2026" lige under listen siger, hvad der blev rettet efter lanceringstjekket).
+
+**Før lancering (i dag, 30/11)**
+
+- [ ] **Mailen** (ejeren eller Nordicway): flyt MX-posten og `mail.fillox.dk` væk fra fillox.dk's
+      A-post, og sæt TTL ned til 300 sekunder. Ellers stopper al mail til @fillox.dk, når domænet
+      peger på Netlify. → "Domæneskiftet", trin 0.
+- [ ] **Google Search Console** (ejeren): opret en domæne-ejendom for fillox.dk og bekræft den med
+      Googles TXT-post hos Nordicway. → "Domæneskiftet", trin 0.
+- [ ] **Formspree** (ejeren): slå reCAPTCHA fra, vælg mailboksen, og send én testbesked fra
+      `fillox-dk.netlify.app/kontakt`. → "Formspree til kontaktformularen".
+- [ ] **Gecko: hvilken klinik** (ejeren/klinikken + os): Gecko vælger altid City2 på forhånd, også
+      efter "Book i Fillox Østerbro". Spørg Gecko, hvordan et link vælger et behandlingssted, og
+      send os svaret eller kalender-id'erne. Indtil da skriver `/booking`, hvilken klinik man skal
+      vælge. → "Gecko-kalender-id'er".
+- [ ] **Gecko: navne, priser og tider** (klinikken): laserpakkerne, de nye behandlingsnavne og
+      Østerbros tider, også i Google-profilerne. → "Gecko og fillox.dk", "Gecko og Google
+      Business-profilen".
+- [ ] **Gecko-tema** (ejeren): kopiér temaet ind i Gecko-admin (ca. 5 minutter). → "Gecko-tema".
+- [ ] **Google Tag Manager** (den, der styrer containeren): bekræft GTM-KDBJMVF2, ret udløsere og
+      samtykke, og flyt Google Ads-konverteringen. → "Bekræft GTM-KDBJMVF2", "GA4 og Google Ads".
+
+**Lanceringsdagen (1/12)**
+
+- [ ] **Priserne** (os): hent fillox.dk/priser en sidste gang før DNS-skiftet, og sammenlign række
+      for række. → "Priser ændret i WordPress efter kopien".
+- [ ] **Trustpilot** (ejeren + os): aflæs score og antal i en browser; vi retter tallene. →
+      "Trustpilot-tallene på lanceringsdagen".
+- [ ] **Domæneskiftet** (ejeren): fillox.dk som primært domæne i Netlify, "Trigger deploy", vent på
+      "Published", så A-posten hos Nordicway, og straks derefter HTTPS-certifikatet. →
+      "Domæneskiftet", trin 2–5.
+- [ ] **Tjek** (os + ejeren): https uden fejl, Google må finde sitet, www sender videre, en testmail
+      til kontakt@ og én testbesked fra fillox.dk/kontakt. → "Domæneskiftet", trin 6.
+- [ ] **Sitemaps** (ejeren): indsend `/sitemap.xml` og `/legacy-sitemap.xml` i Search Console. →
+      "Efter lancering" → "Google Search Console".
+
+**Efter lancering**
+
+- [ ] **Første uge** (os): testbooking i tre browsere og CSP'en slået helt til, billedernes cache,
+      de gamle Netlify-formularer slettet. → "Efter lancering".
+- [ ] **1/1-2027** (os): fjern linjen om online booking af laser. → "Efter lancering".
+- [ ] **Åbne spørgsmål** (ejeren, Alberte, Tom): tekster, fotos, jura og resten af listen nedenfor;
+      intet af det stopper lanceringen.
+
+**Rettet 30/11-2026 (efter lanceringstjekket; ingen beløb ændret):**
+
+- **Laser-booking**: dit live /priser siger, at online booking af laser hårfjerning først åbner
+  1/1-2027. Det står nu også på det nye site, kort: "Online booking af laser hårfjerning åbner 1.
+  januar 2027." under laserkortet på `/priser`, i priskortet på Laser hårfjerning og Laser for mænd,
+  i laserpakkerne på `/behandlinger/for-maend` og under introen på `/booking` (`content/prices.ts` →
+  `laserOnlineBookingNote`; fjernes 1/1-2027).
+- **Klinik i Gecko**: efter "Book i Fillox Østerbro" (og de andre klinikker) og "Book tid hos …"
+  skriver `/booking` over kalenderen, hvilken klinik man skal vælge, fx "Vælg Fillox Østerbro under
+  “Dit behandlingssted” i kalenderen." (se "Booking via Gecko").
+- **Toms priskort** "Ansigtskonturering · fra 1.699 kr" hedder nu "Kindben og kæbelinje": prislistens
+  "Ansigtskonturering · 4 ml" og siden Fillox Signatur koster fra 3.999 kr. Hans faktaboks siger
+  "Fokus: Ansigtskonturering" (én linje som de andre, og "Fokus" som på de andre profiler: lige over
+  stod introens "Hans specialområde er ansigtskonturering samt næse- og hagekorrektioner"). Under
+  "Uddannelse & ansvar" hedder rækken "Ansvar" i alle bredder (før "Fagligt ansvar" fra 768 px).
+- **Meta (Facebook)**: det gamle sites `facebook-domain-verification` står nu også på det nye site
+  (`config/site.ts` → `verification`), så domænet bliver ved med at være bekræftet hos Meta.
+- **Om os**: "Måske er microneedling eller en injektionsbehandling mere relevant." (uden "laser", som
+  på `/ny-hos-fillox`); **rynkesiden**: "Se adresser og åbningstider, og book tid i klinikken." (som
+  `/klinikker` selv siger; før lovede den behandlere pr. klinik).
+- **`/behandlere`** slutter med det rosa bånd som de andre sider (før sandfarvet).
+- **Forsiden på tablet** (768–1023 px): de tre billeder under "Vi forbedrer, vi forandrer ikke" står
+  som tre lige brede kolonner (før blev det tredje skåret af, eller der var tom plads til højre).
+
+### Alle åbne punkter
+
 Albertes rettelser fra 26.–27/11-2026 (det, der er gjort, og hendes åbne spørgsmål) står samlet
 sidst i listen under "Albertes rettelser 26.–27/11-2026".
 
-- [ ] **Formularerne væk fra Netlify (du, 27/11-2026).** Du
+- [x] **Formularerne væk fra Netlify (du, 27/11-2026).** *Stopper ikke lanceringen (afgjort 27/11-2026, se nedenfor); før lanceringen mangler kun Formspree-trinene. Flytningen til EU står under "Efter lancering".* Du
       skrev om privatlivspolitikkens "tilmeldinger modtages og opbevares hos vores hostingudbyder,
       Netlify": "nej vi kommer ikke til at opbevare data hos netlify. det finder vi en løsning på..
       vi skal intet have i USA" og "måske bruger vi https://formward.eu hvis vi skal være helt
@@ -318,7 +432,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     "Formularer" ovenfor). Formward og Klaviyo er bygget ind og testet mod en lokal efterligning
     af deres dokumenterede svar; **intet er nogensinde sendt til Formward eller Klaviyo**, og der
     er ikke oprettet nogen konto dér. Vi mangler kun dit valg og adresserne / id'erne nedenfor.
-  - [ ] **Mulighed A: Formward til kontaktformularen** (senere, i stedet for Formspree; passer bedst til "intet i USA").
+  - [x] **Mulighed A: Formward til kontaktformularen** (udskudt af dig 27/11-2026: "senere rykker vi til det svenske"; ikke før lanceringen, se "Efter lancering") (senere, i stedet for Formspree; passer bedst til "intet i USA").
         Formward drives af det svenske selskab EGF Group AB (org.nr. 559501-3573, Stockholm).
         Beskeder, logfiler og backup ligger på én server hos Hostup AB i Sverige, med en natlig
         krypteret backup på en anden server samme sted (gemmes 30 dage). Det, du skal
@@ -365,7 +479,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         kontaktformular, hvor nogen kan komme til at skrive om deres helbred, i orden? (b) Hvad
         bruger de Brevo til (står i deres mail-opsætning, men ikke på listen over
         underdatabehandlere)?
-  - [ ] **Mulighed B: Klaviyo til nyhedsbrevet** (din tanke: "emails registerees måske direkte i
+  - [x] **Mulighed B: Klaviyo til nyhedsbrevet** (udskudt af dig 27/11-2026: "senere rykker vi til det svenske"; ikke før lanceringen, se "Efter lancering") (din tanke: "emails registerees måske direkte i
         klaviyo"). **Det strider mod "intet i USA"**: aftaleparten er Klaviyo, Inc. i Boston, og
         Klaviyo skriver selv "All existing customer accounts are hosted and processed in the United
         States" (Amazon, Virginia). Et EU-miljø i Tyskland findes siden 15/9-2026, men kun for nye
@@ -414,7 +528,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
        Klaviyo kobler det en e-mailadresse til interessen for en bestemt behandling i et
        amerikansk markedsføringsværktøj. Skal vi i stedet kun sende "footer" / "blog" til
        Klaviyo? Så retter vi også første sætning i afsnit 12.
-  - [ ] **Mulighed C: nyhedsbrevet til Formward** (helt uden USA): tilmeldingerne samles i en
+  - [x] **Mulighed C: nyhedsbrevet til Formward** (udskudt af dig 27/11-2026: "senere rykker vi til det svenske"; ikke før lanceringen, se "Efter lancering") (helt uden USA): tilmeldingerne samles i en
         Formward-formular nr. 2 i Sverige (trin 3–9 ovenfor, med sit eget endpoint og Redirect
         URL `https://fillox.dk/nyhedsbrev/tak`), og I henter dem derfra (CSV-eksport på
         Personal) ind i det værktøj, der sender nyhedsbrevet. Det kræver Personal: på Free
@@ -435,10 +549,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       (Tyskland; alle servere i Tyskland, ingen overførsel til tredjelande), CleverReach
       (Tyskland/EU) og MailerLite (irsk selskab, men på Google Cloud). Sitet kan i dag ikke
       sende direkte til dem; vælger I et af dem, bygger vi det ind som en udbyder mere (sig til).
-  - [ ] **Svar os**: (1) Formward til kontaktformularen: ja/nej? (2) Nyhedsbrevet: Klaviyo
+  - [x] **Svar os** ((1) og (2) udskudt af dig 27/11-2026; (3) er Formspree-trin 2): (1) Formward til kontaktformularen: ja/nej? (2) Nyhedsbrevet: Klaviyo
         (USA), Formward + et europæisk værktøj, eller noget tredje? (3) Hvilken mailboks skal have
         besked om nye henvendelser, og hvem læser den?
-  - [ ] **Hvad ligger ellers i USA? Skal "intet i USA" også gælde det?**
+  - [x] **Hvad ligger ellers i USA? Skal "intet i USA" også gælde det?** (du, 27/11-2026: "glem alt det med data mm"; ikke før lanceringen)
     - **Hostingen**: selve sitet leveres af Netlify (amerikansk selskab), også når ingen
       formular ligger der. Netlify ser alle besøgendes IP-adresser, som enhver webhost gør.
       Skal sitet også flyttes til en europæisk host? Det er en større opgave end formularerne.
@@ -469,8 +583,13 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     De nye tekster i privatlivspolitikken (afsnit 12 og 14 for Formward og Klaviyo), linjen
     uden JavaScript og kvitteringen ved dobbelt tilmelding ("Tjek din indbakke …") er mærket
     `TODO: copy review (2026-11-27)` og skal læses af dig / en jurist.
-- [ ] **Gecko-kalender-id'er** på City2, Amager Centret og Frederiksberg i `content/clinics.ts`
-      (`booking.geckoCalendarId`), så klinik-links vælger klinikken i kalenderen.
+- [ ] **Gecko-kalender-id'er** på alle fire klinikker i `content/clinics.ts`
+      (`booking.geckoCalendarId`), så klinik-links vælger klinikken i kalenderen. I dag sætter Gecko
+      altid flueben ved "Fillox - City2", også efter "Book i Fillox Østerbro" (set 30/11-2026), og
+      behandlingsstedernes numre (9466, 10524, 14334, 14667) virker ikke som kalender-id. Spørg
+      Gecko-support, hvordan et link vælger et behandlingssted, eller find kalender-id'erne i
+      Gecko-admin under kalendere, og send os svaret. Indtil da skriver `/booking` over kalenderen,
+      hvilken klinik man skal vælge (se "Booking via Gecko").
 - [ ] **Gecko-tema**: sæt den nye `integrations/gecko/fillox-booking-theme.css` (Figtree,
       Poppins-overskrifter, Anettes farver fra 10. oktober) ind i Gecko i stedet for det gamle
       tema, se `integrations/gecko/README.md`. Ellers er kalenderen på `/booking` stadig plum med
@@ -487,7 +606,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
   - [ ] `content/treatments.ts`: one-liners for behandlinger uden egen side, tekster på Lip
         filler-siden, og på rynkesiderne kort-teksten, mega-menuens navn "Andre behandlinger" og
         linket "Andre behandlingsmuligheder →" (se "Rynkesiderne" nedenfor)
-  - [ ] "rynkebehandling" i stedet for "Botox": `content/prices.ts` (priskortets etiket og chip,
+  - [x] (Afgjort 26.–27/11-2026: menuen "Botox" og "Hvad er Botox?", alt andet "rynkebehandling"; `check:market` regel 19.) "rynkebehandling" i stedet for "Botox": `content/prices.ts` (priskortets etiket og chip,
         /priser-metabeskrivelsen), `content/layout.ts` (sitets beskrivelse),
         `content/navigation.ts` ("For mænd"-noten), `content/pages/home.ts` og
         `content/pages/men.ts`
@@ -500,7 +619,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         for én hverdag" (designet 6ko: "Svar inden for 24 timer") ligesom mobilintroen og
         takkesiden, så sitet kun giver ét løfte (25/11-2026): **det er jeres løfte om svartid.**
         Foretrækker I 24 timer, ændres det alle tre steder.
-  - [ ] `content/pages/clinics.ts`: meta, skjulte navne, "Få besked"-formularen
+  - [x] `content/pages/clinics.ts`: meta, skjulte navne, "Få besked"-formularen (formularen blev fjernet, da Østerbro åbnede 25/11-2026, se "Østerbro")
   - [ ] `content/pages/blog.ts` og `content/blog.ts`: de syv artikler, bloggens overskrift, intro
         og nyhedsbrev, og intro-linjen over artiklerne på behandlingssiderne (`content/treatments.ts`,
         `content/pages/treatments.ts`; se "Blog" nedenfor)
@@ -513,10 +632,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         kontaktformularen"); og siden 27/11-2026 "Databehandler"-teksterne for Formward (afsnit 12
         og 14) og Klaviyo (afsnit 12), som først vises, når formularen skifter udbyder
         (`formProcessorTexts`, `TODO: copy review (2026-11-27)`)
-  - [ ] `content/layout.ts` og `content/pages/blog.ts` → `newsletter.noScript` (27/11-2026): linjen
+  - [x] (Vises ikke: nyhedsbrevet ligger hos Netlify Forms, `config/site.ts`.) `content/layout.ts` og `content/pages/blog.ts` → `newsletter.noScript` (27/11-2026): linjen
         "Tilmeldingen virker kun med JavaScript slået til. Skriv til os på kontakt@fillox.dk, så
         tilmelder vi dig.", som kun vises uden JavaScript, og kun hvis nyhedsbrevet lægges hos Klaviyo
-  - [ ] **Rettet efter ejerens svar 26/11-2026** (punkt 1–7 og 9 i gennemgangen, alle markeret
+  - [x] **Rettet efter ejerens svar 26/11-2026** (du bad om dem: "ret det hele som du har skrevet til mig. alt fra punkt 1-9") (punkt 1–7 og 9 i gennemgangen, alle markeret
         `// TODO: copy review`): de nye sætninger i `content/treatments.ts`, `content/blog.ts`,
         `content/pages/treatments.ts` (løfter om resultater, opløsning af filler, "et lokalbedøvende
         middel"), `content/pages/new-here.ts` (hudtone-kortet og kortet "Laser hårfjerning"),
@@ -529,7 +648,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
   - [ ] **Albertes rettelser 26.–27/11-2026** (markeret `// TODO: copy review (2026-11-26,
         Alberte)` eller `(2026-11-27, Alberte)`): hendes tekster står ordret; det, vi selv har skrevet
         ud fra dem, skal godkendes (se "Albertes rettelser 26.–27/11-2026" → "Åbent").
-  - [ ] **Rettet efter gennemgangen 25/11-2026** (alle markeret `// TODO: copy review`):
+  - [x] **Rettet efter gennemgangen 25/11-2026** (kun fejlrettelser, intet at godkende før lanceringen; alle markeret `// TODO: copy review`):
     - Tear trough lover ikke længere: FAQ'en siger "… placere filleren rigtigt, så risikoen for det
       bliver så lille som muligt" (før "så du undgår det"), og "En af de bedste ikke-kirurgiske
       løsninger på trætte øjne." er taget ud af introen og metateksten.
@@ -580,8 +699,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       forsidens hero, footer-strimlen og profilernes fakta. Aflæs score og antal på
       https://dk.trustpilot.com/review/fillox.dk, og opdatér `score`, `reviewCount` og `checked` i
       `config/site.ts` samtidig (Trustpilot afviser automatiske opslag, så det skal gøres i en browser).
-- [ ] **Juridisk**: registreret adresse i afsnit 1 på privatlivssiden (`content/pages/legal.ts`).
-      Mailadressen er afklaret (Alberte 26/11-2026: "Under content creator og kontakt oplysninger skal
+- [x] **Juridisk**: registreret adresse i afsnit 1 på privatlivssiden (`content/pages/legal.ts`):
+      "Cityringen 20, 242, 2630 Taastrup" er korrekt (du, 30/11-2026: "ja adresse er korrekt"); den
+      står sådan på Privatlivspolitik og Handelsbetingelser. Mailadressen er afklaret (Alberte 26/11-2026: "Under content creator og kontakt oplysninger skal
       henvendelse sendes til kontakt@fillox.dk"): afsnit 1 giver nu `kontakt@fillox.dk`
       (`site.contact.email`, før `info@fillox.dk`) som resten af sitet. Sitet nævner ikke længere
       `info@` nogen steder; tjek, at `kontakt@` også modtager henvendelser om persondata.
@@ -598,7 +718,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       der nævner Netlify, gælder derfor **kun, mens udbyderen er Netlify**; det står ved hvert. Formularen linker dertil med en linje over knappen ("Vi bruger dine
       oplysninger til at besvare din henvendelse. Læs mere i vores privatlivspolitik."), på mobil
       i stedet for det tidligere afkrydsningsfelt (se "Krydset på mobil" nedenfor). Opfølgning:
-  - [ ] **Slet besvarede beskeder i Netlify** (Forms → "kontakt"; *kun mens kontaktformularen
+  - [x] **Slet besvarede beskeder i Netlify** (kontaktformularen ligger hos Formspree siden 27/11-2026; de to gamle formularer i Netlify slettes efter lanceringen, se "Efter lancering") (Forms → "kontakt"; *kun mens kontaktformularen
         ligger hos Netlify*): afsnit 14 lover, at en henvendelse slettes, når den er besvaret og
         fulgt op, og Netlify gemmer dem, til de slettes. Aftal en fast rytme, fx hver måned. Hos
         Formward sætter I i stedet en opbevaringstid på formularen (30–90 dage), så sletter den selv.
@@ -620,7 +740,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         behandling, skrives i journalen (afsnit 3 og 6). "Tilbagetrækning" (af samtykke) er erstattet
         af "Indsigelse" (art. 21). Ingen jurist har vurderet afsnit 14. Kilderne står i kommentaren
         over afsnittet. Åbent:
-    - [ ] **Hvem læser beskederne? (svar før lanceringen)**: § 7, stk. 3 gælder kun, når
+    - [x] **Hvem læser beskederne?** (du, 27/11-2026: "glem alt det med data mm"; ikke før lanceringen): § 7, stk. 3 gælder kun, når
           oplysningerne behandles af sundhedspersoner med tavshedspligt efter loven. Det gælder
           uanset udbyder: hvem kan åbne beskederne hos udbyderen (i dag Netlify → Forms, senere
           fx Formwards kontrolpanel) og i den mailboks, der får besked om nye beskeder? Er det kun
@@ -634,7 +754,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
           kun behandlerne må kunne se beskederne hos udbyderen og i notifikations-mailboksen. Det hjælper
           ikke at fjerne sætningen om art. 9 fra afsnit 14, for så har helbredsoplysninger i beskederne
           slet intet grundlag.
-    - [ ] **Udbyderens databehandleraftale og helbredsoplysninger** er en restrisiko hos begge.
+    - [x] **Udbyderens databehandleraftale og helbredsoplysninger** (du, 27/11-2026: "glem alt det med data mm"; ikke før lanceringen) er en restrisiko hos begge.
           *Netlify (i dag)*: Exhibit I, punkt 4: ingen følsomme oplysninger, medmindre aftalen
           tillader det. *Formward*: § 3: tjenesten er "not intended for" helbredsoplysninger, og
           kunden må ikke sende dem "without appropriate safeguards" (spørg dem, se mulighed A, trin
@@ -645,18 +765,18 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     - [x] **Krydset på mobil** (du, 26/11-2026: "ja fjern krydset"): "Jeg accepterer …" lignede et
           samtykke, som afsnit 14 ikke bygger på. Feltet er fjernet (også fra `public/__forms.html`),
           og mobil viser samme linje som fra 768 px. Afsnit 14 nævner ikke længere krydset.
-  - [ ] **IP-adresse i Netlify Forms** (*kun mens en formular ligger hos Netlify*): Netlify har
+  - [x] **IP-adresse i Netlify Forms** (du, 27/11-2026: "glem alt det med data mm"; ikke før lanceringen) (*kun mens en formular ligger hos Netlify*): Netlify har
         oplyst (supportforum 2020–2021, ikke i deres dokumentation), at IP-adressen gemmes med hver
         indsendelse. Åbn en indsendelse eller CSV-eksporten under Forms, og se, hvad der gemmes ud
         over felterne. Står der mere (IP-adresse, browser, henvisende side), skal afsnit 12 og 14
         nævne det. Formward oplyser, at afsenderens IP-adresse kun gemmes som en nøglet hash (og
         afkortet i serverlogs i 30 dage). For Klaviyo har vi ikke undersøgt, hvad der gemmes ud
         over e-mailadressen: se en profil efter den første testtilmelding.
-  - [ ] **Mailudbyderen** (uanset udbyder): slår I e-mail-notifikationer til hos udbyderen (se
+  - [x] **Mailudbyderen** (du, 27/11-2026: "glem alt det med data mm"; ikke før lanceringen) (uanset udbyder): slår I e-mail-notifikationer til hos udbyderen (se
         "Formularer"), ligger beskederne også i jeres mailboks. Skal mailudbyderen nævnes som
         databehandler i afsnit 14 (og overførslen, hvis den er uden for EU)? Med Formwards "Link
         only" indeholder mailen ikke beskeden, og spørgsmålet falder væk for indholdet.
-  - [ ] **EU-U.S. Data Privacy Framework** (*kun mens en formular ligger hos Netlify, eller hvis
+  - [x] **EU-U.S. Data Privacy Framework** (du, 27/11-2026: "glem alt det med data mm"; ikke før lanceringen) (*kun mens en formular ligger hos Netlify, eller hvis
         nyhedsbrevet lægges hos Klaviyo*) blev opretholdt af EU-Retten 3/9-2025 (T-553/23), men
         sagen er anket til EU-Domstolen (C-703/25 P, anket 31/10-2025; vi har ikke fundet en afgørelse
         26/11-2026). Netlify, Inc stod som "Active" på dataprivacyframework.gov 26/11-2026. Tjek før
@@ -678,7 +798,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     "produktnyheder" (lægemiddelloven § 66). Vil I senere sende tilbud, skal tilmeldingsteksterne
     (footeren, `/blog`) og afsnit 12 rettes først. Åbent: se "Nyhedsbrevets indhold" under "Albertes
     rettelser 26.–27/11-2026".
-- [ ] **Botox og markedsføring** (juridisk vurdering). Botox er receptpligtig medicin og må ikke
+- [x] **Botox og markedsføring** (risikoen accepteret af dig 27/11-2026: "gør hvad hun skriver og det samme gælder botox"; `check:market` regel 18/19) (juridisk vurdering). Botox er receptpligtig medicin og må ikke
       reklameres for over for offentligheden. Bureauets nye tekster (oktober 2026) løser
       hovedparten: Botox-siden er erstattet af `/behandlinger/rynkebehandling` og
       `/behandlinger/andre-behandlingsmuligheder` (bureauets tekster, ordret), som handler om
@@ -702,7 +822,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       resultater eller "fra"-pris (`treatmentsWithoutReviews` i `content/reviews.ts`). Rynkesiden
       har igen "Læs mere om rynkebehandling" med de tre rynkeartikler (nedenfor); siden om andre
       behandlingsmuligheder har ingen blogsektion. Stadig åbent:
-  - [ ] **Kendt § 66-risiko, som du har accepteret** (27/11-2026). Alberte bad 26/11-2026 om
+  - [x] **Kendt § 66-risiko, som du har accepteret** (27/11-2026). Alberte bad 26/11-2026 om
         "Botox" som menupunkt, skrev afsnittet "Hvad er Botox" og nævner hyaluronidase i en
         filler-FAQ. Du fik at vide, at lægemiddellovens § 66 også gælder klinikkens egen
         hjemmeside, og svarede "gør hvad hun skriver og det samme gælder botox". Produktnavnet
@@ -782,7 +902,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
           filler?", eller i det mindste at tage det spørgsmål ud af de strukturerede data.
     - [ ] Copy review. "Hvornår giver rynkebehandling mening?" er mærket "Guide" i stedet for
           designets "Forebyggelse", fordi "forebyggelse" kan læses som en påstand. OK?
-    - [ ] De gamle `/blog/botox-…`-adresser lå kun på det skjulte preview og giver nu 404 uden
+    - [x] (Intet at viderestille: preview'et er noindex og `Disallow: /`, tjekket 30/11-2026.) De gamle `/blog/botox-…`-adresser lå kun på det skjulte preview og giver nu 404 uden
           viderestilling. OK?
     - [ ] Skal siden om andre behandlingsmuligheder også have en blogsektion? (De tre artikler
           handler om rynker.)
@@ -795,7 +915,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         forundersøgelse før første behandling", undgår den tvetydighed. Hvilken vælger I (eller
         juristen)? Traptox nævnes ikke på nogen side og er nu en prisrække uden link: skal den have et
         afsnit?
-  - [ ] **"fra 799 kr" for rynkebehandling** står stadig i menuerne, på forsiden (bestseller #01),
+  - [x] **"fra 799 kr" for rynkebehandling** (dækket af § 66-risikoen, du accepterede 27/11-2026; beløbene er prislistens) står stadig i menuerne, på forsiden (bestseller #01),
         på siden for mænd og i behandlernes priskort ("Rynkebehandling" lige over
         kundeanmeldelserne hos Alberte, Annika og Mike, `wrinkleOffer` i `content/team.ts`). Er en
         pris ved siden af behandlingen i orden?
@@ -857,7 +977,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         skal den byttes ud med PRF hud? (én linje i content-filen)
   - [ ] Kortet viser ingen pris for de to rynkesider (kun på denne side, `pricesHiddenFor`;
         deres egne sider og `/priser` er uændrede). Bekræft.
-  - [ ] Gecko kan ikke forvælge en behandling, så alle "Book tid"-knapper åbner den samme
+  - [x] (Kun til orientering.) Gecko kan ikke forvælge en behandling, så alle "Book tid"-knapper åbner den samme
         kalender (to klik til kalenderen, ikke til behandlingen, som forfatterens anbefaling 1
         forestiller sig).
   - [x] **Behandlinger, Fillox Danmark ikke har** (du, 26/11-2026: "ret det hele som du har skrevet
@@ -867,7 +987,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         indstillingerne tilpasses din hudtype og hårstruktur." (VEJ 9319/2013 pkt. 5.2.1). Sig det til
         bureauet. Til copy review: kortets første sætning gentager overskriften (de andre kort starter
         med "Bruges …" eller "En behandling …").
-  - [ ] **Samme problem på Om os** (bureauets tekst, ikke ændret): båndet "Den rigtige behandling
+  - [x] **Samme problem på Om os** (rettet af os 30/11-2026 som på `/ny-hos-fillox`: "Måske er microneedling eller en injektionsbehandling mere relevant."; sig det til bureauet) (bureauets tekst): båndet "Den rigtige behandling
         kræver mere end ét værktøj" siger om hudkvalitet "Måske vil en laserbehandling, microneedling
         eller en injektionsbehandling være mere relevant", men Fillox Danmark har ingen hudlaser, kun
         diodelaser til hårfjerning. Forslag: "Måske vil microneedling eller en injektionsbehandling
@@ -891,8 +1011,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       behandlingstilbud og muligheder for konsultation. Find din klinik →", men `/klinikker` viser
       kun adresse, åbningstider, booking og rutevejledning. Enten viser klinikkortene "Behandlere
       her: …" (det står allerede i `clinicSlugs`, `content/team.ts`), eller bureauet ændrer
-      sætningen, fx "Se adresser, åbningstider og book en konsultation." Hvad vælger I?
-- [ ] **Mega-menuen** (`content/navigation.ts`, ejerens design v2): hud-kolonnens link hed "Alle
+      sætningen, fx "Se adresser, åbningstider og book en konsultation." Hvad vælger I? **(5) er
+      rettet af os 30/11-2026**: "Se adresser og åbningstider, og book tid i klinikken." (samme ord som
+      `/klinikker`'s egen intro); sig det til bureauet.
+- [x] **Mega-menuen** (du, 30/11-2026: "det med menu find ud af det": "Alle hudbehandlinger →" bliver; de fire kolonner slutter med "Alle …") (`content/navigation.ts`, ejerens design v2): hud-kolonnens link hed "Alle
       hud →" i designet ("Alle hud" er ikke korrekt dansk) og hedder siden 29/11-2026 "Alle
       hudbehandlinger →", som mobilmenuens "Se alle hudbehandlinger" (målt ved 1024 px: de fire
       kolonner er 89 / 165 / 152 / 145 px brede, og intet løber over). Rynke-kolonnen hedder siden
@@ -901,7 +1023,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       orden, eller skal der stå noget andet?
 - [ ] **Om os** (`content/pages/about.ts`, bureauets nye tekst): (1) "Og du behøver ikke føle dig
       hjemme i en eksklusiv luksusklinik for at føle dig hjemme hos os." står ordret, men lyder
-      oversat — bed bureauet se på den. (2) ~~Dr. Toms titel~~: løst 25/11-2026 ("lidt mere end
+      oversat — bed bureauet se på den. (2) ~~Dr. Toms titel~~: siden 30/11-2026 "Ansvarlig læge" (se "'Dr. Tom' eller 'Tom'"); før løst 25/11-2026 ("lidt mere end
       bare læge"): kortene siger nu "Æstetisk læge & grundlægger", Om os, `/behandlere` og hans
       profil "Æstetisk læge · Grundlægger & daglig leder"; profilen nævner også fagligt ansvarlig
       læge og undervisningen (fra fillox.dk og bureauets tekst). Har han en titel mere (fx
@@ -1002,7 +1124,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
        booking-bånd), `link`, `bookingHref`, `bio` og `image.share` (`og-<fil>.jpg`, et bredt udsnit
        til delinger), som hos de andre. Så får hun en profilside og en plads i sitemap'et, og
        kortene bliver links. `npm run check:market` fejler, hvis et trin er halvt gjort.
-- [ ] **Maria er stoppet** (du, 25/11-2026: "Maria er ikke længere i Fillox … hun er ude"): hun er
+- [x] **Maria er stoppet** (gjort: `/behandlere/maria` sender videre; kun underpunkterne er åbne) (du, 25/11-2026: "Maria er ikke længere i Fillox … hun er ude"): hun er
       fjernet overalt (behandlerlisten, forsiden, Om os, `/behandlere`, profilen og hendes foto), og
       `/behandlere/maria` sender videre (308) til Om os → behandlerne. De fem anmeldelser, der
       nævner hende, er taget ud (31 tilbage); kunden "Maria" i en anmeldelse om Mike er en anden og
@@ -1017,7 +1139,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
   - [ ] Er Maria eller Kubra på andre behandlerbilleder (behandleren med folderen og behandleren i
         hvid kittel, fx på forsiden, `/priser`, behandlingssider og blogindlæg)? Hvis ja, skal de
         skiftes.
-- [ ] **Nye portrætter** (du, 25/11-2026): Tom (grå uniform), Alberte (sort), Annika og Mike har nye
+- [x] **Nye portrætter** (gjort: de fire 2026-portrætter ligger i `public/images/team/`; kun underpunkterne er åbne) (du, 25/11-2026): Tom (grå uniform), Alberte (sort), Annika og Mike har nye
       fotos, `public/images/team/<slug>-2026.jpg` (fra Drive, uden metadata, ikke forstørret), på
       alle sider; de gamle portrætter og stemningskopierne af de fire fotos er slettet.
       Vinduesbilledet er også Alberte: det står fortsat uden navn som stemningsbillede og aldrig ved
@@ -1033,9 +1155,11 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
   - Profilernes topbillede viser nu hele hovedet også i smalle vinduer (480–639 px), og ansigtet
     står midt i billedet på iPad på højkant (768–1023 px).
 - [ ] **Booking hos en bestemt behandler**: `/booking?behandler=<slug>` åbner Gecko-kalenderen
-      uden filter. Kan Gecko forvælge en behandler (et kalender- eller ressource-id pr. behandler,
-      som `geckoCalendarId` pr. klinik)? Indtil da åbner knapperne "Book tid hos …" på
-      behandlersiderne kalenderen uden filter.
+      med City2 valgt (Gecko læser ikke parameteren). Kan Gecko forvælge en behandler (et kalender-
+      eller ressource-id pr. behandler, som `geckoCalendarId` pr. klinik)? Indtil da skriver `/booking`
+      behandlerens klinikker over kalenderen (siden 30/11-2026, fx "Vælg Fillox Frederiksberg under
+      “Dit behandlingssted” i kalenderen." efter "Book tid hos Alberte"; intet for Tom, der er på
+      alle klinikker).
 - [x] **Footer og logo** (du, 25/11-2026: "footer har den samme farve som header, lidt lysere
       beige" og logoet "ikke helt mørk … #222222 agtig"): footeren har nu headerens farve
       (offwhite) med en tynd streg øverst, og dens kort (telefon, e-mail, booking, Trustpilot) er
@@ -1043,7 +1167,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       `#6A242F`, den rødlige farve, I bruger på sociale medier (Alberte: "Skift det sorte
       Fillox-logo til den rødlige farve fra referencebilledet"; farven er den hyppigste i hendes
       referencebillede). Filen er `public/brand/fillox-logo-bordeaux.png`; espresso-filen er slettet.
-- [ ] **Båndet lige over footeren**: designets lyse bånd var i ét med den beige footer (footeren er
+- [x] **Båndet lige over footeren** (rettet 30/11-2026: `/behandlere` slutter også med det rosa bånd): designets lyse bånd var i ét med den beige footer (footeren er
       offwhite siden 25/11-2026, så det er ikke længere et problem). Om os slutter nu med det rosa bånd "Velkommen til Fillox" (den nye tekst),
       ligesom behandlersiderne ("Book tid hos …"). Kun `/behandlere` slutter stadig med det sand-
       farvede "Fagligt ansvarlig"-bånd (`components/about/ResponsibleBand.tsx`). Skal det også være
@@ -1144,7 +1268,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     andre forstørres op til 1,84 gange og ses lidt slørede (mest "0,5 eller 1 ml?", sprøjtebilledet
     på 782 px, og "Lip filler for første gang", folderbilledet på 854 px). Send gerne de fulde
     originaler fra kameraet/telefonen: de kan lægges ind uden kodeændringer.
-- [ ] **Farveprøver i Drive/Website** (7 PNG'er lagt op 2/11-2026: 6B3840, 5C3F38, 6A2630,
+- [x] **Farveprøver i Drive/Website** (ikke aktuelt: sitet bruger Anettes farver fra 10/10-2026, ikke plum #6B3840) (7 PNG'er lagt op 2/11-2026: 6B3840, 5C3F38, 6A2630,
       6E4038, 74483C, 7A4B51, 57353A): ikke brugt. Skal en af dem erstatte plum (#6B3840) på
       sitet? Paletten ændres kun efter din besked.
 - [x] **"Profesionelle billeder" i Drive** (22/10 og 27/10-2026): lagt på siden 24/11-2026 som
@@ -1175,7 +1299,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       lanceringen, fx "Filler i hagen i København · Fillox", "Filler i kindben i København · Fillox",
       "Priser på behandlinger · Fillox" (aldrig et receptpligtigt produkt). Skal vi skrive dem, eller
       gør bureauet? (Bloggen hedder "Blog om behandlinger og efterpleje · Fillox" fra 25/11-2026, og
-      Dr. Toms profil bruger hans korte titel, "Dr. Tom Haugland – Æstetisk læge & grundlægger".)
+      Toms profil bruger hans korte titel, "Tom Haugland – Ansvarlig læge & grundlægger".)
 - [ ] **Netlify Forms** (*kun for formularer, der ligger hos Netlify: i dag nyhedsbrevet, se
       "Formularerne væk fra Netlify" øverst*): formularerne ses under Forms efter
       første deploy; slå notifikationer til, kun til en mailboks, som kun behandlerne læser (se
@@ -1303,13 +1427,13 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       25/11-2026: man–fre 9–18, lør 10–17). Ret dem også i Google-profilen og i Gecko (se "Gecko og
       Google Business-profilen" under "Albertes rettelser 26.–27/11-2026"). **Mangler**: linket til
       klinikkens Google Maps-sted ("Rutevejledning" søger i dag på adressen) og Østerbros
-      Gecko-kalender-id (Gecko kender behandlingsstedet "Fillox - Østerbro", id 14667). Alt sættes i
+      Gecko-kalender-id (behandlingsstedet "Fillox - Østerbro" har nummer 14667 i Gecko, men det
+      virker ikke som kalender-id, testet 30/11-2026; se "Gecko-kalender-id'er"). Alt sættes i
       `content/clinics.ts`.
 - [ ] **City2 og Amager Centret: lørdagstider, City2's adresse** (`content/clinics.ts`):
       **City2's tider er bekræftet** (du, 27/11-2026: "City2: Hverdage: 10 – 19, Weekend: 10 – 17"):
-      sitet viser man–fre 10–19 og lør 10–17. **Søndag**: dit svar siger "Weekend 10–17", Alberte
-      skrev 26/11 "City2 og Amager skal begge stå som lukket om søndagen". Sitet viser søndag lukket,
-      til I har sagt, hvem der har ret (én linje i `centreHours`). Stadig åbent: City2's adresse —
+      sitet viser man–fre 10–19 og lør 10–17. **Søndag** er afgjort (du,
+      28/11-2026: "Søn lukket behøvess ikke a tskriv det", se "Søndag lukket"). Stadig åbent: City2's adresse —
       fillox.dk/kontakt siger både "Cityringen 2, Plan 3" (mobil) og "Cityringen 4" (desktop,
       centrets egen adresse) — og Amager Centrets lørdagstid (sitet viser 10–17 som i City2;
       amagercentret.dk, uge 48, siger lør 10–18).
@@ -1355,7 +1479,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         abonnementet stadig, skal betingelserne også sige, med hvilket varsel det kan opsiges
         (forbrugeraftaleloven § 28, stk. 3; kunden kan altid opsige med 1 måneds varsel, når der er
         gået 5 måneder, § 28, stk. 1). (Se også "Premium medlemskab".)
-  - [ ] **Onlinesalg via Gecko**: sælges gavekort og abonnementer online, skal kunden have
+  - [x] **Onlinesalg via Gecko** (ikke før lanceringen: sitet sælger intet, du 26/11-2026; køb sker i Geckos ramme. Tag det med juristen bagefter): sælges gavekort og abonnementer online, skal kunden have
         oplysning om fortrydelsesretten og standardfortrydelsesformularen på et varigt medium
         (forbrugeraftaleloven § 8, stk. 1, nr. 11, og § 19, stk. 3–4); ellers forlænges fristen med op
         til 12 måneder. Tjek Geckos kvittering. Sendes fysiske gavekort med posten, løber fristen fra
@@ -1365,7 +1489,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         § 20 a, indsat ved lov nr. 723 af 20/06/2025), og oplysningerne skal sige, hvor den er (§ 8,
         stk. 1, nr. 11). Har Geckos køb og bookinger en sådan funktion? Så skriver vi i
         betingelserne, hvor den er; ellers skal den laves, før der sælges online.
-  - [ ] **Bookinger online og over telefonen** (juristen): en betalt behandling, der bookes online
+  - [x] **Bookinger online og over telefonen** (ikke før lanceringen; tag det med juristen bagefter) (juristen): en betalt behandling, der bookes online
         (Gecko) eller over telefonen, er også fjernsalg med 14 dages fortrydelsesret (§§ 3, nr. 4, og
         18), og inden for fristen må kunden ikke pålægges andre omkostninger end efter §§ 22, 24 og 25
         (§ 19, stk. 1). Betingelserne nævner kun gavekort og abonnementer. Må afbudsgebyrerne (500 kr /
@@ -1430,7 +1554,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         Hele arme 1.200 = 3.250), Ryg / skuldre / nakke 2.700 kr (1.200 + 850 + Nakke 600 = 2.650) og
         Ryg / skuldre / bryst 3.100 kr (1.200 + 850 + Bryst 900 = 2.950). Er det en fejl, eller dækker
         pakkerne mere (fx ryg uden lænd)? Beløbene er ikke ændret.
-  - [ ] Copy review: "Laserpakker, overkrop" har også ryg, skuldre, arme, nakke og skæglinje, mens
+  - [x] (Afgjort 30/11-2026: etiketterne "RYG, SKULDRE, BRYST M.M." og "BEN, BIKINI, ARMHULER M.M."; titlerne bliver.) Copy review: "Laserpakker, overkrop" har også ryg, skuldre, arme, nakke og skæglinje, mens
         "Overkrop" på live /priser kun er overskriften for maven og brystet. Et bredere navn kunne være
         "Laserpakker, ryg og overkrop".
 - [ ] **"Kun læger og sygeplejersker"** (trust-chippen på `/priser`, skrevet med "&" indtil
@@ -1455,7 +1579,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         og rækker af to fra 768 px med konsultationen i fuld bredde. Lip filler-siden viser stadig
         Annika som "Din behandler", rynkesiden viser ingen behandler, og ingen anden
         behandlingsside har fået en ny behandler.
-  - [ ] Hendes **uddannelse**: designets tidslinje ("2021 kosmetolog, 2022 laser/IPL …") og specialet
+  - [x] (Intet på sitet venter på svaret.) Hendes **uddannelse**: designets tidslinje ("2021 kosmetolog, 2022 laser/IPL …") og specialet
         "Laser & hudforbedring" er ikke med, da intet bekræfter dem.
   - [ ] Laver Alberte også filler i **kindben, kæbelinje og hage** (kortet "Fillers i ansigtet")?
         Hendes anmeldelse nævner kun "filler" uden område; ellers fjernes kortet fra hendes profil.
@@ -1580,10 +1704,12 @@ fakta ændret):
       gratis", men har rækken "Specialist-tillæg … Efter aftale"; (2) båndet på /priser siger "Kun
       læger og sygeplejersker" over en liste med laser og hudbehandlinger; (3) kortet "Vagtlæge 24/7"
       viser samme nummer som telefonen, der har åbningstid; (4) både Annika (titel) og Dr. Tom
-      (bånd på Om os) kaldes "fagligt ansvarlig".
+      (bånd på Om os) kaldes "fagligt ansvarlig" — (4) er løst 30/11-2026: Tom hedder nu "Ansvarlig
+      læge" (se "Dr. Tom" eller "Tom" nedenfor).
 - [ ] **Navne:** "Traptox" uden forklaring; "Fillox Signatur" (fillerpakke) og "Signatur
       ansigtsbehandling"; "PolyPhil eye / classic" ved siden af "PolyPhil Hair"; "Grå og blød hud";
-      City2-kortet nævner plan 3 to gange; "v. Dr. Tom" og "Specialist-tillæg (behandling v. læge)";
+      City2-kortet nævner plan 3 to gange; "v. Dr. Tom" (siden 30/11-2026 "v. Tom (læge)")
+      og "Specialist-tillæg (behandling v. læge)";
       "/" i det ene laserkort og "+" i det andet.
 - [ ] **Smagssager:** priskort strækkes til nabokortets højde (tom hvid flade under korte lister);
       Albertes profil har ikke kortet "Gratis kontrol" som Annikas og Mikes; teamkortene har citat
@@ -1591,31 +1717,49 @@ fakta ændret):
       "Filler · 3 min" på /blog; telefon- og e-mailkort står to gange på /kontakt (side og footer);
       "Udføres af: Kosmetisk sygeplejerske" fylder to linjer på Lip filler (Albertes ordlyd);
       Laser for mænd siger "fra 500 kr", mens listen på siden starter ved 1.000 kr.
-- [ ] **To kort hedder "Laserpakker":** i prismenuen og på /priser står "Laserpakker, overkrop" og
+- [x] **To kort hedder "Laserpakker":** i prismenuen og på /priser står "Laserpakker, overkrop" og
       "Laserpakker" ved siden af hinanden, og de små etiketter over dem, "Kombinerede områder" og
       "Flere områder", siger næsten det samme. Det første kort er ryg, skuldre, arme, mave, bryst og
       nakke; det andet er ben, bikinilinje, armhuler og hel krop. Forslag til etiketter: "Ryg,
       skuldre, bryst m.m." og "Ben, bikini, armhuler m.m." Må vi bruge dem, eller hvad skal der stå?
-- [ ] **Linket under "Laser & hår" i menuen Behandlinger:** dit menudesign havde ikke et link dér.
+      **Ja** (du, 30/11-2026: "ret også 2 som du skriver"): etiketterne er nu "RYG, SKULDRE, BRYST
+      M.M." og "BEN, BIKINI, ARMHULER M.M." (`content/prices.ts`), på én linje i prismenuen og på
+      /priser i alle bredder (målt 390–1600 px). På /priser står kortenes etiket under titlen op til
+      1215 px (før 1179 px): ved 1180–1189 px (op til 1206 px med en fast rullebjælke, fx Windows)
+      var der ikke plads til "Laserpakker, overkrop" og den nye etiket på én række, og kortets
+      første række stod 18 px lavere end på "Laserpakker" ved siden af.
+- [x] **Linket under "Laser & hår" i menuen Behandlinger:** dit menudesign havde ikke et link dér.
       Nu står der "Se alle behandlinger →" (til oversigten), mens de tre andre kolonner siger
       "Alle fillers →", "Alle botoxbehandlinger →" og "Alle hudbehandlinger →". Skal det blive,
-      hedde "Alle behandlinger →", eller væk igen?
-- [ ] **Faktabokse på behandlerprofilerne:** Dr. Toms "Specialområde: Ansigtskonturering, næse &
+      hedde "Alle behandlinger →", eller væk igen? **Afgjort af os 30/11-2026:** "Alle behandlinger
+      →" (til oversigten), som de tre andre kolonner (`content/navigation.ts`). Kolonnerne har igen
+      designets 32 px mellemrum ved 1024–1279 px (24 px var kun til det længere link).
+- [ ] **Faktabokse på behandlerprofilerne:** Toms "Specialområde: Ansigtskonturering, næse &
       hage" fylder to linjer på mobil og på bærbar op til 1430 px (Albertes boks ved 768–1190 px);
       de andre fylder én ("Arbejder i" med to klinikker deles bevidst mellem kliniknavnene på
       smalle skærme). Det kan kun løses med kortere tekst. Forslag: "Ansigtskonturering" (næse
       og hage står i hans intro og i hans tre kort) og for Alberte fx "Naturlig harmoni". Hvad
-      skal der stå?
-- [ ] **"Dr. Tom" eller "Tom":** overskrifter og knapper siger "Dr. Tom", men sætninger siger
+      skal der stå? **Toms er rettet 30/11-2026** til "Fokus: Ansigtskonturering" (én linje i alle
+      bredder fra 320 px; "Fokus" som på de andre profiler, fordi introen lige over siger "Hans
+      specialområde er …" med næse og hage); Albertes kræver hendes egne ord.
+- [x] **"Dr. Tom" eller "Tom":** overskrifter og knapper siger "Dr. Tom", men sætninger siger
       "Tom" ("Næsekorrektioner udføres af Tom.", "Tom er uddannet læge i Oslo …"); på Annikas
       profil står der "Dr. Tom" midt i sætningen. Skal sætningerne også sige "Dr. Tom"?
+      **"Tom"** (du, 30/11-2026: "drop dr. tom. Tom så tittlen som ansvarlig læge osv osv"): sitet
+      siger "Tom" / "Tom Haugland" overalt (også i de strukturerede data), og hans titel er
+      "Ansvarlig læge · Grundlægger & daglig leder" (kort: "Ansvarlig læge & grundlægger"; før
+      "Æstetisk læge …"), faktakortet "Rolle: Ansvarlig læge", båndet på `/behandlere` "Ansvarlig
+      læge · Tom Haugland". Næsekorrektion: "Udføres af Tom, vores ansvarlige læge.", faktaboksen
+      "Udføres af: Tom (læge)" og prisrækken "op til 1 ml, v. Tom (læge)". Anmeldelserne
+      er ordrette og uændrede (én siger "dr Tom"). Annikas titel "Fagligt ansvarlig" er uændret.
 - [ ] **Det andet link øverst på siden, på mobil:** tre udseender. Forsidens "Se priser" er fed
       bordeaux uden streg; "Mød vores team ↓" (Om os), Ny hos Fillox og For mænd er almindelig
       tekst med streg; behandlingssidernes "Gratis konsultation" er en knap i fuld bredde. Fra
       768 px er de ens. Hvilket skal gælde på mobil?
 - [ ] **Forsiden på tablet og mobil:** de tre billeder under "Vi forbedrer, vi forandrer ikke"
       passer ikke til tablet (det tredje skæres af ved 768–800 px, og ved 900–1023 px står de til
-      venstre med tom flade ved siden af). Må de stå som tre lige brede kolonner fra 768 px? Og
+      venstre med tom flade ved siden af). Må de stå som tre lige brede kolonner fra 768 px? **Ja,
+      rettet 30/11-2026** (tre lige brede kolonner, 768–1023 px). Og
       teksten under "I trygge hænder fra første møde" er centreret over 7 linjer på mobil, mens
       teksten lige under er venstrestillet. Må den venstrestilles?
 - [ ] **Overskrifter og knapper, der stadig bryder skævt** (kræver et valg): "Samme kompetence.
@@ -1724,8 +1868,10 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
 - [ ] **Gratis justering?** Rynkesiden siger nu "… tager stilling til, om der er behov for en
       justering". Er justeringen gratis? Artiklen "0,5 eller 1 ml?" og fillox.dk siger, at mere
       filler er en ny behandling med egen pris.
-- [ ] **Annikas titel**: "Fagligt ansvarlig" minder om Dr. Toms "Fagligt ansvarlig læge" (profil og
-      `/behandlere`). Skal der stå fx "Fagligt ansvarlig sygeplejerske"?
+- [x] **Annikas titel** (ikke længere aktuelt: Tom hedder "Ansvarlig læge" siden 30/11-2026): "Fagligt ansvarlig" minder om Dr. Toms "Fagligt ansvarlig læge" (profil og
+      `/behandlere`). Skal der stå fx "Fagligt ansvarlig sygeplejerske"? (Siden 30/11-2026 hedder
+      Tom "Ansvarlig læge", så de to deler ikke længere "Fagligt ansvarlig"; begge titler har stadig
+      ordet "ansvarlig". Sig til, hvis Annikas titel skal ændres.)
 - [ ] **Forsiden**: "I trygge hænder fra første møde" står lige under USP-båndets "Du er altid i
       trygge hænder", og begge nye tekster begynder med "Når vi møder dig første gang …". Skal en af
       dem omformuleres?
@@ -1758,7 +1904,7 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
       skinboostersidens egen linje, "Fugt, glød og forbedring af hudens kvalitet.", som på Annikas
       profil. Før: "Dybdegående fugt med Profhilo, Sunekos eller Ejal40 for frisk, strammere hud."
       (Profhilo har sin egen side, og "strammere hud" var en påstand.)
-- [ ] **"Alle botoxbehandlinger"** (mega-menuen) og "Se alle botoxbehandlinger" (mobilmenuen): er
+- [x] **"Alle botoxbehandlinger"** (del af Botox-menuen, du accepterede 27/11-2026; `check:market` regel 19) (mega-menuen) og "Se alle botoxbehandlinger" (mobilmenuen): er
       linkteksten OK? Siderne hedder "Rynkebehandling" og "Andre behandlingsmuligheder".
 - [ ] **Instagram for Simone og Frederikke** ("kommer snart"): sig til, når fillox.simone og
       fillox.frederikke er oprettet, så kommer de på kortene (`content/team.ts` → `instagram`).
@@ -1782,8 +1928,9 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
 
 ## Efter lancering
 
-- [ ] **Domæneskiftet** (lanceringsdagen, først): formularerne væk fra Netlify, primært domæne,
-      nyt deploy og de tre tjek i "Domæneskiftet" ovenfor. Indtil det er gjort, er hele fillox.dk blokeret for søgemaskiner.
+- [ ] **Domæneskiftet** (lanceringsdagen, først): mailposterne (dagen før), primært domæne, nyt
+      deploy, DNS, HTTPS-certifikat og tjekkene i "Domæneskiftet" ovenfor (formularerne stopper ikke
+      længere skiftet, 27/11-2026). Indtil det er gjort, er hele fillox.dk blokeret for søgemaskiner.
 - [ ] **Talintervaller og enheder, der deles over to linjer** (set i gennemgangen 29/11-2026, ikke
       rettet): ca. 14 tekster bryder efter tankestregen ("1–" / "2 uger" på microneedling, "12–" /
       "24 timer" på Profhilo), og 6 tekster skiller tal og enhed ("0,5" / "ml" i lip filler-
@@ -1793,7 +1940,10 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
 - [ ] **Forstørret tekstafstand (WCAG 1.4.12) ved 320 px**: /priser ruller sidelæns (355 > 320,
       `components/prices/PricesHero.tsx`), og forsidens tal-række bliver 12 px bredere end panelet.
       Begge fandtes før gennemgangen 29/11-2026 og er ikke rettet.
-- [ ] **Første Netlify-deploy (preview)**: alt ovenfor er målt på `next start`. På Netlify kører
+- [x] **Første Netlify-deploy (preview)** (målt 30/11-2026 på preview'et, build b79e7f3: hver
+      sikkerheds-header én gang på en side og en fil, brotli på HTML/JS/CSS, `/_next/image` svarer
+      `image/webp`, ingen konsolfejl, CSP-brud eller fejlede kald, mobil LCP 1,9–3,2 s, CLS 0. Kun
+      billedernes cache er kort, se "Billedernes cache" nedenfor): alt ovenfor er målt på `next start`. På Netlify kører
       billeder gennem Netlify Image CDN og HTML/JS gennem Netlifys edge, så tjek på preview-URL'en:
       Lighthouse mobil + desktop på de vigtigste sider; at `/_next/image` svarer med `image/avif`
       eller `image/webp` (med `Accept: image/avif,image/webp`) og lang cache; at HTML og JS er
@@ -1814,6 +1964,27 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
       måneder efter lanceringen.
 - [ ] **Hastighed i praksis**: se feltdata (Core Web Vitals) for fillox.dk i PageSpeed Insights ca.
       28 dage efter lanceringen.
+- [ ] **Linjen om laser-booking** (1/1-2027): sæt `laserOnlineBookingNote` i `content/prices.ts` til
+      `undefined`, så forsvinder "Online booking af laser hårfjerning åbner 1. januar 2027." fra
+      `/priser`, de to laser-sider, laserpakkerne på `/behandlinger/for-maend` og `/booking` (åbner
+      Gecko laser før, så gør det samme dag).
+- [ ] **Billedernes cache** (første uge): billeder i `public/` og fra `/_next/image` får
+      `cache-control: public,max-age=0,must-revalidate` på Netlify, så browseren spørger igen ved hvert
+      besøg (ca. 15 kald på forsiden). Tilføj i `netlify.toml` `[[headers]]` for `/images/*` og
+      `/brand/*` med `Cache-Control = "public, max-age=604800, must-revalidate"` (7 dage; filnavnene
+      har ingen hash), og tjek med `curl -sI` bagefter. Ret samtidig kommentarerne i `netlify.toml`,
+      `config/securityHeaders.ts` og "Deploy til Netlify" ovenfor: Netlify Image CDN sender kun HSTS,
+      sin egen CSP og kildebilledets Cache-Control, ikke de andre sikkerheds-headers (målt 30/11-2026;
+      uskadeligt for billeder).
+- [ ] **Gamle formularer i Netlify** (første uge): slet "kontakt" og "osterbro-besked" under
+      Netlify → Forms (0 beskeder 30/11-2026), så en bot ikke kan gemme noget dér. Behold
+      "nyhedsbrev".
+- [ ] **Formularerne væk fra Formspree/Netlify** (du, når du har valgt): Formward (EU) eller
+      Klaviyo (USA), én linje i `config/site.ts` (se "Formularerne væk fra Netlify", mulighed A–C).
+- [ ] **Gecko-indstillinger** (du, i Gecko-admin, hvis I vil): skjul "Fillox Academy - City2" fra
+      online booking, hvis kunder ikke skal kunne vælge den, og overvej at omdøbe ydelserne
+      "Botox Behandling" og "Gratis Botox konsultation …" til "Rynkebehandling" som på sitet; den
+      første gruppe, "SMOOTH - Tidligere kunde", viser 0,00 DKK (set 30/11-2026).
 
 ## Rebranding til fillox.no
 
@@ -1825,7 +1996,7 @@ skal du rette en tekst i en komponent, hører teksten til i `content/`.
 
 | Fil / mappe | Hvad |
 |---|---|
-| `config/site.ts` | `market: "no"`, `country: "NO"`, `legalName`, `domain`/`url` (`https://fillox.no`), `locale: "nb-NO"`, `lang: "nb"`, `currency: "NOK"`, `pricePattern`, telefon/e-mail, `company` (`registrationLabel: "Org.nr."`), Instagram, Trustpilot (`score`, `reviewCount`, `url` som på profilen), **booking** (se punkt 3), **`forms`** (fillox.no's egne formular-udbydere: egne Formward-endpoints / egen Klaviyo-liste, se "Formularer"), `analytics.gtmId` (fillox.no's egen GTM-container, eller `null`: så intet cookiebanner og ingen tags; cookielisten i `content/consent.ts` skal passe til containerens tags) |
+| `config/site.ts` | `market: "no"`, `country: "NO"`, `legalName`, `domain`/`url` (`https://fillox.no`), `locale: "nb-NO"`, `lang: "nb"`, `currency: "NOK"`, `pricePattern`, telefon/e-mail, `company` (`registrationLabel: "Org.nr."`), Instagram, Trustpilot (`score`, `reviewCount`, `url` som på profilen), **booking** (se punkt 3), **`forms`** (fillox.no's egne formular-udbydere: egne Formward-endpoints / egen Klaviyo-liste, se "Formularer"), `analytics.gtmId` (fillox.no's egen GTM-container, eller `null`: så intet cookiebanner og ingen tags; cookielisten i `content/consent.ts` skal passe til containerens tags), `verification` (fillox.no's egen Meta-domænebekræftelse, eller fjern linjen) |
 | `content/routes.ts` | Norske stier, fx `/om-oss`, `/personvern`, `/kontakt/takk` — **og omdøb de matchende mapper i `app/`** |
 | `content/**` | Al tekst og data: navigation, klinikker, behandlinger, priser, behandlere, blog, sidetekster, UI-strenge, 404, `/booking`-tekst, `seo.ts` (dag-labels), `forms.ts` (formularnavne), `redirects.ts` (gamle fillox.no-URL'er), `reviews.ts` (kun ægte anmeldelser fra fillox.no's Trustpilot-profil, ordret; se kommentaren øverst i filen) |
 | `public/__forms.html` | Kun for formularer hos Netlify Forms (`config/site.ts` → `forms`): samme formularnavne som `content/forms.ts`; en formular hos en anden udbyder må ikke stå der |

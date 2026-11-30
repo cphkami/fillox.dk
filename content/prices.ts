@@ -35,7 +35,23 @@ export type PriceCard = {
   /** Treatment category this card maps to (content/navigation.ts), if any. */
   categorySlug?: string;
   rows: PriceListRow[];
+  /** A line under the card's rows on /priser (the laser card: `laserOnlineBookingNote`). */
+  note?: string;
 };
+
+/**
+ * The owner's line on the live fillox.dk/priser, right under "Laser hårfjerning" (fetched
+ * 2026-11-30: "Vær opmærksom på, at der først åbnes for online booking af laser hårfjerning den 1.
+ * Jan 2027."), shortened. Under the laser card on /priser, in the price card of the two laser pages
+ * (content/treatments.ts → pricesIntro), in the laser packages on /behandlinger/for-maend
+ * (content/pages/men.ts → laserPackages.intro) and under the /booking intro (content/layout.ts →
+ * booking.laserNote). On 2027-01-01 set it to `undefined`: every place then drops it (README →
+ * "Efter lancering"). The date never breaks inside (no-break spaces; at 390px "1." ended a line).
+ */
+export const laserOnlineBookingNote: string | undefined = "Online booking af laser hårfjerning åbner 1.\u00a0januar\u00a02027.";
+
+/** `text` followed by the laser booking line while there is one. */
+export const withLaserBookingNote = (text: string) => [text, laserOnlineBookingNote].filter(Boolean).join(" ");
 
 const kr = (
   amount: number,
@@ -133,7 +149,10 @@ export const priceCards: PriceCard[] = [
       { label: "Kindben", note: "op til 1 ml", ...kr(1699, "kindben") },
       { label: "Tear trough", note: "op til 1 ml", ...kr(1999, "tear-trough") },
       { label: "Tindinger", note: "op til 1 ml", ...kr(2499, "tindinger") },
-      { label: "Næsekorrektion", note: "op til 1 ml, v. Dr. Tom", ...kr(3999, "naesekorrektion") },
+      // "v. Tom (læge)", was "v. Dr. Tom" (the owner, 2026-11-30: "drop dr. tom"); "v." like the
+      // other notes ("v. kosmetisk sygeplejerske"). "Tom (læge)" never breaks inside: below 360px
+      // the note can take two lines on the næsekorrektion page, and "(læge)" was left alone.
+      { label: "Næsekorrektion", note: "op til 1 ml, v. Tom\u00a0(læge)", ...kr(3999, "naesekorrektion") },
     ],
   },
   {
@@ -222,6 +241,7 @@ export const priceCards: PriceCard[] = [
     eyebrow: "ALLE HUDTYPER",
     chipLabel: "Laser",
     categorySlug: "laser-harfjerning",
+    note: laserOnlineBookingNote,
     rows: [
       // Ansigt
       { label: "Helt ansigt", ...kr(1000, "laser-harfjerning") },
@@ -279,7 +299,9 @@ export const priceCards: PriceCard[] = [
     // not the lowest laser price. TODO: copy review (title and chip)
     id: "laser-overkrop",
     title: "Laserpakker, overkrop",
-    eyebrow: "KOMBINEREDE OMRÅDER",
+    // Says which areas, so the two package cards' labels differ (the owner, 2026-11-30; was
+    // "KOMBINEREDE OMRÅDER", next to "FLERE OMRÅDER" on "Laserpakker").
+    eyebrow: "RYG, SKULDRE, BRYST M.M.",
     chipLabel: "Laser overkrop",
     rows: [
       { label: "Ryg / skuldre / arme", ...kr(3400, "laser-harfjerning") },
@@ -299,7 +321,8 @@ export const priceCards: PriceCard[] = [
     // and 3.500 kr, one price for everyone (see that card).
     id: "laser-pakker",
     title: "Laserpakker",
-    eyebrow: "FLERE OMRÅDER",
+    // The areas, as on "Laserpakker, overkrop" (the owner, 2026-11-30; was "FLERE OMRÅDER").
+    eyebrow: "BEN, BIKINI, ARMHULER M.M.",
     chipLabel: "Laserpakker",
     rows: [
       { label: "Bikinilinje + armhuler", ...kr(1300, "laser-harfjerning") },

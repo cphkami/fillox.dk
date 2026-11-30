@@ -14,7 +14,7 @@ type DoctorSectionProps = { copy: Omit<AboutPageCopy["doctor"], "image"> & { ima
  *
  * - From 768px: his portrait flush left (2 : 3 of the panel, the hero's flush-photo look,
  *   mirrored), the text right: heading, the opening sentence as a lead, the paragraphs (his name
- *   in bold links to his profile) and "Se hvad Dr. Tom tilbyder →" (content/team.ts → link).
+ *   in bold links to his profile) and "Se hvad Tom tilbyder →" (content/team.ts → link).
  * - Below 768px: the portrait on top of the card (the team cards' squarer 33:34 crop), the text
  *   under it.
  * - The photo: the section's own (`copy.image`, his photo in the clinic), else his team-card

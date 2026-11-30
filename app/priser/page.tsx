@@ -49,6 +49,7 @@ const categories: PriceCategoryView[] = priceCards.map((card) => ({
     href: rowHref(row.treatmentSlug, row.treatmentAnchor),
     linkContext: ambiguousLabels.has(row.label) ? pricesPage.rowLinkContext(card.title) : undefined,
   })),
+  note: card.note,
 }));
 
 /** /priser — design 6b (desktop) / mp (mobile). */

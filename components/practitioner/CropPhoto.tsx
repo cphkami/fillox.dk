@@ -9,7 +9,7 @@ type Crop = Pick<ImageRef, "position" | "zoom">;
 type CropPhotoProps = {
   /** Crop below 768px. */
   mobile: ImageRef;
-  /** Crop from 768px (may be a different photo, e.g. Dr. Tom's wide 6om portrait). */
+  /** Crop from 768px (may be a different photo, e.g. Tom's wide 6om portrait). */
   desktop: ImageRef;
   /**
    * Optional crop for 640–767px, where a mobile slot can turn landscape and the portrait

@@ -104,11 +104,12 @@ export const practitionerPage = {
     meta: {
       title: "Vores behandlere",
       // Not in the design. One doctor ("Fagligt ansvarlig er æstetisk læge Tom Haugland",
-      // https://fillox.dk/om-os/) and, since the owner's titles of 2026-11-25, kosmetiske
+      // https://fillox.dk/om-os/; "vores ansvarlige læge" since the owner's "Tom så tittlen som
+      // ansvarlig læge", 2026-11-30) and, since the owner's titles of 2026-11-25, kosmetiske
       // sygeplejersker only (it said "sygeplejersker og behandlere" while Alberte had no title).
       // TODO: copy review
       description:
-        "Mød æstetisk læge Tom Haugland og vores kosmetiske sygeplejersker hos Fillox. Se, hvem de er, og book tid hos den behandler, du foretrækker.",
+        "Mød vores ansvarlige læge, Tom Haugland, og vores kosmetiske sygeplejersker hos Fillox. Se, hvem de er, og book tid hos den behandler, du foretrækker.",
     },
     eyebrow: "Teamet",
     title: "Mød vores behandlere",

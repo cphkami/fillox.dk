@@ -395,7 +395,7 @@ export type TeamProfile = {
     ctaLabelShort?: string;
     items: TeamOffer[];
     /**
-     * A line under the cards, at every width, about all their prices (Dr. Tom: the doctor's
+     * A line under the cards, at every width, about all their prices (Tom: the doctor's
      * specialist surcharge on top of the "fra" prices).
      */
     note?: string;
@@ -424,13 +424,13 @@ export type TeamProfile = {
  */
 export type TeamMember = {
   slug: string; // route: /behandlere/[slug]
-  name: string; // "Dr. Tom"
+  name: string; // "Tom"
   role: string; // short role on the home cards, e.g. "Kosmetisk sygeplejerske"
   /** Portrait used on cards (home, mobile Om os, avatars). */
   image: ImageRef;
-  /** Full name when it differs, e.g. "Dr. Tom Haugland" (Om os, profile). */
+  /** Full name when it differs, e.g. "Tom Haugland" (Om os, profile). */
   fullName?: string;
-  /** Longer title on Om os / profile, e.g. "Æstetisk læge · Grundlægger & daglig leder". */
+  /** Longer title on Om os / profile, e.g. "Ansvarlig læge · Grundlægger & daglig leder". */
   title?: string;
   /**
    * A responsibility in Fillox, e.g. "Klinikansvarlig": the part of `title` after the role
@@ -448,7 +448,7 @@ export type TeamMember = {
    * mockups and no copy yet; rendered only when set. Include the market's quotation marks.
    */
   quote?: string;
-  /** One-liner in the blog article author box, e.g. "Kosmetisk sygeplejerske, uddannet i Fillox af Dr. Tom." */
+  /** One-liner in the blog article author box, e.g. "Kosmetisk sygeplejerske, uddannet i Fillox af Tom." */
   authorBio?: string;
   /** Shown first / wide on Om os (fagligt ansvarlig). */
   featured?: boolean;
@@ -476,7 +476,7 @@ export type TeamMember = {
   instagram?: string;
   /** Page-specific crops from the design (fall back to `image`). */
   crops?: {
-    /** Om os card (6om). Dr. Tom uses the wide photo here. */
+    /** Om os card (6om). Tom uses the wide photo here. */
     about?: ImageRef;
     /** Practitioner block on a treatment page (6c / 6bx). */
     practitioner?: ImageRef;

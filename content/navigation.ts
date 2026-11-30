@@ -1,6 +1,5 @@
 import type { Link, MegaMenuContent, NavItem, TreatmentCategory } from "./types";
 import { routes } from "./routes";
-import { ui } from "./ui";
 import { site } from "@/config/site";
 
 /** Main navigation (desktop header + mobile fullscreen menu). */
@@ -153,12 +152,13 @@ export const megaMenu: MegaMenuContent = {
     },
     {
       // Two categories (laser hårfjerning, hårtab), so there is no single category to link: the
-      // column ends with the overview link, in the mobile menu's words ("Se alle behandlinger →").
-      // Every column ends with a link (2026-11-29, like for like; the owner's design v2 left this
-      // one without).
+      // column ends with the overview link. Every column ends with a link (2026-11-29, like for
+      // like; the owner's design v2 left this one without). "Alle behandlinger", the pattern of its
+      // siblings ("Alle fillers" …); it was the mobile menu's "Se alle behandlinger" until
+      // 2026-11-30 (decided by us; README "Gennemgang for småfejl 28.–29/11-2026").
       eyebrow: "Laser & hår",
       treatmentSlugs: ["laser-harfjerning", "prf-har", "polyphil-hair"],
-      allLink: { label: ui.seeAllTreatments, href: routes.treatments },
+      allLink: { label: "Alle behandlinger", href: routes.treatments },
     },
   ],
   tag: {

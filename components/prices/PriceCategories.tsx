@@ -28,6 +28,8 @@ export type PriceCategoryView = {
   /** Mobile jump-chip label, e.g. "Fillers". */
   chipLabel: string;
   rows: PriceRowView[];
+  /** A line under the rows (content/prices.ts → PriceCard.note). */
+  note?: string;
 };
 
 type PriceCategoriesProps = {
@@ -149,10 +151,11 @@ export function PriceCategories({ categories, chipsLabel }: PriceCategoriesProps
               >
                 {/* Mobile: label always under the title (mp's header shape), so every card header
                     has the same form whatever the title length; from 768px a baseline row (6b).
-                    At 1024–1179px (two narrow columns) the row does not fit the longest titles
-                    ("Laserpakker, overkrop"), so there every header is stacked like on mobile:
-                    the header rules and first rows of two cards side by side stay level. */}
-                <div className="mb-0.5 flex flex-wrap items-baseline justify-between gap-x-4 border-b border-heading pb-3 max-md:flex-col max-md:items-start max-md:gap-y-1 md:mb-1.5 md:pb-3.5 lg:max-[73.75rem]:flex-col lg:max-[73.75rem]:items-start lg:max-[73.75rem]:gap-y-1">
+                    At 1024–1215px (two narrow columns) the row does not fit the longest header
+                    ("Laserpakker, overkrop" + "RYG, SKULDRE, BRYST M.M.": one row from 1190px, from
+                    1207px with a 17px classic scrollbar), so there every header is stacked like on
+                    mobile: the header rules and first rows of two cards side by side stay level. */}
+                <div className="mb-0.5 flex flex-wrap items-baseline justify-between gap-x-4 border-b border-heading pb-3 max-md:flex-col max-md:items-start max-md:gap-y-1 md:mb-1.5 md:pb-3.5 lg:max-[76rem]:flex-col lg:max-[76rem]:items-start lg:max-[76rem]:gap-y-1">
                   <h2 id={titleId} className="font-heading text-[20px] tracking-display text-heading md:text-h3">
                     {c.title}
                   </h2>
@@ -214,6 +217,13 @@ export function PriceCategories({ categories, chipsLabel }: PriceCategoriesProps
                     );
                   })}
                 </dl>
+                {/* Under the rows, on a hairline like a row, so the header rules and first rows of
+                    two cards side by side stay level. */}
+                {c.note ? (
+                  <p className="border-t border-line py-[13px] text-small leading-[1.6] text-pretty text-muted md:pb-0">
+                    {c.note}
+                  </p>
+                ) : null}
               </section>
             );
           })}

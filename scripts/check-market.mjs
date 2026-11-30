@@ -505,7 +505,9 @@ if (site.booking.provider === "timma") {
 } else if (site.booking.provider === "gecko") {
   const missing = openClinics.filter((c) => !c.booking?.geckoCalendarId).map((c) => c.slug);
   if (missing.length) {
-    notes.push(`no Gecko calendar id yet (booking links open the calendar unfiltered): ${missing.join(", ")}`);
+    notes.push(
+      `no Gecko calendar id yet (Gecko preselects "Fillox - City2"; /booking names the clinic to pick): ${missing.join(", ")}`,
+    );
   }
 }
 

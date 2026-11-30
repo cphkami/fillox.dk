@@ -6,6 +6,7 @@
 import { site } from "@/config/site";
 import { routes } from "./routes";
 import { photos } from "./photos";
+import { laserOnlineBookingNote } from "./prices";
 
 export const layoutCopy = {
   meta: {
@@ -238,6 +239,17 @@ export const layoutCopy = {
      */
     // TODO: copy review (2026-11-26)
     ageNote: "Vi udfører kun kosmetiske behandlinger på personer, der er fyldt 18 år.",
+    /** Under the age note: the owner's laser line from the live /priser (content/prices.ts; remove 2027-01-01). */
+    laserNote: laserOnlineBookingNote,
+    /**
+     * Above the calendar when a clinic or practitioner link brought the visitor here
+     * (/booking?klinik=osterbro, ?behandler=alberte) and Gecko cannot preselect the clinic: Gecko
+     * ticks its first behandlingssted, "Fillox - City2", whatever the link (tested 2026-11-30).
+     * `clinics` is one name or several joined with "eller" ("Fillox Østerbro eller Fillox City2").
+     * The label in quotes is Gecko's heading over the clinic boxes, kept on one line (no-break
+     * space). TODO: copy review (2026-11-30)
+     */
+    clinicHint: (clinics: string) => `Vælg ${clinics} under “Dit\u00a0behandlingssted” i kalenderen.`,
     helpTitle: "Brug for hjælp til at booke?",
     helpText: "Ring eller skriv til os, så finder vi den rigtige tid sammen.",
     /**

@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * The clinics line of a team card (home, /om-os, /behandlere): where the member works, from
- * `clinicSlugs` ("Frederiksberg & Amager Centret", "Alle klinikker" for Dr. Tom; content/team.ts →
+ * `clinicSlugs` ("Frederiksberg & Amager Centret", "Alle klinikker" for Tom; content/team.ts →
  * cardClinics), under the title. Screen readers hear it as "Arbejder i Frederiksberg & Amager
  * Centret" (the label is visually hidden: on the card the line reads as a place under the title).
  * Each grid gives it its own type (`className`). Nothing for a member whose clinics are not known.

@@ -53,7 +53,7 @@ function Portrait({ member }: { member: { slug: string; image: ImageRef; crops?:
 
 /**
  * "Mød dem, der behandler dig". Everyone on the team as an equal card (the owner: all side by
- * side, rows of 3, as on /om-os), in team order (Dr. Tom first).
+ * side, rows of 3, as on /om-os), in team order (Tom first).
  *
  * - Mobile (mf, < 768px): the design's horizontal scroll row on the page background, 150px cards,
  *   link under the row. Kept rather than a 2-column grid: six cards in three rows would add

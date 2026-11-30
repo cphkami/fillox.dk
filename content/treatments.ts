@@ -4,7 +4,7 @@ import { routes } from "./routes";
 import { blogPage } from "./pages/blog";
 import { treatmentPage } from "./pages/treatments";
 import { photos } from "./photos";
-import { priceCards } from "./prices";
+import { priceCards, withLaserBookingNote } from "./prices";
 import { formatPrice } from "@/lib/format";
 import { site } from "@/config/site";
 
@@ -732,22 +732,28 @@ export const treatments: Treatment[] = [
     name: "Næsekorrektion",
     categorySlug: "fillers",
     priceFrom: lowestListPrice("naesekorrektion"),
-    short: "Næsekorrektion uden kirurgi med filler, udført af Dr. Tom.",
+    // "Tom, vores ansvarlige læge" (the owner, 2026-11-30: "drop dr. tom. Tom så tittlen som
+    // ansvarlig læge"; was "Næsekorrektion uden kirurgi med filler, udført af Dr. Tom."), also in
+    // the lead. Without the leading "Næsekorrektion" (the /behandlinger card's title right above
+    // it), so the card text stays two lines at every width, as before (measured 320–1600px).
+    short: "Uden kirurgi med filler, udført af Tom, vores ansvarlige læge.",
     detail: {
       // Also the meta description. "kan rette", as the page's own about text ("Filler kan rette
       // ujævnheder …"; before: "… retter ujævnheder langs næseryggen og kan ændre …"). Owner
       // 2026-11-26: "ret det hele som du har skrevet til mig. alt fra punkt 1-9"; VEJ 9319/2013
       // pkt. 6.2, https://www.retsinformation.dk/eli/retsinfo/2013/9319. TODO: copy review
-      lead: "Næsekorrektion med filler, et ikke-kirurgisk næsejob, kan rette ujævnheder langs næseryggen og ændre formen på næsespidsen. Udføres af Dr. Tom.",
+      lead: "Næsekorrektion med filler, et ikke-kirurgisk næsejob, kan rette ujævnheder langs næseryggen og ændre formen på næsespidsen. Udføres af Tom, vores ansvarlige læge.",
       // Not the fillers category photo (sproejte: a blonde practitioner from Alberte's shoot preparing
-      // a syringe), which would sit above "Din behandler: Dr. Tom", who performs the treatment: the
+      // a syringe), which would sit above "Din behandler: Tom", who performs the treatment: the
       // empty treatment room, no person. TODO: copy review (image choice)
       heroImage: photos.behandlingsrum,
       facts: [
         { label: "Pris", value: from(lowestListPrice("naesekorrektion")) },
         { label: "Varighed", value: "ca. 20 min" },
         { label: "Holdbarhed", value: "ca. 6–12 mdr" },
-        { label: "Udføres af", value: "Dr. Tom (læge)" },
+        // "Tom (læge)", was "Dr. Tom (læge)": "Tom, ansvarlig læge" took two lines in the fact box
+        // at 1024px (and 320px), 2026-11-30.
+        { label: "Udføres af", value: "Tom (læge)" },
       ],
       about: [
         "Filler kan rette ujævnheder langs næseryggen, så næsen ser mindre og mere strømlinet ud. Den kan også bruges til at ændre formen på næsespidsen, så en bred næse ser smallere ud, eller en flad næse løftes.",
@@ -995,7 +1001,10 @@ export const treatments: Treatment[] = [
           surface: "card",
           paragraphs: [
             "Du kan besøge Fillox på Amager, Frederiksberg, Østerbro og i City2 Taastrup.",
-            "Se den enkelte kliniks behandlere, behandlingstilbud og muligheder for konsultation.",
+            // What /klinikker shows, in its own intro's words (content/pages/clinics.ts). The agency's
+            // "Se den enkelte kliniks behandlere, behandlingstilbud og muligheder for konsultation."
+            // (until 2026-11-30) promised practitioners and offers per clinic, which the page has not.
+            "Se adresser og åbningstider, og book tid i klinikken.",
           ],
           cta: { label: "Find din klinik", href: routes.clinics },
         },
@@ -1564,6 +1573,8 @@ export const treatments: Treatment[] = [
       heroImage: categoryImage("laser-harfjerning"),
       facts: laserFacts(lowestListPrice("laser-harfjerning")),
       ...laserAbout,
+      // The fallback intro + the owner's laser booking line (content/prices.ts, until 2027-01-01).
+      pricesIntro: withLaserBookingNote(treatmentPage.prices.fallbackIntro),
     },
   },
   // Hårtab & hovedbund
@@ -1650,7 +1661,10 @@ export const treatments: Treatment[] = [
       // Was "Priser for mænd" / "Faste priser på kombinerede områder." (2026-11-26: the packages are
       // for everyone, see LASER_BODY_CARD). TODO: copy review ("de samme for alle")
       pricesTitle: priceCards.find((c) => c.id === LASER_BODY_CARD)?.title,
-      pricesIntro: `Faste priser på kombinerede områder, de samme for alle. Enkelte områder koster ${from(lowestListPrice("laser-harfjerning"))} og står på prislisten.`,
+      // + the owner's laser booking line (content/prices.ts, until 2027-01-01).
+      pricesIntro: withLaserBookingNote(
+        `Faste priser på kombinerede områder, de samme for alle. Enkelte områder koster ${from(lowestListPrice("laser-harfjerning"))} og står på prislisten.`,
+      ),
       // Cheapest first, as the same list on /behandlinger/for-maend (cardRows returns a new array).
       prices: cardRows(LASER_BODY_CARD).sort((a, b) => (a.amount ?? 0) - (b.amount ?? 0)),
     },

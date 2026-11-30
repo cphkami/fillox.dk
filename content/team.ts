@@ -7,8 +7,8 @@ import { practitionerBookingHref } from "@/lib/booking";
 import { formatList } from "@/lib/format";
 
 /**
- * The team in display order (home team grid, /om-os, /behandlere): Dr. Tom first (fagligt
- * ansvarlig læge), then the others. Every grid shows them as equal cards (the owner, 2026-10-03:
+ * The team in display order (home team grid, /om-os, /behandlere): Tom first (ansvarlig læge),
+ * then the others. Every grid shows them as equal cards (the owner, 2026-10-03:
  * "alle ved siden af hinanden i 2 rækker, 3 i hver række"). They are six, so the 3-column grids
  * are two full rows and the 2-column ones three (a short last row would be centred,
  * components/practitioner/teamGrid.ts); no member is `featured` any more.
@@ -26,9 +26,9 @@ import { formatList } from "@/lib/format";
  *   (content/types.ts → TeamCardOnlyMember): a card in the three team grids with the placeholder
  *   in the photo's slot, no profile page, no link to one. See
  *   "A new member" at the end of this comment for what to add when photos and texts arrive.
- * - Titles ("tom er self læge mm men de andre skriver vi bare kosmetiske sygeplejerske"): Dr. Tom
- *   is the doctor, and more than that ("tror også hans titel er lidt mere end bare læge": æstetisk
- *   læge, grundlægger, daglig leder, fagligt ansvarlig; sources at his entry); everyone else is
+ * - Titles ("tom er self læge mm men de andre skriver vi bare kosmetiske sygeplejerske"): Tom
+ *   is the doctor, and more than that ("tror også hans titel er lidt mere end bare læge":
+ *   ansvarlig læge, grundlægger, daglig leder; sources at his entry); everyone else is
  *   `nurse` below: "Kosmetisk sygeplejerske" as `title` AND as the cards' `role` (Alberte
  *   2026-11-26, forwarded by the owner: "Skift titlen Sygeplejerske til Kosmetisk sygeplejerske";
  *   the role was "Sygeplejerske"). That also answered Alberte's profession, which the live site
@@ -39,12 +39,12 @@ import { formatList } from "@/lib/format";
  *   Frederiksberg for Frederikke): `worksAt` below → `clinicSlugs`. It is the ONLY source of where
  *   someone works: every text that names a practitioner's clinic is built from it, never written
  *   by hand (clinicNames, full names: the booking band; clinicShortList, short names as in the
- *   design: the "Arbejder i" fact and the clinics line on every team card, `cardClinics`). Dr. Tom
+ *   design: the "Arbejder i" fact and the clinics line on every team card, `cardClinics`). Tom
  *   works in every clinic ("Tom er på alle klinikker"): the texts say "alle vores klinikker" /
  *   "Alle klinikker" for him.
  * - Work contact (Alberte 2026-11-26: "Under vores proffer (behandlere) skriv gerne vores arbs.
  *   Mail samt arbs. Instgram"): `email` and `instagram` below, on the profile page (the hero) and,
- *   for a card-only member, on the card (`contactLinks`). Dr. Tom has none (none was given).
+ *   for a card-only member, on the card (`contactLinks`). Tom has none (none was given).
  *
  * Only Alberte has a full profile design (6alb / ma); the other profiles follow her template
  * (intro, facts, "Sådan arbejder jeg", offers, reviews, booking band) with their own facts.
@@ -60,7 +60,7 @@ import { formatList } from "@/lib/format";
  *   (whole sentences). "Sådan arbejder jeg" cards (first person) only rephrase that quote
  *   lightly. Where a card says more than the quote, the profile speaks in the third person
  *   ("Sådan arbejder Tom"): Tom has no quote, so his cards rephrase Fillox's own "Hvorfor vælge
- *   Fillox" on /om-os, which he answers for as fagligt ansvarlig læge.
+ *   Fillox" on /om-os, which he answers for as ansvarlig læge.
  * - Offers are what each one is documented to perform: Tom his specialty on /om-os
  *   ("ansigtskonturering samt næse- og hagekorrektioner"; /om-os adds "og trådløft", which is not
  *   offered any more (content/redirects.ts), so his texts leave it out too); Annika and Mike their
@@ -154,7 +154,7 @@ const worksAt = {
  * Members whose clinics are not known, so they have no `clinicSlugs` and no text about where they
  * work. Everyone else must have at least one clinic (npm run check:market, rule 17).
  */
-// Empty since the owner answered for Dr. Tom (2026-11-25: "Tom er på alle klinikker").
+// Empty since the owner answered for Tom (2026-11-25: "Tom er på alle klinikker").
 export const clinicsUnknown: readonly string[] = [];
 
 /** An open clinic (content/clinics.ts). Throws on an unknown or closed clinic. */
@@ -164,7 +164,7 @@ function openClinic(slug: string) {
   return clinic;
 }
 
-/** Whether `clinicSlugs` is every open clinic (Dr. Tom): the texts then say so instead of a list. */
+/** Whether `clinicSlugs` is every open clinic (Tom): the texts then say so instead of a list. */
 const worksEverywhere = (clinicSlugs: readonly string[]) =>
   openClinics.length > 1 && openClinics.every((clinic) => clinicSlugs.includes(clinic.slug));
 
@@ -226,7 +226,7 @@ export type ContactLink = { kind: "email" | "instagram"; text: string; href: str
 /**
  * A practitioner's work contact (`email`, `instagram`) as links: the address (mailto:) and the
  * Instagram handle ("@fillox.mike", linking to the profile). Empty for a member without any
- * (Dr. Tom). Shown in the profile hero and on a card-only member's card.
+ * (Tom). Shown in the profile hero and on a card-only member's card.
  */
 export function contactLinks(member: Pick<TeamRosterMember, "email" | "instagram">): ContactLink[] {
   return [
@@ -248,7 +248,7 @@ const bookingText = (name: string, clinicSlugs: readonly string[]) =>
   `${meetAt(name, clinicSlugs)} Første konsultation er altid gratis.`;
 
 /**
- * Title of everyone but Dr. Tom (the owner, 2026-11-25: "de andre skriver vi bare kosmetiske
+ * Title of everyone but Tom (the owner, 2026-11-25: "de andre skriver vi bare kosmetiske
  * sygeplejerske"): `title` on /om-os, /behandlere and the profile (also the structured data's
  * jobTitle), `role` on the home cards. The role was "Sygeplejerske" until Alberte 2026-11-26
  * (forwarded by the owner): "Skift titlen Sygeplejerske til Kosmetisk sygeplejerske".
@@ -465,14 +465,14 @@ function faceCrop(image: ImageRef & { width: number; height: number }, face: Fac
 
 /**
  * The price list's "Specialist-tillæg (behandling v. læge) · valgfrit · efter aftale"
- * (content/prices.ts → konsultation), said where Dr. Tom's "fra" prices are shown: under his
+ * (content/prices.ts → konsultation), said where Tom's "fra" prices are shown: under his
  * offers (every width). Not for næsekorrektion: its price-list row is
- * already the price with him ("Næsekorrektion · op til 1 ml, v. Dr. Tom · 3.999 kr"; live
- * fillox.dk/priser: "Næsekorrektion — Udføres af Dr. Tom"). The owner (2026-11-26), asked whether
+ * already the price with him ("Næsekorrektion · op til 1 ml, v. Tom (læge) · 3.999 kr";
+ * live fillox.dk/priser: "Næsekorrektion — Udføres af Dr. Tom"). The owner (2026-11-26), asked whether
  * the surcharge also applies to næsekorrektion: "lad 9 bliv som det er medmindre det står i
  * priserne". Before: "Behandling hos læge har et specialist-tillæg efter aftale." (read as if it
  * applied to all three of his offers). "hos læge", not his name (until 2026-11-28 the booking
- * band said it too, right after "Du møder Dr. Tom …"). TODO: copy review
+ * band said it too, right after its "Du møder …" sentence). TODO: copy review
  */
 const DOCTOR_SURCHARGE =
   "Prisen på næsekorrektion gælder behandling hos læge. Ved de andre behandlinger har behandling hos læge et specialist-tillæg efter aftale.";
@@ -480,23 +480,24 @@ const DOCTOR_SURCHARGE =
 const members: TeamRosterMember[] = [
   {
     slug: "tom",
-    name: "Dr. Tom",
-    fullName: "Dr. Tom Haugland",
+    name: "Tom",
+    fullName: "Tom Haugland",
     // More than "læge" (the owner, 2026-11-25: "tror også hans titel er lidt mere end bare læge"):
     // "grundlægger af Fillox" (the owner's new Om Fillox text, content/pages/about.ts), "daglig
     // leder i Fillox-kæden" and "Fagligt ansvarlig er æstetisk læge Tom Haugland" (fillox.dk/om-os,
     // also fillox.no/om-oss). The cards show `role`; /om-os, /behandlere and his profile `title`.
-    // TODO: copy review (owner: the exact title wording)
-    role: "Æstetisk læge & grundlægger",
-    title: "Æstetisk læge · Grundlægger & daglig leder",
+    // "Ansvarlig læge", and "Tom" without "Dr." everywhere (the owner, 2026-11-30: "drop dr. tom.
+    // Tom så tittlen som ansvarlig læge osv osv"; it was "Æstetisk læge" and "Dr. Tom").
+    role: "Ansvarlig læge & grundlægger",
+    title: "Ansvarlig læge · Grundlægger & daglig leder",
     // Below 768px (profile eyebrow, /om-os and /behandlere cards): the title on one line at 390px.
-    titleShort: "Æstetisk læge & grundlægger",
+    titleShort: "Ansvarlig læge & grundlægger",
     clinicSlugs: worksAt.tom,
     // In the clinic, grey-beige uniform (the owner, 2026-11-25). Also the /om-os doctor section's
     // photo, there in a wider crop (content/pages/about.ts).
     image: {
       src: "/images/team/tom-2026.jpg",
-      alt: "Dr. Tom Haugland, æstetisk læge hos Fillox",
+      alt: "Tom Haugland, ansvarlig læge hos Fillox",
       width: 1223,
       height: 1286,
       share: { src: "/images/team/og-tom-2026.jpg", width: 1200, height: 628 },
@@ -507,37 +508,40 @@ const members: TeamRosterMember[] = [
     // same six facts, "Fillox" once in place of three times; previous wording in git at b29c5df.
     // The other members' bio and bioShort are under 200 characters and unchanged.
     // TODO: copy review (2026-11-28, shortened)
-    bio: "Tom er uddannet læge i Oslo, grundlægger af Fillox, daglig leder i kæden og fagligt ansvarlig læge. Hans specialområde er ansigtskonturering samt næse- og hagekorrektioner med hyaluronsyrefillers. Næsekorrektioner udføres af ham.",
+    bio: "Tom er uddannet læge i Oslo, grundlægger af Fillox, daglig leder i kæden og ansvarlig læge. Hans specialområde er ansigtskonturering samt næse- og hagekorrektioner med hyaluronsyrefillers. Næsekorrektioner udføres af ham.",
     // Below 768px. Shortened 2026-11-28 with the bio: it was four lines at 390px (the other cards
-    // have two) with "hagekorrektioner." alone on the last; the specialty now reads as on his
-    // profile's fact card ("Ansigtskonturering, næse & hage"). Previous wording in git at b29c5df.
+    // have two) with "hagekorrektioner." alone on the last; the specialty reads as his profile's
+    // fact card did until 2026-11-30 ("Ansigtskonturering, næse & hage"). Previous wording in git at b29c5df.
     // TODO: copy review (2026-11-28, shortened)
     bioShort:
-      "Uddannet læge i Oslo, grundlægger af Fillox og fagligt ansvarlig læge. Specialområde: ansigtskonturering, næse og hage.",
-    link: { label: "Se hvad Dr. Tom tilbyder", href: profileHref("tom") },
+      "Uddannet læge i Oslo, grundlægger af Fillox og ansvarlig læge. Specialområde: ansigtskonturering, næse og hage.",
+    link: { label: "Se hvad Tom tilbyder", href: profileHref("tom") },
     bookingHref: bookWith("tom"),
     profile: {
       intro:
         "Tom er uddannet læge i Oslo, grundlægger af Fillox og daglig leder i Fillox-kæden. Hans specialområde er ansigtskonturering samt næse- og hagekorrektioner med hyaluronsyrefillers.",
       introShort:
         "Tom er uddannet læge i Oslo, grundlægger og daglig leder af Fillox. Specialområde: ansigtskonturering samt næse- og hagekorrektioner.",
-      primaryCta: { label: "Book tid hos Dr. Tom", href: bookWith("tom") },
+      primaryCta: { label: "Book tid hos Tom", href: bookWith("tom") },
       secondaryCta: seeTreatments,
       // "Arbejder i" first, as on the other profiles; "Uddannet: Læge i Oslo" gave it its place
-      // (the intro and "Uddannelse & ansvar" still say it).
+      // (the intro and "Uddannelse & ansvar" still say it). "Fokus: Ansigtskonturering" was
+      // "Specialområde: Ansigtskonturering, næse & hage" until 2026-11-30: two lines on phones and up
+      // to 1430px, where every other fact takes one; næse and hage stay in the intro and his offer
+      // cards (README proposal, 29/11). "Fokus" as on the other profiles: "Specialområde" with only
+      // part of it sat right under the intro's "Hans specialområde er …" (introShort: "Specialområde:").
       facts: [
         worksInFact(worksAt.tom),
-        { label: "Specialområde", value: "Ansigtskonturering, næse & hage" },
-        { label: "Rolle", value: "Fagligt ansvarlig læge" },
+        { label: "Fokus", value: "Ansigtskonturering" },
+        { label: "Rolle", value: "Ansvarlig læge" },
       ],
       // TODO: copy review (owner): Tom has no quote of his own on the live site. These rephrase
       // "Hvorfor vælge Fillox" on /om-os: "en kombination af stærk faglig kompetence og en evne til
       // at udtrykke sig både kunstnerisk og æstetisk", "personligt tilpasset din ansigtsanatomi og
       // dine forventninger til et smukt resultat", "en solid vurdering forud for behandlingen".
       approach: {
-        // A no-break space in "Dr.\u00a0Tom": the 40px heading broke as "… hos Dr." / "Tom" at 768–799px.
-        eyebrow: "Sådan arbejder Dr.\u00a0Tom",
-        title: "Det kan du regne med hos Dr.\u00a0Tom",
+        eyebrow: "Sådan arbejder Tom",
+        title: "Det kan du regne med hos Tom",
         items: [
           {
             title: "Faglighed og æstetik",
@@ -561,7 +565,7 @@ const members: TeamRosterMember[] = [
       // (DOCTOR_SURCHARGE), said under the cards (`note`, every width). Hage and the contouring
       // areas are unlinked (see "Offers" in the header).
       offers: {
-        ...offersCopy("Dr. Tom"),
+        ...offersCopy("Tom"),
         note: DOCTOR_SURCHARGE,
         items: [
           treatmentOffer("naesekorrektion", {
@@ -573,9 +577,12 @@ const members: TeamRosterMember[] = [
             description: "Mere form og balance i profilen med hyaluronsyrefiller.",
             price: fromPrice("hage"),
           },
+          // Was "Ansigtskonturering" until 2026-11-30: next to "fra 1.699 kr" (the kindben / kæbelinje
+          // area price) it read as the price list's "Ansigtskonturering · 4 ml" (3.999 kr) and the
+          // Fillox Signatur page (/behandlinger/ansigtskonturering, fra 3.999 kr). No amount changed.
           {
-            name: "Ansigtskonturering",
-            description: "Kindben og kæbelinje formet med hyaluronsyrefiller, pr. område eller 4 ml samlet.",
+            name: "Kindben og kæbelinje",
+            description: "Formet med hyaluronsyrefiller, pr. område eller 4 ml samlet.",
             price: fromPrice("kindben", "kaebelinje"),
           },
         ],
@@ -590,11 +597,9 @@ const members: TeamRosterMember[] = [
         items: [
           { period: "Uddannelse", text: "Uddannet læge i Oslo." },
           { period: "Ledelse", text: "Grundlægger af Fillox og daglig leder i Fillox-kæden." },
-          {
-            period: "Fagligt ansvar",
-            periodShort: "Ansvar",
-            text: "Fagligt ansvarlig læge i Fillox. Næsekorrektioner udføres af Tom.",
-          },
+          // "Ansvar" at every width since 2026-11-30 (was "Fagligt ansvar" from 768px, with his old
+          // title "Fagligt ansvarlig læge").
+          { period: "Ansvar", text: "Ansvarlig læge i Fillox. Næsekorrektioner udføres af Tom." },
           {
             period: "Undervisning",
             text: "Står for den interne undervisning i Fillox og underviser også internationalt. Har blandt andet uddannet Annika som kosmetisk sygeplejerske.",
@@ -602,11 +607,11 @@ const members: TeamRosterMember[] = [
         ],
       },
       booking: {
-        title: "Book tid hos Dr. Tom",
+        title: "Book tid hos Tom",
         // 2026-11-28 content check: without DOCTOR_SURCHARGE (it stands under the price cards,
         // offers.note; this band shows no prices). TODO: copy review
-        text: meetAt("Dr. Tom", worksAt.tom),
-        cta: { label: "Book tid hos Dr. Tom", href: bookWith("tom") },
+        text: meetAt("Tom", worksAt.tom),
+        cta: { label: "Book tid hos Tom", href: bookWith("tom") },
       },
     },
   },
@@ -741,9 +746,9 @@ const members: TeamRosterMember[] = [
     slug: "annika",
     name: "Annika",
     // Fagligt ansvarlig: Alberte 2026-11-26 (forwarded by the owner), "Faglig ansvarlig på Annikas
-    // profil" (Danish: "fagligt ansvarlig", as Dr. Tom's "Fagligt ansvarlig læge").
-    // TODO: copy review (2026-11-26, Alberte; owner: Dr. Tom is "Fagligt ansvarlig læge" on his
-    // profile and on /behandlere, so two people now carry the same words)
+    // profil" (Danish: "fagligt ansvarlig"). Tom's title is "Ansvarlig læge" since 2026-11-30 (it
+    // was "Fagligt ansvarlig læge", the same words as hers; both titles still contain "ansvarlig").
+    // TODO: copy review (2026-11-26, Alberte)
     ...nurseWith("Fagligt ansvarlig"),
     // Work contact: Alberte 2026-11-26 ("Annika: Mail: annika@fillox.dk & instagram: Fillox.annika").
     email: "annika@fillox.dk",
@@ -758,12 +763,10 @@ const members: TeamRosterMember[] = [
       share: { src: "/images/team/og-annika-2026.jpg", width: 976, height: 511 },
     },
     clinicSlugs: worksAt.annika,
-    // "Dr.\u00a0Tom" with a no-break space in her running texts: "… af Dr." / "Tom og har …" broke
-    // on her profile (448–1296px) and on the team cards (928–976px).
-    bio: "Annika er uddannet kosmetisk sygeplejerske i Fillox af Dr.\u00a0Tom og har stor viden om det æstetiske felt og de forskellige behandlinger og muligheder.",
-    bioShort: "Uddannet i Fillox af Dr.\u00a0Tom, med stor viden om behandlinger og muligheder.",
+    bio: "Annika er uddannet kosmetisk sygeplejerske i Fillox af Tom og har stor viden om det æstetiske felt og de forskellige behandlinger og muligheder.",
+    bioShort: "Uddannet i Fillox af Tom, med stor viden om behandlinger og muligheder.",
     quote: "“Jeg er først tilfreds, når du er glad og tilfreds.”",
-    authorBio: "Kosmetisk sygeplejerske, uddannet i Fillox af Dr.\u00a0Tom.",
+    authorBio: "Kosmetisk sygeplejerske, uddannet i Fillox af Tom.",
     link: { label: "Se hvad Annika tilbyder", href: profileHref("annika") },
     bookingHref: bookWith("annika"),
     profile: {
@@ -771,7 +774,7 @@ const members: TeamRosterMember[] = [
       // for et naturligt resultat.") was no shorter than this and said what the first "Sådan
       // arbejder jeg" card says.
       intro:
-        "Annika er uddannet kosmetisk sygeplejerske i Fillox af Dr.\u00a0Tom og har stor viden inden for det æstetiske felt.",
+        "Annika er uddannet kosmetisk sygeplejerske i Fillox af Tom og har stor viden inden for det æstetiske felt.",
       primaryCta: { label: "Book tid hos Annika", href: bookWith("annika") },
       secondaryCta: seeTreatments,
       // Three cards, as in 6alb ("Arbejder i" first). Her clinics (the owner), /om-os ("uddannet
@@ -781,7 +784,7 @@ const members: TeamRosterMember[] = [
       // above already says "Kosmetisk sygeplejerske".
       facts: [
         worksInFact(worksAt.annika),
-        { label: "Uddannet af", value: "Dr. Tom i Fillox" },
+        { label: "Uddannet af", value: "Tom i Fillox" },
         { label: "Fokus", value: "Naturlige resultater" },
       ],
       // Her quote on /om-os, lightly rephrased: "Jeg brænder for et naturligt resultat, og mine

@@ -16,8 +16,9 @@ const withParam = (name: string, value: string) =>
  * Booking link for a clinic (design mm2: "each clinic has its own booking link").
  * - gecko with a calendar id ("12" or "12.13"): /booking?geckoCalendarId=12 — Gecko's iframe.js
  *   reads it from the page URL and preselects the clinic.
- * - otherwise: /booking?klinik=<slug>. The TIMMA picker preselects that clinic; with Gecko the
- *   link stays clinic-specific (analytics) and the calendar opens unfiltered.
+ * - otherwise: /booking?klinik=<slug>. The TIMMA picker preselects that clinic. Gecko ignores it
+ *   and ticks its first behandlingssted ("Fillox - City2"), so /booking names the clinic to pick
+ *   above the calendar (components/booking/ClinicHint).
  */
 export function clinicBookingHref(slug: string, ids?: ClinicBookingIds): string {
   if (site.booking.provider === "gecko" && ids?.geckoCalendarId) {
@@ -28,7 +29,8 @@ export function clinicBookingHref(slug: string, ids?: ClinicBookingIds): string 
 
 /**
  * Booking link for a practitioner: /booking?behandler=<slug>. Neither Gecko nor TIMMA reads
- * the parameter today (it keeps the link practitioner-specific for analytics).
+ * the parameter today (it keeps the link practitioner-specific for analytics); with Gecko,
+ * /booking names the practitioner's clinic(s) above the calendar (ClinicHint).
  */
 export function practitionerBookingHref(slug: string): string {
   return withParam(params.practitioner, slug);

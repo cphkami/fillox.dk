@@ -29,13 +29,13 @@ if (!doctorPhoto) throw new Error(`about: no team member "${doctorSlug}"`);
  * academy 929 → 790, doctor 615 → 526, consistency 578 → 496, methods 669 → 571, value 634 → 548,
  * team intro 186 → 157, welcome 106 → 92. Headings, eyebrows and buttons are still the source's
  * words. The team CARDS under the intro are not part of this: they come from content/team.ts
- * (only Dr. Tom's long bio was shortened; the others are 115–154 characters of facts), so the
+ * (only Tom's long bio was shortened; the others are 115–154 characters of facts), so the
  * team section as a whole is about 3% shorter. Each shortened text is marked
  * "TODO: copy review (2026-11-28, shortened)"; the previous wording (the source verbatim) is in
  * git at b29c5df. The fields:
  * - `title` = the source's headings; `statement` = the sentences the source sets in bold (shown as
  *   pull statements); `lead` = a section's opening paragraph where the page sets it larger;
- * - inline bold in a paragraph is a `{ strong: true }` run ("Fillox Academy", "Dr. Tom Haugland",
+ * - inline bold in a paragraph is a `{ strong: true }` run ("Fillox Academy", "Tom Haugland",
  *   the latter also linked to his profile);
  * - the author's button placeholders ("[Mød vores team]", "[Find din klinik]",
  *   "[Book en konsultation]") are the links and buttons.
@@ -158,7 +158,7 @@ export const aboutPage = {
     // TODO: copy review (alt text)
     image: {
       ...doctorPhoto,
-      alt: "Dr. Tom Haugland i beige uniform i klinikken",
+      alt: "Tom Haugland i beige uniform i klinikken",
       position: "60% 25%",
       zoom: undefined,
     } satisfies ImageRef,
@@ -170,7 +170,7 @@ export const aboutPage = {
     paragraphs: [
       // TODO: copy review (2026-11-28, shortened)
       [
-        { text: "Dr. Tom Haugland", strong: true, href: teamMemberHref(doctorSlug) },
+        { text: "Tom Haugland", strong: true, href: teamMemberHref(doctorSlug) },
         " er grundlægger af Fillox og har en central rolle i den faglige udvikling af behandlere og klinikker.",
       ],
       // "tæt med" and "underviser internt" (the source: "tæt sammen med vores behandlere, står for
@@ -218,9 +218,11 @@ export const aboutPage = {
     // Shortened 2026-11-28 (owner: "føler tekst på om os er for langt … minimere det med 10-20%");
     // previous wording in git at b29c5df. The "måske" keeps every example a possibility.
     paragraphs: [
-      // Two of the source's paragraphs in one.
+      // Two of the source's paragraphs in one. Without the source's "laser" (2026-11-30): Fillox's
+      // only laser is the diode laser for hair removal, not a skin treatment (the same fix as on
+      // /ny-hos-fillox, owner 2026-11-26: "ret det hele som du har skrevet til mig").
       // TODO: copy review (2026-11-28, shortened)
-      "Forestil dig, at du vil forbedre din hudkvalitet. Måske er en professionel peeling den bedste løsning. Måske er laser, microneedling eller en injektionsbehandling mere relevant. Og måske giver en kombination det bedste resultat over tid.",
+      "Forestil dig, at du vil forbedre din hudkvalitet. Måske er en professionel peeling den bedste løsning. Måske er microneedling eller en injektionsbehandling mere relevant. Og måske giver en kombination det bedste resultat over tid.",
       // The source's words (unchanged).
       "Det afhænger af din hud, dine ønsker og en faglig vurdering.",
       // TODO: copy review (2026-11-28, shortened)
@@ -279,13 +281,14 @@ export const aboutPage = {
   },
 
   /**
-   * The "Fagligt ansvarlig" band under the grid on /behandlere (app/behandlere/page.tsx renders
+   * The "Ansvarlig læge" band under the grid on /behandlere (app/behandlere/page.tsx renders
    * components/about/ResponsibleBand with it). Not on /om-os any more: the `doctor` section
-   * introduces Dr. Tom there.
+   * introduces Tom there. The owner, 2026-11-30: "drop dr. tom. Tom så tittlen som ansvarlig
+   * læge" (was "Fagligt ansvarlig" · "Æstetisk læge Tom Haugland").
    */
   responsible: {
-    eyebrow: "Fagligt ansvarlig",
-    name: "Æstetisk læge Tom Haugland",
+    eyebrow: "Ansvarlig læge",
+    name: "Tom Haugland",
     cta: { label: "Book en konsultation", href: site.booking.href } satisfies Link,
   },
 };

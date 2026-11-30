@@ -12,9 +12,9 @@ import type { ImageRef, Link, TeamMember, TeamProfile } from "@/content/types";
  */
 export type ResolvedProfile = {
   slug: string;
-  /** Short name used in CTAs ("Dr. Tom"). */
+  /** Short name used in CTAs ("Tom"). */
   name: string;
-  /** H1 ("Dr. Tom Haugland"). */
+  /** H1 ("Tom Haugland"). */
   displayName: string;
   /** Title under the H1 (desktop) / eyebrow above it (mobile). */
   title: string;
@@ -29,7 +29,7 @@ export type ResolvedProfile = {
   desktopImage: ImageRef;
   primaryCta: Link;
   secondaryCta?: Link;
-  /** Work e-mail and Instagram (content/team.ts → contactLinks), under the hero's buttons; empty for Dr. Tom. */
+  /** Work e-mail and Instagram (content/team.ts → contactLinks), under the hero's buttons; empty for Tom. */
   contact: ContactLink[];
   facts: TeamProfile["facts"];
   approach?: TeamProfile["approach"];
@@ -51,7 +51,7 @@ export const PORTRAIT_TOP_POSITION = "50% 5%";
  * The profile hero's photo slots (PractitionerHero), width / height at a reference width, with
  * the eye line of the team cards. The crops come from the face table (content/team.ts →
  * framedPortrait), so every face sits at about the same height whatever is above it in the
- * photo. No face size: the hero shows the whole photo where it can (zoom 1), so Dr. Tom's
+ * photo. No face size: the hero shows the whole photo where it can (zoom 1), so Tom's
  * stands in the clinic and the others are half-length portraits.
  */
 const HERO_SLOTS = {

@@ -333,7 +333,7 @@ export const treatmentPage = {
   /**
    * Practitioner shown on pages without `detail.practitionerSlug`, by treatment slug.
    * Treatments listed in a team member's `profile.offers` pick that member automatically.
-   * Næsekorrektion is done by Dr. Tom (6b: "Næsekorrektion v. Dr. Tom").
+   * Næsekorrektion is done by Tom (6b: "Næsekorrektion v. Dr. Tom"; "Tom" since 2026-11-30).
    */
   practitionerBySlug: {
     naesekorrektion: "tom",

@@ -24,10 +24,10 @@ export const metadata: Metadata = pageMetadata(copy.meta, PATH);
  * card spans two). A card links to /behandlere/<slug> when the member has a profile page; a member
  * without one (no texts or photo yet) is the same card without a link, with the portrait
  * placeholder while the photo is missing (PractitionerCard).
- * Team order, so Dr. Tom (fagligt ansvarlig læge) comes first. Gaps as on /om-os
+ * Team order, so Tom (ansvarlig læge) comes first. Gaps as on /om-os
  * (components/about/TeamSection): 16px between the white mobile cards; from 768px 28px between
  * columns and 48px between rows; from 1280px 32px and 56px; from 1536px 40px between columns.
- * Closes with the "Fagligt ansvarlig" band from /om-os (desktop only, as there).
+ * Closes with the "Ansvarlig læge" band from /om-os (desktop only, as there).
  */
 export default function PractitionersIndexPage() {
   return (

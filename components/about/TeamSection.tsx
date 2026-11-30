@@ -13,15 +13,15 @@ type TeamSectionProps = { copy: AboutPageCopy["team"]; members: TeamRosterMember
  * then the grid. The source's "[Mød vores team]" button is the hero's in-page link to this
  * section (its id is the `behandlere` anchor that the nav and other pages link to).
  * Everyone on the team as an equal card (content/team.ts → teamRoster: also the members who
- * have no profile page or photo yet), in team order (Dr. Tom, the
- * fagligt ansvarlig læge, first): 3 columns from 1024px (the owner: rows of 3, replacing 6om's
- * wide Dr. Tom block above a row of four). 2 columns from 560px (three columns at 768px would
+ * have no profile page or photo yet), in team order (Tom, the
+ * ansvarlig læge, first): 3 columns from 1024px (the owner: rows of 3, replacing 6om's
+ * wide Tom block above a row of four). 2 columns from 560px (three columns at 768px would
  * leave the bios ≈ 25 characters wide), 1 below, as in mo. Six members fill the rows (3 + 3 from
  * 1024px, 2 + 2 + 2 below); a short last row would be centred
  * (components/practitioner/teamGrid.ts). The
  * single column is at most 26rem wide (centred), so the portraits (33:34 below 768px, 4:5 from
  * there, TeamMemberCard) stay ≈ 400px high at most on large phones.
- * Dr. Tom's role is introduced above the grid on /om-os (DoctorSection) and stays in his bio.
+ * Tom's role is introduced above the grid on /om-os (DoctorSection) and stays in his bio.
  *
  * Gaps: 16px between the white mobile cards; from 768px 28px between columns (32 xl, 40 2xl) and
  * 48px between rows (56 xl).

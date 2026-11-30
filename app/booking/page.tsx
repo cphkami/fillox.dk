@@ -53,6 +53,9 @@ export default function BookingPage() {
               {copy.intro}
             </p>
             <p className="mt-3 max-w-[50ch] text-small leading-[1.6] text-muted md:mt-4">{copy.ageNote}</p>
+            {copy.laserNote ? (
+              <p className="mt-1 max-w-[50ch] text-small leading-[1.6] text-muted">{copy.laserNote}</p>
+            ) : null}
           </div>
           <div className="mt-7 border-t border-line pt-6 md:mt-9 xl:mt-0 xl:max-w-[clamp(440px,calc(280px+12.5vw),480px)] xl:border-t-0 xl:border-l xl:pt-0 xl:pb-1 xl:pl-[clamp(40px,calc(8px+2.5vw),48px)]">
             <p className="text-body-sm font-semibold xl:text-[length:clamp(15px,calc(3px+0.9375vw),18px)]">

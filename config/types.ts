@@ -231,6 +231,13 @@ export type SiteConfig = {
   /** Statistics / marketing tags behind the cookie banner (see AnalyticsConfig). */
   analytics: AnalyticsConfig;
 
+  /**
+   * Domain-verification tokens, rendered as <meta> tags on every page (app/layout.tsx →
+   * metadata.verification). `facebook`: Meta Business Manager's
+   * `<meta name="facebook-domain-verification">`. Leave a token out when the market has none.
+   */
+  verification?: { facebook?: string };
+
   brand: {
     logoDark: string;
     logoLight: string;

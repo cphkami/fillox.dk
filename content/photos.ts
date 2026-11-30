@@ -12,7 +12,7 @@ import type { ImageRef } from "./types";
  * most 1200px), for every photo that is a page's share image (lib/metadata.ts → `shareImage`).
  *
  * Rules (README → "Før lancering" → photos):
- * - People (the owner, 2026-11-25): the photos of Dr. Tom (grey-beige uniform), Alberte (black,
+ * - People (the owner, 2026-11-25): the photos of Tom (grey-beige uniform), Alberte (black,
  *   arms crossed), Annika (black, smiling) and Mike are now their team portraits
  *   (public/images/team/<slug>-2026.jpg, content/team.ts), so they are no longer mood photos here
  *   ("så kan vi bruge andre billeder andre steder"); their mood copies are gone.

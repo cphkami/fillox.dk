@@ -5,7 +5,7 @@ import { toReviewSlides } from "@/lib/reviews";
 
 type ReviewSectionProps = {
   selection: ReviewSelection;
-  /** Practitioner's short name ("Annika", "Dr. Tom"). */
+  /** Practitioner's short name ("Annika", "Tom"). */
   name: string;
   titleId: string;
 };

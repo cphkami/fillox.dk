@@ -12,7 +12,8 @@ const HOVER_ZOOM = 1.03;
 /**
  * `sizes` of a card photo: the card's width, or more when the photo is wider than the card
  * (cover paints it card-height × aspect wide), × the photo's own zoom (`image.zoom`) × the hover
- * zoom. Card widths: mobile 230px;
+ * zoom. Card widths: mobile 230px; 768–1023 a third of the panel's content width minus the gaps
+ * ((100vw − 2 × 24 − 2 × 40 − 2 × 24) / 3: 197 → 282px);
  * 1024–1179 ≤ 300px; 1180–1279 ≤ 333px; from 1280 a third of the content width minus the gaps
  * (≈ 28.4vw; 454px on the 1600 canvas).
  */
@@ -26,6 +27,7 @@ function photoSizes(image: ImageRef): string {
     `(min-width: 1280px) ${(28.4 * k).toFixed(1)}vw`,
     `(min-width: 1180px) ${Math.ceil(333 * k)}px`,
     `(min-width: 1024px) ${Math.ceil(300 * k)}px`,
+    `(min-width: 768px) calc((100vw - 176px) * ${(k / 3).toFixed(3)})`,
     `${Math.ceil(mobile)}px`,
   ].join(", ");
 }
@@ -39,7 +41,10 @@ function photoSizes(image: ImageRef): string {
  * on the design's 1180 canvas); past 1180 the photos grow with the viewport instead, keeping the
  * design's 52px inset from the content edge ((100% − 2 × 52 − 64) / 3). From xl they fill the
  * content width in three columns.
- * Mobile (mf): sand panel with a horizontal scroll row.
+ * Mobile (mf): sand panel with a horizontal scroll row. Tablet (768–1023): the sand panel with the
+ * three photos as three equal columns (5:6, as from 1024px) across its width (2026-11-30; the
+ * 230px scroll row cut the third photo at 768–800px and left the right part of the panel empty
+ * at 900–1023px).
  *
  * Below lg the sand panel sits on the surface margin; from lg the panel is transparent
  * and the content sits on the content gutter.
@@ -68,19 +73,19 @@ export function Results({ copy }: { copy: HomePage["results"] }) {
 
         <ScrollRow
           aria-label={copy.listLabel}
-          className="-mr-5 scroll-pr-5 pr-5 md:-mr-10 md:scroll-pr-10 md:pr-10 lg:mr-0 lg:flex-wrap lg:justify-center lg:gap-8 lg:pr-0 xl:grid xl:grid-cols-3 xl:gap-fluid-32"
+          className="-mr-5 scroll-pr-5 pr-5 md:m-0 md:grid md:snap-none md:grid-cols-3 md:gap-6 md:overflow-visible md:p-0 lg:flex lg:flex-wrap lg:justify-center lg:gap-8 xl:grid xl:grid-cols-3 xl:gap-fluid-32"
         >
           {copy.items.map((item) => (
             <li
               key={item.caption}
-              className="w-[230px] flex-none snap-start lg:w-[calc((100%-64px)/3)] lg:max-w-[max(300px,calc((100%-168px)/3))] xl:w-auto xl:max-w-none"
+              className="w-[230px] flex-none snap-start md:w-auto lg:w-[calc((100%-64px)/3)] lg:max-w-[max(300px,calc((100%-168px)/3))] xl:w-auto xl:max-w-none"
             >
               <Link href={item.href} className="group block rounded-[18px] md:rounded-[24px]">
                 <Photo
                   image={item.image}
                   sizes={photoSizes(item.image)}
                   radius="var(--photo-radius)"
-                  className="h-[280px] [--photo-radius:18px] md:[--photo-radius:24px] lg:aspect-[5/6] lg:h-auto lg:shadow-photo"
+                  className="h-[280px] [--photo-radius:18px] md:aspect-[5/6] md:h-auto md:[--photo-radius:24px] lg:shadow-photo"
                   imgClassName="transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <span className="mt-2 block text-[14px] text-muted decoration-1 underline-offset-4 transition-colors group-hover:text-accent group-hover:underline lg:mt-3.5 lg:px-1.5 lg:text-body lg:italic">

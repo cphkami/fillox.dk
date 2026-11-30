@@ -1,7 +1,7 @@
 import type { FaqItem, ImageRef, Link } from "../types";
 import { site } from "@/config/site";
 import { formatPrice } from "@/lib/format";
-import { priceCards } from "../prices";
+import { priceCards, withLaserBookingNote } from "../prices";
 import { routes } from "../routes";
 import { getTeamMember } from "../team";
 import { getTreatment } from "../treatments";
@@ -179,7 +179,8 @@ export const menPage = {
     /**
      * The body-area laser packages, "Laserpakker, overkrop" (live: the "Mænd" list under laser;
      * for everyone since 2026-11-26, content/prices.ts), folded out under the list. Same facts as
-     * the laser-for-maend page's price intro, plus the course length.
+     * the laser-for-maend page's price intro (also its laser booking line, until 2027-01-01),
+     * plus the course length.
      */
     laserPackages: {
       id: "priser",
@@ -187,7 +188,9 @@ export const menPage = {
       /** After the title in the closed row: "8 pakker · fra 1.000 kr". */
       summary: (count: number, fromAmount: string) => `${count} pakker · fra ${fromAmount}`,
       // A word joiner (\u2060) after the dash: the range broke as "6–" / "8 behandlinger" at 360–480px.
-      intro: `Faste priser på kombinerede områder. Enkeltområder koster ${from(priceFrom("laser-for-maend"))} og står på prislisten. Et forløb er typisk 6–\u20608 behandlinger.`,
+      intro: withLaserBookingNote(
+        `Faste priser på kombinerede områder. Enkeltområder koster ${from(priceFrom("laser-for-maend"))} og står på prislisten. Et forløb er typisk 6–\u20608 behandlinger.`,
+      ),
       rows: laserCard.rows,
     },
     pricesLink: { label: "Se alle priser", href: routes.prices } satisfies Link,

@@ -34,15 +34,18 @@ const eyebrowClasses = "text-micro leading-[1.25] font-bold tracking-[.2em] uppe
  * the heading `text-h3` (Poppins, `font-heading`), the panel text `text-body-sm`, the tag note
  * `text-small`. Everything but the heading is Figtree. Links sit on a
  * pitch of 2.35 × their size (33 → 38px; the line height, so each row is a full-width target
- * with no gaps). Paddings and gaps are the design's at ≤ 1280 and grow ×1.2 to 1600; the columns
- * are 24px apart at 1024–1279 (the design's 32px from 1280), so the four "… →" links fit at 1024.
+ * with no gaps). Paddings and gaps (32px between columns) are the design's at ≤ 1280 and grow ×1.2
+ * to 1600.
  *
  * Columns share the width equally, but never get narrower than their longest unbroken line
  * (`minmax(min-content, 1fr)`: the links and "Alle …" are set on one line). At 1024px three
  * columns are as wide as their link ("Alle botoxbehandlinger →" ≈ 165px, "Alle hudbehandlinger →"
- * ≈ 152px, "Se alle behandlinger →" ≈ 145px) and Fillers takes the rest (≈ 89px, its widest line
- * is 80px), with ≈ 10px to spare; from ≈ 1155px the four are equal. A longer label anywhere needs
- * measuring at 1024.
+ * ≈ 152px, "Alle behandlinger →" ≈ 128px) and Fillers takes the rest (≈ 83px, its widest line
+ * is 80px), with ≈ 3px to spare (measured 2026-11-30 with overlay scrollbars; with a 17px classic
+ * scrollbar the links reach ≈ 14px into the 40px padding). More would only reach further into the
+ * padding, never under the band panel. From ≈ 1186px the four are equal. A longer label
+ * anywhere needs measuring at 1024 (from 2026-11-29 to 11-30 the columns were 24px apart at
+ * 1024–1279 for "Se alle behandlinger →", ≈ 145px).
  */
 export function MegaMenu({ menu, open = true, onNavigate }: MegaMenuProps) {
   const prefetch = open ? null : false;
@@ -52,7 +55,7 @@ export function MegaMenu({ menu, open = true, onNavigate }: MegaMenuProps) {
   return (
     <div className="flex overflow-hidden rounded-[20px] bg-white shadow-menu">
       <div className="flex min-w-0 flex-1 flex-col px-10 py-9 xl:px-fluid-40/48 xl:py-fluid-36/42">
-        <div className="grid grid-cols-[repeat(4,minmax(min-content,1fr))] gap-6 xl:gap-fluid-32/38">
+        <div className="grid grid-cols-[repeat(4,minmax(min-content,1fr))] gap-8 xl:gap-fluid-32/38">
           {columns.map((col, i) => (
             <div key={col.eyebrow}>
               <p id={`${id}-${i}`} className={`${eyebrowClasses} mb-[11px] text-accent xl:mb-fluid-11/13`}>

@@ -27,3 +27,10 @@ const listFormat = new Intl.ListFormat(site.locale, { style: "long", type: "conj
 export function formatList(items: readonly string[]): string {
   return listFormat.format(items);
 }
+
+const choiceFormat = new Intl.ListFormat(site.locale, { style: "long", type: "disjunction" });
+
+/** ["A", "B"] → "A eller B" (DK): the same with the locale's "or". */
+export function formatChoice(items: readonly string[]): string {
+  return choiceFormat.format(items);
+}

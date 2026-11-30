@@ -59,6 +59,10 @@ export const metadata: Metadata = {
   // replaces this one as a whole) and the 404's noindex never meet an "index" here. A build that
   // is not indexable (the netlify.app copy before the domain moves: lib/indexing.ts) is noindex.
   robots: isIndexable ? { "max-image-preview": "large" } : { index: false, follow: false },
+  // <meta name="facebook-domain-verification"> (config/site.ts → verification), as on the old site.
+  ...(site.verification?.facebook
+    ? { verification: { other: { "facebook-domain-verification": site.verification.facebook } } }
+    : {}),
   // Favicons come from the app/favicon.ico (16/32/48, made from icon.png), app/icon.png and
   // app/apple-icon.png file conventions; app/manifest.ts links the web app manifest.
 };

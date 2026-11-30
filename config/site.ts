@@ -154,6 +154,11 @@ export const site: SiteConfig = {
     blockCustomHtmlWithoutMarketing: true,
   },
 
+  // Meta's domain verification for fillox.dk, as the old WordPress home page sends it (<meta
+  // name="facebook-domain-verification">, fetched 2026-11-30), so the verified domain in Meta
+  // Business Manager survives the switch. fillox.no: its own token, or leave it out.
+  verification: { facebook: "dk9v5a7djlflhw6idsh9iu9m0cnr7x" },
+
   brand: {
     // Bordeaux #6A242F, the logo colour the clinic uses on social media. Alberte 2026-11-26
     // (forwarded by the owner): "Skift det sorte Fillox-logo til den rødlige farve fra
