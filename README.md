@@ -313,7 +313,8 @@ og for mulighederne bagefter.
 ### Lanceringstjekliste 1/12-2026
 
 Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne spørgsmål, der kan vente
-("Rettet 30/11-2026" lige under listen siger, hvad der blev rettet efter lanceringstjekket).
+("Rettet 30/11-2026" lige under listen siger, hvad der blev rettet efter lanceringstjekket, og
+"Rettet 1/12-2026" det, der er rettet siden).
 
 **Før lancering (i dag, 30/11)**
 
@@ -390,6 +391,37 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
 - **Favicon og app-ikon** viser nu det fulde logo (du skrev: "favicon skal være det fulde logo"):
   lyst logo på bordeaux, så det kan ses i både lyse og mørke browserfaner. I fanen er logoet meget
   lille (ca. 14 px bredt). Laves af `scripts/make-icons.py`.
+
+**Rettet 1/12-2026 (ingen beløb ændret):**
+
+- **Advarsel ved finansiering** (du skrev: "Vi skriver del betaling op i rater. Men der skal står
+  advarsel at det koster penge at låne penge agtig. Nye finanslov mm" og "Advarsel! Lån med
+  omtanke - det koster penge. så længe det står de forskellige steder, burde det vær ok"): "Advarsel!
+  Lån med omtanke – det koster penge." står nu alle fire steder, sitet nævner rater eller
+  finansiering: i finansieringsboksen på `/priser` (mellem teksten og "Book tid", i alle bredder),
+  i båndet øverst på `/priser` som en linje under punkterne, et af dem er "Finansiering mulig" (fra
+  768 px), i "Priser"-menuen under "Del betalingen op i rater" og under faktakortene med
+  "Finansiering: Via Sundhed+" på behandlingssiderne. Teksten står ét sted (`content/prices.ts` →
+  `creditWarning`). Markedsføringsloven § 18, stk. 1 (gælder fra 20/11-2026, EU's
+  forbrugerkreditdirektiv) kræver en tydelig advarsel om, at det koster penge at låne penge, i al
+  markedsføring af kredit; Forbrugerombudsmandens vejledning (november 2026) nævner din formulering
+  som en, der kan bruges. Sitet viser ingen renter eller beløb for lånet.
+- **Sundhed+ og kreditgodkendelse** (du svarede "ok"): finansieringsteksten på `/priser` og i
+  "Priser"-menuen nævner nu, hvem der låner pengene ud, og at det kræver kreditgodkendelse;
+  faktakortet på behandlingssiderne hedder nu "Finansiering: Via Sundhed+" (før "Mulig"). Boksen på `/priser` siger "Finansieringen
+  sker via Sundhed+ og kræver kreditgodkendelse. Spørg i klinikken, så hjælper vi dig med en
+  løsning, der passer." (fra 768 px), mobilen og "Priser"-menuen "Via Sundhed+, efter
+  kreditgodkendelse. Spørg i klinikken." Forbrugerombudsmandens vejledning siger, at långiveren
+  skal nævnes, når man nævner muligheden for kredit, og et lån må ikke se ud, som om alle kan få
+  det (markedsføringsloven § 11 c; Sundhed+ skriver selv "Finansiering forudsætter
+  kreditgodkendelse"). "ved booking" og "vælg det ved booking" er væk: bookingen i Gecko har ingen
+  finansiering, og på det gamle fillox.dk/finansiering søgte kunderne online hos Sundhed+.
+- **"Kan jeg dele betalingen op?"** er fjernet fra den fælles FAQ, som står på Hage, Tindinger,
+  Linjer og folder, Fillox Signatur og PolyPhil Hair (nu tre spørgsmål på de fire fillersider, to
+  på PolyPhil Hair): et lukket spørgsmål nævner rater, mens advarslen står skjult i svaret.
+  Finansieringen nævnes stadig på `/priser` og i "Priser"-menuen (med Sundhed+ og
+  kreditgodkendelsen) og i faktakortet "Finansiering: Via Sundhed+" på de fem sider, alle steder
+  med advarslen synlig.
 
 ### Alle åbne punkter
 
@@ -1531,8 +1563,15 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       et valg i telefonmenuen)? Så skriver vi det ved akuttelefonen, fx "Akuttelefon 35 10 00 50,
       også uden for telefontiden". Har vagtlægen et eget nummer, bruger vi det.
 - [ ] **Sundhed+**: live /finansiering tilbyder finansiering via Sundhed+ (Sundhed+ Kredit). Det nye
-      `/priser#finansiering` siger kun "Spørg i klinikken eller ved booking" (`content/prices.ts` →
-      `financing`). Skal Sundhed+ nævnes eller linkes?
+      `/priser#finansiering` og "Priser"-menuen nævner nu Sundhed+ og kreditgodkendelsen, og
+      advarslen "Advarsel! Lån med omtanke – det koster penge." står alle steder, sitet nævner
+      finansiering (1/12-2026, se "Rettet 1/12-2026"; `content/prices.ts` → `financing`). Åbent:
+      (1) Er årlige omkostninger i procent (ÅOP) for et lån hos Sundhed+ 25 % eller mere? Så må
+      lånet ikke markedsføres (markedsføringsloven § 11 a). Spørg Sundhed+ skriftligt, og gem
+      svaret. (2) Långiverens juridiske navn (selskabet bag Sundhed+ Kredit), hvis det skal stå i
+      stedet for eller ud over "Sundhed+". (Faktakortet på Hage, Tindinger, Linjer og folder,
+      Fillox Signatur og PolyPhil Hair hedder siden 1/12-2026 "Finansiering: Via Sundhed+", så
+      långiveren også er nævnt dér.)
 - [ ] **Premium medlemskab**: live /medlem (500 kr/md., 6.000 kr til behandlinger om året, 20 %
       rabat) findes ikke på det nye site, og /medlem sender videre til `/priser`. Tilbydes
       medlemskabet stadig? (Handelsbetingelserne nævner stadig abonnement.)
@@ -1708,8 +1747,9 @@ fakta ændret):
       fillersider åbner med samme sprøjtebillede. Ét billede pr. klinik (liggende, mindst 1600 px)
       og gerne flere behandlingsbilleder.
 - [ ] **Faktabokse på fem sider** (Hage, Tindinger, Linjer og folder, Fillox Signatur, PolyPhil
-      Hair) viser "Konsultation: Gratis · Vagtlæge: 24/7 · Finansiering: Mulig", hvor de andre viser
+      Hair) viser "Konsultation: Gratis · Vagtlæge: 24/7 · Finansiering: Via Sundhed+", hvor de andre viser
       varighed, holdbarhed og restitution. Tallene mangler (står også under Albertes rettelser).
+      Under kortene står kreditadvarslen (1/12-2026).
 - [ ] **Udsagn, der modsiger hinanden:** (1) priskortet "Konsultation & kontrol" hedder "Altid
       gratis", men har rækken "Specialist-tillæg … Efter aftale"; (2) båndet på /priser siger "Kun
       læger og sygeplejersker" over en liste med laser og hudbehandlinger; (3) kortet "Vagtlæge 24/7"

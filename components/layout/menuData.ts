@@ -77,8 +77,12 @@ export type MenuPrices = {
   href: string;
   /** Trust points in the side card ("Gratis konsultation", "Finansiering mulig" …). */
   trust: string[];
-  /** Financing teaser in the side card, linking to the financing box on the prices page. */
-  financing: { title: string; text: string; cta: string; href: string };
+  /**
+   * Financing teaser in the side card, linking to the financing box on the prices page. `warning`
+   * is the credit warning (content/prices.ts → creditWarning), shown with every mention of
+   * financing: the teaser and the trust point "Finansiering mulig" both are one.
+   */
+  financing: { title: string; text: string; warning: string; cta: string; href: string };
 };
 
 export type HeaderData = {
@@ -180,6 +184,7 @@ export function buildHeaderData(): HeaderData {
       financing: {
         title: pricesPage.financing.title,
         text: pricesPage.financing.textShort,
+        warning: pricesPage.financing.warning,
         cta: layoutCopy.header.pricesMenu.financingCta,
         href: `${pricesHref}#${pricesPage.financing.id}`,
       },

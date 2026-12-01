@@ -114,6 +114,11 @@ export function LinksDropdown({
  * Desktop "Priser" dropdown: the price categories (eyebrow, title, lowest price) linking to
  * their card on the prices page, "Se alle priser →", and a sand side card (the mega menu's
  * promo-card style) with the trust points and a financing teaser linking to the financing box.
+ * The teaser ends with the credit warning (owner 2026-12-01, content/prices.ts → creditWarning):
+ * a paragraph of its own before the link, 14px semibold ink (the dropdowns' fixed sizes), so it
+ * reads as part of the offer, not as fine print. The teaser text (the /priser box's mobile text)
+ * keeps "Spørg i klinikken." on one line with no-break spaces in content, as in the box: in the
+ * 188px column it reads "Via Sundhed+, efter / kreditgodkendelse. / Spørg i klinikken.".
  */
 export function PricesDropdown({
   prices,
@@ -183,7 +188,8 @@ export function PricesDropdown({
         <div className="mt-auto pt-5">
           <div className="border-t border-line pt-4">
             <p className="mb-1 text-[16px] leading-[1.3] font-semibold text-balance text-ink">{prices.financing.title}</p>
-            <p className="mb-3 text-[14px] leading-[1.5] text-muted">{prices.financing.text}</p>
+            <p className="mb-2 text-[14px] leading-[1.5] text-muted">{prices.financing.text}</p>
+            <p className="mb-3 text-[14px] leading-[1.5] font-semibold text-pretty text-ink">{prices.financing.warning}</p>
             <ArrowLink href={prices.financing.href} prefetch={prefetch} onClick={onNavigate} size="menu">
               {prices.financing.cta}
             </ArrowLink>

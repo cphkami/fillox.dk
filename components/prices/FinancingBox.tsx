@@ -10,6 +10,8 @@ type FinancingBoxProps = {
   text: string;
   /** Mobile text (<768px). */
   textShort: string;
+  /** Credit warning under the text, at every width (content/prices.ts → creditWarning). */
+  warning: string;
   cta: Link;
   image: ImageRef;
 };
@@ -26,6 +28,12 @@ type FinancingBoxProps = {
  * line, and an unbalanced wrap would leave "rater" alone on the second.
  * `data-surface="band-md"`: the band's text selection from 768px only; the mobile sand card
  * keeps the light selection (the band's white highlight is 1.23:1 on sand).
+ * Credit warning (owner 2026-12-01; the EU consumer credit directive asks credit advertising for
+ * a clear and prominent one): its own paragraph between the text and the button at every width,
+ * the text's size but semibold and in each surface's heading colour (`text-heading` on sand,
+ * `text-on-band` on the band), so it does not read as fine print. From 768px the 28px gap before
+ * the button moves from the text to the warning, and the text sits 12px above it (below 768px
+ * the column's 12px gap applies throughout).
  *
  * Wide screens (≥1280px): the panel spans the fluid canvas on the surface margin; the
  * text column's padding follows the footer's top block, the H2 and the text use the fluid
@@ -38,7 +46,7 @@ type FinancingBoxProps = {
  * slot's width: sharp at 1x, soft on a 2× screen from ~1024px; a larger original would fix that
  * without any code change.
  */
-export function FinancingBox({ id, eyebrow, title, text, textShort, cta, image }: FinancingBoxProps) {
+export function FinancingBox({ id, eyebrow, title, text, textShort, warning, cta, image }: FinancingBoxProps) {
   const titleId = `${id}-title`;
   return (
     <section id={id} aria-labelledby={titleId} className={cn(containerClasses("surface"), "pt-6 md:pt-0")}>
@@ -53,8 +61,11 @@ export function FinancingBox({ id, eyebrow, title, text, textShort, cta, image }
           >
             {title}
           </h2>
-          <p className="text-body leading-[1.7] text-pretty text-muted md:mb-7 md:max-w-[40ch] md:text-band-body">
+          <p className="text-body leading-[1.7] text-pretty text-muted md:mb-3 md:max-w-[40ch] md:text-band-body">
             <ResponsiveText mobile={textShort} desktop={text} />
+          </p>
+          <p className="text-body leading-[1.7] font-semibold text-pretty text-heading md:mb-7 md:max-w-[40ch] md:text-on-band">
+            {warning}
           </p>
           <ButtonLink href={cta.href} size="lg" fullWidth className="md:hidden">
             {cta.label}

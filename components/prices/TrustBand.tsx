@@ -3,6 +3,8 @@ import { cn } from "@/lib/cn";
 
 type TrustBandProps = {
   items: readonly string[];
+  /** A second, centred line under the points (the credit warning: one point is "Finansiering mulig"). */
+  note?: string;
 };
 
 /**
@@ -24,27 +26,35 @@ type TrustBandProps = {
  *
  * The gap above the band is the surface margin, like the other stacked bands
  * (24px from 768px, 32px from 1536px).
+ *
+ * `note`: the credit warning (owner 2026-12-01, content/prices.ts → creditWarning), because the
+ * point "Finansiering mulig" advertises credit and the EU consumer credit directive asks for a
+ * clear and prominent warning beside it. A second line inside the band, centred under the row
+ * at every width (also where the row spreads out), `text-small` semibold in the points' colour
+ * (10.6:1 on the band). The row itself is unchanged; the band's padding sits around both.
  */
-export function TrustBand({ items }: TrustBandProps) {
+export function TrustBand({ items, note }: TrustBandProps) {
   return (
     <div className={cn(containerClasses("surface"), "pt-surface max-md:hidden")}>
-      <ul
-        data-surface="band"
-        className="flex flex-wrap justify-center gap-x-8 gap-y-2 rounded-[24px] bg-band px-7 py-fluid-26 text-ui-sm leading-[1.5] text-on-band lg:gap-x-10 xl:justify-between xl:px-16 2xl:px-20"
-      >
-        {items.flatMap((item, i) => [
-          i > 0 ? (
-            <li
-              key={`sep-${item}`}
-              aria-hidden="true"
-              className="text-band-accent max-lg:hidden xl:size-1.5 xl:self-center xl:rounded-full xl:bg-band-accent"
-            >
-              <span className="xl:hidden">·</span>
-            </li>
-          ) : null,
-          <li key={item}>{item}</li>,
-        ])}
-      </ul>
+      <div data-surface="band" className="rounded-[24px] bg-band px-7 py-fluid-26 text-on-band xl:px-16 2xl:px-20">
+        <ul className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-ui-sm leading-[1.5] lg:gap-x-10 xl:justify-between">
+          {items.flatMap((item, i) => [
+            i > 0 ? (
+              <li
+                key={`sep-${item}`}
+                aria-hidden="true"
+                className="text-band-accent max-lg:hidden xl:size-1.5 xl:self-center xl:rounded-full xl:bg-band-accent"
+              >
+                <span className="xl:hidden">·</span>
+              </li>
+            ) : null,
+            <li key={item}>{item}</li>,
+          ])}
+        </ul>
+        {note ? (
+          <p className="mt-2 text-center text-small leading-[1.5] font-semibold text-balance xl:mt-fluid-8">{note}</p>
+        ) : null}
+      </div>
     </div>
   );
 }

@@ -85,8 +85,8 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 {/* 52ch ≈ 73 Figtree characters at any font size (1ch = 0.64em, an average
                     letter 0.46em; the design's 70ch column ran ≈ 82 in Poppins, over the
                     75-character best practice); it also keeps the text clear of the 38px toggle. Body size on mobile too (16px: the design's 15 raised to the
-                    body-text minimum). */}
-                <p className="pb-4 text-body leading-[1.65] text-muted md:max-w-[52ch] md:pb-[22px] md:leading-[1.75]">
+                    body-text minimum). `text-pretty`: running text (ARCHITECTURE → "Line breaks"). */}
+                <p className="pb-4 text-body leading-[1.65] text-pretty text-muted md:max-w-[52ch] md:pb-[22px] md:leading-[1.75]">
                   {item.answer}
                 </p>
               </div>

@@ -1,6 +1,6 @@
 import type { FaqItem, ImageRef, Link } from "../types";
 import { site } from "@/config/site";
-import { pricesPage } from "../prices";
+import { creditWarning } from "../prices";
 import { routes } from "../routes";
 import { ui } from "../ui";
 import { blogPage } from "./blog";
@@ -22,6 +22,15 @@ const withName = (prefix: string) => (name: string) => `${prefix} ${name}`;
 
 /** A group of rows in a treatment's price list (treatmentPage.prices.groups). */
 export type PriceGroupCopy = { title: string; note?: string; labels: string[] };
+
+/**
+ * The hero's financing fact (`fallbackFacts`). Wherever a hero's facts include it, the credit
+ * warning `financingFactNote` is shown under them (components/treatment/treatmentView.ts).
+ * The value names the lender, as the /priser box and the "Priser" dropdown do (Forbrugerombuds-
+ * mandens vejledning 4.7; it was "Mulig" until 2026-12-01). It promises no credit, so it needs no
+ * approval wording of its own. TODO: copy review (2026-12-01)
+ */
+const financingFact = { label: "Finansiering", value: "Via Sundhed+" };
 
 export const treatmentPage = {
   /**
@@ -206,18 +215,17 @@ export const treatmentPage = {
     title: "Ofte stillede spørgsmål",
     /**
      * FAQ for treatments without their own. Facts from the live fillox.dk: free consultation,
-     * financing, the optional free check-up ~14 days after (fillox.dk/om-os/kontrol-eftertjek),
-     * the doctor on call 24/7 (fillox.dk front page).
+     * the optional free check-up ~14 days after (fillox.dk/om-os/kontrol-eftertjek), the doctor
+     * on call 24/7 (fillox.dk front page). No question about instalments (2026-12-01; the owner
+     * agreed): a closed accordion question advertises credit while the credit warning it needs
+     * (content/prices.ts → creditWarning) is hidden in the closed answer. Financing is on /priser
+     * (`pricesPage.financing`) and in the hero's facts, both with the warning shown.
      */
     fallback: [
       {
         question: "Er konsultationen gratis?",
         answer:
           "Ja. Konsultation og kontrol er altid gratis hos Fillox. Vi gennemgår dine ønsker og behandler kun, når det giver mening for dig.",
-      },
-      {
-        question: "Kan jeg dele betalingen op?",
-        answer: `Ja, du kan dele betalingen op i rater. ${pricesPage.financing.textShort}`,
       },
       {
         question: "Hvad hvis jeg har spørgsmål efter behandlingen?",
@@ -261,8 +269,15 @@ export const treatmentPage = {
     ...(price ? [{ label: "Pris", value: price }] : []),
     { label: "Konsultation", value: "Gratis" },
     { label: "Vagtlæge", value: "24/7" },
-    { label: "Finansiering", value: "Mulig" },
+    financingFact,
   ],
+
+  financingFact,
+  /**
+   * Line under the hero's fact cards whenever they include `financingFact` ("Finansiering:
+   * Mulig"): the credit warning (owner 2026-12-01, `creditWarning` in content/prices.ts).
+   */
+  financingFactNote: creditWarning,
 
   /**
    * "Om behandlingen" band for treatments without `detail.about`. The first paragraph is

@@ -53,6 +53,29 @@ export const laserOnlineBookingNote: string | undefined = "Online booking af las
 /** `text` followed by the laser booking line while there is one. */
 export const withLaserBookingNote = (text: string) => [text, laserOnlineBookingNote].filter(Boolean).join(" ");
 
+/**
+ * Credit warning, shown wherever the site mentions instalments or financing (the payment can be
+ * split through the third-party lender Sundhed+, README → "Sundhed+"). The owner, 2026-12-01: "Vi
+ * skriver del betaling op i rater. Men der skal står advarsel at det koster penge at låne penge
+ * agtig. Nye finanslov mm", then the exact text: "Advarsel! Lån med omtanke - det koster penge. så
+ * længe det står de forskellige steder, burde det vær ok". The EU consumer credit directive
+ * (2023/2225), in Danish law markedsføringsloven § 18, stk. 1 (lov nr. 1322 af 20/11/2025, in
+ * force 20 November 2026), requires all credit marketing to carry a clear and prominent warning
+ * that borrowing money costs money; Forbrugerombudsmanden's guidance (November 2026, box 4.2) lists
+ * the owner's wording as accepted. The wording is the owner's, with Danish typesetting only: an en
+ * dash with a no-break space before it, so the dash never starts a line, and one in "koster
+ * penge", so "penge." never sits alone on a line.
+ *
+ * The four places (ARCHITECTURE.md → "Credit warning"): the /priser financing box
+ * (`pricesPage.financing.warning`) and trust band (`pricesPage.trustNote`, a line under the
+ * points, one of them "Finansiering mulig"), the desktop "Priser" dropdown's financing teaser
+ * (components/layout/menuData.ts), and on the treatment pages under the hero's facts when they
+ * show "Finansiering: Via Sundhed+" (content/pages/treatments.ts). Any new mention of instalments or
+ * financing takes this line too, and copy that explains the financing names the lender and the
+ * credit approval (see `pricesPage.financing`). No cost figures are shown anywhere.
+ */
+export const creditWarning = "Advarsel! Lån med omtanke – det koster penge.";
+
 const kr = (
   amount: number,
   treatmentSlug?: string,
@@ -391,6 +414,8 @@ export const pricesPage = {
   introShort: "Alle priser er vejledende. Konsultation og kontrol er altid gratis.",
   /** Plum trust band under the hero (desktop). */
   trustChips: ["Gratis konsultation", "Kun læger og sygeplejersker", "Vagtlæge 24/7", "Finansiering mulig"],
+  /** Second line in the trust band: "Finansiering mulig" mentions credit (see `creditWarning`). */
+  trustNote: creditWarning,
   /** Accessible name of the mobile jump-chip row. */
   chipsLabel: "Hop til kategori",
   /**
@@ -404,8 +429,24 @@ export const pricesPage = {
     id: "finansiering",
     eyebrow: "Finansiering",
     title: "Del betalingen op i rater",
-    text: "Spørg i klinikken eller ved booking, så hjælper vi dig med en løsning, der passer.",
-    textShort: "Spørg i klinikken eller vælg det ved booking.",
+    /*
+     * `text` (desktop box, ≥ 768px) and `textShort` (mobile box, the "Priser" dropdown's teaser)
+     * name the lender and the credit approval (2026-12-01, the owner agreed). Forbrugerombudsmanden's
+     * guidance on credit marketing (November 2026): material that mentions the credit option
+     * names the lender (4.7); credit is never presented as available unconditionally, it
+     * needs credit approval (markedsføringsloven § 11 c; Sundhed+ itself says "Finansiering
+     * forudsætter kreditgodkendelse"); no "nemt", "hurtigt" or "få råd til" claims (§ 11 d). No
+     * "ved booking": the public Gecko booking offers no financing; the old fillox.dk/finansiering
+     * had customers apply online at Sundhed+. No figures, "rentefri" or "gratis" here: cost
+     * figures need the lender's standard information and a legal check first.
+     * `textShort` keeps "Spørg i klinikken." on one line (no-break spaces): without them the
+     * mobile box ended with "i klinikken." alone (412–440px phones), the teaser with "klinikken.".
+     * TODO: copy review (2026-12-01)
+     */
+    text: "Finansieringen sker via Sundhed+ og kræver kreditgodkendelse. Spørg i klinikken, så hjælper vi dig med en løsning, der passer.",
+    textShort: "Via Sundhed+, efter kreditgodkendelse. Spørg i klinikken.",
+    /** Under the text at every width, also in the "Priser" dropdown's teaser (see `creditWarning`). */
+    warning: creditWarning,
     cta: { label: "Book tid", href: site.booking.href } satisfies Link,
     // A practitioner reading a leaflet (content/photos.ts; hidden below 768px).
     // TODO: copy review (image choice + alt text)

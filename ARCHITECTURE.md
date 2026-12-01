@@ -133,7 +133,9 @@ components/
   ui/                          primitives: Button, Eyebrow, SectionHeading, Photo, ScrollRow,
                                ResponsiveText (mobile/desktop copy), JoinedLines, HoneypotField,
                                ReviewRotator (client), AllReviewsLink, TrustpilotRating, …
-  seo/                         OrganizationJsonLd (root layout); JsonLd, absoluteUrl, breadcrumbList
+  seo/                         OrganizationJsonLd (root layout), organizationGraph, ORGANIZATION_ID,
+                               WEBSITE_ID; JsonLd, absoluteUrl, breadcrumbList, faqQuestion (an FAQ
+                               item as a schema.org Question)
   dev/                         dev-only tools, never in a production build: ColorTuner ("Farver",
                                see "Design tokens" → "Colour tuner")
   practitioner/teamGrid.ts     centres a team grid's short last row (home, /om-os, /behandlere;
@@ -407,6 +409,48 @@ in the content file's header.
 Navigation: "Ny hos Fillox?" is the second item of the "Om os" menu (`content/navigation.ts` →
 `mainNav`: the header dropdown and the mobile menu's "Om os" accordion; on that page the "Om os"
 trigger is marked current) and a footer link (`footerNav`, after "Om os").
+
+## Credit warning
+
+The payment can be split into instalments through a third-party lender, Sundhed+ (README →
+"Sundhed+"). The EU consumer credit directive (2023/2225), in Danish law markedsføringsloven § 18,
+stk. 1 (in force 20 November 2026), requires all credit marketing to carry a clear and prominent
+warning that borrowing money costs money. The owner (2026-12-01) gave the text: "Advarsel! Lån med
+omtanke – det koster penge." (Forbrugerombudsmanden's guidance of November 2026, box 4.2, lists
+this wording as accepted). It is **one constant**, `content/prices.ts` → `creditWarning` (the
+owner's words; no-break spaces before the dash and in "koster penge"), and every mention of
+instalments or financing shows it, in four places:
+
+| Place | Copy | Look |
+|---|---|---|
+| /priser financing box (`FinancingBox`) | `pricesPage.financing.warning` | its own paragraph between the text and the button at every width: the text's size (`text-body`), semibold, the surface's heading colour (`text-heading` on the mobile sand card, `text-on-band` on the band from 768px) |
+| /priser trust band (`TrustBand` `note`, desktop only) | `pricesPage.trustNote` | a second line, centred under the whole row of points (one of them is "Finansiering mulig"): `text-small` semibold, `text-on-band` |
+| Header "Priser" dropdown side card (`PricesDropdown`) | `menuData.ts` → `prices.financing.warning` | under the teaser text (`pricesPage.financing.textShort`; no-break spaces keep "Spørg i klinikken." on one line, here and in the mobile box), before "Læs om finansiering →": 14px semibold ink (the dropdowns do not scale) |
+| Treatment hero facts with "Finansiering: Via Sundhed+" | `treatmentPage.financingFactNote` → `hero.factsNote` | under the fact grid, on its left edge: `text-small` semibold `text-heading` (as the H1 and the fact values above it); set whenever the facts include `treatmentPage.financingFact` |
+
+No FAQ question about instalments: the treatment pages' shared FAQ (`faq.fallback`, also in the
+filler pages' `fillerFaqFallback`) asked "Kan jeg dele betalingen op?" until 2026-12-01, and a
+closed accordion question advertises credit while the warning sits in its hidden answer.
+
+**Rules:**
+
+- Any new mention of instalments, financing or credit (a chip, a teaser, a fact, a meta
+  description) carries `creditWarning` where it is shown, as clearly as the mention itself: never
+  only inside a closed accordion, a tab or a tooltip.
+- Copy that explains the financing (`pricesPage.financing.text` on the /priser box from 768px,
+  `textShort` on the mobile box and in the dropdown teaser) names the lender, Sundhed+, and says
+  that it needs credit approval ("kræver kreditgodkendelse" in `text`, "efter
+  kreditgodkendelse" in `textShort`; either wording names the approval): Forbrugerombudsmanden's
+  guidance 4.7 (name the lender) and markedsføringsloven § 11 c (credit is not offered
+  unconditionally).
+  Never "ved booking" or "vælg det ved booking" unless the Gecko booking offers financing (it does
+  not; customers apply at Sundhed+). No "nemt", "hurtigt" or "få råd til" (§ 11 d), no
+  "rentefri" or "gratis" about the credit. The one-line point "Finansiering mulig" (trust band,
+  dropdown) does not name the lender; on /priser and in the dropdown the financing copy beside it
+  does. The hero fact names it in its value, "Finansiering: Via Sundhed+" (was "Mulig" until
+  2026-12-01); it promises no credit, so it carries no approval wording.
+- No cost figures (rates, ÅOP, monthly amounts) are shown anywhere; adding any needs the lender's
+  standard information and a legal check first.
 
 ## Photos
 
@@ -1500,8 +1544,8 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
   the legal pages; "Kun læger og sygeplejersker").
 - Line breaks: headings are balanced (`text-balance`: section H2s and H3s, card titles, every
   page H1 that can wrap), running text is `text-pretty` (the `SectionHeading` intro, hero leads,
-  card texts, section intros on the treatment pages and the men's page, article and text-page
-  prose), and a short text that `text-pretty` cannot fix, or a centred one, is
+  card texts, section intros on the treatment pages and the men's page, FAQ answers, article and
+  text-page prose), and a short text that `text-pretty` cannot fix, or a centred one, is
   balanced too (the /blog and 404 intros, the footer tagline, the text-page side card, the text of
   a centred closing band), so no
   heading, intro or link ends with one short word alone where the browser can avoid it (a long

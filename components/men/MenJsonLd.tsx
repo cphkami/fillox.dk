@@ -1,4 +1,4 @@
-import { JsonLd, ORGANIZATION_ID, absoluteUrl, breadcrumbList } from "@/components/seo";
+import { JsonLd, ORGANIZATION_ID, absoluteUrl, breadcrumbList, faqQuestion } from "@/components/seo";
 import type { MenPage } from "@/content/pages/men";
 import type { MenTreatmentRow } from "./menView";
 
@@ -32,11 +32,7 @@ export function MenJsonLd({ copy, rows }: { copy: Pick<MenPage, "path" | "meta" 
   if (copy.faq.items.length) {
     graph.push({
       "@type": "FAQPage",
-      mainEntity: copy.faq.items.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer },
-      })),
+      mainEntity: copy.faq.items.map(faqQuestion),
     });
   }
   return <JsonLd data={{ "@context": "https://schema.org", "@graph": graph }} />;

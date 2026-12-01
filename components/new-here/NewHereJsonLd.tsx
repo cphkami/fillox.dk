@@ -1,4 +1,4 @@
-import { JsonLd, ORGANIZATION_ID, absoluteUrl } from "@/components/seo";
+import { JsonLd, ORGANIZATION_ID, absoluteUrl, faqQuestion } from "@/components/seo";
 import type { NewHerePage } from "@/content/pages/new-here";
 
 /**
@@ -21,11 +21,7 @@ export function NewHereJsonLd({ copy }: { copy: Pick<NewHerePage, "path" | "meta
     graph.push({
       "@type": "FAQPage",
       "@id": `${url}#faq`,
-      mainEntity: copy.faq.items.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer },
-      })),
+      mainEntity: copy.faq.items.map(faqQuestion),
     });
   }
   return <JsonLd data={{ "@context": "https://schema.org", "@graph": graph }} />;

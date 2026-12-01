@@ -64,7 +64,7 @@ export default function PricesPage() {
         intro={pricesPage.intro}
         introShort={pricesPage.introShort}
       />
-      <TrustBand items={pricesPage.trustChips} />
+      <TrustBand items={pricesPage.trustChips} note={pricesPage.trustNote} />
       <PriceCategories categories={categories} chipsLabel={pricesPage.chipsLabel} />
       <FinancingBox {...pricesPage.financing} />
     </>

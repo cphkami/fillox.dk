@@ -77,6 +77,11 @@ export type TreatmentView = {
     intro?: string[];
     image: ImageRef;
     facts: Fact[];
+    /**
+     * Line under the facts: the credit warning, set only when the facts include the financing fact
+     * (copy.financingFact, "Finansiering: Via Sundhed+"; owner 2026-12-01, content/prices.ts → creditWarning).
+     */
+    factsNote?: string;
     /** Always on template pages ("Book tid"); on a long-form page only when the content sets one. */
     primaryCta?: Link;
     secondaryCta?: Link;
@@ -406,6 +411,10 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
       }
     : undefined;
 
+  /* Hero facts; any that name financing ("Finansiering: Via Sundhed+") carry the credit warning. */
+  const facts = d?.facts?.length ? d.facts : longform ? [] : copy.fallbackFacts(priceFromText);
+  const mentionsFinancing = facts.some((f) => f.label === copy.financingFact.label);
+
   const faqIsOwn = Boolean(d?.faq?.length) && !d?.faqShared;
   const faq = d?.faq?.length ? d.faq : longform ? undefined : copy.faq.fallback;
 
@@ -445,7 +454,8 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
       mobileLead: d?.mobile?.lead,
       intro: d?.intro,
       image: d?.heroImage ?? copy.categoryImages[treatment.categorySlug] ?? copy.defaultImage,
-      facts: d?.facts?.length ? d.facts : longform ? [] : copy.fallbackFacts(priceFromText),
+      facts,
+      factsNote: mentionsFinancing ? copy.financingFactNote : undefined,
       primaryCta: d?.primaryCta ?? (longform ? undefined : { label: ui.bookCta, href: bookHref }),
       secondaryCta: d?.secondaryCta ?? (longform ? undefined : copy.hero.secondaryCta),
       jump: d?.jumpLabel && jumpLinks.length ? { label: d.jumpLabel, links: jumpLinks } : undefined,

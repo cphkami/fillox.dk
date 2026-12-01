@@ -1,4 +1,4 @@
-import { JsonLd, ORGANIZATION_ID, absoluteUrl, breadcrumbList } from "@/components/seo";
+import { JsonLd, ORGANIZATION_ID, absoluteUrl, breadcrumbList, faqQuestion } from "@/components/seo";
 import { site } from "@/config/site";
 import type { TreatmentView } from "./treatmentView";
 
@@ -46,11 +46,7 @@ export function TreatmentJsonLd({ view }: { view: TreatmentView }) {
   if (view.faqIsOwn && view.faq?.length) {
     graph.push({
       "@type": "FAQPage",
-      mainEntity: view.faq.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer },
-      })),
+      mainEntity: view.faq.map(faqQuestion),
     });
   }
   return <JsonLd data={{ "@context": "https://schema.org", "@graph": graph }} />;
