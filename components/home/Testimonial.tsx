@@ -36,10 +36,10 @@ export function Testimonial({ testimonial }: { testimonial: HomePage["testimonia
           <AllReviewsLink className="mt-5 self-center lg:mt-7 lg:self-start lg:text-on-band lg:hover:text-band-accent" />
         </div>
 
-        {/* Desktop only. The portrait photo (behandlingsrum.jpg, 1086 × 1448 = 0.75) is
+        {/* Desktop only. The portrait photo (ventevaerelse.jpg, 1062 × 1448 = 0.73) is
             cover-cropped into the right half, whose height the longest review sets (measured:
             488 × 614 at 1024, 616 × 555 at 1280, ≈ 768 × 504–560 on the 1600 canvas). Every box
-            is wider than 0.75, so it renders at the half band's width: 50vw − 24px (the surface
+            is wider than 0.73, so it renders at the half band's width: 50vw − 24px (the surface
             margins), 768px from 1600. A landscape photo here would render at box height × its
             aspect instead: recompute. Hidden below 1024px: the 1px slot makes phones fetch the
             tiniest variant. */}

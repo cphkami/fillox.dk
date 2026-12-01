@@ -326,15 +326,21 @@ export const treatmentPage = {
     // upper glove still in the crop at every width (checked at 390, 768, 1024, 1440 and 1600).
     fillers: { ...photos.sproejte, position: "55% 5%" },
     // Botox is a prescription medicine: only photos without product, syringe or treatment
-    // (content/photos.ts → rules). The hub shows the practitioner reading a leaflet: its "Læs mere"
-    // cards already show the other three such photos (the room, the mirror, the window; content/
-    // blog.ts), and a photo is never twice on one page. 60%: her face and the leaflet in the
-    // portrait column. No practitioner is named on the hub.
-    rynkebehandling: { ...photos.behandlerFolder, position: "60% 40%" },
+    // (content/photos.ts → rules). The hub shows the practitioner with a marking pencil and a hand
+    // mirror (since 2026-12-01; the leaflet photo before): its "Læs mere" cards show the room, the
+    // mirror and the window (content/blog.ts), and a photo is never twice on one page. Nobody has
+    // named her, and the hub names no practitioner. 90%: from 1024px the long-form hero is a tall,
+    // narrow slot that shows about three fifths of the photo's width at 1024px; this keeps her
+    // whole face in it. 26%: the 768–1023px strip ends above the hand mirror's rim (30% left a
+    // sliver of it at the bottom edge at 768px). Checked at 320–430, 768–1023 and 1024–1600.
+    rynkebehandling: { ...photos.behandlerBlyant, position: "90% 26%" },
     // The window photo is Alberte (the owner, 2026-11-25), unnamed here: every hudforbedring page
     // with a "Din behandler" shows Alberte, so it never sits beside another practitioner's name.
     hudforbedring: photos.behandlerVindue,
-    "laser-harfjerning": photos.behandlingsrum,
+    // Fillox Frederiksberg's room with the diode laser (the owner, 2026-12-01: "Diode laser"; brand
+    // plate removed). Also the laser for mænd hero (content/treatments.ts). 88%: the chair and the
+    // laser both stay in the narrow crop from 1024px.
+    "laser-harfjerning": { ...photos.behandlingsrumLaser, position: "88% 55%" },
     hartab: photos.behandlingKlient,
     // The empty treatment room on the "for mænd" pages (kæbelinje and hårtab for mænd), also the
     // /behandlinger/for-maend share image. It was Mike's photo until that became his team portrait

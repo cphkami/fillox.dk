@@ -22,8 +22,9 @@ import { formatPrice } from "@/lib/format";
  * the public is prohibited, also on the clinic's own website (lægemiddelloven § 66, VEJ 9400/2022
  * pkt. 8.1). They follow the rynkebehandling pages' line (content/treatments.ts header): the hub's
  * own words for the treatment ("muskelafslappende injektionsbehandling", "rynkebehandling med et
- * receptpligtigt lægemiddel"), no prices, no booking card (it shows a "fra" price), no results,
- * no named practitioner, only product-free photos. check:market (rule 14) guards the product name
+ * receptpligtigt lægemiddel"), no prices, no booking card (it shows a "fra" price), no results
+ * in the posts (before/after may be shown on the site since 2026-12-01, owner; see content/
+ * treatments.ts), no named practitioner, only product-free photos. check:market (rule 14) guards the product name
  * and the booking card.
  *
  * `published: false` puts a post on hold (content/types.ts → BlogPost.published); none is on hold

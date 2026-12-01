@@ -422,6 +422,19 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
   Finansieringen nævnes stadig på `/priser` og i "Priser"-menuen (med Sundhed+ og
   kreditgodkendelsen) og i faktakortet "Finansiering: Via Sundhed+" på de fem sider, alle steder
   med advarslen synlig.
+- **Nye fotos fra Fillox Frederiksberg** (mappen "KLINIKKEN"; du: det er Frederiksberg, og naboernes
+  skilte er fine): behandlingsrummet uden laseren øverst på Andre behandlingsmuligheder; det andet
+  behandlingsrum øverst på Linjer og folder; behandlingsrummet med diodelaseren (du: "Diode
+  laser"; mærkeskiltet er fjernet fra billedet) øverst på Laser hårfjerning og Laser for mænd;
+  hudplejehylderne øverst på Signatur ansigtsbehandling; venteværelset ved anmeldelserne på
+  forsiden (fra 1024 px) og et bredt billede af venteværelset ud mod gaden på Frederiksbergs kort
+  på `/klinikker` og i Googles strukturerede data for klinikken (de tre andre kort viser stadig
+  behandlingsrummet). Fra mappen "BOTOX": behandleren med den hvide blyant og håndspejlet øverst
+  på Rynkebehandling (hun er ikke navngivet, og siden nævner ingen behandler; kunden i billedets
+  venstre kant, som blyanten peger mod, er skåret fra, så billedet ikke viser en behandling). De
+  fem nye topbilleder på behandlingssiderne har hver sit eget delingsbillede; venteværelset og
+  Frederiksbergs kortbillede har intet. De to Botox-før/efter-par er holdt tilbage (se "Fotos
+  fra Drive").
 
 ### Alle åbne punkter
 
@@ -860,8 +873,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       nedenfor) — og siden 27/11-2026 de steder, Albertes tekster nævner det (se "Kendt § 66-risiko"
       nedenfor). Fillox Academy-afsnittet på Om os siger siden 26/11-2026 "rynkebehandling" (se "Om
       os" nedenfor), og det samme gælder for de andre receptpligtige lægemidler (se "Hyalase").
-      Rynkesiderne viser ingen anmeldelser,
-      resultater eller "fra"-pris (`treatmentsWithoutReviews` i `content/reviews.ts`). Rynkesiden
+      Rynkesiderne viser ingen anmeldelser eller "fra"-pris (`treatmentsWithoutReviews` i
+      `content/reviews.ts`). Før/efter må vises på jeres egen hjemmeside siden 1/12-2026 (du: "de må
+      gerne vises på egne hjemmesider … bare ikke på sociale medier"); der vises ingen endnu (se
+      "Fotos fra Drive"). Rynkesiden
       har igen "Læs mere om rynkebehandling" med de tre rynkeartikler (nedenfor); siden om andre
       behandlingsmuligheder har ingen blogsektion. Stadig åbent:
   - [x] **Kendt § 66-risiko, som du har accepteret** (27/11-2026). Alberte bad 26/11-2026 om
@@ -1218,12 +1233,15 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       fotos bruges i stedet for stockfotos ("kunderne har givet samtykke, og klinikken må bruge alt
       sit indhold på sin egen hjemmeside"), og før/efter-billeder på behandlingssiderne. En
       gennemgang af de danske regler samme dag (ikke juridisk rådgivning) sagde: før/efter er tilladt
-      for fillers og skinboosters på betingelser, aldrig for Botox (receptpligtig medicin,
-      lægemiddellovens § 66). Det er gjort:
+      for fillers og skinboosters på betingelser, ikke for Botox (receptpligtig medicin,
+      lægemiddellovens § 66). Det har du ændret 1/12-2026: Botox-før/efter må vises på jeres egen
+      hjemmeside ("de må gerne vises på egne hjemmesider … bare ikke på sociale medier"), aldrig på
+      sociale medier. Det er gjort:
   - **Stemningsbilleder** (`public/images/fillox/`, `content/photos.ts`) i stedet for alle
     stockfotos: forsiden (top, de tre behandlingskort, anmeldelserne), `/behandlinger` og alle
     behandlingssider, Om os (gruppebilledet), Ny hos Fillox?, `/klinikker`
-    (behandlingsrummet på alle fire kort og i Googles strukturerede data), `/priser`,
+    (Frederiksberg har sit eget foto siden 1/12-2026; behandlingsrummet på de tre andre kort og
+    i Googles strukturerede data for dem), `/priser`,
     `/ledige-stillinger` (gruppebilledet), `/content-creator`, bloggen og delingsbillederne
     (`og-*.jpg`: et bredt udsnit af hvert foto, så ansigterne ikke skæres af, når Facebook,
     LinkedIn og X viser et link). Tom, Alberte, Annika og Mike har deres fotos som portrætter (se
@@ -1231,7 +1249,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     filnavne, ligesom gruppebilledet og alle kunder. Botox-siderne (rynkebehandling og andre
     behandlingsmuligheder), de tre rynkeartikler og Ny hos Fillox? viser kun billeder uden
     produkt, sprøjte og behandling (vinduesbilledet, spejlet, behandlingsrummet og
-    folderbilledet, rynkesidens top). Ikke brugt: billedet med Profhilo-æsken (reklame for
+    folderbilledet; siden 1/12-2026 behandleren med den hvide blyant øverst på rynkesiden og
+    behandlingsrummet uden laseren øverst på andre behandlingsmuligheder). Ikke brugt: billedet med Profhilo-æsken (reklame for
     medicinsk udstyr med en behandlers anbefaling, BEK 715/2022 § 6), de tre enkeltbilleder af
     kunder lige efter en læbebehandling (de læses som resultater, og et af dem viser et fillermærke
     på spejlet), begge kursusbilleder (fillermærket "croma" på sikkerhedsbrillerne) og billedet
@@ -1240,8 +1259,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     fjernet 25/11-2026). Alt-tekster er markeret `TODO: copy review`.
   - [ ] **Juridisk tjek af selve billederne**: gennemgangen 24/11-2026 godkendte billederne til
     Botox-siderne ud fra en beskrivelse af dem, og én beskrivelse var forkert (382DC544 ovenfor).
-    Lad den, der tjekker, se på billederne på rynkesiden, de tre rynkeartikler og Ny hos Fillox?
-    (vinduesbilledet, folderbilledet, spejlet og behandlingsrummet).
+    Lad den, der tjekker, se på billederne på rynkesiden, andre behandlingsmuligheder, de tre
+    rynkeartikler og Ny hos Fillox? (vinduesbilledet, folderbilledet, spejlet, behandlingsrummet,
+    og siden 1/12-2026 behandleren med den hvide blyant og behandlingsrummet uden laseren).
   - [x] "Læs også" under rynkeartiklerne viser kun billeder uden sprøjte og uden behandling
     (25/11-2026): de to andre rynkeartikler og "Lip filler for første gang" (folderbilledet).
     Sprøjtebilledet (Skinbooster eller Profhilo) og billedet af en behandling (Hævelse og blå
@@ -1256,9 +1276,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     toppen dér viser nu spejlbilledet (25/11-2026). Næsekorrektion viser behandlingsrummet i
     stedet for billedet af en behandler, der gør en sprøjte klar, over "Din behandler: Dr. Tom".
     Sprøjtebillederne står stadig uden navn øverst på kindben, kæbelinje, hage og tear trough,
-    og siden 26/11-2026 også på fillersiden, tindinger, linjer og folder og Fillox Signatur
-    (ingen navngiven behandler dér), på forsidens lip filler-kort og i to artikler. Billedet,
-    hvor hun gør sprøjten klar, er Alberte (du, 25/11-2026: "den billede af alberte lip filler").
+    og siden 26/11-2026 også på fillersiden, tindinger og Fillox Signatur (ingen navngiven
+    behandler dér; Linjer og folder viser et behandlingsrum siden 1/12-2026), på forsidens lip
+    filler-kort og i to artikler. Billedet, hvor hun gør sprøjten klar, er Alberte (du, 25/11-2026: "den billede af alberte lip filler").
     Er det også Alberte på billedet med armene over kors? (Hun er kosmetisk sygeplejerske og giver injektioner:
     skinbooster, PRF hud, lip filler, fillers og rynkebehandling står på hendes profil, se
     "Alberte" nedenfor.)
@@ -1274,7 +1294,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       `/behandlinger/skinbooster`: vinduesbilledet øverst, hendes portræt under "Din behandler" og
       artikelkortet under "Læs mere om skinbooster". Må en genkendelig behandler stå øverst på
       artiklen (juristen)? Har I ellers et foto uden en genkendelig person, fx en
-      skinbooster-behandling uden synligt produkt? Alle otte stemningsbilleder er i brug.
+      skinbooster-behandling uden synligt produkt? Alle fjorten stemningsbilleder er i brug
+      (de seks fra "KLINIKKEN" og "BOTOX" siden 1/12-2026).
   - **Før/efter på Hage** (`/behandlinger/hage`, "Før og efter"; til 26/11-2026 på Kæbelinje, men
     Alberte skrev "før/efter billede af hage", så parret er flyttet, og Kæbelinje har intet
     før/efter, til der kommer et kæbelinje-par): ét profilpar af hage og
@@ -1302,7 +1323,24 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     (efter-billedet er lysere og jævnere belyst, hvilket i sig selv mindsker mørke rande, og
     vipperne er sminket forskelligt). Har I opfølgningsbilleder i journalen med samme udsnit og lys
     (dem, BEK 834 § 37 kræver), kan de komme på lip filler-, skinbooster- og Sunekos-siderne.
-    "Billede 4" er ikke et før/efter (begge halvdele er samme øjeblik). **Ingen Botox-før/efter.**
+    "Billede 4" er ikke et før/efter (begge halvdele er samme øjeblik). Botox-før/efter må vises
+    på jeres egen hjemmeside siden 1/12-2026 (se næste punkt).
+  - **Gennemgået 1/12-2026** (mapperne "KLINIKKEN" og "BOTOX"). Lagt på siden: se "Rettet
+    1/12-2026". Holdt tilbage, til originalbillederne kommer (filerne lægges ikke på sitet):
+    - Rynkerne mellem brynene (BOTOX › "Billede 11"): de løse hår på begge sider af hovedet er
+      ens hår for hår, og ansigtet står på præcis samme sted i de to halvdele. "Efter" er altså en
+      redigeret kopi af "før", ikke et nyt billede.
+    - Gummy smile (skærmbillede): "efter" har samme porer på næsen som "før", men hvidere tænder
+      med en anden form og andet tøj; det ser ud til at være lavet ud fra "før"-billedet.
+    - Sunekos-øjnene: lavet med AI ifølge billedets C2PA-data.
+    - Læbe-, hage- og kæbeparrene: hovedet står forskelligt på før og efter, eller "efter" er
+      taget lige efter behandlingen.
+    - Kursusbillederne (Facetune): fillermærket "croma" ses på dem.
+    - IMG_1780 og D49354D3: vi ved ikke, hvem det er (sig til, så kan de bruges).
+    - IMG_2005 (Frederikke): et nyt portræt af hende er på vej.
+    Har I de originale før- og efterbilleder af rynkerne og gummy smile fra journalen, kan de
+    komme på rynkesiden og andre behandlingsmuligheder (med samme tjek i journalen som parret på
+    Hage).
   - Video (fx en videotop) må kun bruges på jeres egen hjemmeside, ikke på sociale medier. På
     fillox.no er før/efter-billeder forbudt: kopiér ikke afsnittet dertil.
   - [ ] **Større originaler**: filerne i Drive er 782–1548 px brede (telefon-eksporter).
@@ -1332,8 +1370,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
 - [ ] **Billeder**: der er **ingen stockfotos** tilbage på siden (de ni filer i
       `public/images/hero/` og `public/images/results/` er slettet; logovæggen "Fillox-Behandling-3"
       findes stadig i `design-reference/uploads/`). Mangler stadig: et foto + alt-tekst pr. klinik
-      (`content/pages/clinics.ts` → `card.photos`, og `seoImage`/`geo` i `content/clinics.ts`; nu viser
-      alle fire kort samme behandlingsrum), og gerne større originaler af jeres fotos (se
+      for City2, Amager Centret og Østerbro (`content/pages/clinics.ts` → `card.photos`, og
+      `seoImage` i `content/clinics.ts`; Frederiksberg har sit eget siden 1/12-2026, de tre andre
+      kort viser samme behandlingsrum), og gerne større originaler af jeres fotos (se
       "Opløsning" ovenfor).
 - [ ] **Titler i søgeresultaterne**: behandlingssiderne og flere andre sider har korte titler ("Hage ·
       Fillox", "Kindben · Fillox", "Priser · Fillox", "Om os · Fillox"), som på det gamle site
@@ -1565,10 +1604,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
 - [ ] **Sundhed+**: live /finansiering tilbyder finansiering via Sundhed+ (Sundhed+ Kredit). Det nye
       `/priser#finansiering` og "Priser"-menuen nævner nu Sundhed+ og kreditgodkendelsen, og
       advarslen "Advarsel! Lån med omtanke – det koster penge." står alle steder, sitet nævner
-      finansiering (1/12-2026, se "Rettet 1/12-2026"; `content/prices.ts` → `financing`). Åbent:
-      (1) Er årlige omkostninger i procent (ÅOP) for et lån hos Sundhed+ 25 % eller mere? Så må
-      lånet ikke markedsføres (markedsføringsloven § 11 a). Spørg Sundhed+ skriftligt, og gem
-      svaret. (2) Långiverens juridiske navn (selskabet bag Sundhed+ Kredit), hvis det skal stå i
+      finansiering (1/12-2026, se "Rettet 1/12-2026"; `content/prices.ts` → `financing`). ÅOP
+      (markedsføringsloven § 11 a): afklaret 1/12-2026, du skrev, at det "ikke er over de 25%".
+      Åbent: långiverens juridiske navn (selskabet bag Sundhed+ Kredit), hvis det skal stå i
       stedet for eller ud over "Sundhed+". (Faktakortet på Hage, Tindinger, Linjer og folder,
       Fillox Signatur og PolyPhil Hair hedder siden 1/12-2026 "Finansiering: Via Sundhed+", så
       långiveren også er nævnt dér.)
@@ -1743,9 +1781,11 @@ fakta ændret):
 - [ ] **Billeder:** blogartiklernes topbillede og flere store billeder er uskarpe på computer og
       MacBook, fordi filerne er små (782–1135 px brede). Der skal originalfiler til: liggende
       topbilleder mindst 2880 px brede, stående mindst 1600 px.
-- [ ] **Samme billede flere steder:** alle fire klinikkort på /klinikker viser samme billede, og ni
-      fillersider åbner med samme sprøjtebillede. Ét billede pr. klinik (liggende, mindst 1600 px)
-      og gerne flere behandlingsbilleder.
+- [ ] **Samme billede flere steder:** tre af klinikkortene på /klinikker viser samme billede
+      (Frederiksberg har sit eget siden 1/12-2026), og syv fillersider åbner med samme
+      sprøjtebillede (fillersiden, kindben, kæbelinje, hage, tear trough, tindinger og Fillox
+      Signatur; Linjer og folder viser et behandlingsrum siden 1/12-2026). Ét billede pr.
+      klinik (liggende, mindst 1600 px) og gerne flere behandlingsbilleder.
 - [ ] **Faktabokse på fem sider** (Hage, Tindinger, Linjer og folder, Fillox Signatur, PolyPhil
       Hair) viser "Konsultation: Gratis · Vagtlæge: 24/7 · Finansiering: Via Sundhed+", hvor de andre viser
       varighed, holdbarhed og restitution. Tallene mangler (står også under Albertes rettelser).
@@ -1943,8 +1983,9 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
     skinboostersiden)? Er teksten tjekket mod produktets dokumentation (bureauets forbehold)?
     Behandlingstid og holdbarhed for dem mangler i faktaboksen og FAQ'en.
   - Mesoterapi (PRF hår, Hårtab for mænd): hvilke produkter?
-  - Laser hårfjerning: passer "diodelaser" med "AI-genkendelse" og "indbygget køling" på jeres
-    laser? (Påstanden om køling: se "Løfter om resultater".)
+  - Laser hårfjerning: "diodelaser" er bekræftet 1/12-2026 (du: "Diode laser"). Passer
+    "AI-genkendelse" og "indbygget køling" på jeres laser? (Påstanden om køling: se "Løfter om
+    resultater".)
   - Traptox: se "Priser" under "Botox og markedsføring".
 - [ ] **Artiklen "Skinbooster eller Profhilo"** siger stadig "Ejal40 … stimulerer dannelsen af nyt
       kollagen og elastin" (står ikke længere på skinboostersiden). Retter vi den efter hendes tekst?
@@ -1969,8 +2010,10 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
       og Google siger det samme som sitet.
 - [ ] **Billeder fra hendes drev** (kommer): før/efter af læber og hage (Kæbelinje har intet
       før/efter, til der kommer et kæbelinje-par; samme krav som parret på Hage); billeder til
-      rynkebehandling (kun uden produkt, sprøjte og før/efter), skinbooster (hvilken) og
-      microneedling; et billede pr. klinik (se "Billeder"); portrætter af Simone og Frederikke; og
+      rynkebehandling (stemningsbilleder uden produkt og sprøjte; før/efter må vises på jeres egen
+      hjemmeside siden 1/12-2026, men de to par fra BOTOX-mappen venter på originalerne, se "Fotos
+      fra Drive"), skinbooster (hvilken) og microneedling; et billede pr. klinik (Frederiksberg er
+      klar 1/12-2026; se "Billeder"); portrætter af Simone og Frederikke (hendes nye er på vej); og
       signaturbehandlinger under "Vi forbedrer, vi forandrer ikke" på forsiden.
 - Står som egne punkter ovenfor: City2's og Amager Centrets lørdagstider ("City2 og Amager Centret:
   lørdagstider, City2's adresse"), Østerbros Gecko-id og kortlink ("Østerbro"), og om Alberte også
@@ -2143,7 +2186,8 @@ TIMMA-id'erne fra den nuværende fillox.no: `filloxdrammen`, `filloxlillestrom`,
 - **Før/efter-billeder** er forbudt i markedsføring af kosmetiske indgreb i Norge: slet
   `public/images/resultater/` og `results` / `resultsTitle` / `resultsIntro` i `content/treatments.ts`
   (`chinResults` på Hage), og brug kun billeder, I har lov til at bruge dér (`content/photos.ts`, med
-  `share`-udsnittene til delingsbilleder). Lægens foto på Om os (`content/pages/about.ts` →
+  `share`-udsnittene til delingsbilleder; fotoene fra "KLINIKKEN" er Fillox Frederiksberg, og
+  `public/images/clinics/frederiksberg.jpg` hører til Frederiksbergs kort og `seoImage`). Lægens foto på Om os (`content/pages/about.ts` →
   `doctor.image`) er i dag Dr. Toms portræt i et bredt udsnit. Uden nøglen viser afsnittet hans
   udsnit fra behandlerkortet, som så står to gange på siden.
 - **Gamle URL'er**: `content/redirects.ts` er den danske WordPress-liste — erstat den med

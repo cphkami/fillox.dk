@@ -147,7 +147,8 @@ components/
 app/                           routes (see below)
 design-reference/              the source design: screens/*.png, sections/*.html, uploads/
 public/images/                 fillox/ (the clinic's mood photos), resultater/ (before/after halves),
-                               team/ (portraits), clinics/kort.svg (the mobile clinic map)
+                               team/ (portraits), clinics/kort.svg (the mobile clinic map),
+                               clinics/<slug>.jpg (a clinic's own /klinikker card photo and seoImage)
 ```
 
 ## Routes
@@ -162,7 +163,7 @@ public/images/                 fillox/ (the clinic's mood photos), resultater/ (
 | `/priser` | `6b` / `mp` (mobile unfolded at the owner's request: open cards with the label under the title, no chip current at rest; the mobile menu is unchanged). At 1024–1215px (two narrow columns) every card header is stacked like on mobile, so the header rules of two cards side by side stay level ("Laserpakker, overkrop" and its label fit one row from 1190px, from 1207px with a classic scrollbar). Laser has three cards: single areas, "Laserpakker, overkrop" (`laser-overkrop`, chip "Laser overkrop": the live "Mænd" list, for everyone since 2026-11-26) and "Laserpakker"; each area combination has one price, and no card or row ties a price to gender (owner 2026-11-26; ligestillingsloven § 2). The package rows link to laser hårfjerning |
 | `/behandlinger` | overview built from existing components (no dedicated design). A category with a page of its own either keeps its section, with a link to the page beside "Se priser" (`content/pages/treatments.ts` → `treatmentsOverview.categoryPageLinks`: Fillers, "Læs om fillers"; its jump chip stays an in-page jump), or gets a teaser and a chip that opens the page (For mænd, below) |
 | `/behandlinger/fillers` | no design: "Filler hos Fillox" (Alberte, 2026-11-26: "Opret Filler som underside under Behandlinger"; see "Alberte's corrections"). Static route (`routes.fillers`, wins over `[slug]`, rule 12); page `app/behandlinger/fillers/page.tsx`, copy `content/pages/fillers.ts`. The treatment hero (`TreatmentHero` takes a `TreatmentHeroView`, the hero's part of a TreatmentView: breadcrumb Behandlinger → Fillers, H1 "Filler hos Fillox – vi forbedrer, vi forandrer ikke", her lead, "Book en konsultation", a jump to the cards, the fillers category photo) → "Hvad er filler?" (a long-form plain section, `LongformSections`) → "Behandlingsområder" (`components/treatment/TreatmentCardsSection`: the /behandlinger `TreatmentCard` with the page's own `title` / `text`, her nine cards in her order, each with its treatment's "fra" price and "Læs mere"; 1 / 2 / 3 columns from 0 / 768 / 1024px, an odd last card spans both at 768–1023; "Se alle priser →" to the /priser fillers card) → the closing `BookingBand` ("Book en konsultation"). Structured data: `TreatmentCollectionJsonLd` (CollectionPage + ItemList of the nine pages + BreadcrumbList; no FAQ, no reviews). The module throws when a fillers-category treatment has no card or two cards, or a card's treatment has no `priceFrom`, so the category and this page list the same nine. `content/navigation.ts` → `categoryPages.fillers`: the mega menu's "Alle fillers", the mobile menu's "Se alle fillers", every filler page's breadcrumb (and BreadcrumbList), the home "Filler" bestseller row and /ny-hos-fillox's fillers links go here |
-| `/behandlinger/[slug]` | template `6c` / Lip filler `mb`. The Botox design (`6bx`) is retired: that page became the rynkebehandling hub (next row). The design's before/after section (`ResultsSection`, "Før og efter") shows the clinic's own pairs on Hage only (moved from Kæbelinje 2026-11-26; see "Photos" → "Before/after"); the design's lip filler pairs were one stock photo with invented captions and are gone. The fillers category has nine pages since 2026-11-26: three of them (`tindinger`, `linjer-og-folder`, `ansigtskonturering`) have only Alberte's card text and the template's fallbacks (see "Alberte's corrections") |
+| `/behandlinger/[slug]` | template `6c` / Lip filler `mb`. The Botox design (`6bx`) is retired: that page became the rynkebehandling hub (next row). The design's before/after section (`ResultsSection`, "Før og efter") shows the clinic's own pairs on Hage only (moved from Kæbelinje 2026-11-26; see "Photos" → "Before/after"); the design's lip filler pairs were one stock photo with invented captions and are gone. The fillers category has nine pages since 2026-11-26: three of them (`tindinger`, `linjer-og-folder`, `ansigtskonturering`) have only Alberte's card text and the template's fallbacks, except `linjer-og-folder`'s own hero photo (`behandlingsrum3`, since 2026-12-01; see "Alberte's corrections") |
 | `/behandlinger/rynkebehandling` | no design: a long-form page (`detail.sections`, see "Long-form treatment pages") with the owner's agency text, verbatim. Replaces the Botox page: `/behandlinger/botox`, `/behandlinger/botox-for-maend` and the live `/rynkebehandling` redirect here |
 | `/behandlinger/andre-behandlingsmuligheder` | no design: long-form page under the hub (breadcrumb via `detail.parentSlug`, compact H1). Replaces the live `/ovrige-botox-behandlinger` and the lip flip, gummy smile, hyperhidrose and Traptox pages, which redirect here (the first three to their sections `#lip-flip`, `#gummy-smile`, `#svedtendens`; Traptox has no section) |
 | `/behandlinger/for-maend` | no design (owner, round 3: fewer treatments, cleaner, more masculine). Static route (`routes.men`, wins over `[slug]`); copy `content/pages/men.ts`, components `components/men/`. Darker neutrals only: espresso (`bg-heading`) hero + closing band with offwhite text, Sandbeige accents, offwhite pills (sand on hover) and an offwhite focus ring (`components/men/surface.ts`); cream sections on straight hairlines; one sand panel; no rose bands, no reviews (its wrinkle row is "Rynkebehandling", linking to the hub). Prices sit on the treatment rows; the laser packages fold out under the list (`MenPrices`, a native `<details>`: the "Laserpakker, overkrop" card from `content/prices.ts`, the same prices for everyone, never called prices for men). Every "For mænd" link goes here (`content/navigation.ts` → `categoryPages` / `treatmentCategoryHref`); /behandlinger shows a teaser with `id="for-maend"` instead of the category section |
@@ -262,13 +263,17 @@ Botox (botulinumtoksin) is a prescription medicine and must not be advertised to
   category, kind, tags, image, headings, booking text, links). It also rejects a booking card, or
   an excerpt-only post, for a `treatmentsWithoutReviews` page. The old `/blog/botox-…` preview URLs
   404 on purpose (no redirect keeps the product name alive in a URL).
-- **Photos without product or syringe, and no before/after** on the two wrinkle pages and the
-  rynkebehandling blog posts (see "Photos"): a before/after of a Botox result would advertise the
-  medicine. Their "Læs også" cards show each post's photo, so they list only posts whose photo
-  is product-free too: the other rynkebehandling posts and "lip-filler-for-foerste-gang" (the
-  leaflet photo). "De første 24 timer" links the filler aftercare article ("Hævelse og blå
+- **Photos without product or syringe** on the two wrinkle pages and the rynkebehandling blog
+  posts (see "Photos"). Their "Læs også" cards show each post's photo, so they list only posts
+  whose photo is product-free too: the other rynkebehandling posts and "lip-filler-for-foerste-gang"
+  (the leaflet photo). "De første 24 timer" links the filler aftercare article ("Hævelse og blå
   mærker", a treatment photo) as a closing text link instead.
-- **No reviews, results or "fra" price** on the two wrinkle pages (long-form pages show only
+- **Before/after** (owner 2026-12-01: "de må gerne vises på egne hjemmesider … bare ikke på sociale
+  medier"): Botox pairs may be shown on the site, never on social media; the share image and the
+  structured data stay the hero. Their intro, alt texts and caption never name the product. None
+  is shown yet: the two pairs of 2026-12-01 are held back until the original photos arrive (see
+  "Photos" → "Before/after").
+- **No reviews or "fra" price** on the two wrinkle pages (long-form pages show only
   what their content gives; `treatmentsWithoutReviews` is a second guard). The hub lists the three
   rynkebehandling posts through `detail.relatedPostSlugs` (a long-form page shows only the posts
   its content names); "andre behandlingsmuligheder" names none. Menus, cards and the home page
@@ -279,8 +284,9 @@ Botox (botulinumtoksin) is a prescription medicine and must not be advertised to
 A treatment whose `detail` has `sections` (`content/types.ts` → `TreatmentSection`) is a long-form
 page: `app/behandlinger/[slug]/page.tsx` renders the hero, `components/treatment/LongformSections`,
 the FAQ, the blog posts its `detail.relatedPostSlugs` names (none without it) and a closing band,
-and **nothing else** — no fallback facts, "Om behandlingen" band, practitioner, results, price
-list or reviews (`components/treatment/treatmentView.ts` → `longform`). Today: `rynkebehandling`
+and **nothing else** — no fallback facts, "Om behandlingen" band, practitioner, price list or
+reviews (`components/treatment/treatmentView.ts` → `longform`); before/after only when the content
+gives `detail.results` (none does today). Today: `rynkebehandling`
 (with the three rynkebehandling posts) and `andre-behandlingsmuligheder`.
 
 - **Hero** (`TreatmentHero`): `detail.heading` (the H1 when it says more than `title`),
@@ -331,7 +337,8 @@ newsletter, logo and contact address: see "Team", "Routes", "Footer newsletter" 
   and `mobileMenuName` "Fillox Signatur (ansigtskonturering)", because the facial
   "Signatur ansigtsbehandling" exists too; `treatmentPage.brandNames` keeps the capital in "Læs mere
   om Fillox Signatur"). Their `short` is her card text; everything else is the template's fallback
-  with `sharedFillerFaq` as their FAQ (`fillerFaqFallback`: the shared FAQ and the Revanesse®
+  (except `linjer-og-folder`'s hero photo, `behandlingsrum3` since 2026-12-01; tindinger and
+  ansigtskonturering keep the fillers category's syringe photo) with `sharedFillerFaq` as their FAQ (`fillerFaqFallback`: the shared FAQ and the Revanesse®
   question). It is shown, but `detail.faqShared` keeps it out of the FAQPage JSON-LD, which would be
   the same on all four pages. `detail.lead` is optional: without it the hero shows `short`, and
   `treatmentPage.metaDescription` drops "Konsultation og kontrol er altid gratis." when the text
@@ -462,19 +469,25 @@ left in `public/images/`.
   `width` / `height`, a default Danish `alt`, a default crop `position` on the face or subject). A
   placement spreads an entry and overrides `position` (or `alt: ""` where the photo is decorative):
   `{ ...photos.sproejte, position: "55% 12%" }`. Placements: home hero, home treatment cards,
-  home testimonial (`behandlingsrum`, decorative), /behandlinger hero, `categoryImages` /
+  home testimonial (`ventevaerelse`, decorative), /behandlinger hero, `categoryImages` /
   `defaultImage` (the fillers category's `sproejte` is also the /behandlinger/fillers hero and share
-  image) and the lip filler (`spejl`), næsekorrektion (`behandlingsrum`), "andre
-  behandlingsmuligheder" and laser for mænd heroes
+  image) and the lip filler (`spejl`), næsekorrektion (`behandlingsrum`), linjer og folder
+  (`behandlingsrum3`), Signatur ansigtsbehandling (`hudplejeHylder`), "andre
+  behandlingsmuligheder" (`behandlingsrum2`) and laser for mænd (`behandlingsrumLaser`, the laser
+  category's photo) heroes
   (`content/pages/treatments.ts`, `content/treatments.ts`), the /om-os hero (the group photo; the
   doctor section shows Tom's team photo, see "People"), /ny-hos-fillox hero (`behandlerVindue`)
-  and closing band, the /klinikker cards and the clinics' JSON-LD image (`content/seo.ts`),
+  and closing band, the /klinikker cards and the clinics' JSON-LD image (`content/seo.ts`; Fillox
+  Frederiksberg has its own card photo and `seoImage`, `public/images/clinics/frederiksberg.jpg`),
   /priser's financing box, /ledige-stillinger (the group photo), /content-creator (`spejl`: the
   page names Annika, so no practitioner's face), every blog post, and the default share image
   (`og-spejl.jpg`, 1200 × 630, `content/layout.ts` → `meta.ogImage`). `categoryImages`:
-  rynkebehandling = `behandlerFolder` (60% 40%; its "Læs mere" cards show the room, the mirror and
-  the window), `"for-maend"` = `behandlingsrum` (also the men's page share image). A photo is
-  shown once per page, except on /klinikker (the room on every card) and Tom on /om-os.
+  rynkebehandling = `behandlerBlyant` (90% 26%; its "Læs mere" cards show the room, the mirror and
+  the window), `"laser-harfjerning"` = `behandlingsrumLaser` (88% 55%), `"for-maend"` =
+  `behandlingsrum` (also the men's page share image). The "KLINIKKEN" photos are all Fillox
+  Frederiksberg (owner 2026-12-01); `behandlingsrum2` and `behandlingsrumLaser` are one photo cut
+  two ways and never share a page. A photo is shown once per page, except on /klinikker (the room
+  on the three cards without a photo of their own) and Tom on /om-os.
 - **Share images** — link previews centre-crop og:image to 1.91 : 1, which cut the faces off the
   portrait photos. Every photo that is a page's share image has a `share` crop
   (`og-<file>.jpg`, ≈ 1.91 : 1, cut at the subject, at the file's own width up to 1200px: no
@@ -496,15 +509,21 @@ left in `public/images/`.
 - **Prescription medicine** — the rynkebehandling pages, the rynkebehandling blog posts and
   /ny-hos-fillox (it leads to them) use photos without product, syringe, needle or vial and with no
   treatment in progress (`spejl`, `behandlingsrum`, `behandlerVindue`, `behandlerFolder`: checked
-  2026-11-25, no product shown, the leaflet's print unreadable), never as a
-  result; the syringe photos (`sproejte`, `behandlerSproejte`) are for filler pages and posts.
+  2026-11-25, no product shown, the leaflet's print unreadable; `behandlerBlyant`, with the client
+  at the video frame's left edge cut out of both its files, and `behandlingsrum2`: checked
+  2026-12-01), never captioned as a result (before/after pairs are
+  allowed since 2026-12-01, see "Before/after"); the syringe photos (`sproejte`,
+  `behandlerSproejte`) are for filler pages and posts, and `behandlingsrum3` (boxes on a shelf),
+  `behandlingsrumLaser` (a device), `hudplejeHylder` and `ventevaerelse` (products) stay off these
+  pages.
   Judge the image itself, not its description: Drive 382DC544, first described as a
   consultation, is an injection at the client's brow (a typical Botox site) and is used nowhere.
   Not used either: both Academy training photos (the "croma" filler brand on the safety glasses,
   next to the face), the practitioner with a Profhilo box (device advertising with a health
-  professional's endorsement) and the single "after" shots of clients (they read as results; one
-  shows a filler brand). README → "Før lancering" → "Fotos fra Drive" has the reasons and the
-  owner's checks.
+  professional's endorsement), the single "after" shots of clients (they read as results; one
+  shows a filler brand), a team member's portrait (IMG_2005: a new one is coming) and two portraits
+  whose people are not named yet (IMG_1780, D49354D3). README → "Før lancering" → "Fotos fra
+  Drive" has the reasons and the owner's checks.
 - **Home treatment cards** ("Vi forbedrer, vi forandrer ikke", Alberte 2026-11-26; the design's "Vi
   fremkalder, vi forandrer ikke"; `content/pages/home.ts` → `results`):
   mood photos captioned with the treatment's name (from `content/treatments.ts`) and linking to it —
@@ -515,7 +534,7 @@ left in `public/images/`.
   Layout: a 230px scroll row below 768px, three equal 5 : 6 columns across the sand panel at
   768–1023px (since 2026-11-30; the scroll row cut the third photo at 768–800px), the design's
   centred row from 1024px.
-- **Resolution** — the files are 782–1548px wide. Every slot gets at least its CSS width at 1x
+- **Resolution** — the files are 781–1548px wide. Every slot gets at least its CSS width at 1x
   (`sizes` measured at 390 / 768 / 1024 / 1280 / 1440 / 1600), except the blog article header
   (1440 × 620 on the 1600 canvas): only `spejl` (1548px) fills it; the others are drawn up to
   1.84× there (`sproejte`, 782px; `behandlerFolder`, 854px, 1.69×). None is sharp at 2x in the
@@ -539,7 +558,13 @@ says it is the same person, shown with consent, and "Resultater varierer fra per
 ("Hage og læber", from the clinic's composite, until Fillox confirms whether the lips were treated
 too; README). Each half has its own alt ("… før behandling med filler" / "Samme klients … efter …"). Both halves of a pair share one crop
 (`position`), and both need `width` / `height` (`BeforeAfter` requires them: the layout below is
-computed from them). Never: Botox pairs, amounts, time since treatment, "uden filter", "samme lys".
+computed from them). Never: amounts, time since treatment, "uden filter", "samme lys". Botox pairs
+may be shown on the site since 2026-12-01 (owner: "de må gerne vises på egne hjemmesider … bare ikke
+på sociale medier"; og:image and the JSON-LD use the hero, never a pair), with an intro, alt texts
+and caption that do not name the product. Held back until the original photos arrive: the frown
+lines pair (BOTOX › "Billede 11": its "efter" half is an edited copy of the "før" half) and the
+gummy smile pair (its "efter" half looks generated from the "før" half); README → "Fotos fra
+Drive".
 
 `components/treatment/ResultsSection` picks a layout from the halves' aspect (`width` / `height`):
 

@@ -102,7 +102,7 @@ export const homePage = {
      * Mood photos of the clinic, each linking to a treatment; the caption is the treatment's name.
      * Not results: no client's result and no before/after here, no year or amount in the caption.
      * The clinic's before/after pairs are on the treatment pages (content/treatments.ts →
-     * `results`; Kæbelinje so far). No rynkebehandling card: Botox is a prescription medicine.
+     * `results`; Hage so far). No rynkebehandling card: Botox is a prescription medicine.
      * `alt: ""`: the visible caption names the link, so the photo is decorative there (as on the
      * team cards and blog cards); its description would only lengthen the link's name.
      */
@@ -152,10 +152,11 @@ export const homePage = {
     reviews: reviewsFor({ set: "home" }).reviews,
     /**
      * Desktop only (the mobile card has no photo). Decorative next to the quote (alt=""): the
-     * empty treatment room, no person (content/photos.ts). Not the mirror photo: a woman looking
-     * at her face next to a client's review reads as that reviewer's result.
+     * waiting room at Fillox Frederiksberg, no person (content/photos.ts; the empty treatment room
+     * until 2026-12-01). Not the mirror photo: a woman looking at her face next to a client's
+     * review reads as that reviewer's result.
      */
-    image: { ...photos.behandlingsrum, alt: "" } satisfies ImageRef,
+    image: { ...photos.ventevaerelse, alt: "" } satisfies ImageRef,
   },
 
   clinics: {

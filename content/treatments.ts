@@ -35,7 +35,8 @@ import { site } from "@/config/site";
  * botulinumtoksin …" and the "konsultation" section's paragraph "Hvis der er tale om en behandling
  * med botulinumtoksin …" (both FAQ answers are in the JSON-LD too). TODO (owner + legal, README):
  * the heading and the structured data name a prescription medicine; there are no
- * prices, results or reviews on these pages; the hub's blog section lists only the rynkebehandling
+ * prices or reviews on these pages (before/after may be shown since 2026-12-01, see "Before/after
+ * results" below; none is shown yet); the hub's blog section lists only the rynkebehandling
  * articles, written the same way (content/blog.ts, owner 2026-11-25); the CTAs are the author's
  * ("Book en konsultation", "Kontakt os"). Keep it that way when editing them. Two sections on the
  * hub are not the agency's: Alberte's "Hvad er Botox?" (it names the product and botulinumtoksin
@@ -123,13 +124,20 @@ const categoryImage = (categorySlug: string): ImageRef =>
  *   "after", and the same head pose on both halves (a tilted head changes how the chin and lips
  *   read);
  * - the caption is the treated area only; "Resultater varierer fra person til person" in the intro;
- * - NO Botox before/after anywhere (a prescription medicine: lægemiddellovens § 66).
+ * - Botox before/after may be shown on the clinic's own website, never on social media (the owner,
+ *   2026-12-01: "de må gerne vises på egne hjemmesider … bare ikke på sociale medier"); og:image and
+ *   the structured data use the hero, never a pair. On the Botox pages the intro, alt texts and
+ *   caption never name the product ("før og efter behandling"); check:market rule 19 reads the alt
+ *   texts and captions, not the intro.
  * Shown today: one chin-and-lips profile on Hage. It was on Kæbelinje until Alberte's note of
  * 2026-11-26 (forwarded by the owner): "Skift det nuværende billede til et, da det[e]r før/efter
  * billede af hage", so it moved to the chin page; Kæbelinje shows no pair until the new photos
  * arrive (Drive: "Filler —> læber (før/efter) eller hage (før/efter)"). Held back (reasons in the
  * README): the lip pairs, the men's lip pair, three more chin profiles (IMG_5189: different head
- * pose, light and sharpness) and the Sunekos eye pair.
+ * pose, light and sharpness), the Sunekos eye pair (AI-made, per its C2PA data) and, until the
+ * original photos arrive, the two Botox pairs of 2026-12-01: the frown lines between the brows
+ * (BOTOX › "Billede 11"; its "efter" half is an edited copy of the "før" half) and the gummy smile
+ * (its "efter" half looks generated from the "før" half).
  */
 // TODO: copy review (alt texts, captions and the intro). Caption "Hage og læber" kept from the
 // clinic's composite: Fillox to confirm whether the lips were treated too (else "Hage").
@@ -815,7 +823,13 @@ export const treatments: Treatment[] = [
     categorySlug: "fillers",
     priceFrom: lowestListPrice("linjer-og-folder"),
     short: "Blødgør nasolabiale folder fra næsen til mundvigene eller marionetlinjer fra mundvigene ned mod hagen.",
-    detail: sharedFillerFaq,
+    detail: {
+      // Fillox Frederiksberg's second treatment room (since 2026-12-01; the fillers category's
+      // syringe photo before, which still opens the other filler pages). No person, and no
+      // practitioner is named on the page. TODO: copy review (image choice)
+      heroImage: photos.behandlingsrum3,
+      ...sharedFillerFaq,
+    },
   },
   {
     // Ansigtskonturering (the price list's "Ansigtskonturering · 4 ml"), under Alberte's name "Fillox
@@ -1086,11 +1100,12 @@ export const treatments: Treatment[] = [
       metaDescription:
         "Nogle ønsker en vurdering af læbernes form eller ansigtets konturer. Andre søger hjælp til gener som kraftig svedtendens eller spændinger i kæbemusklerne.",
       // TODO: copy review (image choice + alt text; the design has no photo for this page). A page
-      // under the rynkebehandling hub: a mood photo without product, syringe or "result"
-      // (content/photos.ts); the hub itself shows the window photo. 85%: the long-form hero is a
-      // tall, narrow slot from 1024px (≈ 488 × 970), which shows a third of the photo's width; this
-      // keeps the whole mirror in it.
-      heroImage: { ...photos.spejl, position: "85% 45%" },
+      // under the rynkebehandling hub: a mood photo without product, syringe or device
+      // (content/photos.ts): Fillox Frederiksberg's treatment room with the laser cut out of the
+      // file (since 2026-12-01; the mirror photo before). The hub shows the practitioner with the
+      // pencil. 60%: the long-form hero is a tall, narrow slot from 1024px (≈ 488 × 970), which
+      // shows about four fifths of the photo's width; this keeps the whole chair in it.
+      heroImage: { ...photos.behandlingsrum2, position: "60% 50%" },
       // TODO: copy review — accessible name of the hero's jump links, and their short labels
       // (`navLabel`, the items' own words).
       jumpLabel: "Problemstillinger på siden",
@@ -1532,7 +1547,10 @@ export const treatments: Treatment[] = [
       // garantere samme resultat"), https://www.retsinformation.dk/eli/retsinfo/2013/9319.
       // TODO: copy review
       lead: "Klinisk ansigtsbehandling med Dr. Dennis Gross: peeling, gel-maske og LED-lys for glød, bedre hudstruktur og fugt.",
-      heroImage: categoryImage("hudforbedring"),
+      // The skincare shelves at Fillox Frederiksberg (since 2026-12-01; the hudforbedring window
+      // photo before, which the other skin pages keep). No person: "Din behandler: Alberte" below.
+      // TODO: copy review (image choice)
+      heroImage: photos.hudplejeHylder,
       // fillox.dk/hudforbedring/infini-microneedling-copy: ca. 60 min, restitution 1–3 dage, no
       // stated longevity. Its FAQ is the microneedling page's (pen, numbing cream), so it is not used.
       facts: [
@@ -1651,9 +1669,10 @@ export const treatments: Treatment[] = [
     short: "Laser hårfjerning på ryg, skuldre, bryst og resten af kroppen, med faste priser på kombinerede områder.", // TODO: copy review
     detail: {
       lead: "Hårfjerning med diodelaser på ryg, skuldre, bryst og resten af kroppen. Indstillingerne tilpasses din hudtype og hårstruktur.", // TODO: copy review
-      // The treatment room, as on laser hårfjerning and the for-maend category image; the
-      // practitioner section shows Alberte. TODO: copy review (image choice)
-      heroImage: photos.behandlingsrum,
+      // The diode laser room, as on laser hårfjerning (since 2026-12-01; brand plate removed). The
+      // for-maend category image (kæbelinje and hårtab for mænd, the men's page share image) stays
+      // the round-mirror room. The practitioner section shows Alberte. TODO: copy review (image choice)
+      heroImage: categoryImage("laser-harfjerning"),
       // "for mænd" stays on one line in the H1 (no-break space; was "Laser for / mænd").
       heading: "Laser for\u00a0mænd",
       facts: laserFacts(lowestListPrice("laser-harfjerning")),

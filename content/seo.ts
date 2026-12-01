@@ -24,8 +24,9 @@ export const seoContent = {
 
   /**
    * Photo used in the structured data for a clinic without its own `seoImage`
-   * (content/clinics.ts); the same treatment room as the /klinikker cards (content/photos.ts).
+   * (content/clinics.ts); the same treatment room as the /klinikker cards of the clinics without a
+   * photo of their own (content/photos.ts). Frederiksberg has its own since 2026-12-01.
    */
-  // TODO: set seoImage on each clinic in content/clinics.ts once photos of each clinic exist (geo is set).
+  // TODO: set seoImage on City2, Amager Centret and Østerbro in content/clinics.ts once photos of them exist (geo is set).
   clinicImage: photos.behandlingsrum.src,
 };

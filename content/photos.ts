@@ -1,9 +1,10 @@
 import type { ImageRef } from "./types";
 
 /**
- * The clinic's own photos (Google Drive › Fillox.dk › "Profesionelle billeder"), used as mood
- * images in place of stock photos. The owner approved this on 2026-11-24: the people shown gave
- * consent, and the clinic may use all its content on its own website.
+ * The clinic's own photos (Google Drive › Fillox.dk › "Profesionelle billeder"; since 2026-12-01
+ * also the "KLINIKKEN" folder and `behandlerBlyant` from the "BOTOX" folder), used as mood images
+ * in place of stock photos. The owner approved this on 2026-11-24: the people shown gave consent,
+ * and the clinic may use all its content on its own website.
  *
  * Every entry is one file in public/images/fillox/ with its intrinsic size, a default alt text and
  * a default crop (`position`, the face or subject). A placement spreads the entry and changes
@@ -20,20 +21,35 @@ import type { ImageRef } from "./types";
  *   captions, file names), and a photo of a team member never sits right above or beside a
  *   different named practitioner, where it would read as that person; nor does an unnamed
  *   practitioner's face sit next to a named author. Nobody else in these photos is identified:
- *   never name a person in any other photo.
+ *   never name a person in any other photo. `behandlerBlyant` shows a practitioner nobody has
+ *   named: only on a page that names no practitioner.
  * - Rynkebehandling pages and Botox posts (Botox is a prescription medicine): only photos without
  *   a product, syringe, needle or vial, and no treatment in progress — `behandlingsrum`, `spejl`,
- *   `behandlerVindue` — never as a "result". `behandlerFolder` qualifies too (checked 2026-11-25:
- *   the leaflet's print is unreadable, no product shown). `sproejte` and
- *   `behandlerSproejte` show a syringe: fillers and skin pages only. Check the image itself, not a
+ *   `behandlerVindue`. `behandlerFolder` qualifies too (checked 2026-11-25: the leaflet's print is
+ *   unreadable, no product shown), and so do `behandlerBlyant` (a white marking pencil and a hand
+ *   mirror, only Fillox's own logo) and `behandlingsrum2` (the laser is cut out of the file; both
+ *   checked 2026-12-01). A mood photo is never captioned as a result; before/after pairs
+ *   (content/treatments.ts) may be shown on the site since 2026-12-01, Botox ones included (the
+ *   owner: "de må gerne vises på egne hjemmesider … bare ikke på sociale medier"). `sproejte` and
+ *   `behandlerSproejte` show a syringe: fillers and skin pages only. Not on the Botox pages or
+ *   /ny-hos-fillox either: `behandlingsrum3` (boxes on a shelf), `behandlingsrumLaser` (a device),
+ *   `hudplejeHylder` and `ventevaerelse` (products in frame). Check the image itself, not a
  *   description of it, before a photo goes on a Botox page.
+ * - Drive's "KLINIKKEN" photos (`behandlingsrum2`, `behandlingsrum3`, `behandlingsrumLaser`,
+ *   `ventevaerelse`, `hudplejeHylder`, and the Frederiksberg card in public/images/clinics/) are all
+ *   Fillox Frederiksberg (the owner, 2026-12-01; the neighbours' signs in the street view are fine).
+ *   The laser is the clinic's diode laser (the owner: "Diode laser"); its brand plate is removed
+ *   from the file. `behandlingsrum2` and `behandlingsrumLaser` are one photo cut two ways: never
+ *   both on one page.
  * - Not used on purpose: Drive 382DC544 (a practitioner injecting a client at the brow, a typical
  *   Botox site: it reads as a Botox treatment wherever it is shown); both Academy training photos
  *   (the safety glasses carry the "croma" filler brand, next to the face: no crop removes it); the
  *   photo with a Profhilo box (device advertising with a practitioner's endorsement); the single
  *   "after" shots of clients right after treatment (they read as results, and one shows a filler
- *   brand on a mirror). The before/after pairs are in content/treatments.ts.
- * - Files are 782–1548px wide: none is wide enough for a full-bleed slot (see `sizes` notes in
+ *   brand on a mirror); a team member's portrait (IMG_2005: a new photo is coming) and two
+ *   portraits whose people are not named yet (IMG_1780, D49354D3). The before/after pairs are in
+ *   content/treatments.ts.
+ * - Files are 781–1548px wide: none is wide enough for a full-bleed slot (see `sizes` notes in
  *   the components and the README).
  */
 type Photo = Required<Pick<ImageRef, "src" | "alt" | "position" | "width" | "height">> &
@@ -58,6 +74,73 @@ export const photos = {
     width: 1086,
     height: 1448,
     share: { src: "/images/fillox/og-behandlingsrum.jpg", width: 1086, height: 570 },
+  },
+  /**
+   * Fillox Frederiksberg's treatment room without the laser (the left 870px of the photo
+   * `behandlingsrumLaser` is cut from): chair, stool, plant, cabinets. No device, and nothing on
+   * the counter is readable, so it may go on the Botox pages. The andre behandlingsmuligheder hero.
+   */
+  behandlingsrum2: {
+    src: "/images/fillox/behandlingsrum-2.jpg",
+    alt: "Lyst behandlingsrum med en hvid behandlingsstol med engangsbetræk, en grøn plante og hvide skabe med lys under",
+    position: "60% 50%",
+    width: 870,
+    height: 1364,
+    share: { src: "/images/fillox/og-behandlingsrum-2.jpg", width: 870, height: 457 },
+  },
+  /**
+   * Fillox Frederiksberg's second treatment room. The top shelf holds product boxes (unreadable):
+   * not on the Botox pages or /ny-hos-fillox. The linjer og folder hero.
+   */
+  behandlingsrum3: {
+    src: "/images/fillox/behandlingsrum-3.jpg",
+    alt: "Behandlingsrum med en hvid behandlingsstol med engangsbetræk, en grøn plante, hylder og en håndvask",
+    // 50%: the 728 × 420 strip at 768–1023px keeps air above the chair's back (60% cut it).
+    position: "55% 50%",
+    width: 781,
+    height: 1280,
+    share: { src: "/images/fillox/og-behandlingsrum-3.jpg", width: 781, height: 410 },
+  },
+  /**
+   * Fillox Frederiksberg's treatment room with the diode laser (the owner, 2026-12-01: "Diode
+   * laser"; its brand plate is removed from the file). The laser pages' hero. The same photo as
+   * `behandlingsrum2`: never both on one page.
+   */
+  behandlingsrumLaser: {
+    src: "/images/fillox/behandlingsrum-laser.jpg",
+    alt: "Behandlingsrum med en hvid behandlingsstol og en hvid diodelaser på hjul",
+    position: "88% 55%",
+    width: 1078,
+    height: 1364,
+    share: { src: "/images/fillox/og-behandlingsrum-laser.jpg", width: 1078, height: 566 },
+  },
+  /**
+   * Fillox Frederiksberg's waiting room: armchair, flowers, lit shelves with skincare products
+   * (not on the Botox pages or /ny-hos-fillox). The home testimonial (decorative); no share crop,
+   * as no page shares it. 50% 80%: the landscape slot (1024–1600px) shows the whole bouquet, its
+   * vase and the table top with the shelves and doorway above; at 55% the bouquet was cut in half
+   * at the bottom edge (checked 2026-12-01).
+   */
+  ventevaerelse: {
+    src: "/images/fillox/ventevaerelse.jpg",
+    alt: "Venteværelse med en lys lænestol, en buket blomster og hylder med hudplejeprodukter",
+    position: "50% 80%",
+    width: 1062,
+    height: 1448,
+  },
+  /**
+   * Lit skincare shelves at Fillox Frederiksberg (no person; the brands on the boxes are not
+   * readable). Products in frame: not on the Botox pages or /ny-hos-fillox. The Signatur
+   * ansigtsbehandling hero.
+   */
+  hudplejeHylder: {
+    src: "/images/fillox/hudpleje-hylder.jpg",
+    alt: "Oplyste hylder med hudplejeprodukter på en rosabeige rillet væg med grønne hængeplanter",
+    // 60%: the 728 × 420 strip at 768–1023px shows both shelves down to the lower shelf board.
+    position: "50% 60%",
+    width: 1072,
+    height: 1080,
+    share: { src: "/images/fillox/og-hudpleje-hylder.jpg", width: 1072, height: 563 },
   },
   /** A woman, seen from behind, looking at herself in a white hand mirror. */
   spejl: {
@@ -117,6 +200,23 @@ export const photos = {
     width: 854,
     height: 782,
     share: { src: "/images/fillox/og-behandler-folder.jpg", width: 854, height: 448 },
+  },
+  /**
+   * A smiling practitioner holding a white marking pencil by a hand mirror (checked 2026-12-01: no
+   * product, syringe, needle, vial or treatment; the pencil's print is unreadable, the only logo is
+   * Fillox's own). Nobody has named her: only on a page that names no practitioner (see "People").
+   * The video frame's left edge showed part of a client (hair, a white top) that the pencil points
+   * at: both files leave it out (the photo from x 144, the share crop from x 50 and above the
+   * client's head), so no client and no treatment is in frame. A soft video frame (1062px): fine at
+   * 1x, never in a wide slot such as the blog article header. The rynkebehandling hub's hero.
+   */
+  behandlerBlyant: {
+    src: "/images/fillox/behandler-blyant.jpg",
+    alt: "Smilende behandler i sort Fillox-trøje holder en hvid blyant ved et håndspejl",
+    position: "90% 26%",
+    width: 1062,
+    height: 1149,
+    share: { src: "/images/fillox/og-behandler-blyant.jpg", width: 1156, height: 607 },
   },
   /**
    * A practitioner by a bright window (no product). Small file (830px): no wide slots. Alberte (the
