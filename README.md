@@ -398,6 +398,16 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
   stod undermenuen skubbet til venstre. Fokus blev flyttet til "‹ Behandlinger", mens undermenuen
   stadig gled ind, og Safari rullede menuen sidelæns og blev stående dér. Nu ruller fokus ikke, og
   menuens felt kan slet ikke rulles sidelæns (`components/layout/MobileMenu.tsx`).
+- **`/booking`: kalenderen højere op** (dit skærmbillede: "Man skal scrolle for at se booking
+  sektionen fordi der så meget tekst på toppen. Kan vi måske rykke det med brug for hjælp til
+  booking til efter booking frame. Og de tekster her ligner heller ikk at de har samme str?"):
+  "Brug for hjælp til at booke?" med telefon og e-mail står nu i et lille bånd under kalenderen,
+  i alle bredder (kan kalenderen ikke indlæses, viser kortet selv telefon og e-mail, og så er
+  båndet skjult). De tre tekster under "Book tid" (introen, 18-årslinjen og laserlinjen) har nu
+  samme størrelse og samme afstand imellem sig; før var de to sidste mindre. På en computer (fra
+  1280 px) står de til højre for "Book tid", som på /priser. Kalenderen begynder nu 455 px fra
+  toppen på en iPhone (390 px), før 612 px, og 417 px på en computer (1440 px), før 504 px.
+  Ingen tekst er ændret (`app/booking/page.tsx`).
 - **Advarsel ved finansiering** (du skrev: "Vi skriver del betaling op i rater. Men der skal står
   advarsel at det koster penge at låne penge agtig. Nye finanslov mm" og "Advarsel! Lån med
   omtanke - det koster penge. så længe det står de forskellige steder, burde det vær ok"): "Advarsel!

@@ -5,8 +5,9 @@ import { layoutCopy } from "@/content/layout";
 /**
  * Shown in the booking card instead of the calendar when it cannot load (no JavaScript, the
  * provider's script blocked or failing, or no calendar after a few seconds; GeckoEmbed decides):
- * one line and the two ways to book by hand, the phone and the e-mail, as in the help block above
- * the card. No hooks, so a server component can pass it to the client embed.
+ * one line and the two ways to book by hand, the phone and the e-mail, as in the help block under
+ * the card (app/booking/page.tsx hides that block meanwhile, so they are not shown twice). No
+ * hooks, so a server component can pass it to the client embed.
  */
 export function BookingUnavailable() {
   const copy = layoutCopy.booking.unavailable;
