@@ -394,6 +394,10 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
 
 **Rettet 1/12-2026 (ingen beløb ændret):**
 
+- **Mobilmenuen på iPhone** (dit skærmbillede): når man trykkede på fx "Botox" eller "Fillers",
+  stod undermenuen skubbet til venstre. Fokus blev flyttet til "‹ Behandlinger", mens undermenuen
+  stadig gled ind, og Safari rullede menuen sidelæns og blev stående dér. Nu ruller fokus ikke, og
+  menuens felt kan slet ikke rulles sidelæns (`components/layout/MobileMenu.tsx`).
 - **Advarsel ved finansiering** (du skrev: "Vi skriver del betaling op i rater. Men der skal står
   advarsel at det koster penge at låne penge agtig. Nye finanslov mm" og "Advarsel! Lån med
   omtanke - det koster penge. så længe det står de forskellige steder, burde det vær ok"): "Advarsel!

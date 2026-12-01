@@ -159,17 +159,23 @@ export function MobileMenu({ items, categories, clinics, navLabel, homeLabel }: 
 
   const toggle = (section: Section) => setExpanded((cur) => (cur === section ? null : section));
 
+  // `preventScroll`: the panel being focused is still sliding in (translated off screen), and a
+  // plain focus() scrolls the levels container sideways to reveal it. Chrome clamps that scroll
+  // back as the slide ends; iOS Safari kept it, so level 2 stayed shifted left (owner's iPhone,
+  // 2026-12-01). The container is also `overflow: clip` (no scroll container), see below.
   const showCategory = (slug: string) => {
     setCategorySlug(slug);
     setLevel2(true);
-    requestAnimationFrame(() => backRef.current?.focus());
+    requestAnimationFrame(() => backRef.current?.focus({ preventScroll: true }));
   };
 
   const hideCategory = () => {
     setLevel2(false);
     const slug = categorySlug;
     requestAnimationFrame(() =>
-      dialogRef.current?.querySelector<HTMLElement>(`[data-category-trigger="${slug}"]`)?.focus(),
+      dialogRef.current
+        ?.querySelector<HTMLElement>(`[data-category-trigger="${slug}"]`)
+        ?.focus({ preventScroll: true }),
     );
   };
 
@@ -232,8 +238,16 @@ export function MobileMenu({ items, categories, clinics, navLabel, homeLabel }: 
             </button>
           </div>
 
-          {/* Levels: level 1 (accordions) and level 2 (category) slide horizontally */}
-          <div className="relative flex-1 overflow-hidden">
+          {/* Levels: level 1 (accordions) and level 2 (category) slide horizontally. `overflow: clip`
+              where supported: unlike `hidden` it is not a scroll container, so nothing (focus,
+              find-in-page, assistive tech) can scroll the two panels sideways out of place; older
+              browsers keep `hidden`, and onScroll puts any sideways scroll back to 0. */}
+          <div
+            className="relative flex-1 overflow-hidden supports-[overflow:clip]:overflow-clip"
+            onScroll={(e) => {
+              if (e.currentTarget.scrollLeft !== 0) e.currentTarget.scrollLeft = 0;
+            }}
+          >
             <nav
               aria-label={navLabel}
               inert={level2}
