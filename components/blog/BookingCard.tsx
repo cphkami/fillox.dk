@@ -30,11 +30,14 @@ export function BookingCard({ treatmentSlug, eyebrow, note, hideNoteOnMobile }: 
     >
       <div>
         <Eyebrow className="md:mb-1.5">{eyebrow}</Eyebrow>
-        {/* The card's title: the treatment in the heading face, its price in the body face. */}
+        {/* The card's title: the treatment in the heading face, then the site's one "fra" price
+            (ARCHITECTURE → "Like for like": `text-small` semibold accent; 6art drew it in the
+            title's size, muted 400, as it was until 2026-12-01). Unbroken, so a wrapped line never
+            starts with the dot. */}
         <p className="text-lead max-md:mt-3">
           <span className="font-heading tracking-display text-heading">{name}</span>
           {treatment.priceFrom ? (
-            <span className="text-muted">
+            <span className="text-small font-semibold whitespace-nowrap text-accent">
               {blogPage.separator}
               {formatPriceFrom(treatment.priceFrom)}
             </span>

@@ -8,9 +8,9 @@ type AboutHeroProps = { hero: AboutPageCopy["hero"]; titleId: string };
 /**
  * Om os hero.
  * - Desktop (6om, ≥1024px): sand panel, text left and photo right, min 600px high (680px on the
- *   1600px canvas; the panel spans the surface band). The owner's intro (October 2026) is three
- *   paragraphs, so the text column is the wider one (1.3 : 1; 1.15 : 1 from 1280, where the H1
- *   has room) and the H1 one step smaller than
+ *   1600px canvas; the panel spans the surface band). The owner's intro (October 2026) was three
+ *   paragraphs (two since 2026-12-01), so the text column is the wider one (1.3 : 1; 1.15 : 1
+ *   from 1280, where the H1 has room) and the H1 one step smaller than
  *   6om's 64px: "Ekspertbehandling" is one long word (≈ 9.05em of Poppins 500), which must fit
  *   the column on one line: 48px at 1024–1279 (`text-h1-xs`: 434px in a 440px column at 1024),
  *   52 → 60px from 1280 (`text-h1-sm`).
@@ -18,14 +18,16 @@ type AboutHeroProps = { hero: AboutPageCopy["hero"]; titleId: string };
  *   portrait group photo; `imagePositionDesktop` from 1024px, where the cell is a portrait.
  * - Mobile (mo): rounded photo on top, text on cream below, full-width CTA. The H1 is 36px from
  *   396px and 9.1vw below (30px at 320), so the word fits the 280–350px column.
- * - Text: the eyebrow is the source's page title, the H1 its bold opening line, then the first
- *   paragraph as the lead (`text-lead`, ink, 42ch ≈ 60 characters) and the other two as body
- *   text (`text-body`, muted, 48ch ≈ 68 characters).
+ * - Text: the eyebrow is the source's page title, the H1 its bold opening line, then the intro
+ *   (`hero.lead` and `hero.paragraphs`) as one block in the site's hero-intro style
+ *   (ARCHITECTURE → "Like for like"): every paragraph 16px / 1.7 muted, `text-lead` / 1.75 from
+ *   768px, 44ch (≈ 62 characters), 12 → 16px between paragraphs. Until 2026-12-01 the first
+ *   paragraph was a larger ink lead above smaller body paragraphs.
  * - Type: the H1 is the heading font (Poppins 500, espresso `text-heading`; -0.025em from 768px
  *   like the home H1); the rest is Figtree. "Mød vores team ↓" (the source's "[Mød vores team]")
  *   is the site's text link: ink over a plum underline, accent on hover. Beside the
  *   button from 768px (6om); below 768px centred under the full-width button (mo has no such
- *   link, but the owner's text puts the team after five long sections, so phones get the jump
+ *   link, but the owner's text puts the team after four long sections, so phones get the jump
  *   too). Its 12px `after:` hit area keeps it ≥ 44px high without touching the button.
  */
 export function AboutHero({ hero, titleId }: AboutHeroProps) {
@@ -41,11 +43,12 @@ export function AboutHero({ hero, titleId }: AboutHeroProps) {
         <Photo
           image={hero.image}
           imgClassName="lg:object-(--about-hero-photo-lg)!"
-          // Desktop: the portrait group photo (1206 × 1468 = 0.82) covers the photo column (≈ 435 ×
-          // 800px at 1024, ≈ 715 × 760 on the 1600 canvas): it is drawn at the column's width, or
-          // at panel height × 0.82 where that is wider (≈ 660px at 1024). Below 1024px the band's
-          // width (280 / 440px high).
-          sizes="(min-width: 1600px) 720px, (min-width: 1024px) 680px, 100vw"
+          // Desktop: the portrait group photo (1206 × 1468 = 0.82) covers the photo column (424 ×
+          // 600px at 1024, 535 × 600 at 1279, 714 × 681 on the 1600 canvas; measured 2026-12-01,
+          // when the shorter intro left the panel at its min-height): it is drawn at the column's
+          // width, or at panel height × 0.82 where that is wider (493px at 1024–1180); from 1280px
+          // the column (≈ 45vw) is the wider. Below 1024px the band's width (280 / 440px high).
+          sizes="(min-width: 1600px) 720px, (min-width: 1280px) 45vw, (min-width: 1024px) 540px, 100vw"
           priority
           radius="var(--hero-photo-radius)"
           className="mt-2 h-[280px] [--hero-photo-radius:24px] md:h-[440px] lg:order-last lg:mt-0 lg:h-auto lg:min-h-fluid-600/680 lg:[--hero-photo-radius:0px]"
@@ -58,8 +61,8 @@ export function AboutHero({ hero, titleId }: AboutHeroProps) {
           >
             {hero.title}
           </h1>
-          <p className="text-lead leading-[1.6] text-pretty text-ink md:max-w-[42ch]">{hero.lead}</p>
-          <div className="mt-4 grid gap-3.5 text-body leading-[1.7] text-pretty text-muted md:mt-5 md:max-w-[48ch] md:leading-[1.75]">
+          <div className="grid gap-3 text-[16px] leading-[1.7] text-pretty text-muted md:max-w-[44ch] md:gap-4 md:text-lead md:leading-[1.75]">
+            <p>{hero.lead}</p>
             {hero.paragraphs.map((text) => (
               <p key={text}>{text}</p>
             ))}

@@ -61,23 +61,27 @@ export function ClinicCard({ clinic, copy, comingSoon, priorityPhoto }: ClinicCa
             The title uses the leading-[1.1] py-[.2em] recipe for headings set with line-height
             normal (one line looks the same, a wrapped name keeps a 1.1 gap), except at 768–1279px:
             there the swap changes the 24 / 28px line box by 1 / 0.02px and shifts the cards below,
-            and every name fits on one line with room to spare. */}
+            and every name fits on one line with room to spare. The name is `text-heading` at every
+            width, as every Poppins title on light (mk drew it plum on phones; plum there until
+            2026-12-01). */}
         <div className="flex items-center justify-between gap-3 md:mb-2.5 xl:mb-fluid-10">
           <h2
             id={titleId}
-            className="py-[.2em] font-heading text-[20px] leading-[1.1] text-accent md:py-0 md:text-[24px] md:leading-[normal] md:tracking-display md:text-heading lg:text-h3-lg xl:py-[.2em] xl:leading-[1.1]"
+            className="py-[.2em] font-heading text-[20px] leading-[1.1] text-balance text-heading md:py-0 md:text-[24px] md:leading-[normal] md:tracking-display lg:text-h3-lg xl:py-[.2em] xl:leading-[1.1]"
           >
             {clinic.fullName}
           </h2>
           {soon && (comingSoon?.openingNoteShort ?? clinic.openingNote) ? (
-            <p className="shrink-0 rounded-full bg-secondary px-3 py-[5px] text-[12px] font-semibold text-accent md:hidden">
+            // The shared badge, as the photo's opening-note pill from 768px: uppercase micro,
+            // semibold, +.12em (12px sentence case until 2026-12-01).
+            <p className="shrink-0 rounded-full bg-secondary px-3 py-[5px] text-micro font-semibold tracking-[.12em] text-accent uppercase md:hidden">
               {comingSoon?.openingNoteShort ?? clinic.openingNote}
             </p>
           ) : null}
         </div>
 
         {soon ? (
-          <p className="text-[15px] leading-[1.6] text-muted md:mb-[22px] md:text-body md:leading-[1.75] xl:mb-fluid-22 xl:max-w-[56ch] xl:text-pretty">
+          <p className="text-body leading-[1.65] text-pretty text-muted md:mb-[22px] md:leading-[1.75] xl:mb-fluid-22 xl:max-w-[56ch]">
             <ResponsiveText mobile={comingSoon?.noteShort} desktop={clinic.note} />
           </p>
         ) : (
@@ -90,7 +94,7 @@ export function ClinicCard({ clinic, copy, comingSoon, priorityPhoto }: ClinicCa
                 The breakpoint is written min-[90rem] (= 1440px): in rem, like md/lg/xl, so Tailwind
                 orders it after them; a px value would sort first and lose to md:mt-[18px] etc. */}
             <div className="contents min-[90rem]:mb-fluid-22 min-[90rem]:grid min-[90rem]:grid-cols-2 min-[90rem]:gap-x-6">
-              <address className="text-[15px] leading-[1.6] text-muted not-italic md:text-body md:leading-[1.75]">
+              <address className="text-body leading-[1.65] text-muted not-italic md:leading-[1.75]">
                 {clinic.address.map((line, i) => (
                   <span key={i} className="block">
                     {line}
@@ -104,10 +108,11 @@ export function ClinicCard({ clinic, copy, comingSoon, priorityPhoto }: ClinicCa
                   <h3 className="sr-only">{copy.hoursLabel}</h3>
                   {/* The two auto columns share the width (6kl); from 1280px the list stops at the
                       design's 480px text width, so the hours don't drift to the middle of a wide card,
-                      and from 1440px (next to the address) the columns hug their content. Next to the
-                      address the hours step up to text-body-sm (15.5 → 16px against its 17 → 18px, the
-                      design's 16:14 ratio), so the opening hours don't read smaller than the address. */}
-                  <dl className="rounded-[14px] bg-sand px-4 py-3 text-small leading-[1.7] md:grid md:grid-cols-[auto_auto] md:gap-x-6 md:gap-y-1 md:rounded-none md:bg-transparent md:p-0 md:leading-normal md:text-muted xl:max-w-[480px] min-[90rem]:justify-start min-[90rem]:gap-x-10 min-[90rem]:gap-y-0 min-[90rem]:text-body-sm min-[90rem]:leading-[calc(var(--text-body)*1.75)]">
+                      and from 1440px (next to the address) the columns hug their content, on the
+                      address's line height. The hours are the card text's size at every width
+                      (`text-body`, as the address; until 2026-12-01 the design's 14px, 15.5 → 16px
+                      from 1440): every day and time stays on one line from 320 to 1600px. */}
+                  <dl className="rounded-[14px] bg-sand px-4 py-3 text-body leading-[1.7] md:grid md:grid-cols-[auto_auto] md:gap-x-6 md:gap-y-1 md:rounded-none md:bg-transparent md:p-0 md:leading-normal md:text-muted xl:max-w-[480px] min-[90rem]:justify-start min-[90rem]:gap-x-10 min-[90rem]:gap-y-0 min-[90rem]:leading-[calc(var(--text-body)*1.75)]">
                     {clinic.hours.map((h) => (
                       <div key={h.days} className="flex justify-between gap-4 md:contents">
                         <dt>

@@ -556,7 +556,8 @@ const members: TeamRosterMember[] = [
           {
             title: "En solid vurdering",
             text: "Du får altid en solid vurdering, før du bliver behandlet, så du ved, hvad der giver mening for dig.",
-            textShort: "Du får altid en solid vurdering før behandlingen.",
+            // "før behandlingen." stays together (no-break space): at 16px it left "behandlingen." alone.
+            textShort: "Du får altid en solid vurdering før\u00a0behandlingen.",
           },
         ],
       },
@@ -764,7 +765,8 @@ const members: TeamRosterMember[] = [
     },
     clinicSlugs: worksAt.annika,
     bio: "Annika er uddannet kosmetisk sygeplejerske i Fillox af Tom og har stor viden om det æstetiske felt og de forskellige behandlinger og muligheder.",
-    bioShort: "Uddannet i Fillox af Tom, med stor viden om behandlinger og muligheder.",
+    // "og muligheder." stays together (no-break space), so a 320px card never ends on one word.
+    bioShort: "Uddannet i Fillox af Tom, med stor viden om behandlinger og\u00a0muligheder.",
     quote: "“Jeg er først tilfreds, når du er glad og tilfreds.”",
     authorBio: "Kosmetisk sygeplejerske, uddannet i Fillox af Tom.",
     link: { label: "Se hvad Annika tilbyder", href: profileHref("annika") },

@@ -53,7 +53,7 @@ export function Bestsellers({ copy, items }: { copy: HomePage["bestsellers"]; it
         intro={copy.intro}
         // 48ch, not SectionHeading's 52ch: Figtree fits more characters into a ch than Poppins
         // did (production's 56ch ran to 75–80 characters a line); 48ch keeps the design's breaks.
-        introClassName="max-md:mt-3 max-md:leading-[1.7] md:max-w-[48ch]"
+        introClassName="max-md:mt-3 md:max-w-[48ch]"
         className="mb-4 md:mb-10 lg:mb-fluid-50"
       />
 
@@ -92,7 +92,8 @@ export function Bestsellers({ copy, items }: { copy: HomePage["bestsellers"]; it
                 <span
                   className={cn(
                     "w-[22px] shrink-0 text-[13px] font-semibold text-accent",
-                    "lg:w-auto lg:text-small lg:font-normal lg:tracking-[2px] lg:text-band-accent",
+                    // From 1024px the eyebrow's type (12px bold +2px; 14px regular until 2026-12-01).
+                    "lg:w-auto lg:text-micro lg:font-bold lg:tracking-[2px] lg:text-band-accent",
                     fade,
                     inkOnActive,
                   )}
@@ -100,12 +101,12 @@ export function Bestsellers({ copy, items }: { copy: HomePage["bestsellers"]; it
                   {item.number}
                 </span>
                 <div className="min-w-0 flex-1 lg:contents">
-                  <h3 className={cn("font-heading text-[min(18px,5.25vw)] text-heading lg:text-h3 lg:tracking-display lg:text-on-band", fade, headingOnActive)}>
+                  <h3 className={cn("font-heading text-[min(18px,5.25vw)] text-balance text-heading lg:text-h3 lg:tracking-display lg:text-on-band", fade, headingOnActive)}>
                     {item.name}
                   </h3>
                   <p
                     className={cn(
-                      "text-[13px] leading-[1.5] text-pretty text-muted lg:text-body lg:text-band-body",
+                      "text-body leading-[1.65] text-pretty text-muted lg:leading-[1.75] lg:text-band-body",
                       fade,
                       "lg:group-hover:text-muted lg:group-focus-visible:text-muted lg:group-active:text-muted",
                     )}
@@ -114,8 +115,10 @@ export function Bestsellers({ copy, items }: { copy: HomePage["bestsellers"]; it
                   </p>
                   <p
                     className={cn(
-                      "mt-1.5 text-[14px] font-semibold text-accent",
-                      "lg:mt-0 lg:text-small lg:font-normal lg:tracking-[1px] lg:text-band-accent lg:uppercase",
+                      // The site's one "fra" price (ARCHITECTURE → "Like for like"): normal case,
+                      // `text-small` semibold accent (band-accent on the band); until 2026-12-01 it
+                      // turned 400 uppercase with +1px tracking from 1024px.
+                      "mt-1.5 text-small font-semibold text-accent lg:mt-0 lg:text-band-accent",
                       fade,
                       inkOnActive,
                     )}

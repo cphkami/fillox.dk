@@ -93,10 +93,12 @@ function Half({ image, tone, sizes, className, style }: HalfProps) {
   return (
     <div className="relative min-w-0" style={style}>
       <Photo image={image} sizes={sizes} className={className} />
+      {/* The shared badge (text-micro semibold +.12em uppercase) at every width; until 2026-12-01
+          it was sentence case without tracking below 768px. */}
       <span
         aria-hidden="true"
         className={cn(
-          "absolute top-2 left-2 rounded-full bg-cream px-2.5 py-[3px] text-micro font-semibold text-ink md:top-3.5 md:left-3.5 md:px-3.5 md:py-1.5 md:tracking-[.12em] md:uppercase",
+          "absolute top-2 left-2 rounded-full bg-cream px-2.5 py-[3px] text-micro font-semibold tracking-[.12em] text-ink uppercase md:top-3.5 md:left-3.5 md:px-3.5 md:py-1.5",
           tone === "after" && "md:bg-accent md:text-on-accent",
         )}
       >

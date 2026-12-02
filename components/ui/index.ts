@@ -15,3 +15,4 @@ export { ResponsiveText } from "./ResponsiveText";
 export { HoneypotField } from "./HoneypotField";
 export { JoinedLines } from "./JoinedLines";
 export { HoursSummary, splitHours } from "./HoursSummary";
+export { inlineLinkBandClasses, inlineLinkClasses, inlineLinkFooterClasses } from "./inlineLink";

@@ -41,7 +41,7 @@
   /* Taupe and placeholder are darkened versions of the design's #b39c89 / #8a7f7c (same hue) so
      they pass WCAG AA (4.5:1) as body-size text: taupe 4.65 on sand, 5.45 on offwhite, 5.69 on
      white; placeholder 5.02 on offwhite, 5.25 on white. */
-  --color-taupe: #7a624f; /* prices and price notes, the /priser hero eyebrow */
+  --color-taupe: #7a624f; /* price notes (prices are text-heading since 2026-12-01); price group labels, list numbers */
   --color-placeholder: #746a67; /* input placeholder text (the only placeholder colour) */
   /* Form field borders (Sandbeige deepened): ≥ 3:1 so a field's edge is visible (WCAG 1.4.11):
      4.17:1 on white, 3.99 on offwhite, 3.40 on sand. Hover and focus turn the border plum. */
@@ -143,9 +143,10 @@
 /*
  * Fonts (loaded by next/font in app/layout.tsx):
  * - Figtree (--font-figtree, variable 400–700) is the site font: running text, nav, buttons,
- *   eyebrows, labels, prices, forms, menus, footer. Utility: font-sans (the body default).
+ *   eyebrows, labels, prices, forms, menus, footer, review quotes and pull statements (regular
+ *   weight). Utility: font-sans (the body default).
  * - Poppins 500 (--font-poppins) is for headings only: H1–H3, hero stat numbers, card / column
- *   titles, the mega menu's heading, the big review quote. Utility: font-heading (family + weight
+ *   titles, the mega menu's heading, display subtitles, form success titles. Utility: font-heading (family + weight
  *   500), with text-heading (espresso) on light or text-on-band on a band.
  * Symbol glyphs the fonts lack (▾ ★ ✕) fall through to the generic sans-serif, as in the design.
  */
@@ -233,21 +234,21 @@
   --text-small: clamp(14px, calc(10px + 0.3125vw), 15px); /* 14 → 15: passive small text (addresses, captions, meta, footer body, legal, breadcrumbs) */
   --text-ui-sm: clamp(14px, calc(6px + 0.625vw), 16px); /* 14 → 16: small text you act on (ArrowLink, price rows, form labels, footer nav links) */
   /* Body */
-  --text-body-sm: clamp(15px, calc(11px + 0.3125vw), 16px); /* 15 → 16: the design's 15px copy, desktop newsletter input */
-  --text-body: clamp(16px, calc(8px + 0.625vw), 18px); /* 16 → 18: body, intros, card text, captions, FAQ answers, inputs */
+  --text-body-sm: clamp(15px, calc(11px + 0.3125vw), 16px); /* 15 → 16: the design's 15px copy as a label (mega menu panel, short semibold lines, the men's hero facts from 768px); never running text */
+  --text-body: clamp(16px, calc(8px + 0.625vw), 18px); /* 16 → 18: body, section and band text, intros, card text, a practitioner's quote, FAQ answers, inputs */
   --text-body-lg: clamp(17px, calc(9px + 0.625vw), 19px); /* 17 → 19: article and text-page body */
   --text-lead: clamp(18px, calc(10px + 0.625vw), 20px); /* 18 → 20: hero lead / intro, FAQ questions, fact values */
-  --text-title: clamp(19px, calc(11px + 0.625vw), 21px); /* 19 → 21: blog card titles, article intro, text-page lead */
+  --text-title: clamp(19px, calc(11px + 0.625vw), 21px); /* 19 → 21: article intro, text-page lead */
+  --text-card-title: clamp(19px, calc(7px + 0.9375vw), 22px); /* 19 → 22: blog card titles in columns (/blog, articles, treatment pages) */
   /* Titles */
   --text-h4: clamp(20px, calc(12px + 0.625vw), 22px); /* 20 → 22: small card / column title */
   --text-title-lg: clamp(21px, calc(13px + 0.625vw), 23px); /* 21 → 23: article H3, article blockquote */
   --text-h3: clamp(22px, calc(10px + 0.9375vw), 25px); /* 22 → 25: card titles */
   --text-h3-md: clamp(24px, calc(8px + 1.25vw), 28px); /* 24 → 28: band / card title (Om os "Fagligt ansvarlig" name) */
-  --text-stat: clamp(26px, calc(10px + 1.25vw), 30px); /* 26 → 30: hero stat numbers */
   --text-h3-lg: clamp(28px, calc(12px + 1.25vw), 32px); /* 28 → 32: large card title (clinic cards), article H2 */
   --text-quote: clamp(28px, calc(12px + 1.25vw), 32px); /* 28 → 32: large pull quote / testimonial */
   /* Display */
-  --text-h2-sm: clamp(32px, calc(8px + 1.875vw), 38px); /* 32 → 38: compact section H2 (blog lists, newsletter, booking bands) */
+  --text-h2-sm: clamp(32px, calc(8px + 1.875vw), 38px); /* 32 → 38: compact section H2 (blog lists, newsletter); closing bands use text-h2 */
   --text-h2-md: clamp(36px, calc(12px + 1.875vw), 42px); /* 36 → 42: large card title (blog featured post) */
   --text-h2: clamp(40px, calc(8px + 2.5vw), 48px); /* 40 → 48: section H2 */
   --text-h1-xs: clamp(48px, calc(16px + 2.5vw), 56px); /* 48 → 56: article H1 (blog post) */

@@ -412,7 +412,8 @@ export function MobileMenu({ items, categories, clinics, navLabel, homeLabel }: 
                           className="flex min-h-[61px] items-center justify-between gap-3 border-b border-line"
                         >
                           <span className="text-[17px] font-medium">{t.mobileName}</span>
-                          <span className="text-[14px] whitespace-nowrap text-muted">
+                          {/* The site's one "fra" price (ARCHITECTURE → "Like for like"): text-small semibold accent. */}
+                          <span className="text-small font-semibold whitespace-nowrap text-accent">
                             {t.price}&nbsp;<span aria-hidden="true">›</span>
                           </span>
                         </Link>

@@ -14,10 +14,14 @@ const EM_PER_CHAR = 0.58;
 
 const SOFT_HYPHEN = "­";
 
-/** H1 size from 768px: the page H1, or the article H1 for a long "compact" one (detail.headingSize). */
+/**
+ * H1 size from 768px: the page H1 (52px at 768–1023, `text-h1` from 1024, as every page H1), or
+ * the article H1 for a long "compact" one (detail.headingSize).
+ */
 const h1Size = {
-  default: "md:text-[length:min(var(--text-h1),100cqi/var(--title-fit))]",
-  compact: "md:text-[length:min(var(--text-h1-xs),100cqi/var(--title-fit))]",
+  default:
+    "md:text-[length:min(52px,100cqi/var(--title-fit))] md:leading-[1.04] lg:text-[length:min(var(--text-h1),100cqi/var(--title-fit))] lg:leading-[1.02]",
+  compact: "md:text-[length:min(var(--text-h1-xs),100cqi/var(--title-fit))] md:leading-[1.02]",
 };
 
 /**
@@ -34,20 +38,21 @@ const crumbLink = "relative -mx-1 px-1 py-[13px] transition-colors hover:text-ac
 
 /**
  * Photo slot height `sizes` assumes at 1024–1599px. The slot is as tall as the text column, at
- * least 640 → 720px (min-h-fluid-640/720); measured 665–850px on template pages and up to 971px on
- * a long-form page (more intro paragraphs), so these are upper estimates.
+ * least 640 → 720px (min-h-fluid-640/720); measured 665–850px on template pages and up to 1003px
+ * on a long-form page (Andre behandlingsmuligheder at 1024px: more intro paragraphs, in the lead's
+ * size since 2026-12-01; 971px before), so these are upper estimates.
  */
-const SLOT_H = { template: 860, longform: 980 };
-/** The same from 1600px (measured 765–842px; a long-form page 905px). */
-const SLOT_WIDE_H = { template: 860, longform: 920 };
+const SLOT_H = { template: 860, longform: 1010 };
+/** The same from 1600px (measured 765–842px; a long-form page 968px, 905px before 2026-12-01). */
+const SLOT_WIDE_H = { template: 860, longform: 970 };
 /** Photo slot below 768px: (100vw − 40px) × 300px. */
 const MOBILE_SLOT_H = 300;
 
 /**
  * Photo `sizes`. The slot is ≈ 488–768px wide from 1024px (50/50 split of the panel; 768px on the
  * 1600px canvas) and as tall as the text, so a photo whose aspect is wider than the slot's is
- * cropped from the sides and painted slot-height × aspect wide (spejl.jpg, 1.52, in a 971px-tall
- * slot: ≈ 1480px), wider than the slot. Its size is that painted width, so it stays sharp on 1x
+ * cropped from the sides and painted slot-height × aspect wide (spejl.jpg, 1.52, in a 1003px-tall
+ * slot: ≈ 1525px), wider than the slot. Its size is that painted width, so it stays sharp on 1x
  * screens; a narrow portrait photo keeps the slot width (50vw). The `image.zoom` scale is included.
  * 768–1023: the photo spans the panel (420px tall, wide enough for photos up to ≈ 1.7 : 1).
  * Below 768 the 300px-tall slot paints a landscape photo 300px × aspect wide (1548 × 1016 →
@@ -95,11 +100,11 @@ export type TreatmentHeroView = Pick<
 export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
   const { hero } = view;
   const hasIntro = Boolean(hero.intro?.length);
-  // The H1 keeps the design size (36px / 64px, growing to 76px on wide screens via --text-h1; a
-  // "compact" H1 48 → 56px from 768 via --text-h1-xs) unless its longest word would not fit the
-  // column ("Signatur ansigtsbehandling"); then it shrinks to fit (100cqi = column width). A word
-  // with a soft hyphen counts as its parts, each with the hyphen the break adds
-  // ("behandlings-" + "muligheder").
+  // The H1 keeps the page H1 size (min(36px, 9.25vw), 52px at 768–1023, 64px from 1024, growing to
+  // 76px on wide screens via --text-h1; a "compact" H1 48 → 56px from 768 via --text-h1-xs) unless
+  // its longest word would not fit the column ("Signatur ansigtsbehandling"); then it shrinks to
+  // fit (100cqi = column width). A word with a soft hyphen counts as its parts, each with the
+  // hyphen the break adds ("behandlings-" + "muligheder").
   const longestWord = Math.max(
     ...view.heading
       .split(/\s+/)
@@ -138,7 +143,7 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
           <h1
             style={titleFit}
             className={cn(
-              "order-2 font-heading text-[length:min(36px,100cqi/var(--title-fit))] leading-[1.08] tracking-display text-balance text-heading [overflow-wrap:break-word] md:mb-[22px] md:leading-[1.02] md:tracking-hero xl:mb-fluid-22",
+              "order-2 font-heading text-[length:min(36px,9.25vw,100cqi/var(--title-fit))] leading-[1.08] tracking-display text-balance text-heading [overflow-wrap:break-word] md:mb-[22px] md:tracking-hero xl:mb-fluid-22",
               h1Size[view.headingSize ?? "default"],
             )}
           >
@@ -166,8 +171,10 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
           </p>
 
           {hasIntro ? (
-            // Body size under the larger lead; 49ch at 16px ends where the lead's 44ch at 18px does.
-            <div className="order-5 grid gap-3 text-[16px] leading-[1.7] text-pretty text-muted md:mb-[30px] md:max-w-[49ch] md:text-body md:leading-[1.75] md:last:mb-0 xl:mb-fluid-30">
+            // The hero intro's one style (ARCHITECTURE → "Like for like"): the paragraphs after the
+            // lead are the lead's size, colour and 44ch measure, 12 → 16px apart (the lead's own
+            // gap above them), not a smaller body size (until 2026-12-01: `text-body`, 49ch).
+            <div className="order-5 grid gap-3 text-[16px] leading-[1.7] text-pretty text-muted md:mb-[30px] md:max-w-[44ch] md:gap-4 md:text-lead md:leading-[1.75] md:last:mb-0 xl:mb-fluid-30 xl:gap-fluid-16">
               {hero.intro?.map((text) => <p key={text}>{text}</p>)}
             </div>
           ) : null}
@@ -188,12 +195,16 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
                   key={fact.label}
                   className="rounded-[18px] bg-white px-4 py-3.5 max-md:shadow-card max-[339px]:px-2.5 md:rounded-2xl md:p-[18px] xl:p-fluid-18"
                 >
-                  {/* 12px (the design's 11, raised to the minimum); tracking 1px below 375px so
-                      "KONSULTATION" fits a 320px screen's tile. */}
-                  <dt className="text-[12px] tracking-[1.5px] text-muted uppercase max-[374px]:tracking-[1px] md:mb-1.5 md:text-micro md:font-bold md:tracking-[2px] md:text-accent">
+                  {/* The fact box's one look (ARCHITECTURE → "Like for like"; the profiles' fact cards
+                      too): the label is the eyebrow at every width (12px, the design's 11 raised to
+                      the minimum; tracking 1px below 375px so "KONSULTATION" fits a 320px screen's
+                      tile), the value Figtree 600 espresso, 15px on phones and `text-lead` in these
+                      small tiles from 768px (6c). Until 2026-12-01 the phone label was muted 400 and
+                      the value Poppins from 768px. */}
+                  <dt className="text-micro font-bold tracking-[2px] text-accent uppercase max-[374px]:tracking-[1px] md:mb-1.5">
                     {fact.label}
                   </dt>
-                  <dd className="mt-0.5 text-[15px] font-semibold md:mt-0 md:font-heading md:text-lead md:tracking-display md:text-heading">
+                  <dd className="mt-0.5 text-[15px] font-semibold text-heading md:mt-0 md:text-lead">
                     {fact.value}
                   </dd>
                 </div>
@@ -205,8 +216,9 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
             // The credit warning under "Finansiering: Via Sundhed+" (owner 2026-12-01; the EU consumer
             // credit directive asks for a clear and prominent one): semibold, on the grid's left
             // edge, 10px under it below 768px (the column's 16px gap, pulled up) and 12px from 768.
-            // `text-heading` at every width, as the H1 and fact values above it and the same
-            // warning in the /priser box, so the sentence reads alike everywhere.
+            // `text-heading` at every width, as the H1 and the fact values above it (Figtree 600
+            // espresso, like this line) and the same warning in the /priser box, so the sentence
+            // reads alike everywhere.
             <p className="order-5 -mt-1.5 text-small leading-[1.5] font-semibold text-pretty text-heading md:mt-3 md:mb-[30px] xl:mt-fluid-12 xl:mb-fluid-30">
               {hero.factsNote}
             </p>

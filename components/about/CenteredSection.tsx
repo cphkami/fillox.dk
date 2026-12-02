@@ -21,7 +21,7 @@ export function CenteredSection({ copy }: CenteredSectionProps) {
       </AboutHeading>
       <Prose paragraphs={copy.paragraphs} className="mt-6 md:mx-auto md:mt-8 lg:mt-fluid-40" />
       {/* The rules span the prose measure: the wrapper is set in the prose size, so 52ch matches. */}
-      <div className="my-8 border-y border-rule/50 py-7 text-body-lg md:mx-auto md:my-10 md:max-w-[52ch] md:py-9 lg:my-fluid-48 lg:py-fluid-40">
+      <div className="my-8 border-y border-rule/50 py-7 text-body md:mx-auto md:my-10 md:max-w-[52ch] md:py-9 lg:my-fluid-48 lg:py-fluid-40">
         <Statement className="md:text-center">{copy.statement}</Statement>
       </div>
       <Prose paragraphs={[copy.closing]} className="md:mx-auto" />

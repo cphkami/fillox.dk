@@ -16,11 +16,14 @@ function cardSizes(scale: number): string {
  * gender, and no choice of practitioner: see content/pages/men.ts → care). The heading, a short
  * intro and "Mød hele teamet" sit in the left column of the page's 1 : 1.6 split from 1024px;
  * three practitioners share the right one, each with a square-cornered 4:5 portrait (the page's
- * straighter look), name, title and their own quote under a Sandbeige rule (decorative).
+ * straighter look), name, title and their own quote beside a 2px accent rule (the one style of a
+ * practitioner's own quote, as on the /om-os team cards and the treatment pages' "Din behandler":
+ * Figtree 400, `text-body`, leading 1.6, ink).
  *
  * Each card links to the practitioner's profile: the name is the link, and its ::after covers
  * the card (the <li> is the positioned box), so the whole card is the hit area; hovering the
- * card underlines the name. No "Book tid hos …" (the calendar cannot preselect a practitioner).
+ * card underlines the name and turns it accent, as on every team card. No "Book tid hos …" (the
+ * calendar cannot preselect a practitioner).
  *
  * Below 768px each practitioner is a row (104px portrait beside the text); from 768px three
  * columns. Image `sizes`: a third of the right column from 1024px ((1440 − 77) × 1.6 / 2.6 =
@@ -66,10 +69,10 @@ export function MenCare({ copy, people }: { copy: MenPage["care"]; people: MenCa
               className="aspect-[4/5] w-[104px] shrink-0 self-start [--photo-radius:18px] md:w-full md:[--photo-radius:24px]"
             />
             <div className="min-w-0 md:mt-5 xl:mt-fluid-20">
-              <h3 className="font-heading text-[20px] leading-[1.25] tracking-display text-heading md:text-h4">
+              <h3 className="font-heading text-[20px] leading-[1.25] tracking-display text-balance text-heading md:text-h4">
                 <Link
                   href={profileHref}
-                  className="decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0"
+                  className="decoration-1 underline-offset-4 group-hover:text-accent group-hover:underline after:absolute after:inset-0"
                 >
                   {member.fullName ?? member.name}
                 </Link>
@@ -80,7 +83,7 @@ export function MenCare({ copy, people }: { copy: MenPage["care"]; people: MenCa
                 <TitleParts text={member.title ?? member.role} />
               </p>
               {member.quote ? (
-                <blockquote className="mt-3 border-l-2 border-rule pl-3 text-body leading-[1.6] text-pretty text-ink md:mt-4">
+                <blockquote className="mt-3 border-l-2 border-accent pl-3 text-body leading-[1.6] text-pretty text-ink md:mt-4">
                   <p>{member.quote}</p>
                 </blockquote>
               ) : null}

@@ -33,11 +33,14 @@ export function FooterNewsletter({ className }: { className?: string }) {
         <Eyebrow tone="footer">{copy.eyebrow}</Eyebrow>
         <h2
           id={ids.title}
-          className="font-heading text-[24px] leading-[1.15] tracking-display text-balance text-on-footer md:text-[28px] xl:text-h3-lg"
+          // The compact newsletter heading, the same as the /blog newsletter band ("Få nyt fra Fillox"
+          // in one size everywhere; ARCHITECTURE "Type scale" → text-h2-sm). Since 2026-12-01; it
+          // was 24 / 28 / text-h3-lg, a step below the /blog band.
+          className="font-heading text-[28px] leading-[1.15] tracking-display text-balance text-on-footer md:text-[32px] xl:text-h2-sm"
         >
           {copy.title}
         </h2>
-        <p id={ids.text} className="text-body leading-[1.6] text-pretty text-footer-body">
+        <p id={ids.text} className="text-body leading-[1.7] text-pretty text-footer-body md:leading-[1.75]">
           {copy.text}
         </p>
       </div>

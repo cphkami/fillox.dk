@@ -23,13 +23,12 @@ export function Hero({ hero }: { hero: HomePage["hero"] }) {
     <Container as="section" gutter="surface" aria-labelledby="home-hero-title" className="leading-[1.5]">
       <div className="grid overflow-hidden rounded-[24px] bg-sand lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
         <div className="flex flex-col justify-center gap-4 px-5 pt-7 pb-[30px] md:gap-0 md:px-10 md:pt-12 md:pb-14 lg:pt-[120px] lg:pr-8 lg:pb-[72px] lg:pl-14 xl:pt-[clamp(80px,calc(280px-12.5vw),120px)] xl:pb-[clamp(56px,calc(136px-5vw),72px)] xl:pl-16 2xl:pl-20">
-          <Eyebrow tone="muted" className="md:mb-[22px] md:text-small md:font-semibold md:tracking-[.2em]">
-            {hero.eyebrow}
-          </Eyebrow>
+          {/* The eyebrow of every page (accent 12px bold +2px; 6a drew it muted 14px 600 +.2em). */}
+          <Eyebrow className="md:mb-[22px]">{hero.eyebrow}</Eyebrow>
 
           <h1
             id="home-hero-title"
-            className="font-heading text-[36px] leading-[1.08] tracking-display text-balance text-heading md:mb-[30px] md:text-[56px] md:leading-[1.02] md:tracking-hero lg:text-h1"
+            className="font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-balance text-heading md:mb-[30px] md:text-[52px] md:leading-[1.04] md:tracking-hero lg:text-h1 lg:leading-[1.02]"
           >
             {/* "Fremhæv din" stays on one line wherever it fits (the balanced H1 otherwise broke as
                 "Fremhæv / din naturlige / skønhed" at 320–380px and "… naturlige / skønhed" at
@@ -66,8 +65,9 @@ export function Hero({ hero }: { hero: HomePage["hero"] }) {
             </ButtonLink>
           </div>
 
-          {/* cn() does not merge Tailwind classes, so the 13px override needs a variant to beat the base 14px. */}
-          <TrustpilotRating size="sm" linked className="max-md:text-[13px] md:hidden" />
+          {/* The Trustpilot label is `text-small` everywhere (hero, mobile menu, footer pill, the
+              treatment pages' score card); the mobile hero was 13px until 2026-12-01. */}
+          <TrustpilotRating size="sm" linked className="md:hidden" />
           <TrustpilotRating size="md" linked className="mb-11 max-md:hidden" />
 
           {/* Proof points, kept secondary to the H1, lead and CTA (owner): numbers at lead size

@@ -37,7 +37,7 @@ export function ConsultationSteps({ copy }: { copy: NewHerePage["consultation"] 
               <h3 className="mt-2 font-heading text-[20px] leading-[1.25] text-balance tracking-display text-heading md:text-h4">
                 {step.title}
               </h3>
-              <p className="mt-2 text-body leading-[1.7] text-pretty text-muted md:max-w-[40ch] lg:max-w-none">{step.text}</p>
+              <p className="mt-2 text-body leading-[1.7] text-pretty text-muted md:max-w-[40ch] md:leading-[1.75] lg:max-w-none">{step.text}</p>
             </li>
           ))}
         </ol>

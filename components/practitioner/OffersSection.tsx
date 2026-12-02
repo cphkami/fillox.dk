@@ -34,6 +34,8 @@ function offerSpan(i: number, count: number): string {
  * "Det tilbyder Alberte dig" (6alb / ma).
  * Desktop: 3-column white cards (name, description, price + "Book hos Alberte").
  * Mobile: compact rows (name, price, outlined "Book" pill).
+ * The price is the site's one "fra" price at every width (ARCHITECTURE → "Like for like":
+ * `text-small` semibold accent; until 2026-12-01 14px muted on phones, 16px ink from 768px).
  */
 export function OffersSection({ offers, bookingHref, id, titleId }: OffersSectionProps) {
   return (
@@ -65,7 +67,7 @@ export function OffersSection({ offers, bookingHref, id, titleId }: OffersSectio
               )}
             >
               <div className="min-w-0">
-                <h3 className="font-heading text-[16px] text-heading md:mb-2 md:py-[.2em] md:text-h3 md:leading-[1.1] md:tracking-display">
+                <h3 className="font-heading text-[16px] text-balance text-heading md:mb-2 md:py-[.2em] md:text-h3 md:leading-[1.1] md:tracking-display">
                   {treatment ? (
                     // Invisible hit area: the mobile row's name is a 44px target without moving it. Hover
                     // underlines, as the other title links do: heading → accent alone is too close to see.
@@ -79,11 +81,11 @@ export function OffersSection({ offers, bookingHref, id, titleId }: OffersSectio
                     offer.name
                   )}
                 </h3>
-                <p className="text-[14px] text-muted md:hidden">{price}</p>
+                <p className="text-small font-semibold text-accent md:hidden">{price}</p>
               </div>
               <p className="mb-[22px] text-body leading-[1.75] text-pretty text-muted max-md:hidden">{offer.description}</p>
               <div className="shrink-0 md:mt-auto md:flex md:flex-wrap md:items-center md:justify-between md:gap-3">
-                <span className="text-body font-semibold whitespace-nowrap max-md:hidden">{price}</span>
+                <span className="text-small font-semibold whitespace-nowrap text-accent max-md:hidden">{price}</span>
                 <Link
                   href={bookingHref}
                   className={cn(

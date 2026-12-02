@@ -53,7 +53,7 @@ export default function BookingPage() {
             <Eyebrow>{copy.eyebrow}</Eyebrow>
             <h1
               id="booking-title"
-              className="mt-4 font-heading text-[36px] leading-[1.08] tracking-display text-heading md:mt-5 md:text-h1-sm md:tracking-hero"
+              className="mt-4 font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-heading md:mt-5 md:text-h1-sm md:tracking-hero"
             >
               {copy.title}
             </h1>

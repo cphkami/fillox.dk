@@ -9,8 +9,9 @@ type TeamSectionProps = { copy: AboutPageCopy["team"]; members: TeamRosterMember
 
 /**
  * "Mød menneskene bag Fillox" (6om / mo "Mød vores behandlere", with the owner's new heading and
- * intro, October 2026): the centred heading and its two short paragraphs (`text-body`, 52ch),
- * then the grid. The source's "[Mød vores team]" button is the hero's in-page link to this
+ * intro, October 2026): the centred heading and its short intro (`text-body`, 52ch; one sentence
+ * since 2026-12-01), then the grid. Right after the rose band since 2026-12-01: its own top
+ * padding is the gap. The source's "[Mød vores team]" button is the hero's in-page link to this
  * section (its id is the `behandlere` anchor that the nav and other pages link to).
  * Everyone on the team as an equal card (content/team.ts → teamRoster: also the members who
  * have no profile page or photo yet), in team order (Tom, the

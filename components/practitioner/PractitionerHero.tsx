@@ -106,7 +106,7 @@ export function PractitionerHero({ profile, titleId }: PractitionerHeroProps) {
 
           <h1
             id={titleId}
-            className="font-heading text-[36px] leading-[1.08] tracking-display text-emphasis md:-my-[3px] md:text-[52px] md:tracking-hero md:leading-[calc(1.02em+6px)] lg:text-h1"
+            className="font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-emphasis md:-my-[3px] md:text-[52px] md:tracking-hero md:leading-[calc(1.02em+6px)] lg:text-h1"
           >
             {profile.displayName}
           </h1>
@@ -154,14 +154,20 @@ export function PractitionerHero({ profile, titleId }: PractitionerHeroProps) {
           {profile.facts.map((fact) => (
             <div
               key={fact.label}
-              className="flex justify-between gap-3 rounded-[18px] bg-white shadow-card px-[18px] py-3.5 text-[15px] md:flex-col md:justify-start md:gap-0 md:rounded-[24px] md:px-6 md:py-6 lg:px-[30px] lg:py-7 xl:px-fluid-30 xl:py-fluid-28"
+              className="flex items-baseline justify-between gap-3 rounded-[18px] bg-white shadow-card px-[18px] py-3.5 text-[15px] md:flex-col md:items-stretch md:justify-start md:gap-0 md:rounded-[24px] md:px-6 md:py-6 lg:px-[30px] lg:py-7 xl:px-fluid-30 xl:py-fluid-28"
             >
-              {/* Below 768px label and value share a row: the label keeps its width (never "Arbejder" /
-                  "i"), the value wraps in balanced lines (two clinics break between them). */}
-              <dt className="shrink-0 text-muted md:mb-2 md:text-micro md:font-bold md:tracking-[2px] md:text-accent md:uppercase">
+              {/* Below 768px label and value share a row, on one baseline: the label keeps its width
+                  (never "Arbejder" / "i"), the value wraps in balanced lines (two clinics break
+                  between them). The fact box's one look (ARCHITECTURE → "Like for like", as the
+                  treatment heroes' tiles): the label is the eyebrow at every width, the value
+                  Figtree 600 espresso; in these three wide cards it keeps 6alb's size (`text-h4`
+                  from 768px, `text-h3` from 1024px; -0.01em), as the /kontakt and footer contact
+                  values. Until 2026-12-01 the phone label was muted 15px and the value Poppins
+                  from 768px. */}
+              <dt className="shrink-0 text-micro font-bold tracking-[2px] text-accent uppercase md:mb-2">
                 {fact.label}
               </dt>
-              <dd className="min-w-0 text-right font-semibold text-balance md:py-[.2em] md:text-left md:font-heading md:text-h4 md:leading-[1.1] md:tracking-display md:text-heading lg:text-h3">
+              <dd className="min-w-0 text-right font-semibold text-balance text-heading md:text-left md:text-h4 md:leading-[1.3] md:tracking-[-.01em] lg:text-h3">
                 {fact.value}
               </dd>
             </div>

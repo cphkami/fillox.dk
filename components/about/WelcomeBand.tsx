@@ -28,7 +28,9 @@ export function WelcomeBand({ copy }: WelcomeBandProps) {
         <AboutHeading id={titleId} tone="band">
           {copy.title}
         </AboutHeading>
-        <p className="mt-3.5 max-w-[44ch] text-body leading-[1.7] text-pretty text-band-body md:mt-4">{copy.text}</p>
+        {/* Centred, so balanced (ARCHITECTURE → "Line breaks"): "… hjælpe dig med at finde / den
+            rette behandling." was a long line over three words. */}
+        <p className="mt-3.5 max-w-[44ch] text-body leading-[1.7] text-balance text-band-body md:mt-4 md:leading-[1.75]">{copy.text}</p>
         <div className="mt-7 flex w-full flex-col gap-3 md:mt-9 md:w-auto md:flex-row md:gap-4">
           <ButtonLink href={copy.clinicsCta.href} variant="outline" size="md" mobileSize="lg" fullWidth="mobile">
             {copy.clinicsCta.label}

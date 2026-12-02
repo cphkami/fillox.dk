@@ -26,10 +26,10 @@ export function FirstVisitSection({ copy }: { copy: NewHerePage["firstVisit"] })
             className="row-span-2 mb-3 grid grid-rows-subgrid rounded-[18px] bg-white px-5 py-7 shadow-card last:mb-0 md:mb-0 md:rounded-[24px] md:px-8 md:py-9 lg:px-10 xl:px-fluid-40 xl:py-fluid-40"
           >
             <div>
-              <h3 className="font-heading text-[22px] leading-[1.25] text-balance tracking-display text-heading md:text-h3-md">
+              <h3 className="font-heading text-[22px] leading-[1.25] text-balance tracking-display text-heading md:text-h3">
                 {block.title}
               </h3>
-              <div className="mt-3 mb-7 flex max-w-[52ch] flex-col gap-3 text-body leading-[1.7] text-pretty text-muted md:mt-4">
+              <div className="mt-3 mb-7 flex max-w-[52ch] flex-col gap-3 text-body leading-[1.65] text-pretty text-muted md:mt-4 md:leading-[1.75]">
                 {block.text.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}

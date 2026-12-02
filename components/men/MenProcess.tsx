@@ -36,8 +36,8 @@ export function MenProcess({ copy }: { copy: MenPage["process"] }) {
               <span aria-hidden="true" className="text-micro font-bold tracking-[2px] text-taupe">
                 {number(i)}
               </span>
-              <h3 className="mt-2 font-heading text-[20px] leading-[1.25] tracking-display text-heading md:text-h4">{step.title}</h3>
-              <p className="mt-2 text-body leading-[1.7] text-pretty text-muted md:max-w-[34ch] lg:max-w-none">{step.text}</p>
+              <h3 className="mt-2 font-heading text-[20px] leading-[1.25] tracking-display text-balance text-heading md:text-h4">{step.title}</h3>
+              <p className="mt-2 text-body leading-[1.7] text-pretty text-muted md:max-w-[34ch] md:leading-[1.75] lg:max-w-none">{step.text}</p>
             </li>
           ))}
         </ol>

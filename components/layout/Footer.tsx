@@ -49,7 +49,7 @@ const cardClasses =
 function ContactCardLink({ card }: { card: ContactCard }) {
   const content = (
     <>
-      {/* The eyebrow look (Eyebrow `sm`: bold, +2px), as "NYHEDSBREV" above the cards. */}
+      {/* The eyebrow look (Eyebrow: `text-micro`, bold, +2px), as "NYHEDSBREV" above the cards. */}
       <span className="mb-1 block text-micro font-bold tracking-[2px] text-footer-accent uppercase lg:mb-1.5">
         {card.label}
       </span>
@@ -160,7 +160,7 @@ export function Footer() {
                   {c.name}
                 </Link>
                 {c.status === "coming-soon" ? (
-                  <p className="text-footer-accent lg:mt-2.5">{c.openingNote}</p>
+                  <p className="font-semibold text-footer-accent lg:mt-2.5">{c.openingNote}</p>
                 ) : (
                   <>
                     <p>
@@ -202,17 +202,23 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <div className="text-[12px] leading-[1.8] text-footer-body lg:flex lg:flex-wrap lg:justify-center lg:gap-6 lg:text-small lg:leading-normal">
-            <p>{copyright}</p>
+          {/* Legal text is `text-small` at every width (14 → 15px; 12px below 1024 until 2026-12-01). */}
+          <div className="text-small leading-[1.7] text-footer-body lg:flex lg:flex-wrap lg:justify-center lg:gap-6 lg:leading-normal">
+            {/* One per row below 414px (see the list): the copyright line takes a 44px row too, so
+                the four lines stand on one 44px rhythm (it sat 23px over the first link, which then
+                read as part of its line, 2026-12-01). */}
+            <p className="max-[413px]:flex max-[413px]:min-h-11 max-[413px]:items-center">{copyright}</p>
             <nav aria-label={layoutCopy.footer.legalLabel}>
-              {/* 44px touch targets below lg; the negative margin keeps the line where it was. Below
-                  360px the three do not fit one line: one per row, without the separator dots (a
-                  wrapped "· Cookieindstillinger" would start its line with a dot). */}
-              <ul className="flex flex-wrap max-lg:-my-[11px] max-[359px]:flex-col max-[359px]:items-start lg:gap-6">
+              {/* 44px touch targets below lg; the negative margin keeps the line where it was. At
+                  14px the three need a ≈ 396px screen to share one line, so below 414px (with room
+                  for other font rendering) they stand one per row, without the separator dots (a
+                  wrapped "· Cookieindstillinger" would start its line with a dot; 390px did), right
+                  under the copyright row (no negative top margin there). */}
+              <ul className="flex flex-wrap max-lg:-mb-[11px] max-[413px]:flex-col max-[413px]:items-start min-[414px]:max-lg:-mt-[11px] lg:gap-6">
                 {legalNav.map((l, i) => (
                   <li key={l.href} className="max-lg:flex max-lg:items-center">
                     {i > 0 ? (
-                      <span aria-hidden="true" className="max-[359px]:hidden lg:hidden">
+                      <span aria-hidden="true" className="max-[413px]:hidden lg:hidden">
                         &nbsp;·&nbsp;
                       </span>
                     ) : null}
@@ -224,7 +230,7 @@ export function Footer() {
                 {/* Reopens the cookie banner (components/consent); only when the market has tags. */}
                 {site.analytics.gtmId ? (
                   <li className="max-lg:flex max-lg:items-center">
-                    <span aria-hidden="true" className="max-[359px]:hidden lg:hidden">
+                    <span aria-hidden="true" className="max-[413px]:hidden lg:hidden">
                       &nbsp;·&nbsp;
                     </span>
                     <ConsentSettingsButton label={consentCopy.footerButton} className={legalLinkClasses} />

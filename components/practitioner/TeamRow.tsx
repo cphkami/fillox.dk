@@ -21,9 +21,11 @@ type TeamRowProps = { members: TeamMember[]; titleId: string };
  * sand (#EBE8DF) is 1.49:1 against the Sandbeige footer (#CDBEA7) where secondary (#E1DCCF) is
  * only 1.33:1, so the two read as separate blocks (see BookingBand).
  *
- * Names: the home row's 20px up to 1280px, then 20 → 25px at 1600 (the portraits here are
- * much taller than the home row's, ≈ 326×460 at 1600); no token runs 20 → 25, hence the clamp
- * (same formula as the type scale).
+ * Type as the home team cards (ARCHITECTURE → "Like for like"): the name 16px, `text-h4` from
+ * 768px (20 → 22px; the cards are ≈ 326px wide at 1600, as the home cards), espresso, balanced,
+ * underlined and accent on hover; the role `text-small` muted in sentence case. Until 2026-12-01
+ * the name was plum on phones and 20 → 25px from 1280 (a clamp of its own), the role a 12px
+ * uppercase accent label from 768px.
  */
 export function TeamRow({ members, titleId }: TeamRowProps) {
   const copy = practitionerPage.otherTeam;
@@ -33,7 +35,7 @@ export function TeamRow({ members, titleId }: TeamRowProps) {
       <div className="flex flex-col gap-4 px-2 pt-4 pb-14 md:gap-0 md:rounded-[24px] md:bg-sand md:px-10 md:py-16 lg:px-14 lg:py-fluid-84 xl:px-16 2xl:px-20">
         <h2
           id={titleId}
-          className="font-heading text-[28px] leading-[1.15] tracking-display text-heading md:mb-fluid-48 md:text-center md:text-[40px] md:leading-[1.1] xl:text-h2"
+          className="font-heading text-[28px] leading-[1.15] tracking-display text-balance text-heading md:mb-fluid-48 md:text-center md:text-[40px] md:leading-[1.1] xl:text-h2"
         >
           {copy.title}
         </h2>
@@ -67,12 +69,10 @@ export function TeamRow({ members, titleId }: TeamRowProps) {
                   className="h-[190px] rounded-[18px] md:aspect-[190/268] md:h-auto md:rounded-[24px]"
                   imgClassName="transition-transform duration-500 group-hover:[transform:scale(1.03)]"
                 />
-                <h3 className="mt-2.5 font-heading text-[16px] text-accent md:mt-[18px] md:border-t md:border-accent md:pt-3.5 md:text-h4 md:tracking-display xl:text-[length:clamp(20px,1.5625vw,25px)] md:text-heading md:group-hover:text-accent">
+                <h3 className="mt-2.5 font-heading text-[16px] text-balance text-heading decoration-1 underline-offset-4 group-hover:text-accent group-hover:underline md:mt-[18px] md:border-t md:border-accent md:pt-3.5 md:text-h4 md:tracking-display">
                   {member.name}
                 </h3>
-                <p className="text-[13px] text-muted md:mt-1 md:text-micro md:tracking-[2px] md:text-accent md:uppercase">
-                  {member.role}
-                </p>
+                <p className="text-small text-muted md:mt-1">{member.role}</p>
               </Link>
             </li>
             );

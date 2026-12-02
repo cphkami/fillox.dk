@@ -68,7 +68,11 @@ function Portrait({
  * - Under the title, the member's clinics (CardClinics: accent, medium, the title's size; Alberte,
  *   2026-11-26), as on /om-os and the home cards.
  * - Type follows the fluid scale ("Wide layout" in ARCHITECTURE.md): the design sizes up to
- *   1280px, then name 24 → 28, title 14 → 15, bio 16 → 18, link 14 → 16 at 1600px.
+ *   1280px, then name 24 → 28, title 14 → 15, bio 16 → 18, link 14 → 16 at 1600px. The bio is the
+ *   site's card text at every width (`text-body`, 16px on phones too since 2026-12-01; leading
+ *   1.65, 1.75 from 768px). The name is espresso (`text-heading`, balanced; accent with the
+ *   underline on hover) and title and clinics `text-small` at every width, as every team card
+ *   (ARCHITECTURE → "Like for like"; until 2026-12-01 a plum name and 13px lines on phones).
  *
  * A member with a profile page: the whole card is clickable (stretched link to /behandlere/<slug>).
  * A card-only member (content/types.ts: no profile page yet): the same card as plain content, with
@@ -97,20 +101,20 @@ export function PractitionerCard({ member, headingLevel: Heading = "h2", priorit
       )}
 
       <div className="flex flex-1 flex-col gap-1.5 px-2.5 pt-4 md:gap-0 md:p-0">
-        <Heading className="font-heading text-[22px] tracking-display text-accent decoration-1 underline-offset-4 group-hover:underline md:mt-[22px] md:mb-1 md:text-[24px] xl:text-h3-md">
+        <Heading className="font-heading text-[22px] tracking-display text-balance text-heading decoration-1 underline-offset-4 group-hover:text-accent group-hover:underline md:mt-[22px] md:mb-1 md:text-h3-md">
           {name}
         </Heading>
         <div className="flex flex-col gap-0.5 md:mb-3.5">
-          <p className="text-[13px] text-muted md:text-small">
+          <p className="text-small text-muted">
             <ResponsiveText
               mobile={member.titleShort && <TitleParts text={member.titleShort} />}
               desktop={<TitleParts text={member.title ?? member.role} />}
             />
           </p>
-          <CardClinics member={member} className="text-[13px] font-medium text-accent md:text-small" />
+          <CardClinics member={member} className="text-small font-medium text-accent" />
         </div>
         {member.bio ? (
-          <p className="text-[15px] leading-[1.65] text-pretty text-muted md:text-body md:leading-[1.75]">
+          <p className="text-body leading-[1.65] text-pretty text-muted md:leading-[1.75]">
             <ResponsiveText mobile={member.bioShort} desktop={member.bio} />
           </p>
         ) : null}

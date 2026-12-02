@@ -10,7 +10,8 @@ import { formatDecimal, formatInteger } from "@/lib/format";
  * large ("4,7" / "ud af 5"), five Trustpilot squares in half steps (4,7 → 4½), "Fremragende på
  * Trustpilot", "Baseret på 172 anmeldelser" and, under a hairline, "Se alle anmeldelser på
  * Trustpilot →". Values: config/site.ts → trustpilot + ui.trustpilotLabel; words:
- * content/pages/treatments.ts → reviews.score.
+ * content/pages/treatments.ts → reviews.score. The label is `text-small` semibold, the Trustpilot
+ * label's one size (hero, mobile menu, footer pill; 15px `text-body-sm` here until 2026-12-01).
  *
  * Screen readers get one sentence (sr-only) instead of the visual block, which repeats the
  * score three ways (number, squares, label).
@@ -37,7 +38,7 @@ export function TrustpilotScore({ className }: { className?: string }) {
         </div>
         <div className="flex min-w-0 flex-col gap-1.5 border-l border-line pl-4 max-[359px]:border-l-0 max-[359px]:pl-0 md:pl-5">
           <TrustpilotStars rating={score} boxClassName="size-6 text-[17px] md:size-7 md:text-[20px]" className="gap-[3px]" />
-          <span className="mt-0.5 text-body-sm font-semibold text-ink">{label}</span>
+          <span className="mt-0.5 text-small font-semibold text-ink">{label}</span>
           {count ? <span className="text-small text-muted">{t.count(count)}</span> : null}
         </div>
       </div>

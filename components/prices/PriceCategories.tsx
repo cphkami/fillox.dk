@@ -55,8 +55,13 @@ type PriceCategoriesProps = {
  *   rest; a tapped chip, or a URL hash (/priser#konsultation), marks its chip (accent fill).
  *
  * Type: card titles are the heading face (`font-heading text-heading`), the rule under them
- * the heading colour; label, rows, notes and prices are Figtree. Row hairlines `line`. Rows set
- * `leading-[1.5]` (Poppins' "normal"; Figtree's is 1.2), which keeps the design's 48px row pitch.
+ * the heading colour; label, rows, notes and prices are Figtree. A row is the site's one price
+ * row (ARCHITECTURE → "Like for like", as the treatment pages' PriceSection and the men's laser
+ * packages): label 400 ink, price 600 `text-heading` in tabular figures and normal case ("999 kr";
+ * until 2026-12-01 bold taupe "999 KR"), the label's size; the note one step smaller, taupe. The
+ * dense list keeps the design's 14 → 16px `text-ui-sm` (6b), where rows in a section use `text-body`.
+ * Row hairlines `line`. Rows set `leading-[1.5]` (Poppins' "normal"; Figtree's is 1.2), which
+ * keeps the design's 48px row pitch.
  */
 export function PriceCategories({ categories, chipsLabel }: PriceCategoriesProps) {
   /** Category picked by a chip or the URL hash; undefined until the visitor picks one. */
@@ -156,7 +161,7 @@ export function PriceCategories({ categories, chipsLabel }: PriceCategoriesProps
                     1207px with a 17px classic scrollbar), so there every header is stacked like on
                     mobile: the header rules and first rows of two cards side by side stay level. */}
                 <div className="mb-0.5 flex flex-wrap items-baseline justify-between gap-x-4 border-b border-heading pb-3 max-md:flex-col max-md:items-start max-md:gap-y-1 md:mb-1.5 md:pb-3.5 lg:max-[76rem]:flex-col lg:max-[76rem]:items-start lg:max-[76rem]:gap-y-1">
-                  <h2 id={titleId} className="font-heading text-[20px] tracking-display text-heading md:text-h3">
+                  <h2 id={titleId} className="font-heading text-[20px] tracking-display text-balance text-heading md:text-h3">
                     {c.title}
                   </h2>
                   <Eyebrow>{c.eyebrow}</Eyebrow>
@@ -212,7 +217,7 @@ export function PriceCategories({ categories, chipsLabel }: PriceCategoriesProps
                             </>
                           ) : null}
                         </dt>
-                        <dd className="font-bold whitespace-nowrap text-taupe uppercase">{row.price}</dd>
+                        <dd className="font-semibold whitespace-nowrap text-heading tabular-nums">{row.price}</dd>
                       </div>
                     );
                   })}

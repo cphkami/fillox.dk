@@ -13,6 +13,7 @@ import {
 } from "react";
 import { buttonClasses } from "@/components/ui/Button";
 import { HoneypotField } from "@/components/ui/HoneypotField";
+import { inlineLinkClasses } from "@/components/ui/inlineLink";
 import type { ContactFormCopy } from "@/content/pages/contact";
 import { cn } from "@/lib/cn";
 import { formPost, honeypotValue, isValidEmail, submitForm } from "@/lib/forms";
@@ -43,13 +44,15 @@ const post = formPost("contact");
 const scriptOnly = post.action === undefined;
 
 /**
- * The privacy-policy link in the fine print: the text pages' link style (components/text-page/RichText),
+ * The privacy-policy link in the fine print: the site's inline link (components/ui/inlineLink),
  * one unbroken line, and an invisible hit area 15px above and below the link's own box (15–16px high at
  * text-fine, so the target is 45–46px; 12px gave 39–41px). It stays clear of the submit button, which
  * sits 20px below the line on mobile (14px gap + mt-1.5) and 24px from 768px (18px + mt-1.5).
  */
-const inlineLinkClasses =
-  "relative font-medium whitespace-nowrap text-accent underline decoration-rule-strong underline-offset-[3px] transition-colors after:absolute after:-inset-x-1 after:-inset-y-[15px] hover:decoration-accent";
+const privacyLinkClasses = cn(
+  inlineLinkClasses,
+  "relative whitespace-nowrap after:absolute after:-inset-x-1 after:-inset-y-[15px]",
+);
 
 /**
  * The line under the disabled button of a form that needs JavaScript (see ContactForm): the
@@ -162,8 +165,10 @@ export function ContactForm({ copy, clinics, titleId, className }: ContactFormPr
           role="status"
           className="rounded-[18px] bg-white px-5 py-5 focus:outline-none md:rounded-[16px] md:bg-cream md:px-6 md:py-6 md:shadow-card xl:p-fluid-24"
         >
+          {/* The forms' one success message (the newsletter's too): the title Poppins `text-lead`,
+              the text `text-body` under it (`text-body-sm` until 2026-12-01). */}
           <p className="font-heading text-lead tracking-display text-heading">{copy.success.title}</p>
-          <p className="mt-2 text-body-sm leading-[1.7] text-pretty text-muted">{copy.success.text}</p>
+          <p className="mt-2 text-body leading-[1.7] text-pretty text-muted">{copy.success.text}</p>
           {/* 44px touch target: a min-height on mobile, an invisible hit area from md (tablet). */}
           <button
             type="button"
@@ -408,7 +413,7 @@ export function ContactForm({ copy, clinics, titleId, className }: ContactFormPr
 
         <p className="text-fine leading-[1.5] text-pretty text-muted md:col-span-2">
           {copy.privacy.text}{" "}
-          <Link href={copy.privacy.link.href} className={inlineLinkClasses}>
+          <Link href={copy.privacy.link.href} className={privacyLinkClasses}>
             {copy.privacy.link.label}
           </Link>
           {copy.privacy.end}

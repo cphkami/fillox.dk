@@ -73,20 +73,24 @@ function Portrait({ member }: { member: { slug: string; image: ImageRef; crops?:
  *   member: the 4:5 team-card crop in the mobile row (150 × 188, as on /om-os and /behandlere),
  *   the square crop (teamSlots.square) from 768px. A member without a photo gets the placeholder
  *   in the same slot (PortraitPlaceholder).
- * - Under the role, where the member works (CardClinics, muted, from `clinicSlugs`: "Frederiksberg
- *   & Amager Centret", "Alle klinikker"; Alberte, 2026-11-26: "Vis også, hvilke afdelinger hver
- *   behandler er tilknyttet"). The role is the short `role` ("Kosmetisk sygeplejerske"), with a
- *   responsibility on a line of its own under it, in the role's style (`responsibility`:
- *   "Klinikansvarlig" for Alberte, "Fagligt ansvarlig" for Annika; Alberte 2026-11-26 under
- *   "Mød dine behandlere"). It is a separate paragraph, not "role · responsibility" on one line,
- *   so it never breaks inside a part at 150px or in the uppercase label. Cards in a row still end
- *   level: the grid and the scroll row stretch every card to the tallest one.
+ * - Under the role, where the member works (CardClinics, accent, medium, from `clinicSlugs`:
+ *   "Frederiksberg & Amager Centret", "Alle klinikker"; Alberte, 2026-11-26: "Vis også, hvilke
+ *   afdelinger hver behandler er tilknyttet"), as on /om-os and /behandlere. The role is the short
+ *   `role` ("Kosmetisk sygeplejerske"), with a responsibility on a line of its own under it, in
+ *   the role's style (`responsibility`: "Klinikansvarlig" for Alberte, "Fagligt ansvarlig" for
+ *   Annika; Alberte 2026-11-26 under "Mød dine behandlere"). It is a separate paragraph, not
+ *   "role · responsibility" on one line, so it never breaks inside a part at 150px. Cards in a
+ *   row still end level: the grid and the scroll row stretch every card to the tallest one.
+ * - Role, responsibility and clinics are `text-small` (14 → 15px) in sentence case at every width,
+ *   as on every team card (ARCHITECTURE → "Like for like"; until 2026-12-01 13px on phones and an
+ *   uppercase 12px accent label from 768px, with muted clinics).
  * - A member with a profile page is a link to it. A card-only member (content/types.ts: no
  *   profile page yet) is the same card as plain content: no link, no hover effect, not focusable
  *   (its work e-mail is on its /om-os and /behandlere cards, where there is room for it).
- * - Names are Poppins (font-heading): accent on mobile, heading colour from 768px under a 1px
- *   accent rule. On hover the name is underlined (and turns accent): heading (espresso) and accent
- *   (plum) are both dark (1.5:1 apart), so the colour change alone was barely visible.
+ * - Names are Poppins (font-heading) in the heading colour at every width (accent on mobile until
+ *   2026-12-01, as mf drew it), balanced, from 768px under a 1px accent rule. On hover the name is
+ *   underlined (and turns accent): heading (espresso) and accent (plum) are both dark (1.5:1
+ *   apart), so the colour change alone was barely visible.
  *
  * Line height 1.5 on the section: the design's "normal" in Poppins (Figtree's is 1.2). The card
  * link has 6px of padding under the role label, so the focus ring's rounded corner (radius 18 /
@@ -128,21 +132,15 @@ export function Team({ copy, members }: { copy: HomePage["team"]; members: TeamR
                 )}
                 <h3
                   className={cn(
-                    "mt-2.5 font-heading text-[16px] text-accent decoration-1 underline-offset-4 group-hover:underline",
-                    "md:mt-[18px] md:border-t md:border-accent md:pt-3.5 md:text-h4 md:tracking-display md:text-heading md:group-hover:text-accent",
+                    "mt-2.5 font-heading text-[16px] text-balance text-heading decoration-1 underline-offset-4 group-hover:text-accent group-hover:underline",
+                    "md:mt-[18px] md:border-t md:border-accent md:pt-3.5 md:text-h4 md:tracking-display",
                   )}
                 >
                   {member.name}
                 </h3>
-                <p className="text-[13px] text-muted md:mt-1 md:text-micro md:tracking-[2px] md:text-accent md:uppercase">
-                  {member.role}
-                </p>
-                {member.responsibility ? (
-                  <p className="text-[13px] text-muted md:text-micro md:tracking-[2px] md:text-accent md:uppercase">
-                    {member.responsibility}
-                  </p>
-                ) : null}
-                <CardClinics member={member} className="mt-0.5 text-[13px] leading-[1.4] text-muted md:mt-1.5 md:text-small" />
+                <p className="text-small text-muted md:mt-1">{member.role}</p>
+                {member.responsibility ? <p className="text-small text-muted">{member.responsibility}</p> : null}
+                <CardClinics member={member} className="mt-0.5 text-small leading-[1.4] font-medium text-accent md:mt-1.5" />
               </>
             );
             return (

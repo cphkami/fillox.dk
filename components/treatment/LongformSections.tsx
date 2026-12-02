@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLink, ButtonLink, Container } from "@/components/ui";
+import { ArrowLink, ButtonLink, Container, inlineLinkClasses as linkClasses } from "@/components/ui";
 import type { RichSpan, RichText, TreatmentSection, TreatmentSectionItem } from "@/content/types";
 import { cn } from "@/lib/cn";
 
@@ -72,15 +72,15 @@ const h2Classes =
 /** Running text: body size, 1.7 / 1.75, ≤ 52ch. */
 const textClasses = "grid gap-4 text-body leading-[1.7] text-pretty md:leading-[1.75] [&>p]:max-w-[52ch]";
 
-const linkClasses =
-  "font-medium text-accent underline decoration-rule-strong underline-offset-[3px] transition-colors hover:decoration-accent";
-
-/** Inline rich text: plain runs, bold runs (`strongClassName`) and links. */
+/**
+ * Inline rich text: plain runs, bold runs (`strongClassName`) and links. A bold run inside a link
+ * is only semibold and keeps the link's colour (components/ui/inlineLink).
+ */
 function Rich({ value, strongClassName }: { value: RichText; strongClassName: string }) {
   if (typeof value === "string") return <>{value}</>;
   return value.map((span: RichSpan, i) => {
     if (typeof span === "string") return <span key={i}>{span}</span>;
-    const text = span.strong ? <strong className={strongClassName}>{span.text}</strong> : span.text;
+    const text = span.strong ? <strong className={span.href ? "font-semibold" : strongClassName}>{span.text}</strong> : span.text;
     if (!span.href) return <span key={i}>{text}</span>;
     return span.href.startsWith("/") ? (
       <Link key={i} href={span.href} className={linkClasses}>
@@ -168,10 +168,11 @@ function ItemCards({ items, className }: { items: TreatmentSectionItem[]; classN
           >
             {item.title}
           </h3>
+          {/* Card text (ARCHITECTURE → "Like for like"): 1.65, 1.75 from 768px (1.7 until 2026-12-01). */}
           <Paragraphs
             items={item.paragraphs}
-            className="grid gap-2 text-body leading-[1.7] text-pretty text-muted [&>p]:max-w-[52ch]"
-            strongClassName="font-semibold text-heading"
+            className="grid gap-2 text-body leading-[1.65] text-pretty text-muted md:leading-[1.75] [&>p]:max-w-[52ch]"
+            strongClassName="font-semibold text-ink"
           />
         </article>
       ))}
@@ -198,7 +199,7 @@ function PlainSection({ section, first, afterPlain }: { section: TreatmentSectio
         {hasText ? (
           <div>
             {section.paragraphs?.length ? (
-              <Paragraphs items={section.paragraphs} className={cn(textClasses, "text-muted")} strongClassName="font-semibold text-heading" />
+              <Paragraphs items={section.paragraphs} className={cn(textClasses, "text-muted")} strongClassName="font-semibold text-ink" />
             ) : null}
             {section.cta && !section.items?.length && !section.closing?.length ? (
               <SectionCta cta={section.cta} className="mt-6 md:mt-8 xl:mt-fluid-32" />
@@ -210,7 +211,7 @@ function PlainSection({ section, first, afterPlain }: { section: TreatmentSectio
           <Paragraphs
             items={section.closing}
             className={cn(textClasses, "mt-6 text-muted md:mt-fluid-36 lg:col-start-2")}
-            strongClassName="font-semibold text-heading"
+            strongClassName="font-semibold text-ink"
           />
         ) : null}
         {section.cta && (section.items?.length || section.closing?.length) ? (
@@ -236,7 +237,7 @@ function BandSection({ section }: { section: TreatmentSection }) {
             <Paragraphs
               items={section.paragraphs}
               className={cn(textClasses, "text-muted md:text-band-body")}
-              strongClassName="font-semibold text-heading md:text-on-band"
+              strongClassName="font-semibold text-ink md:text-on-band"
             />
           ) : null}
           {section.items?.length ? <ItemCards items={section.items} className="mt-6 md:mt-8" /> : null}
@@ -244,7 +245,7 @@ function BandSection({ section }: { section: TreatmentSection }) {
             <Paragraphs
               items={section.closing}
               className={cn(textClasses, "mt-6 text-muted md:mt-8 md:text-band-body")}
-              strongClassName="font-semibold text-heading md:text-on-band"
+              strongClassName="font-semibold text-ink md:text-on-band"
             />
           ) : null}
           {section.cta ? <SectionCta cta={section.cta} className="mt-7 md:mt-8 xl:mt-fluid-32" /> : null}
@@ -272,14 +273,14 @@ function CardGroup({ sections }: { sections: TreatmentSection[] }) {
               {section.title}
             </h2>
             {section.paragraphs?.length ? (
-              <Paragraphs items={section.paragraphs} className={cn(textClasses, "text-muted")} strongClassName="font-semibold text-heading" />
+              <Paragraphs items={section.paragraphs} className={cn(textClasses, "text-muted")} strongClassName="font-semibold text-ink" />
             ) : null}
             {section.items?.length ? <ItemCards items={section.items} className="mt-6" /> : null}
             {section.closing?.length ? (
               <Paragraphs
                 items={section.closing}
                 className={cn(textClasses, "mt-6 text-muted")}
-                strongClassName="font-semibold text-heading"
+                strongClassName="font-semibold text-ink"
               />
             ) : null}
             {/* Pinned to the bottom, so side-by-side cards end their links on one line. */}

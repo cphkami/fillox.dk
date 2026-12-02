@@ -1729,14 +1729,17 @@ export const bestsellers: Bestseller[] = [
     number: "02",
     name: "Filler",
     description: "Kontur, volumen og harmonisering af ansigtets proportioner.",
-    mobileDescription: "Kontur, volumen og harmonisering.",
+    // No-break space: at 16px (phones, since 2026-12-01) the line breaks "Kontur, volumen / og harmonisering.",
+    // never with "harmonisering." alone.
+    mobileDescription: "Kontur, volumen og\u00a0harmonisering.",
     ...bestsellerCategory("fillers"),
   },
   {
     number: "03",
     name: "Skinbooster",
     description: "Fugt, glød og forbedring af hudens kvalitet.",
-    mobileDescription: "Fugt, glød og bedre hudkvalitet.",
+    // Breaks "Fugt, glød og / bedre hudkvalitet." on phones (no-break space), never with one word alone.
+    mobileDescription: "Fugt, glød og bedre\u00a0hudkvalitet.",
     // 6a/mf show "fra 999 kr" here; the live price list starts skinboosters at 1.499 kr (Ejal40).
     ...bestsellerTreatment("skinbooster"),
   },

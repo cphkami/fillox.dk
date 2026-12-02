@@ -240,7 +240,7 @@ export const groups: TokenGroup[] = [
       {
         id: "taupe",
         name: "Pris-taupe",
-        hint: "Priser og prisnoter, eyebrow i /priser-hero",
+        hint: "Prisnoter, prisgruppernes etiketter, tal i lister",
         preview: { kind: "text", on: "sand" },
         pairs: [
           text("taupe", "sand", "på sand", "Pris-taupe på sand"),

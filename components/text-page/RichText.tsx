@@ -1,8 +1,6 @@
 import Link from "next/link";
+import { inlineLinkClasses as linkClasses } from "@/components/ui";
 import type { RichSpan, RichText as RichTextValue } from "@/content/types";
-
-const linkClasses =
-  "font-medium text-accent underline decoration-rule-strong underline-offset-[3px] transition-colors hover:decoration-accent";
 
 function Span({ span }: { span: RichSpan }) {
   if (typeof span === "string") return <>{span}</>;

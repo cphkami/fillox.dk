@@ -278,7 +278,9 @@ export const newHerePage = {
         link: treatmentLink("Læs om rynkebehandling", "rynkebehandling"),
       },
     ] as { title: string; text: string; link: Link }[],
-    outro: "Du behøver ikke at vælge mellem dem på egen hånd. Det er en del af den vejledning, du får hos os.",
+    // "på egen hånd." with no-break spaces: the balanced closing line broke as "… på egen / hånd.
+    // Det er …" at 1024–1600px (2026-12-01).
+    outro: "Du behøver ikke at vælge mellem dem på egen hånd. Det er en del af den vejledning, du får hos os.",
     cta: consultationCta,
   },
 

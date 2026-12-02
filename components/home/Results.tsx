@@ -34,8 +34,9 @@ function photoSizes(image: ImageRef): string {
 
 /**
  * "Vi forbedrer, vi forandrer ikke" (the design's "Vi fremkalder, vi forandrer ikke"; Alberte's
- * heading and intro, 2026-11-26). Desktop (6a): three centred photos with italic
- * captions on the page background. The photos are the clinic's own mood photos, each captioned
+ * heading and intro, 2026-11-26). Desktop (6a): three centred photos with captions on the page
+ * background (6a draws them 16px italic; since 2026-12-01 they are the site's one caption style,
+ * `text-small` muted and upright, at every width). The photos are the clinic's own mood photos, each captioned
  * with and linking to a treatment (content/pages/home.ts → `results`); they are not results.
  * 1024–1279: as the design, a centred row of three photos ≤ 300px wide (3 × 300 + 2 × 32 = 964px
  * on the design's 1180 canvas); past 1180 the photos grow with the viewport instead, keeping the
@@ -68,7 +69,7 @@ export function Results({ copy }: { copy: HomePage["results"] }) {
           leading="normal"
           className="mb-4 lg:mb-fluid-50 lg:text-center"
           // 48ch, not SectionHeading's 52ch (≤ 70 characters a line in Figtree; see Bestsellers).
-          introClassName="max-md:leading-[1.7] md:max-w-[48ch] lg:mx-auto"
+          introClassName="md:max-w-[48ch] lg:mx-auto"
         />
 
         <ScrollRow
@@ -88,7 +89,7 @@ export function Results({ copy }: { copy: HomePage["results"] }) {
                   className="h-[280px] [--photo-radius:18px] md:aspect-[5/6] md:h-auto md:[--photo-radius:24px] lg:shadow-photo"
                   imgClassName="transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <span className="mt-2 block text-[14px] text-muted decoration-1 underline-offset-4 transition-colors group-hover:text-accent group-hover:underline lg:mt-3.5 lg:px-1.5 lg:text-body lg:italic">
+                <span className="mt-2 block text-small text-muted decoration-1 underline-offset-4 transition-colors group-hover:text-accent group-hover:underline lg:mt-3.5 lg:px-1.5">
                   {item.caption}
                 </span>
               </Link>

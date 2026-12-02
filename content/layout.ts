@@ -162,7 +162,8 @@ export const layoutCopy = {
        */
       privacy: {
         text: "Vi bruger kun din e-mail til nyhedsbrevet, og du kan altid afmelde dig.",
-        link: { label: "Læs vores privatlivspolitik", href: routes.privacyNewsletter },
+        // No-break space: at 320px "privatlivspolitik." no longer stands alone on a third line.
+        link: { label: "Læs vores\u00a0privatlivspolitik", href: routes.privacyNewsletter },
         end: ".",
       },
       /**

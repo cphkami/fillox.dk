@@ -7,8 +7,11 @@ import type { MenPriceRow } from "./menView";
  * the treatment list (content/prices.ts → "laser-overkrop"):
  * a native <details> on the list's hairlines, so the eight packages do not outweigh the other
  * three treatments, and work without JavaScript. Closed: the title, "8 pakker · fra 1.000 kr"
- * and a 44px "+" circle (as the FAQ). Open: the intro and the rows (16px label, semibold price,
- * as PriceSection), cheapest first.
+ * (`text-small` muted, the price in the site's "fra" price style, semibold accent, as on the
+ * treatment rows above; all muted 400 until 2026-12-01) and a 44px "+" circle (as the FAQ). Open: the intro (the section text's `text-body`, 1.7 / 1.75;
+ * 15px `text-body-sm` until 2026-12-01) and the rows, cheapest first: the site's price row, as
+ * PriceSection (`text-body` label in ink, semibold `text-heading` price in tabular figures, a
+ * `text-small` taupe note; the price was ink and the note muted until 2026-12-01).
  *
  * `indent` lines the text up with the treatment names above it (the number column + gap).
  */
@@ -22,6 +25,7 @@ export function MenPrices({
   indent: string;
 }) {
   const cheapest = rows[0]?.price;
+  const summary = cheapest ? copy.summary(rows.length, cheapest) : null;
   return (
     <details id={copy.id} className="group border-b border-line">
       <summary
@@ -31,11 +35,13 @@ export function MenPrices({
         )}
       >
         <span className="min-w-0 flex-1">
-          <span className="block font-heading text-[18px] leading-[1.25] tracking-display text-heading md:text-h4">
+          <span className="block font-heading text-[18px] leading-[1.25] tracking-display text-balance text-heading md:text-h4">
             {copy.title}
           </span>
-          {cheapest ? (
-            <span className="mt-1 block text-small text-muted">{copy.summary(rows.length, cheapest)}</span>
+          {summary ? (
+            <span className="mt-1 block text-small text-muted">
+              {summary.count} · <span className="font-semibold text-accent">{summary.price}</span>
+            </span>
           ) : null}
         </span>
         <span
@@ -47,7 +53,7 @@ export function MenPrices({
         </span>
       </summary>
       <div className={cn("pb-6 md:pb-8", indent)}>
-        <p className="max-w-[52ch] text-body-sm leading-[1.7] text-pretty text-muted">{copy.intro}</p>
+        <p className="max-w-[52ch] text-body leading-[1.7] text-pretty text-muted md:leading-[1.75]">{copy.intro}</p>
         <dl className="mt-4 border-t border-line">
           {rows.map((row) => (
             <div
@@ -56,9 +62,9 @@ export function MenPrices({
             >
               <dt>
                 {row.label}
-                {row.note ? <span className="text-small text-muted"> · {row.note}</span> : null}
+                {row.note ? <span className="text-small text-taupe"> · {row.note}</span> : null}
               </dt>
-              <dd className="font-semibold whitespace-nowrap">{row.price}</dd>
+              <dd className="font-semibold whitespace-nowrap text-heading tabular-nums">{row.price}</dd>
             </div>
           ))}
         </dl>

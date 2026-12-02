@@ -51,7 +51,9 @@ export function ClinicsDropdown({
                 {c.name}
               </span>
               {c.comingSoon ? (
-                <span className="mt-1 block text-[12px] tracking-[2px] text-accent uppercase">{c.openingNote}</span>
+                // The opening note as in every clinic list: the list's size, semibold accent, sentence
+                // case (an uppercase 12px label until 2026-12-01).
+                <span className="mt-1 block text-[14px] font-semibold text-accent">{c.openingNote}</span>
               ) : (
                 <>
                   <span className="mt-0.5 block text-[14px] leading-[1.6] text-muted">{c.address.join(", ")}</span>
@@ -143,12 +145,18 @@ export function PricesDropdown({
                 onClick={onNavigate}
                 className="group flex h-full flex-col rounded-[14px] px-4 py-3 transition-colors hover:bg-band/40"
               >
-                {/* Title first in the DOM so the link's name starts with it; the eyebrow is shown on top. */}
+                {/* Title first in the DOM so the link's name starts with it; the eyebrow is shown on top
+                    (the eyebrow's weight and +2px at the dropdowns' fixed 12px; 600 +.12em until
+                    2026-12-01), muted so the accent stays on the price. One line: the longest label,
+                    "BEN, BIKINI, ARMHULER M.M.", is 215px of ink (217 with the trailing +2px) in the
+                    216px column, so it may run 1px into the link's 16px padding rather than leave
+                    "M.M." alone on a second line. A longer label needs measuring. */}
                 <span className="mt-1 text-[16px] font-semibold text-ink transition-colors group-hover:text-accent">
                   {c.title}
                 </span>{" "}
-                {c.price ? <span className="mt-0.5 text-[14px] text-accent">{c.price}</span> : null}{" "}
-                <span className="order-first text-[12px] font-semibold tracking-[.12em] text-muted uppercase">
+                {/* The site's one "fra" price (semibold accent), at the dropdowns' fixed 14px. */}
+                {c.price ? <span className="mt-0.5 text-[14px] font-semibold text-accent">{c.price}</span> : null}{" "}
+                <span className="order-first text-[12px] font-bold tracking-[2px] whitespace-nowrap text-muted uppercase">
                   {c.eyebrow}
                 </span>
               </Link>

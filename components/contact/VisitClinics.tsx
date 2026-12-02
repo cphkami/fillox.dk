@@ -27,7 +27,7 @@ export function VisitClinics({ title, clinics, clinicsHref, titleId, className }
       <ul className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {clinics.map((clinic) => (
           <li key={clinic.slug} className="border-t border-accent pt-5 xl:pt-fluid-20">
-            <h3 className="mb-2 font-heading text-h4 tracking-display text-heading">
+            <h3 className="mb-2 font-heading text-h4 tracking-display text-balance text-heading">
               {/* Invisible hit area: the 28px name becomes a 44px touch target (tablet) without moving. */}
               <Link
                 href={`${clinicsHref}#${clinic.slug}`}

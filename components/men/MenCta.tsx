@@ -8,7 +8,8 @@ import { espresso, kremButton } from "./surface";
 /**
  * Closing booking band: espresso like the hero (the page's bookends), so it also stays distinct
  * from the beige footer right under it. Title + text left, the offwhite button and the phone number
- * right from 768px; stacked and centred below.
+ * right from 768px; stacked and centred below. The H2 is every closing band's (28px, 40px from
+ * 768px, `text-h2` from 1280; until 2026-12-01 36px and then `text-h2-sm`).
  */
 export function MenCta({ copy }: { copy: MenPage["cta"] }) {
   const titleId = `${copy.id}-title`;
@@ -23,11 +24,11 @@ export function MenCta({ copy }: { copy: MenPage["cta"] }) {
         <div>
           <h2
             id={titleId}
-            className="font-heading text-[28px] leading-[1.15] text-balance tracking-display text-cream md:text-[36px] md:leading-[1.1] lg:text-h2-sm"
+            className="font-heading text-[28px] leading-[1.15] text-balance tracking-display text-cream md:text-[40px] md:leading-[1.1] xl:text-h2"
           >
             {copy.title}
           </h2>
-          <p className="mt-3 max-w-[44ch] text-body leading-[1.7] text-pretty text-cream/80 max-md:mx-auto">{copy.text}</p>
+          <p className="mt-3 max-w-[44ch] text-body leading-[1.7] text-pretty text-cream/80 max-md:mx-auto md:leading-[1.75]">{copy.text}</p>
         </div>
         <div className="flex w-full flex-col items-center gap-5 md:w-auto md:shrink-0 md:items-end">
           <Link href={copy.primaryCta.href} className={kremButton({ size: "md", mobileSize: "lg", fullWidth: "mobile" })}>

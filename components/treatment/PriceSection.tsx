@@ -38,9 +38,13 @@ const layouts = {
 /** Two columns from a 42rem rows panel (container query); stacked, they read as one list. */
 const TWO_COLUMNS = "@min-[42rem]:grid @min-[42rem]:grid-cols-2 @min-[42rem]:items-start @min-[42rem]:gap-x-12";
 
+/**
+ * The note's check mark, 1em square, on the note's first line: half the leading above it plus
+ * .05em, so it sits where it did on the old 1.5 line (.3em) at the note's 1.7 / 1.75.
+ */
 function CheckIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-[.3em] size-[1em] shrink-0" fill="none">
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-[.4em] size-[1em] shrink-0 md:mt-[.425em]" fill="none">
       <path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -204,12 +208,12 @@ export function PriceSection({ prices }: { prices: NonNullable<TreatmentView["pr
             <Eyebrow tone="band">{prices.eyebrow}</Eyebrow>
             <h2
               id={copy.sectionIds.prices}
-              className="mt-2.5 font-heading text-[28px] leading-[1.15] tracking-display text-on-band md:mt-3.5 md:text-[40px] md:leading-[1.1] xl:text-h2"
+              className="mt-2.5 font-heading text-[28px] leading-[1.15] tracking-display text-balance text-on-band md:mt-3.5 md:text-[40px] md:leading-[1.1] xl:text-h2"
             >
               {prices.title}
             </h2>
             {prices.intro ? (
-              <p className="mt-3 text-body leading-[1.7] text-pretty text-band-body md:mt-4 md:max-w-[52ch]">
+              <p className="mt-3 text-body leading-[1.7] text-pretty text-band-body md:mt-4 md:max-w-[52ch] md:leading-[1.75]">
                 <ResponsiveText mobile={prices.mobileIntro} desktop={prices.intro} />
               </p>
             ) : null}
@@ -223,7 +227,10 @@ export function PriceSection({ prices }: { prices: NonNullable<TreatmentView["pr
               </p>
             ) : null}
             {prices.note ? (
-              <p className={cn("flex gap-2 text-body-sm text-band-body", prices.fromPrice && "mt-3 md:mt-3.5")}>
+              // The band text's size and line height (`text-body-sm` under the `text-body` intro
+              // until 2026-12-01). Balanced: at 16px the note takes two lines in the 1024px panel
+              // and at 320px, and must not leave "gratis." alone on the second.
+              <p className={cn("flex gap-2 text-body leading-[1.7] text-balance text-band-body md:leading-[1.75]", prices.fromPrice && "mt-3 md:mt-3.5")}>
                 <CheckIcon />
                 {prices.note}
               </p>

@@ -12,8 +12,9 @@ type TextPageAsideProps = {
  * CTA card beside the text (sand, radius 18 / 24 like every card, as the 6art / mar booking card).
  * The first action is the primary accent button, the rest are outline buttons (all the same
  * height). Buttons are full width on mobile and in the desktop side column, side by side
- * on tablet. Wide (≥1280px, type scale): the title grows 22 → 25px (`text-h3`), the text
- * 15 → 16px (`text-body-sm`) and the padding 28 → 32px.
+ * on tablet. The text is the site's card text (`text-body`; leading 1.65, 1.75 from 768px; the
+ * design's 15px `text-body-sm` until 2026-12-01). Wide (≥1280px, type scale): the title grows
+ * 22 → 25px (`text-h3`), the text 16 → 18px and the padding 28 → 32px.
  */
 export function TextPageAside({ aside, titleId, className }: TextPageAsideProps) {
   return (
@@ -23,7 +24,7 @@ export function TextPageAside({ aside, titleId, className }: TextPageAsideProps)
         {aside.title}
       </h2>
       {/* Balanced: in the narrow side column `text-pretty` still left "behandlere." alone. */}
-      {aside.text ? <p className="mt-2 text-body-sm leading-[1.65] text-balance text-muted">{aside.text}</p> : null}
+      {aside.text ? <p className="mt-2 text-body leading-[1.65] text-balance text-muted md:leading-[1.75]">{aside.text}</p> : null}
       <div className="mt-5 flex flex-col gap-2.5 md:mt-6 md:flex-row md:flex-wrap lg:flex-col">
         {aside.actions.map((action, i) => (
           <ButtonLink

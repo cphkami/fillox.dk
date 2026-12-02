@@ -143,7 +143,7 @@ export const blogPage = {
     // TODO: copy review (not in the design; added so the signup links to the privacy policy)
     privacy: {
       text: "Vi bruger kun din e-mail til nyhedsbrevet, og du kan altid afmelde dig.",
-      link: { label: "Læs vores privatlivspolitik", href: privacyHref } satisfies Link,
+      link: { label: "Læs vores\u00a0privatlivspolitik", href: privacyHref } satisfies Link,
       end: ".",
     },
     /**

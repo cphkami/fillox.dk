@@ -34,7 +34,7 @@ const bodyText = "text-body-lg leading-[1.7] text-pretty text-muted md:leading-[
 function Block({ block }: { block: BlogBlock }) {
   switch (block.type) {
     case "lead":
-      return <p className="text-[18px] leading-[1.65] text-pretty text-ink md:text-[19px] md:leading-[1.7] xl:text-title">{block.text}</p>;
+      return <p className="text-[18px] leading-[1.65] text-pretty text-ink md:text-title md:leading-[1.7]">{block.text}</p>;
 
     case "paragraph":
       return (
@@ -45,14 +45,14 @@ function Block({ block }: { block: BlogBlock }) {
 
     case "h2":
       return (
-        <h2 id={block.id} className="mt-3 font-heading text-[22px] leading-[1.2] tracking-display text-balance text-heading md:mt-[22px] md:text-[28px] xl:mt-fluid-22 xl:text-h3-lg">
+        <h2 id={block.id} className="mt-3 font-heading text-[22px] leading-[1.2] tracking-display text-balance text-heading md:mt-[22px] md:text-h3-lg xl:mt-fluid-22">
           {block.text}
         </h2>
       );
 
     case "h3":
       return (
-        <h3 id={block.id} className="mt-2 font-heading text-[19px] leading-[1.3] tracking-[-.01em] text-balance text-heading md:mt-3 md:text-[21px] xl:mt-fluid-12 xl:text-title-lg">
+        <h3 id={block.id} className="mt-2 font-heading text-[19px] leading-[1.3] tracking-[-.01em] text-balance text-heading md:mt-3 md:text-title-lg xl:mt-fluid-12">
           {block.text}
         </h3>
       );
@@ -76,7 +76,8 @@ function Block({ block }: { block: BlogBlock }) {
     case "quote":
       return (
         <figure className="my-2 border-l-2 border-accent pl-5 md:pl-6">
-          <blockquote className="font-heading text-[19px] leading-[1.55] tracking-[-.01em] text-heading md:text-[21px] xl:text-title-lg">
+          {/* Figtree 400 like every quote on the site (no bold quotes, owner 2026-12-01). */}
+          <blockquote className="text-[19px] leading-[1.55] tracking-[-.01em] text-heading md:text-title-lg">
             <p>{block.text}</p>
           </blockquote>
           {block.cite ? <figcaption className="mt-2 text-small text-muted">{block.cite}</figcaption> : null}

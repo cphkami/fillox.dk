@@ -158,7 +158,7 @@ public/images/                 fillox/ (the clinic's mood photos), resultater/ (
 | `/` | `6a` / `mf` |
 | (header mega menu, mobile menu) | `mega-menu-v2.webp` (replaces `6menu`) / `mm1`, `mm2`, `mm3` |
 | (header "Priser" dropdown) | no design: dropdown like "Find klinik", built from `content/prices.ts` (nav item kind `"prices"`); a plain link in the mobile menu |
-| `/om-os` | `6om` / `mo` for the hero and the team grid; the rest follows the owner's new "Om Fillox" text (agency, 2026-10; verbatim in `content/pages/about.ts` until 2026-11-28, when the running text of every section was shortened by 13–16% at the owner's request, see the file's header; "rynkebehandling" for "botox" in the Academy paragraph, 2026-11-26): hero (sand panel; "Mød vores team" jumps to `#behandlere`) · Fillox Academy (`SplitSection`) · the doctor (`DoctorSection`, sand panel with his portrait) · "Samme kompetence" (`CenteredSection`) · "mere end ét værktøj" (`MethodsBand`, rose band) · quality and price (`SplitSection`) · the team (`TeamSection`, anchor `behandlere`) · "Velkommen til Fillox" (`WelcomeBand`, rose band with "Find din klinik" + "Book en konsultation"). The hero photo is the clinic's group photo (four practitioners, unnamed), with a desktop crop in content (`hero.imagePositionDesktop`, 50% 30% from 1024px); the doctor section shows `doctor.image` (`DoctorSection` → `OwnPhoto`): Tom's team photo uncropped at full height (head to hands, the plant, the panelled wall), where his team card further down is a head-and-shoulders close-up (it is the only photo of him, 2026-11-25). The "Ansvarlig læge" band (`ResponsibleBand`, "Ansvarlig læge" · "Tom Haugland" since 2026-11-30; was "Fagligt ansvarlig" · "Æstetisk læge Tom Haugland"; rosa `band` since 2026-11-30, sand before) now closes `/behandlere` only |
+| `/om-os` | `6om` / `mo` for the hero and the team grid; the rest follows the owner's new "Om Fillox" text (agency, 2026-10; verbatim in `content/pages/about.ts` until 2026-11-28, when the running text of every section was shortened by 13–16% at the owner's request, and cut again by about 40% on 2026-12-01 (the owner: "Om os side har ALT for meget tekst"; 840 → 517 words at 1440px, the team cards untouched; the quality-and-price section "Høj kvalitet behøver ikke komme med en høj pris" dropped, its one new point moved into the hero; previous wording in git at 4414923), see the file's header. The Academy paragraph that said "rynkebehandling" for "botox" (2026-11-26) went with that cut, so /om-os no longer names a wrinkle treatment or another prescription medicine; Tom's team card still names fillers and nose correction): hero (sand panel; "Mød vores team" jumps to `#behandlere`) · Fillox Academy (`SplitSection`) · the doctor (`DoctorSection`, sand panel with his portrait) · "Samme kompetence" (`CenteredSection`) · "mere end ét værktøj" (`MethodsBand`, rose band) · the team (`TeamSection`, anchor `behandlere`) · "Velkommen til Fillox" (`WelcomeBand`, rose band with "Find din klinik" + "Book en konsultation"). The hero photo is the clinic's group photo (four practitioners, unnamed), with a desktop crop in content (`hero.imagePositionDesktop`, 50% 30% from 1024px); the doctor section shows `doctor.image` (`DoctorSection` → `OwnPhoto`): Tom's team photo uncropped at full height (head to hands, the plant, the panelled wall), where his team card further down is a head-and-shoulders close-up (it is the only photo of him, 2026-11-25). The "Ansvarlig læge" band (`ResponsibleBand`, "Ansvarlig læge" · "Tom Haugland" since 2026-11-30; was "Fagligt ansvarlig" · "Æstetisk læge Tom Haugland"; rosa `band` since 2026-11-30, sand before) now closes `/behandlere` only |
 | `/behandlere/[slug]` | `6alb` / `ma` (Alberte is the example). Anette's palette: the name (H1) takes `text-emphasis` (plum); the closing "Book tid hos …" band (the design's powder) is the Lys Rosa `band`, like the other pages' closing bands |
 | `/priser` | `6b` / `mp` (mobile unfolded at the owner's request: open cards with the label under the title, no chip current at rest; the mobile menu is unchanged). At 1024–1215px (two narrow columns) every card header is stacked like on mobile, so the header rules of two cards side by side stay level ("Laserpakker, overkrop" and its label fit one row from 1190px, from 1207px with a classic scrollbar). Laser has three cards: single areas, "Laserpakker, overkrop" (`laser-overkrop`, chip "Laser overkrop": the live "Mænd" list, for everyone since 2026-11-26) and "Laserpakker"; each area combination has one price, and no card or row ties a price to gender (owner 2026-11-26; ligestillingsloven § 2). The package rows link to laser hårfjerning |
 | `/behandlinger` | overview built from existing components (no dedicated design). A category with a page of its own either keeps its section, with a link to the page beside "Se priser" (`content/pages/treatments.ts` → `treatmentsOverview.categoryPageLinks`: Fillers, "Læs om fillers"; its jump chip stays an in-page jump), or gets a teaser and a chip that opens the page (For mænd, below) |
@@ -183,7 +183,7 @@ a no-break space before " – ", an invisible soft hyphen). Copy the site had to
 descriptions, accessible names, alt texts, link labels) is marked `// TODO: copy review`. Each
 content file's header names its source document and lists every deviation. Changed with the
 owner's approval of 2026-11-26 (pre-launch audit): "botox" → "rynkebehandling" in the Om os
-Academy paragraph, and on Ny hos Fillox the skin-tone card's "lys- og laserbehandling" → "PRF" and
+Academy paragraph (removed with the /om-os cut of 2026-12-01), and on Ny hos Fillox the skin-tone card's "lys- og laserbehandling" → "PRF" and
 the light-and-laser card → a laser hair removal card (Fillox Danmark has only a diode laser for
 hair removal).
 
@@ -213,8 +213,9 @@ Botox (botulinumtoksin) is a prescription medicine and must not be advertised to
   places (next bullet): four places on the hub — the FAQ question "Hvad er forskellen på Botox og
   filler?" (a visible h3 and the FAQPage JSON-LD question name) and its answer, the FAQ answer
   "Ved kosmetisk behandling med botulinumtoksin …" and the "konsultation" section's paragraph
-  "Hvis der er tale om en behandling med botulinumtoksin …". The Om os Academy paragraph says "rynkebehandling" since
-  2026-11-26 (owner's approval). The FAQ heading and its JSON-LD are an open owner / legal question
+  "Hvis der er tale om en behandling med botulinumtoksin …". The Om os Academy paragraph said
+  "rynkebehandling" from 2026-11-26 (owner's approval) until it was removed with the /om-os cut of
+  2026-12-01; /om-os no longer names a wrinkle treatment or another prescription medicine. The FAQ heading and its JSON-LD are an open owner / legal question
   (README → "Juridisk gennemlæsning").
 - **Alberte's texts, an accepted § 66 risk** (2026-11-27). Alberte (2026-11-26, forwarded by the
   owner) asked for "Botox" as the menu item and wrote a "Hvad er Botox" section and a filler FAQ
@@ -541,8 +542,8 @@ left in `public/images/`.
   widest slots: larger originals of the same photos need no code change (README asks for them).
 - **`sizes` that follow the photo** — portrait photos replaced landscape stock in several slots, so
   these now compute `sizes` from the image's aspect and the slot's measured height: `TreatmentHero`
-  (`heroSizes`: 860px slot height on template pages, 980 / 920px on long-form pages, whose hero is
-  taller), `TextPageHero`, `FeaturedPost`, `DoctorSection` → `OwnPhoto`; fixed values (for the
+  (`heroSizes`: 860px slot height on template pages, 1010 / 970px on long-form pages, whose hero is
+  taller: up to 1003px at 1024 since its intro paragraphs are the lead's size, 2026-12-01), `TextPageHero`, `FeaturedPost`, `DoctorSection` → `OwnPhoto`; fixed values (for the
   current photo; recompute when it changes) in `AboutHero`, `NewHereHero`, the home testimonial
   (hidden below 1024px: ends in `1px`).
 
@@ -871,7 +872,8 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   "behandler", which would read as being about that practitioner).
 - **Aggregate** — `config/site.ts` → `trustpilot` (`score`, `reviewCount`, `url`) and
   `ui.trustpilotLabel`; update them together from the profile. `TrustpilotRating` is linked
-  (new tab, 44px hit area) in the home hero; `showSummary` adds "4,7 ud af 5 · 172 anmeldelser".
+  (new tab, 44px hit area) in the home hero; the label is `text-small` semibold wherever it
+  appears (hero, mobile menu, footer pill, score card); `showSummary` adds "4,7 ud af 5 · 172 anmeldelser".
 - **Rotator** — `components/ui/ReviewRotator.tsx` (client, no libraries; WAI-ARIA carousel):
   all reviews rendered in one grid cell (height of the tallest, no layout shift; the first one
   in the server HTML), crossfade + 16px slide every 7s; pauses on hover, focus inside, hidden
@@ -888,7 +890,9 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   Props: `surface` (`light`, `band` = a rose band, `band-lg` = white card below 1024px, rose
   band from 1024px; the home column carries `data-surface="band-lg"` so the link under the
   rotator gets the band's text selection too),
-  `size` (`large` pull quote in the heading font, `compact` card text in Figtree), `align`, `valign`
+  `size` (`large` pull quote, Figtree 400 at the same sizes, in the heading font until
+  2026-12-01: the owner, "Vil ikke have at anmeldelser er bold"; `compact` card text in Figtree;
+  captions `text-small`, muted, sentence case), `align`, `valign`
   (`start` on practitioner profiles: shorter reviews sit under the heading). Dates are
   formatted on the server (`lib/reviews.ts` → `toReviewSlides`, site.locale).
 - **Placements** — home testimonial (set `home`, rose split panel), practitioner profiles
@@ -1009,8 +1013,8 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   practitioner's clinic is built from it: sentences with `clinicNames()` (full names joined the
   locale's way with `lib/format.ts` → `formatList`: "Fillox Østerbro og Fillox City2": the booking
   band's sentence), the clinics line under the title on every team card (`cardClinics` →
-  `components/practitioner/CardClinics`: muted on the home cards, accent medium on /om-os and
-  /behandlere; its label "Arbejder i" is read by screen readers only; Alberte: "Vis også, hvilke
+  `components/practitioner/CardClinics`: `text-small` accent medium on every team card (the home
+  cards' were muted until 2026-12-01); its label "Arbejder i" is read by screen readers only; Alberte: "Vis også, hvilke
   afdelinger hver behandler er tilknyttet"), the profile's "Arbejder i" fact (first of the three, as in
   6alb; it took the place of one fact on each profile) with `clinicShortList()` (short names with
   "&", as in 6alb / ma "City2 & Amager" and the other fact values: "Frederiksberg & Amager
@@ -1105,7 +1109,7 @@ AA (ratios in the tables; "offwhite" = `cream`).
 | `ink` | `#242724` | body text |
 | `heading` | `#3B2A28` | headings (espresso): 13.0:1 on offwhite, 11.1 on sand |
 | `muted` | `#5E4F4D` | secondary text: 7.4:1 on offwhite, 6.3 on sand, 5.7 on secondary |
-| `taupe` | `#7A624F` | prices and price notes on /priser and /ny-hos-fillox, the /priser hero eyebrow (design `#B39C89`, darkened to pass WCAG AA: 4.65:1 on sand, 5.45 on offwhite, 5.69 on white; never on secondary or the band, where it would fail) |
+| `taupe` | `#7A624F` | price notes (/priser, the treatment pages, the men's laser packages), the price groups' labels and the list / step numbers; prices themselves are `text-heading` since 2026-12-01 (design `#B39C89`, darkened to pass WCAG AA: 4.65:1 on sand, 5.45 on offwhite, 5.69 on white; never on secondary or the band, where it would fail) |
 | `placeholder` | `#746A67` | input placeholders, the only placeholder colour (design `#8A7F7C`, darkened: 5.0:1 on offwhite, 5.25 on white) |
 | `emphasis` | `#6B393F` | the H1's accent words (plum): 8.8:1 on offwhite, 7.5 on sand |
 | `selection` | `#E7D3CE` | text selection on light: Lys Rosa (ink on it 10.5:1) |
@@ -1288,19 +1292,24 @@ plain CSS in fixed neutral colours (`app/globals.css` keeps the folder out of Ta
 **Typography**
 
 - Figtree (`font-sans`, the body default): running text, nav, buttons, eyebrows, labels, prices,
-  forms, menus (dropdowns, mega-menu links, mobile menu rows), footer — everything that is not a
+  the values in fact boxes and contact cards (600; Poppins until 2026-12-01), forms, menus (dropdowns, mega-menu links, mobile menu rows), footer — everything that is not a
   heading. Weights 400 / 500 / 600 / 700 as before (one variable file). Body text stays `ink` /
   `muted`.
 - Poppins 500 (`font-heading`: family + weight 500, weight synthesis off, so a leftover
-  `font-semibold` still renders 500): H1, H2, H3, hero stat numbers, card / column titles
-  (bestsellers, team names, clinic names, price-card titles, blog card titles), the mega menu's
-  heading, the big review quote. Colour `text-heading` on light, `text-on-band` on a band. Only
-  weight 500 of Poppins is loaded.
+  `font-semibold` still renders 500): H1, H2, H3, hero stat numbers, display subtitles (a hero
+  subtitle or a section's closing line beside its CTA, `text-h4` from 768px), card / column titles
+  (bestsellers, team names, clinic names, price-card titles, blog card titles, the profiles'
+  approach cards), the mega menu's heading, form success titles (review quotes and pull statements
+  are Figtree 400 since 2026-12-01). Colour `text-heading` on light at every width, `text-on-band`
+  on a band; the accent only on hover (the H1's accent words are `text-emphasis`). Until
+  2026-12-01 the profiles' approach-card titles, the article author name and, on phones, the
+  /klinikker card names and the treatment pages' "Din behandler" H2 were plum (as 6alb, 6art, mk
+  and mb drew them). Only weight 500 of Poppins is loaded.
 - Tracking: `tracking-hero` -0.025em (H1), `tracking-display` -0.02em (H2, H3, card titles)
   (production -0.035 / -0.03em).
-- Sizes: desktop H1 64/1.02, H2 40/1.1; mobile H1 36/1.08, H2 28/1.15, body 16/1.7 (articles
-  17), eyebrow 12 Bold uppercase +2px. From 1280px these grow with the type scale ("Wide layout"
-  → "Type scale").
+- Sizes: desktop H1 64/1.02 (52/1.04 at 768–1023), H2 40/1.1; mobile H1 36/1.08
+  (`min(36px, 9.25vw)`), H2 28/1.15, body 16/1.7 (articles 17), eyebrow 12 Bold uppercase +2px.
+  From 1280px these grow with the type scale ("Wide layout" → "Type scale").
 - Default line height: `body` sets `line-height: 1.5` (`app/globals.css`). The design leaves most
   line heights at "normal", which in Poppins is 1.5; Figtree's "normal" is only 1.2, so without
   it every nav item, menu row, price row and band would be shorter than designed. Text that sets
@@ -1391,28 +1400,31 @@ tracking stay as they are. All tokens follow one formula, a → b:
 
 | Design size | Utility | 1600px | Role |
 |---|---|---|---|
-| 11, 12 | `text-micro` | 13 | eyebrows (`Eyebrow`), uppercase labels, badges, price notes (11 is raised to 12; the /priser card notes grow 12 → 14 instead, to keep the design's note / row ratio next to the 14 → 16 rows) |
-| 13 | `text-fine` | 14 | fine print: consent, form help / errors, newsletter note |
-| 14, passive | `text-small` | 15 | addresses, captions, meta, footer text, legal, breadcrumbs, Trustpilot label |
-| 14, actionable | `text-ui-sm` | 16 | text you act on: `ArrowLink` (15px below 768px), price rows, form labels, footer nav links |
+| 11, 12 | `text-micro` | 13 | eyebrows (`Eyebrow`, bold +2px, the home hero's and /priser's too; the home bestseller numbers from 1024px), uppercase labels, badges (semibold +.12em), price notes (11 is raised to 12; the /priser card notes grow 12 → 14 instead, to keep the design's note / row ratio next to the 14 → 16 rows) |
+| 13 | `text-fine` | 14 | fine print: consent, form help, field errors (semibold), newsletter note |
+| 14, passive | `text-small` | 15 | addresses in clinic lists (footer, menus, home cards), captions, meta (the article byline and the /blog featured post's byline, 13px on phones until 2026-12-01), footer text, legal (the footer's legal row at every width, 12px below 1024 until 2026-12-01), breadcrumbs, the Trustpilot label (semibold, everywhere: the home hero, the mobile menu, the footer pill and the treatment pages' score card; 13px in the phone hero and 15px in the footer and score card until 2026-12-01), the /klinikker transport note, the "fra" price beside a treatment name (lists, cards, menus, book bar; the dropdown's fixed 14px), team card title / role and clinics lines, price notes in a section, a form's submit alert and no-JavaScript line (semibold, both forms) |
+| 14, actionable | `text-ui-sm` | 16 | text you act on: `ArrowLink` (15px below 768px), price rows on /priser (rows in a section: `text-body`), form labels, footer nav links |
 | 13 / 14, pill or nav | `text-ui` | 17 | nav triggers, every `Button` size, chips, the textLink button (15px below 1280, 16 at 1280) |
-| 15 | `text-body-sm` | 16 | the design's 15px copy, desktop newsletter input |
-| 16 | `text-body` | 18 | body, intros (`SectionHeading`), card text, captions, FAQ answers, inputs |
+| 15 | `text-body-sm` | 16 | the design's 15px copy where it is a label, not running text: the mega menu panel text, short semibold lines (the /booking help line), the men's hero fact lines from 768px; never card, band or section text (2026-12-01) |
+| 16 | `text-body` | 18 | body, section and band text (intros, `SectionHeading`, the price panel note, the /om-os section copy), card text at every width (descriptions, bios, side cards, the /klinikker address and hours, list rows: 16px on phones too), a practitioner's own quote, FAQ answers, inputs (the newsletter field 16px up to 1279px, then `text-body`) |
 | 17 | `text-body-lg` | 19 | article and text-page body |
-| 18 | `text-lead` | 20 | hero lead / intro, FAQ questions, fact values, author / booking-card names |
-| 19 | `text-title` | 21 | blog card titles, article intro, text-page lead |
-| 20 | `text-h4` | 22 | small card / column titles |
+| 18 | `text-lead` | 20 | hero intro from 768px (every paragraph under a page H1, see "Like for like"), FAQ questions, fact values in the treatment hero tiles (Figtree 600; the profile fact cards: `text-h3`, as the contact cards), author / booking-card names, the forms' success titles (Poppins, both forms) |
+| 19 | `text-title` | 21 | article intro, text-page lead |
+| 19 | `text-card-title` | 22 | blog card titles in columns (/blog, the articles' "Læs også", the treatment pages' 2–3 cards; 19 → 22, the photo's growth); the single wide related-post card keeps `text-h4` → 26px, as the /blog featured card |
+| 20 | `text-h4` | 22 | small card / column titles, display subtitles (from 768px) |
 | 21 | `text-title-lg` | 23 | article H3, article blockquote |
-| 22 | `text-h3` | 25 | card titles |
-| 24 | `text-h3-md` | 28 | band / card titles |
-| 26 | `text-stat` | 30 | hero stat numbers |
-| 28 | `text-h3-lg` / `text-quote` | 32 | large card titles, article H2 / pull quotes, testimonials |
-| 32 | `text-h2-sm` | 38 | compact section H2 (blog lists, newsletter, booking bands) |
+| 22 | `text-h3` | 25 | card titles; the Figtree 600 values of the contact cards (/kontakt and footer, from 1024px) and the profile fact cards |
+| 24 | `text-h3-md` | 28 | band / card titles; review quotes and pull statements at 768–1023px |
+| 28 | `text-h3-lg` / `text-quote` | 32 | large card titles, article H2 / pull quotes (review quotes, the /om-os statements: Figtree 400 from 1024px, Poppins until 2026-12-01) |
+| 32 | `text-h2-sm` | 38 | compact section H2 (blog lists, newsletter) |
 | 36 | `text-h2-md` | 42 | blog featured-post title |
-| 40 | `text-h2` | 48 | section H2 (`SectionHeading`) |
+| 40 | `text-h2` | 48 | section H2 (`SectionHeading`) and every closing band (the profiles' "Book tid hos …" and the men's page's too, 32 / 36px until 2026-12-01) |
 | 48 | `text-h1-xs` | 56 | article H1 |
 | 52 | `text-h1-sm` | 60 | smaller desktop H1 (blog, booking) |
-| 64 | `text-h1` | 76 | page H1 |
+| 64 | `text-h1` | 76 | page H1 from 1024px (52px at 768–1023, see "Like for like") |
+
+The hero stat numbers are `text-lead` (Poppins, 16px on phones), kept secondary to the H1 at the
+owner's request; the former `text-stat` token (26 → 30px) is gone.
 
 `text-ui` is the variable `--font-ui`, not a clamp: 15px below 1280px, then
 `clamp(16px, 12px + 0.3125vw, 17px)`. The main ladder at 1600px is 18 → 22 → 28 → 38 → 48 →
@@ -1459,7 +1471,7 @@ tracking stay as they are. All tokens follow one formula, a → b:
 | "Book tid" (Button `sm`) | compact 44px, 15px | 119 × 49px | 123 × 51 → 135 × 54px |
 | Mobile-menu logo | 22px | — | — |
 | Footer logo | 24px | 28px | 28 → 30px |
-| Footer links (nav + legal) | 44px rows | invisible `after:` hit area 44px high, 8px wider each side | same |
+| Footer links (nav + legal) | 44px rows (the three legal links one per row below 414px, the "© Fillox · CVR" line a 44px row above them, so the four lines keep one rhythm) | invisible `after:` hit area 44px high, 8px wider each side | same |
 | `scroll-padding-top` | 88px | 106px | 108 → 113px |
 
 - Nav triggers have an invisible `before:` hit area (≥ 44px high) that leaves the underline
@@ -1525,8 +1537,9 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
 - Small text ≥ 14px where possible, never < 12px (uppercase eyebrows 12px with tracking).
   Figtree's x-height is ≈ 9% smaller than Poppins' (0.50 vs 0.548em), so a size kept from the
   design reads smaller than it did: the 13px mobile team titles (`about/TeamMemberCard`,
-  `practitioner/PractitionerCard`, `home/Team`, `practitioner/TeamRow`) look like ≈ 12px Poppins.
-  They stay 13px for now (site-wide decision; raise all four together to 14px if changed).
+  `practitioner/PractitionerCard`, `home/Team`, `practitioner/TeamRow`) looked like ≈ 12px
+  Poppins. All four were raised together to 14px `text-small` on 2026-12-01 (title, role,
+  responsibility and clinics lines; 14 → 15px from 1280).
 - Nav 15–17px; button text ≥ 15px; buttons and chips ≥ 44px high (mobile primary 52px).
 - Form inputs 16px on mobile (no iOS zoom on focus).
 - Touch targets ≥ 44 × 44px: use `min-h-11` rows, or an invisible `after:` / `before:` hit
@@ -1552,7 +1565,7 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
   names) turn `footer-accent` with an underline on hover. A short date keeps the month's full
   stop ("25. nov. 2026": article byline on mobile, review dates).
   Blog cards in columns on a treatment page (`treatment/RelatedPosts`) are the /blog card
-  (`blog/PostCard`): its paddings, 19 → 22px title, two-tone meta line (accent label, muted
+  (`blog/PostCard`): its paddings, 19 → 22px title (`text-card-title`), two-tone meta line (accent label, muted
   semibold reading time) and, in three columns, its 340 × 220 photo shape; only the label
   differs (the post's kind there, its category on /blog). The reading time reads "3 min" below
   the 1180px design canvas and "3 min læsning" from there on every card of a screen, the /blog
@@ -1569,6 +1582,113 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
   with its underline on hover, as the other links in
   a list. The same line in two cards is spelled the same ("CVR-nr.:", the registered address on
   the legal pages; "Kun læger og sygeplejersker").
+  Text sizes by role (owner 2026-12-01: "små og store tekster forskellige steder … mere
+  consistency"):
+  - Hero intro: every paragraph under a page H1 is 16px / 1.7, muted, `text-pretty`, and
+    `text-lead` / 1.75 from 768px, one measure for the block and 12 → 16px between paragraphs.
+    No lead paragraph in another size or colour (/om-os had an ink `text-lead` lead over 16px
+    paragraphs, the long-form treatment pages a `text-lead` lead over `text-body` ones; the
+    /blog intro was 18px fixed up to 1280). Centred short intros stay balanced (/blog, 404).
+  - Card text (descriptions, bios, side cards, the /klinikker address and hours, list-row text,
+    the long-form treatment pages' H3 cards, the /ny-hos-fillox white cards, the profiles'
+    "Uddannelse & ansvar" rows): `text-body` at every width (16 → 18px, also on
+    phones: no 13, 14 or 15px card text), leading 1.65, 1.75 from 768px, muted, `text-pretty`.
+    The /klinikker transport note stays `text-small`.
+  - Section and band text (intros, `SectionHeading`'s included, band paragraphs, the numbered step
+    texts on the men's page and /ny-hos-fillox, the columns of /ny-hos-fillox's "Hvad er
+    forskellen …" (columns under a rule on a sand panel, not white cards), the price panel's "Konsultation og kontrol er
+    altid gratis" note, the newsletter line): `text-body`, leading 1.7, 1.75 from 768px; never
+    1.5, 1.6 or 1.8, and no `text-body-sm` line under a `text-body` paragraph. The
+    `SectionHeading` intro was 1.75 on phones too until 2026-12-01 (the home page overrode it).
+  - /om-os section copy (`about/Prose`, `CenteredSection`, the doctor section) is section text,
+    `text-body`, not `text-body-lg` (articles and text pages only); the doctor's opening sentence
+    is its first paragraph, not a larger ink lead (both until 2026-12-01).
+  - Quotes: none is bold (the owner, 2026-12-01: "Vil ikke have at anmeldelser er bold. Det fint
+    nok med det str."). Review quotes (`ReviewRotator` `large`: home, profiles, treatment pages)
+    and the /om-os pull statements (`about/Prose` → `Statement`) are Figtree 400, 18px / 1.55 on
+    phones, `text-h3-md` / 1.4 with -0.01em from 768px, `text-quote` / 1.35 from 1024px;
+    `text-heading` on light, `text-on-band` on a band; the statements balanced and set apart by
+    their section's frame (left rule, hairlines, band rule). The article blockquote is Figtree 400
+    too. A practitioner's own quote (the /om-os team cards, the men's page, the treatment pages'
+    "Din behandler" from 768px) is Figtree 400, `text-body` / 1.6, ink, beside a 2px accent rule.
+    Until 2026-12-01 the review quotes and statements were Poppins 500 (the statements plum, 22px
+    on phones), the team-card quotes 500 and 15px on phones, the "Din behandler" quote Poppins
+    `text-h3` in plum (6c) and the men's rule Sandbeige.
+  - Captions (a review's author line, photo and result captions): `text-small`, muted
+    (`band-body` on a band), sentence case, upright, at every width. 6a drew the band caption
+    uppercase and the home result captions 16px italic; the review caption was 13px on phones
+    until 2026-12-01.
+  - Display subtitle (the /ny-hos-fillox hero subtitle and the closing line of its "Hvad er
+    forskellen …" section, the men's hero hook): Poppins 500, 19px / 1.35, `text-h4` from 768px,
+    balanced (20px → `text-h3` and 18px → `text-h4` until 2026-12-01).
+  - Card titles of like cards: white content cards with an H3, text and a button (/ny-hos-fillox)
+    are 22px / 1.25 Poppins, `text-h3` from 768px; treatment-name cards (/behandlinger, fillers)
+    18px / 1.35 on phones, `text-h4` from 768px.
+  - Price rows (label · price · note: /priser, the treatment pages' price card, the men's laser
+    packages): label Figtree 400 ink, price Figtree 600 `text-heading` in tabular figures and
+    normal case ("1.199 kr", never "KR"), the label's size; the note one step smaller, taupe,
+    normal case. The dense /priser list keeps `text-ui-sm` (6b), rows in a section `text-body`
+    (6c). Until 2026-12-01 the /priser prices were bold uppercase taupe.
+  - The "fra" price beside a treatment name (home bestsellers, treatment cards, the Priser
+    dropdown, the mobile menu, the book bar, the profiles' offers, the men's treatment list and
+    its laser-package summary ("8 pakker · fra 1.000 kr"), the /ny-hos-fillox rows, the blog
+    articles' booking card, after a "·" on the name's line): "fra 999 kr" in normal case, `text-small` (the dropdown's fixed 14px),
+    Figtree 600, accent (`band-accent` on the home band from 1024px), no tracking; a note beside
+    it `text-small` taupe. The name keeps its own style (a link name stays semibold). It was
+    four looks until 2026-12-01 (uppercase bold, uppercase 400, muted 14px, ink 16px; the
+    booking card's muted 400 in the name's size, as 6art drew it).
+  - Team cards (home, /om-os, /behandlere, a profile's "Mød resten af teamet", the men's page):
+    the name Poppins 500, `tracking-display`, balanced, `text-heading` at every width, underlined
+    and accent on hover; full cards (/om-os, /behandlere) 22px, `text-h3-md` from 768px; compact
+    cards (home, the profile row) 16px, `text-h4` from 768px; the men's row 20px, `text-h4`. The
+    title / role line `text-small` muted in sentence case (the home cards keep the short role
+    and the responsibility on its own line), the clinics line `text-small` medium accent. Until
+    2026-12-01 the /om-os and /behandlere names were plum (as 6om drew them), the home and
+    profile-row names plum on phones, their roles 12px uppercase accent labels from 768px.
+  - Fact boxes (treatment heroes, profiles): the label is the eyebrow at every width (1px
+    tracking below 375px), the value Figtree 600 `text-heading`: 15px on phones, `text-lead` in
+    the treatment hero's small tiles (6c), `text-h4` → `text-h3` with -0.01em in the profile's
+    three wide cards (6alb). Until 2026-12-01 the phone labels were muted 400 and the values
+    Poppins from 768px.
+  - Contact cards (/kontakt, footer): the label is the eyebrow at every width (accent,
+    `band-accent` on the band card, `footer-accent` in the footer), the value Figtree 600, 19px,
+    `text-h3` with -0.01em from 1024px in both, `text-heading` (`text-on-band`,
+    `text-on-footer`). The /kontakt values were Poppins until 2026-12-01 (and `text-h3` from
+    768px, so the two cards on /kontakt differed at 768–1023).
+  - A clinic's opening note ("Åbner snart") in a clinic list is the list's text size, Figtree
+    600, accent (`footer-accent` in the footer), sentence case; on a photo or a card header it is
+    the shared badge (`text-micro` semibold, +.12em, uppercase). Hours in a clinic list are
+    regular weight (the home cards' were medium from 1024px until 2026-12-01).
+  - Page H1: one ladder (`TextPageHero`'s): `text-[min(36px,9.25vw)]` / 1.08, 52px / 1.04 at
+    768–1023, `text-h1` / 1.02 from 1024px (home, /behandlinger, /ny-hos-fillox, the treatment
+    pages, /klinikker, /kontakt, the thank-you pages, /behandlere, the profiles, the text pages,
+    404). Exceptions, each for a reason: articles `text-h1-xs`; /blog and /booking `text-h1-sm`
+    (6blog); /om-os fitted to its column; /priser and the men's page 56px up to 1180px (their
+    columns); the treatment H1 shrinks to fit its longest word (and a `compact` one is
+    `text-h1-xs`). Until 2026-12-01 the tablet H1 was 52, 56 or 64px by page and the phone H1
+    a fixed 36px on most pages.
+  - Section H2 and closing-band H2: 28px / 1.15, 40px / 1.1 from 768px, `text-h2` from 1280,
+    balanced, `text-heading` on light at every width (`text-on-band` on a band). `text-h2-sm` only
+    for compact lists (blog lists, newsletter); the category H2s beside their cards on
+    /behandlinger keep their 32px at 1024–1279 (fit).
+  - Uppercase labels: the eyebrow (`Eyebrow`: `text-micro` bold +2px, accent / `band-accent` /
+    `footer-accent`, one colour at every width; the dropdowns' fixed 12px, the Priser dropdown's
+    category labels muted so the accent stays on the price, on one line; the mega menu's
+    +.2em) and the shared badge (`text-micro` semibold +.12em: the /klinikker photo badge, the
+    Før / Efter photo labels, "Åbner snart" on a card), both at every width. The home hero eyebrow
+    is the standard one (6a drew it muted 14px 600 +.2em), the /priser one accent (6b: taupe).
+    The home hero stat labels are not eyebrows: quiet 12px regular, as the owner wanted them.
+  - Inline links in running text: one class (`components/ui/inlineLink`: Figtree 500, accent, 1px
+    underline 3px below; on a band and in the footer only the colours change), bold runs
+    `font-semibold text-ink` (`text-on-band` on a band); a bold run inside a link stays semibold
+    in the link's colour (/om-os "Tom Haugland" was ink until 2026-12-01). The newsletter's
+    privacy link (footer, /blog band) is one too, as the contact form's; its no-JavaScript link
+    takes the line's colour and weight with the same underline. The /om-os links and the
+    newsletter's were 400, the long-form treatment pages' bold runs espresso until 2026-12-01.
+  - Form messages (contact form, newsletter): field errors `text-fine` semibold, the submit alert
+    and the no-JavaScript line `text-small` semibold, in the surface's accent; the success title
+    Poppins `text-lead` (`text-heading`, on the band and in the footer `text-on-band` /
+    `text-on-footer`), the success text `text-body` under it.
 - Line breaks: headings are balanced (`text-balance`: section H2s and H3s, card titles, every
   page H1 that can wrap), running text is `text-pretty` (the `SectionHeading` intro, hero leads,
   card texts, section intros on the treatment pages and the men's page, FAQ answers, article and
@@ -1577,18 +1697,25 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
   a centred closing band), so no
   heading, intro or link ends with one short word alone where the browser can avoid it (a long
   last word, "… til naturlig / hudforbedring.", stays). Words
-  that belong together carry a no-break space in content ("{count}\u00a0anmeldelser", "1\u00a0ml";
+  that belong together carry a no-break space in content ("{count}\u00a0anmeldelser", "1\u00a0ml",
+  "på\u00a0egen\u00a0hånd." in the /ny-hos-fillox closing line; the treatment pages' "Din behandler"
+  heading ties a title's short last word to the one before it, "Tom, / ansvarlig\u00a0læge";
+  since the 16px card text of 2026-12-01 also the home bestsellers' phone lines "og\u00a0harmonisering."
+  and "bedre\u00a0hudkvalitet.", Tom's approach card "før\u00a0behandlingen.", Annika's short bio
+  "og\u00a0muligheder.", the /om-os doctor lead "på\u00a0hjemmesiden." and the newsletter link "Læs
+  vores\u00a0privatlivspolitik" (both forms), which left one word alone at 320–414px;
   a number range that broke after its dash carries a word joiner, "20–\u206040 minutter" on the
   men's page, and so does every range in the blog articles' body text, "12–\u206024 timer" in
   content/blog.ts; titles, excerpts and meta text keep the plain dash). The home H1 keeps
   "Fremhæv din" on one line and is balanced ("Fremhæv din / naturlige skønhed" where it takes two
-  lines, 384–620px and 768–990px, never "… naturlige / skønhed" there; "Fremhæv din / naturlige /
-  skønhed" below 384px, where the two accent words do not fit one line, and from 1024px; never
-  "Fremhæv / din …"). The two words
+  lines, 344–620px and 768–928px at the 52px tablet size, never "… naturlige / skønhed" there; one
+  line at 640–767px and 936–1023px; "Fremhæv din / naturlige / skønhed" below 344px, where the two
+  accent words do not fit one line, and from 1024px; never "Fremhæv / din …"; measured
+  2026-12-01, when the phone H1 became `min(36px, 9.25vw)` and the tablet H1 52px). The two words
   are an inline-block, not `whitespace-nowrap`: wider than the column (a user's enlarged text
   spacing at 320px, WCAG 1.4.12) they wrap instead of being cut off. The
   men's H1 is two taglines, each unbroken after its first word: `min(36px, 9.25vw)` below
-  390px (the text pages' and the 404 page's phone H1), 56px up to the 1180px design canvas,
+  390px (every page H1's phone size), 56px up to the 1180px design canvas,
   `text-h1` from there.
 - Breadcrumbs: one look on treatment pages, profiles and articles: `text-small`, muted, regular
   weight; links turn accent on hover; the current page (shown from 768px where the trail names

@@ -6,10 +6,12 @@ import type { NewHerePage } from "@/content/pages/new-here";
  * Hero of /ny-hos-fillox, built like the /behandlinger overview hero: a sand panel with the text
  * left and the photo right from 1024px (1.3 : 1); below 1024px no photo, and below 768px no
  * panel (text on the page base), so the H1, the intro and "Book konsultation" come first on a
- * phone. The draft's subtitle is a paragraph in the heading font under the H1.
+ * phone. The draft's subtitle is a paragraph in the heading font under the H1: the site's display
+ * subtitle (19px, `text-h4` from 768px, leading 1.35, balanced; as the men's hero hook and the
+ * closing line of "Hvad er forskellen på behandlingerne?").
  *
  * Photo `sizes`: the portrait photo (behandler-vindue.jpg, 830 × 1010 = 0.82) covers a slot
- * 424 × 652px at 1024 (painted 652 × 0.82 ≈ 535px wide), 605 × 668 at 1440 and 668 × 720 from
+ * 424 × 660px at 1024 (painted 660 × 0.82 ≈ 541px wide), 605 × 668 at 1440 and 668 × 720 from
  * 1600 (painted at the slot's width): 640px up to 1599, 690px from 1600, as for the near-square
  * photo before it.
  */
@@ -20,14 +22,14 @@ export function NewHereHero({ hero, titleId }: { hero: NewHerePage["hero"]; titl
         <div className="flex flex-col md:justify-center md:px-10 md:py-14 lg:px-14 lg:py-fluid-72 xl:px-16 2xl:px-20">
           <h1
             id={titleId}
-            className="font-heading text-[36px] leading-[1.08] tracking-display text-heading md:text-h1 md:leading-[1.02] md:tracking-hero"
+            className="font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-balance text-heading md:text-[52px] md:leading-[1.04] md:tracking-hero lg:text-h1 lg:leading-[1.02]"
           >
             {hero.title}
           </h1>
-          <p className="mt-3 font-heading text-[20px] leading-[1.3] text-balance tracking-display text-heading md:mt-5 md:max-w-[30ch] md:text-h3 xl:mt-fluid-20">
+          <p className="mt-3 font-heading text-[19px] leading-[1.35] text-balance tracking-display text-heading md:mt-5 md:max-w-[30ch] md:text-h4 xl:mt-fluid-20">
             {hero.subtitle}
           </p>
-          <div className="mt-4 flex flex-col gap-3 text-[16px] leading-[1.7] text-pretty text-muted md:mt-6 md:max-w-[50ch] md:text-lead md:leading-[1.7] xl:mt-fluid-24">
+          <div className="mt-4 flex flex-col gap-3 text-[16px] leading-[1.7] text-pretty text-muted md:mt-6 md:max-w-[50ch] md:gap-4 md:text-lead md:leading-[1.75] xl:mt-fluid-24">
             {hero.intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

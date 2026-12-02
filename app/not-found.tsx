@@ -22,7 +22,7 @@ export default function NotFound() {
         <h1
           id="not-found-title"
           // Below 390px the size follows the screen and the lines are balanced, as the text pages' H1.
-          className="mt-4 font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-balance text-heading md:mt-5 md:text-h1 md:leading-[1.02] md:tracking-hero"
+          className="mt-4 font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-balance text-heading md:mt-5 md:text-[52px] md:leading-[1.04] md:tracking-hero lg:text-h1 lg:leading-[1.02]"
         >
           {copy.title}
         </h1>

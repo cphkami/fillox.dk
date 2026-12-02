@@ -8,6 +8,8 @@ type ExperienceSectionProps = { experience: NonNullable<TeamProfile["experience"
  * the Lys Rosa band now: on-band heading and periods, band-body text, band-line dividers).
  * A period can be a word instead of a year ("Uddannelse", "Undervisning"): the mobile column is
  * 6.5em (the design's 70px fits a year, not "Undervisning"), the desktop one 7.5em.
+ * Rows are list-row text: `text-body` at every width, leading 1.65, 1.75 from 768px (15px / 1.5 on
+ * phones and 1.5 everywhere until 2026-12-01).
  */
 export function ExperienceSection({ experience, titleId }: ExperienceSectionProps) {
   return (
@@ -26,7 +28,7 @@ export function ExperienceSection({ experience, titleId }: ExperienceSectionProp
           {experience.items.map((item) => (
             <div
               key={`${item.period}-${item.text}`}
-              className="flex gap-4 border-t border-band-line pt-3 text-[15px] md:grid md:grid-cols-[7.5em_minmax(0,1fr)] md:gap-6 md:py-[18px] md:text-body md:last:border-b"
+              className="flex gap-4 border-t border-band-line pt-3 text-body leading-[1.65] md:grid md:grid-cols-[7.5em_minmax(0,1fr)] md:gap-6 md:py-[18px] md:leading-[1.75] md:last:border-b"
             >
               <dt className="w-[6.5em] flex-none font-semibold text-band-accent md:w-auto md:text-on-band">
                 <ResponsiveText mobile={item.periodShort} desktop={item.period} />

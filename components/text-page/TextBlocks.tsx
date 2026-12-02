@@ -21,7 +21,7 @@ const measure = "md:max-w-[52ch]";
  * 17px/1.75 muted paragraphs, 28px (mobile 22px) section headings, 18px gaps.
  * Headings wrap balanced and paragraphs "pretty", so no word is left alone on a line.
  * Wide (≥1280px, type scale): body 17 → 19px (`text-body-lg`), headings 28 → 32px
- * (`text-h3-lg`), H3 21 → 23px (`text-title-lg`), the address card 15 → 16px, and the gaps
+ * (`text-h3-lg`), H3 21 → 23px (`text-title-lg`), the address card 16 → 18px, and the gaps
  * grow in proportion.
  */
 export function TextBlocks({ blocks, className }: { blocks: TextBlock[]; className?: string }) {
@@ -34,7 +34,7 @@ export function TextBlocks({ blocks, className }: { blocks: TextBlock[]; classNa
               <h2
                 key={i}
                 id={block.id}
-                className="mt-3 font-heading text-[22px] leading-[1.2] tracking-display text-balance text-heading first:mt-0 md:mt-[22px] md:text-[28px] xl:mt-fluid-22/25 xl:text-h3-lg"
+                className="mt-3 font-heading text-[22px] leading-[1.2] tracking-display text-balance text-heading first:mt-0 md:mt-[22px] md:text-h3-lg xl:mt-fluid-22/25"
               >
                 {block.text}
               </h2>
@@ -45,7 +45,7 @@ export function TextBlocks({ blocks, className }: { blocks: TextBlock[]; classNa
               // 19 / 21px, `text-title-lg` (21 → 23px) from 1280.
               <h3
                 key={i}
-                className="mt-2 font-heading text-[19px] leading-[1.3] tracking-[-.01em] text-balance text-heading first:mt-0 md:mt-3 md:text-[21px] xl:mt-fluid-12 xl:text-title-lg"
+                className="mt-2 font-heading text-[19px] leading-[1.3] tracking-[-.01em] text-balance text-heading first:mt-0 md:mt-3 md:text-title-lg xl:mt-fluid-12"
               >
                 {block.text}
               </h3>
@@ -94,8 +94,9 @@ export function TextBlocks({ blocks, className }: { blocks: TextBlock[]; classNa
             // White card. Straight under its heading it keeps the column gap only (as heading →
             // paragraph); elsewhere (the company card closing the legal pages) it gets extra
             // space above. It ends on the prose's right edge: the card itself is set in the prose
-            // size, so `measure` (in ch) gives the same width, and its lines use the card's own
-            // 15 → 16px (`text-body-sm`).
+            // size, so `measure` (in ch) gives the same width, and its lines use the site's card
+            // text (`text-body`, 16 → 18px, leading 1.65 / 1.75 from 768px, as the clinic
+            // addresses; the design's 15px `text-body-sm` until 2026-12-01).
             return (
               <address
                 key={i}
@@ -104,7 +105,7 @@ export function TextBlocks({ blocks, className }: { blocks: TextBlock[]; classNa
                   measure,
                 )}
               >
-                <div className="text-body-sm leading-[1.7]">{lines}</div>
+                <div className="text-body leading-[1.65] md:leading-[1.75]">{lines}</div>
               </address>
             );
           }

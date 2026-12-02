@@ -24,7 +24,7 @@ type ReviewRotatorProps = {
   /** "region" (default) makes the carousel a landmark; use "group" inside a section that already is one. */
   role?: "region" | "group";
   surface?: Surface;
-  /** "large": pull quote (home testimonial, practitioner profile). "compact": card text (treatment pages). */
+  /** "large": pull quote (home testimonial, practitioner profiles, treatment pages). "compact": card text (no caller today). */
   size?: "large" | "compact";
   /** Text and controls alignment; "center-lg-start" centres below 1024px and aligns left from there. */
   align?: "center" | "start" | "center-lg-start";
@@ -52,8 +52,10 @@ const SWIPE_DISTANCE = 40;
 // Inactive dots are the only visual of a control: ≥ 3:1 against the surface (WCAG 1.4.11).
 // accent/75 = 4.65 : 1 on white, 4.55 on offwhite, 4.1 on sand; band-accent/75 = 3.7 : 1 on the
 // rosa band. (accent/65 was only 3.3 : 1 on sand with Anette's palette.)
-// The large quote is a heading (Poppins, text-heading / text-on-band); the compact one is card
-// text (Figtree, ink): `quote` is the large quote's colour, `compactQuote` the compact one's.
+// The large quote is a regular-weight Figtree pull quote in the heading colour (text-heading /
+// text-on-band); the compact one is card text (Figtree, ink): `quote` is the large quote's colour,
+// `compactQuote` the compact one's. Captions are one style: text-small, muted (band-body on a
+// band), sentence case.
 const surfaces = {
   light: {
     stars: "text-accent",
@@ -68,7 +70,7 @@ const surfaces = {
     stars: "text-band-accent",
     quote: "text-on-band",
     compactQuote: "text-on-band",
-    caption: "text-band-body uppercase tracking-[2px]",
+    caption: "text-band-body",
     button: "border-band-accent/40 text-band-accent hover:border-accent hover:bg-accent hover:text-on-accent",
     dot: "bg-band-accent/75 group-hover:bg-band-accent/90",
     dotActive: "bg-band-accent",
@@ -77,7 +79,7 @@ const surfaces = {
     stars: "text-accent lg:text-band-accent",
     quote: "text-heading lg:text-on-band",
     compactQuote: "text-ink lg:text-on-band",
-    caption: "text-muted lg:tracking-[2px] lg:text-band-body lg:uppercase",
+    caption: "text-muted lg:text-band-body",
     button:
       "border-accent/30 text-accent hover:border-accent hover:bg-accent hover:text-on-accent lg:border-band-accent/40 lg:text-band-accent",
     dot: "bg-accent/75 group-hover:bg-accent/90 lg:bg-band-accent/75 lg:group-hover:bg-band-accent/90",
@@ -89,17 +91,18 @@ const sizes = {
   large: {
     valign: "center",
     stars: "mb-2.5 gap-1 text-[16px] md:mb-[18px] md:text-lead lg:gap-1.5",
-    // Poppins 500 at every size (the big review quote is a heading role).
+    // Figtree 400 at every size (the owner, 2026-12-01: "Vil ikke have at anmeldelser er bold …
+    // Det fint nok med det str."): the sizes and line heights stay, -0.01em from 768px.
     quote:
-      "font-heading text-[18px] leading-[1.55] md:text-h3-md md:leading-[1.4] md:tracking-display lg:text-quote lg:leading-[1.35]",
+      "text-[18px] leading-[1.55] md:text-h3-md md:leading-[1.4] md:tracking-[-.01em] lg:text-quote lg:leading-[1.35]",
     // leading 1.5 = the design's "normal" in Poppins; Figtree's is 1.2 (a wrapped caption was cramped).
-    caption: "mt-2.5 text-[13px] leading-[1.5] md:mt-4 md:text-small",
+    caption: "mt-2.5 text-small leading-[1.5] md:mt-4",
     controls: "mt-6 md:mt-8",
   },
   compact: {
     valign: "start",
     stars: "mb-3 gap-0.5 text-[15px]",
-    quote: "text-body leading-[1.65] font-medium md:text-lead md:leading-[1.6]",
+    quote: "text-body leading-[1.65] md:text-lead md:leading-[1.6]",
     caption: "mt-3 text-small leading-[1.5]",
     controls: "mt-6",
   },
@@ -356,8 +359,8 @@ export function ReviewRotator({
                   {separatorSpace}
                   <span className="whitespace-nowrap">
                     {separatorMark}
-                    {/* Hit area 16px above and below the text: ≥ 44px tall at the 13px mobile
-                        caption (Figtree's text box is 15px high there, Poppins' was 19). */}
+                    {/* Hit area 16px above and below the text: ≥ 44px tall at the 14px caption
+                        (Figtree's text box is 17px high there, so the link is 49px). */}
                     <a
                       href={review.url}
                       target="_blank"

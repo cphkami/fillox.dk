@@ -32,8 +32,12 @@ type ContactChannelsProps = {
  * on the left, a note on the right, the on-call card on the rose band (`bg-band`, the
  * design's dark accent card). Mobile (mc): large tap targets with an arrow circle, the on-call card
  * in sand. A card without `href` is not a link and has no arrow (none today: the on-call card
- * calls the akut number, 35 10 00 50). The value is a card title: Poppins 500 (`font-heading`),
- * espresso on the white cards, on-band on the rose card, accent on mobile (as in mc).
+ * calls the akut number, 35 10 00 50). Label and value look like the footer's contact cards on
+ * the same page (ARCHITECTURE → "Like for like"): the label is the eyebrow at every width (bold,
+ * +2px, accent; band-accent on the rose card), the value Figtree 600, 19px, `text-h3` from 1024px
+ * with -0.01em, as the footer's (it grew at 768px here, so the two differed at 768–1023), espresso
+ * (on-band on the rose card). Until 2026-12-01 the value was Poppins 500
+ * and the phone label muted semibold, the value accent on phones (as in mc).
  */
 export function ContactChannels({ channels, label }: ContactChannelsProps) {
   return (
@@ -55,16 +59,16 @@ export function ContactChannels({ channels, label }: ContactChannelsProps) {
               <span className="min-w-0">
                 <span
                   className={cn(
-                    "block text-micro font-semibold tracking-[1.5px] text-muted uppercase md:mb-1.5 md:font-bold md:tracking-[2px]",
-                    accent ? "md:text-band-accent" : "md:text-accent",
+                    "block text-micro font-bold tracking-[2px] text-accent uppercase md:mb-1.5",
+                    accent && "md:text-band-accent",
                   )}
                 >
                   <ResponsiveText mobile={channel.labelShort} desktop={channel.label} />
                 </span>
                 <span
                   className={cn(
-                    "mt-0.5 block font-heading text-[19px] break-words text-accent md:mt-0 md:text-h3 md:tracking-display",
-                    accent ? "md:text-on-band" : "md:text-heading",
+                    "mt-0.5 block text-[19px] font-semibold break-words text-heading md:mt-0 lg:text-h3 lg:tracking-[-.01em]",
+                    accent && "md:text-on-band",
                     !accent && linked && "md:group-hover:text-accent",
                   )}
                 >

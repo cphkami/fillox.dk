@@ -75,9 +75,13 @@ export const treatmentPage = {
     quote: (text: string) => `“${text}”`,
     /**
      * Section heading when `detail.practitionerHeading` is missing, built from the team
-     * member's name and title: "Alberte, kosmetisk sygeplejerske".
+     * member's name and title: "Alberte, kosmetisk sygeplejerske". A short last word (four
+     * letters or fewer) is tied to the word before it with a no-break space, so it never stands
+     * alone: "Tom, ansvarlig læge" broke as "Tom, ansvarlig / læge" at 768–815px once the H2 was
+     * 40px there (2026-12-01); now "Tom, / ansvarlig læge".
      */
-    heading: (name: string, title: string) => `${name}, ${title.charAt(0).toLocaleLowerCase(site.locale)}${title.slice(1)}`,
+    heading: (name: string, title: string) =>
+      `${name}, ${title.charAt(0).toLocaleLowerCase(site.locale)}${title.slice(1)}`.replace(/ (\S{1,4})$/u, " $1"),
   },
 
   results: {

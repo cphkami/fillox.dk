@@ -53,12 +53,18 @@ function Portrait({ member }: { member: { slug: string; image: ImageRef; crops?:
  * - Under the title, the member's clinics (CardClinics: accent, medium, the title's size; Alberte,
  *   2026-11-26), as on /behandlere and the home cards.
  * - Type follows the fluid scale from 1280px (name 24 → 28, bio 16 → 18, title 14 → 15, link
- *   14 → 16 at 1600). Names are the heading font in the accent; titles, bios, quotes and links are
- *   Figtree. The quote rule and the link use the accent; the link has the arrow links' look at
+ *   14 → 16 at 1600). The bio is the site's card text at every width (`text-body`, 16px on
+ *   phones too since 2026-12-01; leading 1.65, 1.75 from 768px). Names are the heading font
+ *   in espresso (`text-heading`, balanced; accent with the underline on hover), as every team
+ *   card (ARCHITECTURE → "Like for like"; 6om drew them plum, and they were until 2026-12-01).
+ *   Title and clinics are `text-small` at every width (14px on phones, 13px until 2026-12-01).
+ *   Titles, bios, quotes and links are Figtree. The quote rule and the link use the accent; the link has the arrow links' look at
  *   every width (semibold accent, no underline: ARCHITECTURE → "Arrow links").
- * - `quote` (6om spec note: "et personligt citat") renders as a small blockquote when set; a member
- *   without one simply has a shorter text block, and the links still line up at the bottom of each
- *   row (`mt-auto`).
+ * - `quote` (6om spec note: "et personligt citat") renders as a small blockquote when set, in the
+ *   one style of a practitioner's own quote (also the men's page and the treatment pages' "Din
+ *   behandler"): Figtree 400, `text-body` (16 → 18px), leading 1.6, ink, a 2px accent rule. A
+ *   member without one simply has a shorter text block, and the links still line up at the
+ *   bottom of each row (`mt-auto`).
  * - Bio and quote use `text-pretty`, so Figtree's narrow glyphs don't leave one-word last lines.
  *
  * A member with a profile page: the whole card links to it (/behandlere/<slug>). When the card's
@@ -92,7 +98,7 @@ export function TeamMemberCard({ member }: { member: TeamRosterMember }) {
       )}
 
       <div className="flex flex-1 flex-col gap-1.5 px-2.5 pt-4 md:gap-0 md:p-0">
-        <h3 className="font-heading text-[22px] tracking-display text-accent decoration-1 underline-offset-4 group-hover:underline md:mt-[22px] md:mb-1 md:text-[24px] xl:text-h3-md">
+        <h3 className="font-heading text-[22px] tracking-display text-balance text-heading decoration-1 underline-offset-4 group-hover:text-accent group-hover:underline md:mt-[22px] md:mb-1 md:text-h3-md">
           {!profileHref || ctaIsProfile ? (
             name
           ) : (
@@ -102,21 +108,21 @@ export function TeamMemberCard({ member }: { member: TeamRosterMember }) {
           )}
         </h3>
         <div className="flex flex-col gap-0.5 md:mb-3.5">
-          <p className="text-[13px] text-muted md:text-small">
+          <p className="text-small text-muted">
             <ResponsiveText
               mobile={member.titleShort && <TitleParts text={member.titleShort} />}
               desktop={<TitleParts text={member.title ?? member.role} />}
             />
           </p>
-          <CardClinics member={member} className="text-[13px] font-medium text-accent md:text-small" />
+          <CardClinics member={member} className="text-small font-medium text-accent" />
         </div>
         {member.bio ? (
-          <p className="text-[15px] leading-[1.65] text-pretty text-muted md:text-body md:leading-[1.75]">
+          <p className="text-body leading-[1.65] text-pretty text-muted md:leading-[1.75]">
             <ResponsiveText mobile={member.bioShort} desktop={member.bio} />
           </p>
         ) : null}
         {member.quote ? (
-          <blockquote className="mt-1.5 border-l-2 border-accent pl-3 text-[15px] leading-[1.6] font-medium text-pretty text-ink md:mt-3.5 md:text-body">
+          <blockquote className="mt-1.5 border-l-2 border-accent pl-3 text-body leading-[1.6] text-pretty text-ink md:mt-3.5">
             <p>{member.quote}</p>
           </blockquote>
         ) : null}

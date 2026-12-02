@@ -32,7 +32,7 @@ export default function ContactPage() {
                 thank-you page's "Tak for / din besked"). */}
             <h1
               id="kontakt-title"
-              className="font-heading text-[36px] leading-[1.08] tracking-display text-balance text-heading md:mb-[22px] md:text-[52px] md:leading-[1.02] md:tracking-hero lg:text-h1 xl:mb-fluid-22"
+              className="font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-balance text-heading md:mb-[22px] md:text-[52px] md:leading-[1.04] md:tracking-hero lg:text-h1 lg:leading-[1.02] xl:mb-fluid-22"
             >
               {hero.title}
             </h1>

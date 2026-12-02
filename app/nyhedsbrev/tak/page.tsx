@@ -32,7 +32,7 @@ export default function NewsletterThanksPage() {
         <Eyebrow className="mb-[18px] max-md:hidden xl:mb-fluid-18">{copy.eyebrow}</Eyebrow>
         <h1
           id="nyhedsbrev-tak-title"
-          className="font-heading text-[36px] leading-[1.08] tracking-display text-balance text-heading md:mb-[22px] md:text-[52px] md:leading-[1.02] md:tracking-hero lg:text-h1 xl:mb-fluid-22"
+          className="font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-balance text-heading md:mb-[22px] md:text-[52px] md:leading-[1.04] md:tracking-hero lg:text-h1 lg:leading-[1.02] xl:mb-fluid-22"
         >
           {copy.title}
         </h1>

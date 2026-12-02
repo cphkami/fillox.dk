@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useId, useRef, useState } from "react";
-import { buttonClasses } from "@/components/ui";
+import { buttonClasses, inlineLinkClasses } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
 /** A clinic that can be booked through TIMMA, prepared on the server (BookingEmbed). */
@@ -98,7 +98,7 @@ function TimmaView({ clinics, copy, selected, onSelect }: ViewProps) {
               href={selected.src}
               target="_blank"
               rel="noopener"
-              className="relative text-ui-sm font-medium text-accent underline decoration-rule-strong underline-offset-[3px] transition-colors after:absolute after:-inset-x-1 after:-inset-y-3 hover:decoration-accent"
+              className={cn(inlineLinkClasses, "relative text-ui-sm after:absolute after:-inset-x-1 after:-inset-y-3")}
             >
               {copy.openDirect}
             </a>

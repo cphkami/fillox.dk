@@ -52,7 +52,7 @@ export default function TreatmentsOverviewPage() {
       <Container gutter="none" className="leading-[1.5] md:px-surface">
         <div className="flex flex-col gap-4 px-5 pt-5 pb-4 md:grid md:grid-cols-1 md:gap-0 md:overflow-hidden md:rounded-[24px] md:bg-sand md:p-0 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div className="flex flex-col gap-4 md:justify-center md:gap-0 md:px-10 md:py-14 lg:px-14 lg:py-fluid-72 xl:px-16 2xl:px-20">
-            <h1 className="font-heading text-[36px] leading-[1.08] tracking-display text-heading md:mb-[22px] md:text-h1 md:leading-[1.02] md:tracking-hero">
+            <h1 className="font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-balance text-heading md:mb-[22px] md:text-[52px] md:leading-[1.04] md:tracking-hero lg:text-h1 lg:leading-[1.02]">
               {copy.title}
             </h1>
             <p className="text-[16px] leading-[1.7] text-pretty text-muted md:mb-[30px] md:max-w-[48ch] md:text-lead md:leading-[1.75]">
@@ -131,7 +131,7 @@ export default function TreatmentsOverviewPage() {
                       // Beside its cards (1024–1279px) the heading's column is 288px wide: 32px keeps
                       // the longest name ("Rynkebehandling") inside it. From 1280px the H2 fits again.
                       className={cn(
-                        "font-heading text-[28px] leading-[1.15] tracking-display text-heading md:mb-3 md:text-[40px] md:leading-[1.1] xl:text-h2",
+                        "font-heading text-[28px] leading-[1.15] tracking-display text-balance text-heading md:mb-3 md:text-[40px] md:leading-[1.1] xl:text-h2",
                         side && "lg:text-[32px]",
                       )}
                     >

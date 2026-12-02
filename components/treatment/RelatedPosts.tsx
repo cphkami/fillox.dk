@@ -126,14 +126,15 @@ export function RelatedPosts({ posts }: { posts: NonNullable<TreatmentView["post
                     ) : null}
                   </p>
                   {/* The single wide card's title grows 20 → 26px from 1280 (one step above the
-                      excerpt's 18px at 1600), as the /blog featured card does; ≤ 1280 unchanged.
-                      Cards in columns have the /blog card's title: 19px, 19 → 22px from 1280. */}
+                      excerpt's 18px at 1600), as the /blog featured card does; ≤ 1280 unchanged:
+                      it is the wide layout with an excerpt, not a card in columns. Cards in columns
+                      have the /blog card's title, `text-card-title` (19px, 19 → 22px from 1280). */}
                   <h3
                     className={cn(
                       "mt-1 font-heading text-[16px] leading-[1.4] text-balance text-heading md:mt-0",
                       single
                         ? "md:mb-[18px] md:text-h4 md:leading-[1.3] md:tracking-display xl:mb-fluid-18 xl:text-[length:clamp(20px,calc(-4px+1.875vw),26px)]"
-                        : "md:mb-2.5 md:text-[19px] md:leading-[1.35] md:tracking-[-.01em] xl:text-[length:clamp(19px,calc(7px+0.9375vw),22px)]",
+                        : "md:mb-2.5 md:text-card-title md:leading-[1.35] md:tracking-[-.01em]",
                     )}
                   >
                     <Link href={blogPostHref(post.slug)} className="after:absolute after:inset-0 after:content-['']">

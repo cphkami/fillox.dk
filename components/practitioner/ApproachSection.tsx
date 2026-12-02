@@ -3,7 +3,10 @@ import type { TeamProfile } from "@/content/types";
 
 type ApproachSectionProps = { approach: NonNullable<TeamProfile["approach"]>; titleId: string };
 
-/** "Sådan arbejder jeg" — sand band with three white cards (6alb / ma). */
+/**
+ * "Sådan arbejder jeg" — sand band with three white cards (6alb / ma). The card titles are
+ * `text-heading`, as every Poppins title on light (6alb / ma drew them plum; plum until 2026-12-01).
+ */
 export function ApproachSection({ approach, titleId }: ApproachSectionProps) {
   return (
     <Container as="section" gutter="surface" aria-labelledby={titleId}>
@@ -21,10 +24,10 @@ export function ApproachSection({ approach, titleId }: ApproachSectionProps) {
         <ul className="flex flex-col gap-3 md:gap-4 lg:grid lg:grid-cols-3 lg:gap-6">
           {approach.items.map((item) => (
             <li key={item.title} className="rounded-[18px] bg-white px-5 py-[18px] md:rounded-[24px] md:p-[34px] xl:p-fluid-34/40">
-              <h3 className="mb-1 font-heading text-[17px] text-balance text-accent md:mb-2.5 md:py-[.2em] md:text-h3 md:leading-[1.1] md:tracking-display">
+              <h3 className="mb-1 font-heading text-[17px] text-balance text-heading md:mb-2.5 md:py-[.2em] md:text-h3 md:leading-[1.1] md:tracking-display">
                 {item.title}
               </h3>
-              <p className="text-[15px] leading-[1.6] text-pretty text-muted md:text-body md:leading-[1.75]">
+              <p className="text-body leading-[1.65] text-pretty text-muted md:leading-[1.75]">
                 <ResponsiveText mobile={item.textShort} desktop={item.text} />
               </p>
             </li>

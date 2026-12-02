@@ -24,10 +24,12 @@ export function AuthorBox({ author }: { author: PostAuthor }) {
       />
       <div className="min-w-0">
         {/* The box's title ("Skrevet af Fillox-holdet"), a section of the article like its h2s, so
-            heading navigation reaches it; the two lines keep the design's styles. */}
+            heading navigation reaches it; the two lines keep the design's sizes. The name is a
+            Poppins title on light, so `text-heading` like the booking card's name beside it (6art
+            drew it plum; plum until 2026-12-01). */}
         <h2 id={titleId}>
           <span className="block text-micro text-muted md:mb-0.5">{copy.author.writtenBy}</span>{" "}
-          <span className="block font-heading text-[17px] text-accent md:text-lead">{author.name}</span>
+          <span className="block font-heading text-[17px] tracking-display text-heading md:text-lead">{author.name}</span>
         </h2>
         {author.bio ? <p className="text-small leading-[1.6] text-muted max-md:hidden">{author.bio}</p> : null}
         {/* Mobile: 45px tap target (py-3) whose margin box stays the design's 21px line + 4px gap.

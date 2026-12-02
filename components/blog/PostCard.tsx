@@ -64,10 +64,10 @@ export function PostCard({ post, variant = "list", headingLevel: Heading = "h3",
           ) : null}
         </p>
 
-        {/* 19px (6blog / 6art), from 1280px growing to 22px at 1600 (19 → 22, the token formula):
-            the size the treatment pages' blog cards in columns copy (components/treatment/RelatedPosts),
-            and in step with the photo, which grows ~1.36× with the canvas. */}
-        <Heading className="mt-0.5 font-heading text-[16px] leading-[1.4] text-balance text-heading md:mt-0 md:text-[19px] md:leading-[1.35] md:tracking-[-.01em] xl:text-[length:clamp(19px,calc(7px+0.9375vw),22px)]">
+        {/* `text-card-title`: 19px (6blog / 6art), from 1280px growing to 22px at 1600, in step with
+            the photo, which grows ~1.36× with the canvas; the treatment pages' blog cards in
+            columns (components/treatment/RelatedPosts) share it. */}
+        <Heading className="mt-0.5 font-heading text-[16px] leading-[1.4] text-balance text-heading md:mt-0 md:text-card-title md:leading-[1.35] md:tracking-[-.01em]">
           <Link
             href={blogPostHref(post.slug)}
             // Mobile rows: heading and accent colours are too close to show hover alone, so the

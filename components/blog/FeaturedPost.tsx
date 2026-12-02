@@ -69,10 +69,11 @@ export function FeaturedPost({ post }: { post: BlogPost }) {
           <Responsive mobile={post.excerptShort} desktop={post.excerpt} />
         </p>
 
-        {/* The practitioner (portrait, name, role) or the team (its name only, no avatar). */}
+        {/* The practitioner (portrait, name, role) or the team (its name only, no avatar). Meta
+            text: `text-small` at every width, as the article byline (13px on phones until 2026-12-01). */}
         <div className="flex items-center gap-2.5 md:mt-1.5 md:gap-3">
           <AuthorAvatar author={author} sizes="44px" className="size-9 md:size-11" />
-          <p className="text-[13px] md:text-small">
+          <p className="text-small">
             <span className="font-semibold">{author.name}</span>
             {author.role ? (
               <>

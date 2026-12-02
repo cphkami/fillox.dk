@@ -210,7 +210,7 @@ function BlogBrowserView({ hero, filters, featured, entries, active, onSelect, f
         className={cn("pb-8 md:pb-6", showFeatured ? "pt-7 md:pt-fluid-72" : "pt-2 md:pt-6")}
       >
         <div className="mb-8 flex items-baseline justify-between gap-4 max-md:sr-only xl:mb-fluid-32">
-          <h2 id={LIST_HEADING_ID} className="py-[.2em] font-heading text-[32px] leading-[1.1] tracking-display text-heading xl:text-h2-sm">
+          <h2 id={LIST_HEADING_ID} className="py-[.2em] font-heading text-[32px] leading-[1.1] tracking-display text-balance text-heading xl:text-h2-sm">
             {copy.list.title}
           </h2>
           <p aria-live="polite" data-blog-count={plan ? "" : undefined} className="shrink-0 text-small text-muted">

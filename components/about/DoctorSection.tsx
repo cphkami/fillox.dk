@@ -13,8 +13,9 @@ type DoctorSectionProps = { copy: Omit<AboutPageCopy["doctor"], "image"> & { ima
  * home of the old "Fagligt ansvarlig" band on /om-os).
  *
  * - From 768px: his portrait flush left (2 : 3 of the panel, the hero's flush-photo look,
- *   mirrored), the text right: heading, the opening sentence as a lead, the paragraphs (his name
- *   in bold links to his profile) and "Se hvad Tom tilbyder →" (content/team.ts → link).
+ *   mirrored), the text right: heading, the paragraphs (the opening sentence, `lead`, is the first
+ *   one, in the same size and colour since 2026-12-01: no ink lead paragraph inside a section; his
+ *   name in bold links to his profile) and "Se hvad Tom tilbyder →" (content/team.ts → link).
  * - Below 768px: the portrait on top of the card (the team cards' squarer 33:34 crop), the text
  *   under it.
  * - The photo: the section's own (`copy.image`, his photo in the clinic), else his team-card
@@ -32,8 +33,7 @@ export function DoctorSection({ copy, member }: DoctorSectionProps) {
         {copy.image ? <OwnPhoto image={copy.image} /> : <TeamPortrait member={member} />}
         <div className="px-5 pt-8 pb-10 md:px-10 md:py-14 lg:px-14 lg:py-fluid-72 xl:px-16 2xl:px-20">
           <AboutHeading id={titleId}>{copy.title}</AboutHeading>
-          <p className="mt-4 text-lead leading-[1.6] text-pretty text-ink md:mt-5 md:max-w-[40ch]">{copy.lead}</p>
-          <Prose paragraphs={copy.paragraphs} className="mt-4 md:mt-5" />
+          <Prose paragraphs={[copy.lead, ...copy.paragraphs]} className="mt-4 md:mt-5" />
           <ArrowLink href={profile.href} className="mt-7 md:mt-8">
             {profile.label}
           </ArrowLink>

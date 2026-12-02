@@ -19,7 +19,9 @@ const NAME_INDENT = "pl-[calc(2rem+0.75rem)] md:pl-[calc(3.5rem+1.5rem)]";
  *
  * Hover / focus: the name turns accent and the arrow circle fills (accent, offwhite arrow).
  * Below 768px the price moves under the one-liner, so the name keeps the full width. The price
- * carries its note ("op til 1 ml"), so a "fra" price never reads lower than it is.
+ * carries its note ("op til 1 ml"), so a "fra" price never reads lower than it is. The price is
+ * the site's one "fra" price (ARCHITECTURE → "Like for like": `text-small` semibold accent, the
+ * note `text-small` taupe; until 2026-12-01 a 14 → 16px ink price with a muted note).
  *
  * Under the list: the body-area laser packages ("Laserpakker, overkrop") as a fold-out row
  * (MenPrices) and "Se alle priser".
@@ -65,23 +67,23 @@ export function MenTreatments({
                   {number(i)}
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-heading text-[22px] leading-[1.2] tracking-display text-heading transition-colors duration-200 group-hover:text-accent md:text-h3">
+                  <span className="block font-heading text-[22px] leading-[1.2] tracking-display text-balance text-heading transition-colors duration-200 group-hover:text-accent md:text-h3">
                     {row.name}
                   </span>
-                  <span className="mt-1.5 block text-body leading-[1.6] text-pretty text-muted">{row.text}</span>
+                  <span className="mt-1.5 block text-body leading-[1.65] text-pretty text-muted md:leading-[1.75]">{row.text}</span>
                   {row.price ? (
-                    <span className="mt-2 block text-ui-sm font-semibold text-ink md:hidden">
+                    <span className="mt-2 block text-small font-semibold text-accent md:hidden">
                       {row.price}
                       {row.priceNote ? (
-                        <span className="text-small font-normal text-muted"> · {row.priceNote}</span>
+                        <span className="text-small font-normal text-taupe"> · {row.priceNote}</span>
                       ) : null}
                     </span>
                   ) : null}
                 </span>
                 {row.price ? (
                   <span className="text-right whitespace-nowrap max-md:hidden">
-                    <span className="block text-ui-sm font-semibold text-ink">{row.price}</span>
-                    {row.priceNote ? <span className="mt-0.5 block text-small text-muted">{row.priceNote}</span> : null}
+                    <span className="block text-small font-semibold text-accent">{row.price}</span>
+                    {row.priceNote ? <span className="mt-0.5 block text-small text-taupe">{row.priceNote}</span> : null}
                   </span>
                 ) : (
                   <span className="max-md:hidden" />

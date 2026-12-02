@@ -8,6 +8,7 @@ import { formNeedsConfirmation, formPost, honeypotValue, isValidEmail, submitFor
 import { useHydrated } from "@/lib/useHydrated";
 import { buttonClasses } from "./Button";
 import { HoneypotField } from "./HoneypotField";
+import { inlineLinkBandClasses, inlineLinkFooterClasses } from "./inlineLink";
 
 /** The form's copy (content/layout.ts → footer.newsletter, content/pages/blog.ts → newsletter). */
 export type NewsletterFormCopy = {
@@ -53,13 +54,16 @@ const needsConfirmation = formNeedsConfirmation("newsletter");
  * 1.4.11; the white alone is 1.05:1 on the footer, 1.4:1 on the band). The border is drawn over the
  * field's white, so the alpha is mixed with white: footer-accent 90% → about 7:1 on the footer and
  * against the field, band-accent 85% → 4.2:1 on the band. Full accent on hover; the accent ring on focus.
+ * `link`: the privacy link, the site's inline link (components/ui/inlineLink: 500, 1px underline
+ * 3px under the text, as the contact form's) in the surface's colours; 400 with a 2px offset until
+ * 2026-12-01.
  */
 const tones = {
   band: {
     field: "border-band-accent/85 hover:border-band-accent",
     error: "text-band-accent",
     note: "text-band-fine",
-    link: "text-on-band hover:text-band-accent",
+    link: inlineLinkBandClasses,
     successTitle: "text-on-band",
     successText: "text-band-body",
   },
@@ -67,7 +71,7 @@ const tones = {
     field: "border-footer-accent/90 hover:border-footer-accent",
     error: "text-footer-accent",
     note: "text-footer-body",
-    link: "text-on-footer hover:text-footer-accent",
+    link: inlineLinkFooterClasses,
     successTitle: "text-on-footer",
     successText: "text-footer-body",
   },
@@ -170,25 +174,34 @@ export function NewsletterForm({ copy, tone, placement, describedBy, className }
     const receipt = needsConfirmation ? copy.successConfirm : copy.success;
     return (
       <div ref={successRef} tabIndex={-1} role="status" className={cn("focus:outline-none", className)}>
-        <p className={cn("text-body font-semibold", colors.successTitle)}>{receipt.title}</p>
-        <p className={cn("mt-1 text-small leading-[1.6]", colors.successText)}>{receipt.text}</p>
+        {/* The forms' one success message (components/contact/ContactForm too): the title Poppins
+            `text-lead`, the text `text-body` under it, in the surface's colours. Until 2026-12-01
+            a Figtree 600 `text-body` title over `text-small` text. */}
+        <p className={cn("font-heading text-lead tracking-display", colors.successTitle)}>{receipt.title}</p>
+        <p className={cn("mt-2 text-body leading-[1.7]", colors.successText)}>{receipt.text}</p>
       </div>
     );
   }
 
   const fieldError = error && error !== copy.errors.submit;
 
-  /** Another way to sign up, for a provider that needs JavaScript (see above); rendered twice below. */
+  /**
+   * Another way to sign up, for a provider that needs JavaScript (see above); rendered twice below.
+   * Its link takes the line's colour and weight with the inline link's underline (1px, 3px under
+   * the text), as the contact form's no-JavaScript links.
+   */
   const scriptOnlyLine = scriptOnly ? (
     <>
       {copy.noScript.text}{" "}
-      <a href={copy.noScript.link.href} className={cn("underline underline-offset-2 transition-colors", colors.link)}>
+      <a href={copy.noScript.link.href} className="underline decoration-1 underline-offset-[3px] transition-colors">
         {copy.noScript.link.label}
       </a>
       {copy.noScript.end}
     </>
   ) : null;
-  const scriptOnlyLineClasses = cn("text-fine leading-[1.5] font-semibold md:px-6", colors.error);
+  // Form-level lines (this one and the submit alert) are `text-small` semibold, field errors
+  // `text-fine` semibold, in both forms (components/contact/ContactForm); `text-fine` until 2026-12-01.
+  const scriptOnlyLineClasses = cn("text-small leading-[1.5] font-semibold md:px-6", colors.error);
 
   return (
     <form
@@ -257,7 +270,7 @@ export function NewsletterForm({ copy, tone, placement, describedBy, className }
         <p
           id={ids.error}
           role={fieldError ? undefined : "alert"}
-          className={cn("text-fine leading-[1.5] font-semibold md:px-6", colors.error)}
+          className={cn(fieldError ? "text-fine" : "text-small", "leading-[1.5] font-semibold md:px-6", colors.error)}
         >
           {error}
         </p>
@@ -280,10 +293,7 @@ export function NewsletterForm({ copy, tone, placement, describedBy, className }
 
       <p id={ids.privacy} className={cn("text-fine leading-[1.6] md:px-6", colors.note)}>
         {copy.privacy.text}{" "}
-        <Link
-          href={copy.privacy.link.href}
-          className={cn("underline underline-offset-2 transition-colors xl:whitespace-nowrap", colors.link)}
-        >
+        <Link href={copy.privacy.link.href} className={cn(colors.link, "xl:whitespace-nowrap")}>
           {copy.privacy.link.label}
         </Link>
         {copy.privacy.end}

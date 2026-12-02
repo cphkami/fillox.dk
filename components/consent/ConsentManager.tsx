@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useSyncExternalStore, type KeyboardEvent, type Ref } from "react";
 import { createPortal } from "react-dom";
-import { Button } from "@/components/ui";
+import { Button, inlineLinkClasses as linkClasses } from "@/components/ui";
 import { consentCopy as copy } from "@/content/consent";
 import { consentCategories, fullConsent, noConsent, type ConsentCategory } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
@@ -11,9 +11,6 @@ import { consentStore, type ConsentView } from "./consentStore";
 
 /** Side padding of the banner's buttons (the pill's own 30px is too wide for three in a row). */
 const buttonPadding = "px-4! xl:px-fluid-16!";
-
-const linkClasses =
-  "font-medium text-accent underline decoration-rule-strong underline-offset-[3px] transition-colors hover:decoration-accent";
 
 /**
  * Cookie banner (no third-party library). Mounted once in app/layout.tsx, right after the skip

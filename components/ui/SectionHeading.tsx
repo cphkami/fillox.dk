@@ -4,7 +4,11 @@ import { Eyebrow } from "./Eyebrow";
 
 type SectionHeadingProps = {
   title: ReactNode;
-  /** Optional paragraph under the title (16px/1.75 → 18px at 1600 via `text-body`, max 52ch ≈ 75 characters in Figtree). */
+  /**
+   * Optional paragraph under the title (`text-body`: 16 → 18px at 1600; leading 1.7, 1.75 from
+   * 768px, as every section intro (1.75 on phones too until 2026-12-01); max 52ch ≈ 75 characters
+   * in Figtree).
+   */
   intro?: ReactNode;
   /** Optional eyebrow above the title. */
   eyebrow?: ReactNode;
@@ -100,7 +104,7 @@ export function SectionHeading({
         <p
           className={cn(
             // No single short word alone on the last line ("… fra start til / slut.").
-            "max-w-[52ch] text-body leading-[1.75] text-pretty",
+            "max-w-[52ch] text-body leading-[1.7] text-pretty md:leading-[1.75]",
             introGaps[introGap],
             centered && "mx-auto",
             t.intro,

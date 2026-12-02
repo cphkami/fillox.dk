@@ -66,7 +66,8 @@ export function ArticleHeader({ view }: { view: ArticleView }) {
         <div className="flex items-center gap-2.5 md:gap-3">
           {/* The practitioner's portrait; "Fillox-holdet" has none, so the row starts with the name. */}
           <AuthorAvatar author={author} sizes="44px" className="size-10 md:size-11" />
-          <p className="text-[13px] leading-[1.5] text-muted md:text-small md:leading-normal">
+          {/* Meta text: `text-small` at every width (13px on phones until 2026-12-01). */}
+          <p className="text-small leading-[1.5] text-muted md:leading-normal">
             <span className="font-semibold text-ink">{author.name}</span>
             {blogPage.separator}
             <time dateTime={post.date}>

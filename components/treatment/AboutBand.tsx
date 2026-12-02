@@ -20,8 +20,9 @@ function Paragraphs({ items, className }: { items: string[]; className?: string 
 // 52ch ≈ 73 characters of Figtree (1ch = the "0" glyph, 0.64em; an average letter is 0.46em) at
 // any font size, under the ~75-character best practice. From 768: the single-column tablet band
 // would otherwise run ≈ 90 characters; from 1024 it has no effect up to the 1180 design width
-// (545px column). `text-pretty`: no one-word last line.
-const text = "grid gap-3.5 text-body leading-[1.7] text-pretty text-muted md:max-w-[52ch] md:leading-[1.8] md:text-band-body";
+// (545px column). `text-pretty`: no one-word last line. Leading 1.7, 1.75 from 768px: the band
+// text of every section (1.8 from 768px until 2026-12-01).
+const text = "grid gap-3.5 text-body leading-[1.7] text-pretty text-muted md:max-w-[52ch] md:leading-[1.75] md:text-band-body";
 
 /** Heading sizes: an h3 block at the card-title size; an h4 (in a group) one step down. */
 const headingClasses = {
@@ -71,7 +72,7 @@ export function AboutBand({ about }: { about: NonNullable<TreatmentView["about"]
         <div className="contents md:block">
           <h2
             id={copy.sectionIds.about}
-            className="font-heading text-[28px] leading-[1.15] tracking-display text-heading md:mb-5 md:py-[.2em] md:text-[40px] md:leading-[1.1] md:text-on-band xl:text-h2"
+            className="font-heading text-[28px] leading-[1.15] tracking-display text-balance text-heading md:mb-5 md:py-[.2em] md:text-[40px] md:leading-[1.1] md:text-on-band xl:text-h2"
           >
             {copy.about.title}
           </h2>

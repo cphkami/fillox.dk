@@ -449,6 +449,104 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
   fem nye topbilleder på behandlingssiderne har hver sit eget delingsbillede; venteværelset og
   Frederiksbergs kortbillede har intet. De to Botox-før/efter-par er holdt tilbage (se "Fotos
   fra Drive").
+- **Om os er ca. 40 % kortere** (du skrev: "Om os side har ALT for meget tekst. Kan vi fjerne
+  noget af det?"): 517 ord i stedet for 840 på en computer (476 i stedet for 799 på mobilen), og
+  siden er ca. 15 % kortere at scrolle. Behandlerkortene er de samme som på forsiden og
+  `/behandlere` og er ikke rørt; overskrifter, knapper og de to fremhævede løfter ("Du skal kunne
+  forvente den samme høje faglige standard …", "Vi vil hellere være eksperter i at vælge den
+  rigtige behandling …") står som før. Taget ud:
+  - Hele afsnittet "Høj kvalitet behøver ikke komme med en høj pris" (med "Tværtimod.",
+    "luksusklinik", "afslappet og venlig atmosfære" og "god kundeoplevelse"): det gentog toppen.
+    At pengene går til uddannelse, medicinsk udstyr og gode produkter, står nu i toppen, og
+    "Uanset hvem du er" står i "Velkommen til Fillox".
+  - Toppen: "Det var en af tankerne bag Fillox … til flere", "Til gengæld skal du kunne stille
+    høje krav til fagligheden" og hele afsnittet "Hos Fillox skal du møde dygtige mennesker, få
+    ærlig rådgivning …".
+  - Fillox Academy: "Det er let at finde en klinik, der tilbyder rynkebehandling, filler, laser
+    …" og "Vores behandlere lærer ikke kun at udføre behandlinger …"; den fremhævede sætning er nu
+    én sætning, og "faglig udvikling" er taget ud af listen over fag.
+  - Lægen: "Tom har stor erfaring … ikke kun på eksterne kurser" og "har en central rolle i den
+    faglige udvikling af behandlere og klinikker" (hans erfaring og "i det daglige" står nu i de
+    to andre afsnit).
+  - "Samme kompetence": "Kvaliteten må ikke afhænge af, hvilken klinik du vælger", "Vores
+    behandlere lærer af hinanden …" og afslutningen under løftet, "og måden, vi bygger klinikker
+    på".
+  - "Mere end ét værktøj": eksemplet med peeling, microneedling og injektionsbehandling (det står
+    på "Ny hos Fillox?") og "Ikke fordi alle skal tilbydes det hele …".
+  - Teamet: "Bag hver behandling står et menneske …"; "Velkommen til Fillox": "vise dig, hvad vi
+    kan".
+
+  De ændrede sætninger er markeret til copy review i `content/pages/about.ts`; den tidligere
+  tekst ligger i git (4414923), hvis noget skal tilbage.
+- **Anmeldelser og citater er ikke længere fede** (du skrev: "Vil ikke have at anmeldelser er
+  bold. Det fint nok med det str."): kundeanmeldelserne på forsiden, profilerne og
+  behandlingssiderne står med almindelig skrift i samme størrelse som før. Det samme gælder de
+  fremhævede sætninger på Om os og behandlernes egne citater (Om os, "For mænd", "Din behandler").
+  Navn og dato under en anmeldelse og teksterne under billederne har én stil (14 px, almindelige
+  bogstaver, ikke kursiv), og undertitlen øverst på "Ny hos Fillox?" har samme størrelse som på
+  "For mænd".
+- **Introer, kort og bånd i samme størrelse** (du skrev: "små og store tekster forskellige
+  steder … generelt synes mere consistency"). Ingen ord er ændret.
+  - Introen under overskriften øverst på en side har én størrelse og farve hele vejen: på Om os
+    var første afsnit større og mørkere end resten, på Rynkebehandling og Andre
+    behandlingsmuligheder var afsnittene efter det første mindre, og `/blog` var mindre på en
+    computer.
+  - Tekst på kort er mindst 16 px på mobilen (før 13–15 px): forsidens bestsellere,
+    behandlingskortene, behandlerkortene på Om os og `/behandlere`, "Sådan arbejder …" og
+    "Uddannelse & ansvar" på profilerne, sidekortene på tekstsiderne og klinikkortene på
+    `/klinikker`, hvor åbningstiderne nu er lige så store som adressen. Hvor den større tekst
+    ellers ville lade ét ord stå alene på sidste linje på en telefon, står de to sidste ord
+    sammen ("Kontur, volumen / og harmonisering." i forsidens bestsellere, "… vurdering / før
+    behandlingen." på Toms profil, "Læs / vores privatlivspolitik." ved nyhedsbrevet).
+  - Samme linjeafstand i al brødtekst (før 1,5–1,8). "Konsultation og kontrol er altid gratis" i
+    priskortet og introen til "Laserpakker, overkrop" har nu samme størrelse som teksten over dem.
+  - Kortoverskrifterne på "Ny hos Fillox?" har én størrelse, og behandlingsnavnene på kortene er
+    lidt større på mobilen. Overskrifter, der fylder flere linjer, deles jævnt overalt, så et ord
+    ikke står alene.
+- **Priser, faktakort, kontaktkort og behandlerkort ens overalt** (du skrev: "små og store
+  tekster forskellige steder … generelt synes mere consistency"). Ingen ord eller beløb er ændret.
+  - Prislister: prisen står med almindelige bogstaver i mørkebrun, lige så stor som teksten ved
+    siden af ("1.199 kr", før "1.199 KR" i lysebrun på `/priser`), som på behandlingssiderne og i
+    laserpakkerne på "For mænd". Små noter ("op til 1 ml") er lysebrune alle steder.
+  - "fra 999 kr" ved et behandlingsnavn ser ens ud overalt: forsiden, behandlingskortene,
+    "Priser"-menuen, mobilmenuen, bookingbjælken nederst på mobilen, "Det tilbyder …" på
+    profilerne, listen på "For mænd" (også "8 pakker · fra 1.000 kr" ved laserpakkerne), "Ny hos
+    Fillox?" og kortet "Behandlingen i artiklen" i blogartiklerne. Før var den forskellig fra
+    sted til sted: med store bogstaver, grå, sort eller lysebrun.
+  - Behandlerkortene (forsiden, Om os, `/behandlere`): navnet er mørkebrunt som de andre
+    overskrifter (før vinrødt), titlen står med almindelige bogstaver og er 14 px på mobilen (før
+    13 px, og på forsiden med store bogstaver fra 768 px), og klinikkerne står i vinrødt på alle
+    kort.
+  - Faktakortene øverst på behandlingssiderne og profilerne ("PRIS", "ARBEJDER I" …) har samme
+    lille overskrift på mobilen som på computeren, og værdien samme skrift som resten af teksten.
+    Telefon og e-mail på `/kontakt` ser nu ud som kortene i bunden af samme side.
+  - Åbningstiderne på forsidens klinikkort er ikke længere halvfede (som i menuen og bunden).
+    "Åbner snart" ved en ny klinik får samme stil alle steder (ses først, når en klinik åbner).
+- **Overskrifter, små etiketter og småtekst ens overalt** (du skrev: "små og store tekster
+  forskellige steder … generelt synes mere consistency"). Ingen ord er ændret.
+  - Den store overskrift øverst på en side er lige stor på alle sider: på en tablet (768–1023 px)
+    var den 52, 56 eller 64 px alt efter siden, nu 52 px; på telefoner smallere end 390 px bliver
+    den lidt mindre med skærmen på alle sider (før kun på nogle). Blog, booking, artikler, Om os,
+    Priser og For mænd beholder deres egen størrelse på tablet og computer.
+  - "Book tid hos …" nederst på profilerne og "Det starter med en snak" på For mænd er lige så
+    store som de andre afsluttende bånd (før mindre). "Din behandler" på behandlingssiderne har
+    samme størrelse på en tablet som de andre overskrifter.
+  - De små overskrifter med store bogstaver har én stil: "ÆSTETISK MEDICIN" på forsiden er nu
+    vinrød og 12 px som på alle andre sider (før grå og større), "PRISER" på `/priser` vinrød (før
+    lysebrun). Numrene i forsidens bestsellerliste, kategorierne i "Priser"-menuen og "FØR /
+    EFTER" på før/efter-billederne følger samme stil.
+  - Bunden af siden ("© Fillox · CVR", Handelsbetingelser, Privatlivspolitik,
+    Cookieindstillinger) er 14 px på mobilen (før 12 px); på en telefon står de tre links under
+    hinanden med samme afstand som til "© Fillox"-linjen over dem. Forfatterlinjen øverst i
+    blogartiklerne og ved den store artikel øverst på `/blog` er 14 px på mobilen (før 13 px).
+  - "Fremragende" ved Trustpilot-stjernerne er 14 px alle steder: øverst på forsiden på mobilen
+    (før 13 px), i bunden af siden og i Trustpilot-kortet på behandlingssiderne (før 15 px).
+  - Overskrifter på kort er mørkebrune overalt: "Sådan arbejder jeg"-kortene på profilerne,
+    klinikkernes navne på `/klinikker` på mobilen, forfatternavnet nederst i artiklerne og "Din
+    behandler"-navnet på mobilen (før vinrøde).
+  - Links i brødtekst ser ens ud overalt: ved nyhedsbrevets "Læs vores privatlivspolitik" var
+    linket tyndere, og "Tom Haugland" på Om os er nu vinrødt som de andre links (før sort).
+    Fejl- og kvitteringsbeskeder i kontaktformularen og nyhedsbrevet har samme størrelser.
 
 ### Alle åbne punkter
 
@@ -885,8 +983,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       "Ved kosmetisk behandling med botulinumtoksin …" og afsnittet "Hvis der er tale om en
       behandling med botulinumtoksin …" under konsultationen (se "Juridisk gennemlæsning"
       nedenfor) — og siden 27/11-2026 de steder, Albertes tekster nævner det (se "Kendt § 66-risiko"
-      nedenfor). Fillox Academy-afsnittet på Om os siger siden 26/11-2026 "rynkebehandling" (se "Om
-      os" nedenfor), og det samme gælder for de andre receptpligtige lægemidler (se "Hyalase").
+      nedenfor). Fillox Academy-afsnittet på Om os sagde fra 26/11-2026 "rynkebehandling" (se "Om
+      os" nedenfor); afsnittet er taget ud 1/12-2026, så Om os nævner ikke længere rynkebehandling. Det samme
+      gælder for de andre receptpligtige lægemidler (se "Hyalase").
       Rynkesiderne viser ingen anmeldelser eller "fra"-pris (`treatmentsWithoutReviews` i
       `content/reviews.ts`). Før/efter må vises på jeres egen hjemmeside siden 1/12-2026 (du: "de må
       gerne vises på egne hjemmesider … bare ikke på sociale medier"); der vises ingen endnu (se
@@ -995,8 +1094,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         "cirka 15 minutter" og "Den er gratis" er taget ud. Skal det igen stå, at
         lægekonsultationen er gratis? (De tre rynkeartikler siger heller ikke "gratis" om den
         lægefaglige forundersøgelse eller kontrollen.)
-  - [x] **Om os** (du, 26/11-2026: "ret det hele som du har skrevet til mig"): bureauets sætning
-        siger nu "Det er let at finde en klinik, der tilbyder rynkebehandling, filler, laser eller
+  - [x] **Om os** (du, 26/11-2026: "ret det hele som du har skrevet til mig"; hele afsnittet er
+        taget ud 1/12-2026, se "Rettet 1/12-2026"): bureauets sætning
+        sagde "Det er let at finde en klinik, der tilbyder rynkebehandling, filler, laser eller
         hudforbedrende behandlinger." (før "botox"); resten af afsnittet er ordret. Rettet efter din
         Botox-regel som en del af punkt 1, så sig det til bureauet.
 - [x] **Hyalase** (du, 26/11-2026: "ret det hele som du har skrevet til mig. alt fra punkt 1-9"):
@@ -1058,7 +1158,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         indstillingerne tilpasses din hudtype og hårstruktur." (VEJ 9319/2013 pkt. 5.2.1). Sig det til
         bureauet. Til copy review: kortets første sætning gentager overskriften (de andre kort starter
         med "Bruges …" eller "En behandling …").
-  - [x] **Samme problem på Om os** (rettet af os 30/11-2026 som på `/ny-hos-fillox`: "Måske er microneedling eller en injektionsbehandling mere relevant."; sig det til bureauet) (bureauets tekst): båndet "Den rigtige behandling
+  - [x] **Samme problem på Om os** (rettet af os 30/11-2026 som på `/ny-hos-fillox`: "Måske er microneedling eller en injektionsbehandling mere relevant."; sig det til bureauet; hele eksemplet er taget ud 1/12-2026, se "Rettet 1/12-2026") (bureauets tekst): båndet "Den rigtige behandling
         kræver mere end ét værktøj" siger om hudkvalitet "Måske vil en laserbehandling, microneedling
         eller en injektionsbehandling være mere relevant", men Fillox Danmark har ingen hudlaser, kun
         diodelaser til hårfjerning. Forslag: "Måske vil microneedling eller en injektionsbehandling
@@ -1092,9 +1192,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       27/11-2026 "Botox" med "Alle botoxbehandlinger →" (Alberte, se "Kendt § 66-risiko"), og
       "Alle fillers →" åbner fillersiden `/behandlinger/fillers`. Er "Alle hudbehandlinger →" i
       orden, eller skal der stå noget andet?
-- [ ] **Om os** (`content/pages/about.ts`, bureauets nye tekst): (1) "Og du behøver ikke føle dig
-      hjemme i en eksklusiv luksusklinik for at føle dig hjemme hos os." står ordret, men lyder
-      oversat — bed bureauet se på den. (2) ~~Dr. Toms titel~~: siden 30/11-2026 "Ansvarlig læge" (se "'Dr. Tom' eller 'Tom'"); før løst 25/11-2026 ("lidt mere end
+- [ ] **Om os** (`content/pages/about.ts`, bureauets nye tekst): (1) ~~"Og du behøver ikke føle
+      dig hjemme i en eksklusiv luksusklinik for at føle dig hjemme hos os." lyder oversat~~:
+      fjernet 1/12-2026 sammen med afsnittet "Høj kvalitet behøver ikke komme med en høj pris" (se
+      "Rettet 1/12-2026"). De forkortede sætninger er markeret til copy review; vis bureauet dem. (2) ~~Dr. Toms titel~~: siden 30/11-2026 "Ansvarlig læge" (se "'Dr. Tom' eller 'Tom'"); før løst 25/11-2026 ("lidt mere end
       bare læge"): kortene siger nu "Æstetisk læge & grundlægger", Om os, `/behandlere` og hans
       profil "Æstetisk læge · Grundlægger & daglig leder"; profilen nævner også fagligt ansvarlig
       læge og undervisningen (fra fillox.dk og bureauets tekst). Har han en titel mere (fx
@@ -1869,17 +1970,20 @@ fakta ændret):
 - [ ] **Overskrifter og knapper, der stadig bryder skævt** (kræver et valg): "Samme kompetence.
       Uanset / hvilken Fillox du besøger." på Om os (forslag: brud mellem de to sætninger);
       "Filler hos / Fillox" ved 1024–1179 px; "Book din / konsultation" i sidekortet på
-      Handelsbetingelser og Privatlivspolitik; knappen "Book Signatur ansigtsbehandling · / fra
-      999 kr" på små mobiler (prikken står sidst på linjen); og de store sideoverskrifter har tre
-      størrelser på tablet (52, 56 og 64 px). Må vi rette dem?
+      Handelsbetingelser og Privatlivspolitik; og knappen "Book Signatur ansigtsbehandling · /
+      fra 999 kr" på små mobiler (prikken står sidst på linjen). Må vi rette dem? ~~De store
+      sideoverskrifter har tre størrelser på tablet (52, 56 og 64 px)~~: rettet 1/12-2026, nu 52
+      px (blog, booking, artikler, Om os, Priser og For mænd har deres egen), se "Rettet
+      1/12-2026".
 - [ ] **Samme slags element, to udseender** (alle kommer fra designet, så de er ikke rørt):
       teamkortene på Om os og Behandlere har 24 px hjørner på mobil (andre kort 18 px); det mørke
-      "For mænd"-kort på /behandlinger er smallere end det rosa bånd lige under; prisrækkerne på
-      /priser er mindre og har brune versaler ("1.699 KR"), mens behandlingssiderne har større
-      rækker med mørk pris ("1.699 kr"), og "PRISER" over overskriften er brun, hvor andre sider
-      har bordeaux; telefon- og e-mailkortene på /kontakt og i footeren er sat i to skrifttyper;
-      "Find en tid →" i footeren er ikke bordeaux som andre pile-links; artikler slutter tættere
-      på footeren (48 px) end andre sider (80–116 px). Hvilke skal ensrettes?
+      "For mænd"-kort på /behandlinger er smallere end det rosa bånd lige under; "Find en tid →"
+      i footeren er ikke bordeaux som andre pile-links; artikler slutter tættere på footeren
+      (48 px) end andre sider (80–116 px). Hvilke skal ensrettes? ~~Prisernes brune versaler på
+      /priser ("1.699 KR"), det brune "PRISER" over overskriften og de to skrifttyper i telefon-
+      og e-mailkortene på /kontakt og i footeren~~: rettet 1/12-2026, se "Rettet 1/12-2026"
+      (prisrækkerne på /priser er stadig lidt mindre end på behandlingssiderne, som i designet,
+      hvor listen er tæt).
 
 ### Albertes rettelser 26.–27/11-2026
 

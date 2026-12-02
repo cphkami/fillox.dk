@@ -10,7 +10,9 @@ import type { NeedView } from "./view";
  *
  * A card: the need (H3) and its text, then "Mulige behandlinger" (2–3 rows, each one link to the
  * treatment page with its "fra" price), the booking button and the need's "Læs mere" link. Rows
- * and buttons are ≥ 48px high; below 768px the button spans the card.
+ * and buttons are ≥ 48px high; below 768px the button spans the card. The name (the link) stays
+ * semibold; the price is the site's one "fra" price (ARCHITECTURE → "Like for like": `text-small`
+ * semibold accent; until 2026-12-01 14 → 16px taupe).
  */
 export function NeedsSection({ copy, needs }: { copy: NewHerePage["needs"]; needs: NeedView[] }) {
   const titleId = `${copy.id}-title`;
@@ -43,11 +45,11 @@ export function NeedsSection({ copy, needs }: { copy: NewHerePage["needs"]; need
               <div>
                 <h3
                   id={needTitleId}
-                  className="font-heading text-[21px] leading-[1.25] text-balance tracking-display text-heading md:text-h3"
+                  className="font-heading text-[22px] leading-[1.25] text-balance tracking-display text-heading md:text-h3"
                 >
                   {need.title}
                 </h3>
-                <div className="mt-3 flex flex-col gap-3 text-body leading-[1.65] text-pretty text-muted">
+                <div className="mt-3 flex flex-col gap-3 text-body leading-[1.65] text-pretty text-muted md:leading-[1.75]">
                   {need.text.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -67,7 +69,7 @@ export function NeedsSection({ copy, needs }: { copy: NewHerePage["needs"]; need
                         <span className="text-body leading-[1.35] font-semibold wrap-anywhere text-ink transition-colors group-hover:text-accent">
                           {row.name}
                         </span>{" "}
-                        <span className="flex shrink-0 items-center gap-2.5 text-ui-sm whitespace-nowrap text-taupe">
+                        <span className="flex shrink-0 items-center gap-2.5 text-small font-semibold whitespace-nowrap text-accent">
                           {row.price}
                           <span
                             aria-hidden="true"
@@ -107,7 +109,7 @@ export function NeedsSection({ copy, needs }: { copy: NewHerePage["needs"]; need
           >
             {copy.unsure.title}
           </h3>
-          <div className="mt-3 flex max-w-[60ch] flex-col gap-3 text-body leading-[1.65] text-pretty text-band-body md:mt-4">
+          <div className="mt-3 flex max-w-[60ch] flex-col gap-3 text-body leading-[1.7] text-pretty text-band-body md:mt-4 md:leading-[1.75]">
             {copy.unsure.text.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

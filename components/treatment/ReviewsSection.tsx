@@ -13,7 +13,7 @@ import type { TreatmentView } from "./treatmentView";
  * centred (1 : 1.25, so the score card's label stays on one line at 1024; 1 : 1.5 from 1280px):
  * left the eyebrow, H2, intro and the Trustpilot score card (TrustpilotScore: big 4,7, stars,
  * "Fremragende på Trustpilot", review count, "Se alle anmeldelser på Trustpilot →"); right the
- * rotator as a pull quote (Poppins, `size="large"`, left-aligned). Below 1024px the same order
+ * rotator as a pull quote (Figtree 400, `size="large"`, left-aligned). Below 1024px the same order
  * stacked: heading, score card (max 28rem wide from 768px), quote, controls; one `minmax(0, 1fr)`
  * column, so nothing inside can widen the band past its padding (320px reflow).
  * Each review's rating is drawn as Trustpilot squares (`stars="trustpilot"`), as in the score
@@ -36,7 +36,7 @@ export function ReviewsSection({ reviews }: { reviews: NonNullable<TreatmentView
           >
             {reviews.title}
           </h2>
-          <p className="mt-3 text-body leading-[1.7] text-pretty text-muted md:mt-4 md:max-w-[52ch]">{reviews.intro}</p>
+          <p className="mt-3 text-body leading-[1.7] text-pretty text-muted md:mt-4 md:max-w-[52ch] md:leading-[1.75]">{reviews.intro}</p>
           <TrustpilotScore className="mt-6 md:mt-8 md:max-w-[28rem]" />
         </div>
 

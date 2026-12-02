@@ -24,11 +24,11 @@ export default function ClinicsPage() {
           <Eyebrow className="mb-[18px] max-md:hidden xl:mb-fluid-18">{hero.eyebrow}</Eyebrow>
           <h1
             id="klinikker-title"
-            className="font-heading text-[36px] leading-[1.08] tracking-display text-balance text-heading md:mb-5 md:text-[52px] md:leading-[1.02] md:tracking-hero lg:text-h1 xl:mb-fluid-20"
+            className="font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-balance text-heading md:mb-5 md:text-[52px] md:leading-[1.04] md:tracking-hero lg:text-h1 lg:leading-[1.02] xl:mb-fluid-20"
           >
             {hero.title}
           </h1>
-          <p className="text-[16px] leading-[1.7] text-muted md:mx-auto md:max-w-[52ch] md:text-lead md:leading-[1.75]">
+          <p className="text-[16px] leading-[1.7] text-pretty text-muted md:mx-auto md:max-w-[52ch] md:text-lead md:leading-[1.75]">
             <ResponsiveText mobile={hero.introShort} desktop={hero.intro} />
           </p>
           <ClinicMap label={map.label} image={map.image} pins={map.pins} clinics={clinics} className="md:hidden" />

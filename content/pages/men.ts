@@ -185,8 +185,11 @@ export const menPage = {
     laserPackages: {
       id: "priser",
       title: laserCard.title,
-      /** After the title in the closed row: "8 pakker · fra 1.000 kr". */
-      summary: (count: number, fromAmount: string) => `${count} pakker · fra ${fromAmount}`,
+      /**
+       * After the title in the closed row: "8 pakker" · "fra 1.000 kr" (in two parts: the price
+       * takes the site's "fra" price style, as on the treatment rows above it).
+       */
+      summary: (count: number, fromAmount: string) => ({ count: `${count} pakker`, price: `fra ${fromAmount}` }),
       // A word joiner (\u2060) after the dash: the range broke as "6–" / "8 behandlinger" at 360–480px.
       intro: withLaserBookingNote(
         `Faste priser på kombinerede områder. Enkeltområder koster ${from(priceFrom("laser-for-maend"))} og står på prislisten. Et forløb er typisk 6–\u20608 behandlinger.`,

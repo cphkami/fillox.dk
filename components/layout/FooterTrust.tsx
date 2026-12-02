@@ -16,6 +16,8 @@ import { fillTemplate } from "@/lib/template";
  * left at 768–1023px (everything above it starts on the left gutter there); below 768px a
  * full-width card like the contact cards, with the summary on a second line. The stars are the hero's (`TrustpilotRating`): five green squares, the last one partly
  * filled in half steps (4.7 → 4.5). They are decorative here: the link text says the score.
+ * The label and the summary are `text-small`, the Trustpilot label's one size (the hero's; the
+ * label was 15px `text-body-sm` until 2026-12-01).
  */
 export function FooterTrust({ className }: { className?: string }) {
   const { score, reviewCount, url } = site.trustpilot;
@@ -36,7 +38,7 @@ export function FooterTrust({ className }: { className?: string }) {
         className="group flex min-h-11 w-full flex-col items-center gap-1.5 rounded-[18px] bg-footer-card px-6 py-3.5 text-center md:w-auto transition-colors hover:bg-footer-card-hover focus-visible:bg-footer-card-hover md:flex-row md:flex-wrap md:justify-center md:gap-x-3.5 md:gap-y-1 md:rounded-full md:px-6 md:py-2.5 xl:px-fluid-24/28"
       >
         <span className="flex items-center gap-3">
-          <span className="text-body-sm font-semibold text-on-footer decoration-1 underline-offset-[3px] group-hover:underline group-focus-visible:underline">
+          <span className="text-small font-semibold text-on-footer decoration-1 underline-offset-[3px] group-hover:underline group-focus-visible:underline">
             {ui.trustpilotLabel}
           </span>
           <span aria-hidden="true" className="flex gap-0.5">

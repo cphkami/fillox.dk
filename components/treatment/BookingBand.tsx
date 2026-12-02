@@ -21,10 +21,11 @@ export function BookingBand({ id, title, text, cta }: { id: string; title: strin
           {title}
         </h2>
         {typeof text === "string" ? (
-          <p className="text-body leading-[1.7] text-balance text-band-body md:mb-7 md:leading-[1.5]">{text}</p>
+          <p className="text-body leading-[1.7] text-balance text-band-body md:mb-7 md:leading-[1.75]">{text}</p>
         ) : (
-          // Several paragraphs: centred at a readable measure, 1.6 between their lines.
-          <div className="mx-auto grid max-w-[52ch] gap-2 text-body leading-[1.6] text-balance text-band-body md:mb-7">
+          // Several paragraphs: centred at a readable measure, on the band text's line height
+          // (1.7, 1.75 from 768px, as the one-paragraph text above).
+          <div className="mx-auto grid max-w-[52ch] gap-2 text-body leading-[1.7] text-balance text-band-body md:mb-7 md:leading-[1.75]">
             {text.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

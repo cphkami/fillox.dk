@@ -57,9 +57,14 @@ function photoSizes(image: ImageRef): string {
 
 /**
  * "Din behandler" (6c/6bx: photo left, heading + text + quote + "Mød hele teamet →";
- * mb: photo, name in the accent, title, short text and a full-width "Book hos …" button).
+ * mb: photo, name, title, short text and a full-width "Book hos …" button). The H2 is the section
+ * H2 of every page (28px, 40px from 768px, `text-h2` from 1280, `text-heading` at every width; mb
+ * drew the phone name in the accent, and it was 32px at 768–1023 until 2026-12-01).
  * Wide screens: the 1 : 1.4 split fills the canvas and the photo grows 520 → 640px tall
  * (≈ the design's 418 × 520 portrait proportion at every width).
+ * The quote (from 768px) is the one style of a practitioner's own quote, as on the /om-os team
+ * cards and the men's page: Figtree 400, `text-body`, leading 1.6, ink, a 2px accent rule (6c
+ * drew it in the heading font in plum; since 2026-12-01 no quote on the site is bold).
  *
  * The portrait is framed from the face table (content/team.ts, treatmentView): the 4:5 team-card
  * crop in the portrait slot (≈ 0.6–0.9 : 1 below 640px and from 768px), its own crop at 640–767px,
@@ -83,7 +88,7 @@ export function PractitionerSection({ practitioner: p }: { practitioner: NonNull
         <Eyebrow className="md:mb-[18px]">{copy.practitioner.eyebrow}</Eyebrow>
         <h2
           id={copy.sectionIds.practitioner}
-          className="font-heading text-[28px] tracking-display text-accent md:mb-4 md:text-[32px] md:leading-[1.1] md:text-heading lg:text-[40px] xl:text-h2"
+          className="font-heading text-[28px] leading-[1.15] tracking-display text-balance text-heading md:mb-4 md:text-[40px] md:leading-[1.1] xl:text-h2"
         >
           <ResponsiveText mobile={p.member.name} desktop={p.heading} />
         </h2>
@@ -92,7 +97,7 @@ export function PractitionerSection({ practitioner: p }: { practitioner: NonNull
           <ResponsiveText mobile={p.mobileText} desktop={p.text} />
         </p>
         {p.quote ? (
-          <blockquote className="mb-[22px] font-heading text-h3 leading-[1.4] tracking-display text-accent max-md:hidden">
+          <blockquote className="mb-[22px] border-l-2 border-accent pl-3 text-body leading-[1.6] text-pretty text-ink max-md:hidden">
             <p>{copy.practitioner.quote(p.quote)}</p>
           </blockquote>
         ) : null}

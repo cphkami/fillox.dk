@@ -230,11 +230,12 @@ const companyLines: TextBlock = {
   // "Cityringen 20 242, …" here; the punctuation follows the privacy policy's own card
   // ("CVR-nr.: …", "Cityringen 20, 242, …"), which is on the same page, so the two cards agree.
   // The registered address is confirmed (the owner, 2026-11-30; the City2 clinic is at Cityringen 2,
-  // content/clinics.ts).
+  // content/clinics.ts). "2630 Taastrup" (no-break space, typography only): since the card is
+  // 16px on phones (2026-12-01) the line wraps at 320px, and the postcode stays with the town.
   lines: [
     [{ text: site.legalName, strong: true }],
     `CVR-nr.: ${site.company.registrationNumber}`,
-    "Cityringen 20, 242, 2630 Taastrup",
+    "Cityringen 20, 242, 2630 Taastrup",
   ],
 };
 
@@ -513,7 +514,8 @@ export const privacyPage: TextPageContent = {
         // Registered address confirmed by the owner, 2026-11-30. TODO: copy review (2026-11-27, Alberte)
         [{ text: site.legalName, strong: true }],
         `CVR-nr.: ${site.company.registrationNumber}`,
-        "Adresse: Cityringen 20, 242, 2630 Taastrup",
+        // "2630 Taastrup": as the company card below (no-break space, typography only).
+        "Adresse: Cityringen 20, 242, 2630 Taastrup",
         ["E-mail: ", { text: site.contact.email, href: site.contact.emailHref }],
         ["Telefon: ", { text: site.contact.phone, href: site.contact.phoneHref }],
       ],

@@ -33,7 +33,7 @@ export function ClosingBand({ copy }: { copy: NewHerePage["closing"] }) {
           >
             {copy.title}
           </h2>
-          <p className="mt-3 max-w-[46ch] text-body leading-[1.7] text-pretty text-band-body md:mt-4">{copy.text}</p>
+          <p className="mt-3 max-w-[46ch] text-body leading-[1.7] text-pretty text-band-body md:mt-4 md:leading-[1.75]">{copy.text}</p>
           <div className="mt-7 flex flex-col gap-6 md:mt-9 md:flex-row md:flex-wrap md:items-center md:gap-x-8 xl:mt-fluid-36">
             <ButtonLink href={copy.primaryCta.href} size="md" mobileSize="lg" fullWidth="mobile">
               {copy.primaryCta.label}

@@ -17,7 +17,7 @@ type TrustpilotRatingProps = {
   linked?: boolean;
   /** Show the aggregate after the stars: "4,7 ud af 5 · 172 anmeldelser" (needs trustpilot.reviewCount). */
   showSummary?: boolean;
-  /** Use for font-size / alignment, e.g. "max-md:text-[13px] justify-center". Default text 14px (`text-small`, 15 at 1600). */
+  /** Use for alignment and spacing, e.g. "justify-center". Text is 14px (`text-small`, 15 at 1600), the Trustpilot label's one size. */
   className?: string;
 };
 

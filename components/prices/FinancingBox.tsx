@@ -61,10 +61,10 @@ export function FinancingBox({ id, eyebrow, title, text, textShort, warning, cta
           >
             {title}
           </h2>
-          <p className="text-body leading-[1.7] text-pretty text-muted md:mb-3 md:max-w-[40ch] md:text-band-body">
+          <p className="text-body leading-[1.7] text-pretty text-muted md:mb-3 md:max-w-[40ch] md:leading-[1.75] md:text-band-body">
             <ResponsiveText mobile={textShort} desktop={text} />
           </p>
-          <p className="text-body leading-[1.7] font-semibold text-pretty text-heading md:mb-7 md:max-w-[40ch] md:text-on-band">
+          <p className="text-body leading-[1.7] font-semibold text-pretty text-heading md:mb-7 md:max-w-[40ch] md:leading-[1.75] md:text-on-band">
             {warning}
           </p>
           <ButtonLink href={cta.href} size="lg" fullWidth className="md:hidden">

@@ -61,8 +61,9 @@ export function MobileBookBar({ name, price, cta, hideAtId }: MobileBookBarProps
               browser has no Danish hyphenation), never cut off: "Rynkebe- / handling" next to "Book en
               konsultation" at 320px, where it was "Rynkebe…". */}
           <span className="line-clamp-2 leading-[1.25] font-semibold hyphens-auto [overflow-wrap:anywhere]">{name}</span>
-          {/* 14px (the design's 13, raised to the small-text minimum); the 48px button still sets the bar's height. */}
-          {price ? <span className="block text-[14px] text-muted">{price}</span> : null}
+          {/* The site's one "fra" price (ARCHITECTURE → "Like for like"): `text-small` (14px here;
+              the design's 13 muted), semibold accent. The 48px button still sets the bar's height. */}
+          {price ? <span className="block text-small font-semibold text-accent">{price}</span> : null}
         </p>
         {/* 16px side padding below 380px leaves the name room for "Rynkebehandling" on one line at 360px. */}
         <ButtonLink href={cta.href} size="compact" className="h-12! px-6! max-[379px]:px-4!">

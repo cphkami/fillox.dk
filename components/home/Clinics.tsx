@@ -17,8 +17,9 @@ import { ArrowCircle } from "./ArrowCircle";
  *
  * The opening hours and the opening note are the accent at every width, as 6a sets them in the
  * plum and as the Find klinik dropdown, the mobile menu and the footer set the hours (mf had
- * them grey below lg). The accent and the muted address are close (1.2:1 apart), so from lg the
- * hours are medium weight to stand apart from the address above.
+ * them grey below lg). As in every clinic list (ARCHITECTURE → "Like for like"), the hours are
+ * regular weight (medium from lg until 2026-12-01) and the opening note is the list's size,
+ * semibold, in sentence case (an uppercase micro label from lg until then).
  */
 export function Clinics({
   copy,
@@ -49,7 +50,7 @@ export function Clinics({
             <div className="text-small leading-[1.55] text-muted lg:leading-[1.6]">
               <h3
                 className={cn(
-                  "font-heading text-[17px] text-heading lg:mb-2 lg:py-[.15em] lg:text-h4 lg:leading-[1.2] lg:tracking-display",
+                  "font-heading text-[17px] text-balance text-heading lg:mb-2 lg:py-[.15em] lg:text-h4 lg:leading-[1.2] lg:tracking-display",
                   open && "decoration-1 underline-offset-4 transition-colors group-hover:text-accent group-hover:underline",
                 )}
               >
@@ -64,12 +65,12 @@ export function Clinics({
                     <HoursSummary
                       // "Man–fre 10–19 · Lør 10–17"
                       parts={splitHours(clinic.hoursSummary)}
-                      className="text-accent lg:mt-2 lg:leading-[1.5] lg:font-medium"
+                      className="text-accent lg:mt-2 lg:leading-[1.5]"
                     />
                   ) : null}
                 </>
               ) : (
-                <p className="font-semibold text-accent lg:mt-1.5 lg:text-micro lg:leading-[1.5] lg:font-normal lg:tracking-[2px] lg:uppercase">
+                <p className="font-semibold text-accent lg:mt-1.5">
                   {clinic.openingNote}
                 </p>
               )}
