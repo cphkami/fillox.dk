@@ -277,9 +277,9 @@ Botox (botulinumtoksin) is a prescription medicine and must not be advertised to
   mærker", a treatment photo) as a closing text link instead.
 - **Before/after** (owner 2026-12-01: "de må gerne vises på egne hjemmesider … bare ikke på sociale
   medier"): Botox pairs may be shown on the site, never on social media; the share image and the
-  structured data stay the hero. Their intro, alt texts and caption never name the product. None
-  is shown yet: the two pairs of 2026-12-01 are held back until the original photos arrive (see
-  "Photos" → "Before/after").
+  structured data stay the hero. Their intro, alt texts and caption never name the product. The
+  hub shows two pairs of one client since 2026-12-02 (`wrinkleResults`, cut from the camera files;
+  see "Photos" → "Before/after").
 - **No reviews or "fra" price** on the two wrinkle pages (long-form pages show only
   what their content gives; `treatmentsWithoutReviews` is a second guard). The hub lists the three
   rynkebehandling posts through `detail.relatedPostSlugs` (a long-form page shows only the posts
@@ -549,14 +549,14 @@ left in `public/images/`.
   behandlingsmuligheder" (`behandlingsrum2`) and laser for mænd (`behandlingsrumLaser`, the laser
   category's photo) heroes
   (`content/pages/treatments.ts`, `content/treatments.ts`), the /om-os hero (the group photo; the
-  doctor section shows Tom's team photo, see "People"), /ny-hos-fillox hero (`behandlerVindue`)
+  doctor section shows Tom's team photo, see "People"), /ny-hos-fillox hero (`behandlerBlyant`)
   and closing band, the /klinikker cards and the clinics' JSON-LD image (`content/seo.ts`; Fillox
   Frederiksberg has its own card photo and `seoImage`, `public/images/clinics/frederiksberg.jpg`),
   /priser's financing box, /ledige-stillinger (the group photo), /content-creator (`spejl`: the
   page names Annika, so no practitioner's face), every blog post, and the default share image
   (`og-spejl.jpg`, 1200 × 630, `content/layout.ts` → `meta.ogImage`). `categoryImages`:
   rynkebehandling = `behandlerBlyant` (90% 26%; its "Læs mere" cards show the room, the mirror and
-  the window), `"laser-harfjerning"` = `behandlingsrumLaser` (88% 55%), `"for-maend"` =
+  the room without the laser), `"laser-harfjerning"` = `behandlingsrumLaser` (88% 55%), `"for-maend"` =
   `behandlingsrum` (also the men's page share image). The "KLINIKKEN" photos are all Fillox
   Frederiksberg (owner 2026-12-01); `behandlingsrum2` and `behandlingsrumLaser` are one photo cut
   two ways and never share a page. A photo is shown once per page, except on /klinikker (the room
@@ -571,8 +571,11 @@ left in `public/images/`.
 - **People** (owner, 2026-11-25; the rule is in `content/photos.ts`) — the photos of Tom,
   Alberte, Annika and Mike are their team portraits only (`public/images/team/<slug>-2026.jpg`;
   Tom's `tom-2026-12.jpg` since 2026-12-02, his clinic photo deleted; see "Team"); their mood copies (`tom-klinik`, `mike-klinik`, `behandler-portraet-1/2` and their
-  `og-` crops) are deleted. `behandlerVindue` is Alberte too: unnamed, and only beside her own
-  name or no practitioner's (the hudforbedring pages show Alberte or no "Din behandler"). A photo
+  `og-` crops) are deleted. Fillox clothing only (Annika, 2026-12-02: "Alle billeder af Alberte i ikke-fillox tøj skal
+  fjernes"): `behandlerVindue` (Alberte by a window in a light top) is deleted; a black retouch of
+  it was tried and dropped by the owner the same day (the hair), so it never comes back.
+  `behandlingKlient` (the home hero) is retouched at the owner's request: the white coat black with
+  a FILLOX logo (`behandling-klient-2.jpg`; rules in `content/photos.ts`). A photo
   of a team member never sits right above or beside a different named practitioner, and no
   unnamed practitioner's face sits next to a named author. The syringe photos (`behandlerSproejte`
   clearly, `sproejte` likely) are from Alberte's shoot (same pose, gloves and backdrop as her
@@ -581,7 +584,7 @@ left in `public/images/`.
   mood photos, the group photo and every client stay unnamed (alt texts, captions, file names).
 - **Prescription medicine** — the rynkebehandling pages, the rynkebehandling blog posts and
   /ny-hos-fillox (it leads to them) use photos without product, syringe, needle or vial and with no
-  treatment in progress (`spejl`, `behandlingsrum`, `behandlerVindue`, `behandlerFolder`: checked
+  treatment in progress (`spejl`, `behandlingsrum`, `behandlerFolder`: checked
   2026-11-25, no product shown, the leaflet's print unreadable; `behandlerBlyant`, with the client
   at the video frame's left edge cut out of both its files, and `behandlingsrum2`: checked
   2026-12-01), never captioned as a result (before/after pairs are
@@ -600,7 +603,7 @@ left in `public/images/`.
 - **Home treatment cards** ("Vi forbedrer, vi forandrer ikke", Alberte 2026-11-26; the design's "Vi
   fremkalder, vi forandrer ikke"; `content/pages/home.ts` → `results`):
   mood photos captioned with the treatment's name (from `content/treatments.ts`) and linking to it —
-  Lip filler (`sproejte`), Kæbelinje (`behandlerFolder`, 75% 40%), Skinbooster (`behandlerVindue`). Not results:
+  Lip filler (`sproejte`), Kæbelinje (`behandlerFolder`, 75% 40%), Skinbooster (`spejl`). Not results:
   no client, no year, no amount, no rynkebehandling. `alt: ""` on all three, as on the team and blog
   cards: the caption names the link. `components/home/Results.tsx` → `photoSizes` asks for the
   card width, or card height × aspect for a photo wider than the 5 : 6 card, × the 3% hover zoom.
@@ -621,11 +624,15 @@ left in `public/images/`.
 
 ### Before/after
 
-`content/treatments.ts` → "Before/after results" (the rules) and `chinResults`; files in
-`public/images/resultater/<pair>-foer.jpg` / `-efter.jpg`. Today one chin-and-lips profile pair on
-`/behandlinger/hage` (on Kæbelinje until Alberte's note of 2026-11-26, "før/efter billede af hage";
-Kæbelinje shows none until a pair of its own arrives; a second chin pair, IMG_5189, is held back:
-different head pose, light and sharpness on the two halves), heading "Før og efter", an intro that
+`content/treatments.ts` → "Before/after results" (the rules, and the source file of every pair);
+files in `public/images/resultater/<pair>-foer.jpg` / `-efter.jpg`. Shown since 2026-12-02 (the
+clinic: real pairs are shown even when pose or light differs slightly): Lip filler (`lipResults`,
+three pairs, with a note that the "efter" photos are taken right after treatment), Hage
+(`chinResults`, two), Kæbelinje and Kæbelinje for mænd (`jawResults`, one), Rynkebehandling
+(`wrinkleResults`: bekymringsrynken and panden of one client, cut from the camera files of
+2025-05-07 and 2025-05-26; the intro says which movement each pair shows) and Skinbooster
+(`sunekosResults`: the eye area after Sunekos, cut from the clinic's composite without its logo
+and labels). Each section has the heading "Før og efter", an intro that
 says it is the same person, shown with consent, and "Resultater varierer fra person til person"
 (shown at every width: the design hid the intro below 768px), captions with the treated area only
 ("Hage og læber", from the clinic's composite, until Fillox confirms whether the lips were treated
@@ -634,10 +641,11 @@ too; README). Each half has its own alt ("… før behandling med filler" / "Sam
 computed from them). Never: amounts, time since treatment, "uden filter", "samme lys". Botox pairs
 may be shown on the site since 2026-12-01 (owner: "de må gerne vises på egne hjemmesider … bare ikke
 på sociale medier"; og:image and the JSON-LD use the hero, never a pair), with an intro, alt texts
-and caption that do not name the product. Held back until the original photos arrive: the frown
-lines pair (BOTOX › "Billede 11": its "efter" half is an edited copy of the "før" half) and the
-gummy smile pair (its "efter" half looks generated from the "før" half); README → "Fotos fra
-Drive".
+and caption that do not name the product. Never shown: a pair that is edited or AI-made, e.g.
+the composite BOTOX › "Billede 11" (its "efter" half is an edited copy of its "før" half; the
+real photos of that client are the Rynkebehandling pairs), the gummy smile composite (its "efter"
+looks generated from its "før") and the ChatGPT-made Sunekos file. The gummy smile screenshots
+IMG_8600 / IMG_8601 wait for the clinic's word on their order; README → "Rettet 2/12-2026".
 
 `components/treatment/ResultsSection` picks a layout from the halves' aspect (`width` / `height`):
 
@@ -645,7 +653,7 @@ Drive".
 |---|---|---|
 | `side` | any half is portrait | the design: before and after side by side in a 300 → 400 → 520px tall box |
 | `stacked` | all halves landscape, 2–3 pairs | before over after, each half in a slot of the section's common aspect (the geometric mean of all halves' aspects), so every card has the same shape |
-| `wide` | all halves landscape, 1 pair (Hage today) | before and after side by side across the row from 768px, in the same common-aspect slots |
+| `wide` | all halves landscape, 1 pair (Kæbelinje, Skinbooster) | before and after side by side across the row from 768px, in the same common-aspect slots |
 
 Columns from 768px = the number of pairs, up to 3, so one or two pairs fill the row. Below 768px the
 design's white 300px cards in a scroll row (stacked halves 280px wide). `sizes`: `sideSizes` (box
@@ -1150,7 +1158,9 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   1024 × 536 from the full file) for the profile's og:image.
   Framed from a face table in `content/team.ts` (`faces`: nose line, eye and mouth lines measured
   per file on a 1% grid; `framedPortrait(member, slot)`), so every face in a grid sits on one
-  line and at one size: `teamSlots.portrait` (4:5) for the /om-os and /behandlere cards from
+  line and at one size (one exception: `faces.annika.keep = 0.7` caps her zoom so the FILLOX logo
+  on her chest stays in the card, the owner 2026-12-02; her face is a little smaller and her eye
+  line a little higher than the others'): `teamSlots.portrait` (4:5) for the /om-os and /behandlere cards from
   768px and the home scroll row, `teamSlots.square` (33:34, mo's cards) for the home grid and the
   cards below 768px, `teamSlots.row` (190:268) for the profile's "Mød resten af teamet" row
   (`TeamRow`). The exported `team[].image` and `crops.about` are the 4:5 card crop (avatars, the
