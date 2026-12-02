@@ -136,8 +136,10 @@ indhold ind, du gemte i trin 5) og gem. Bookingen ser ud som før med det samme.
   fremmed server. Temaet prøver først `fillox.dk/fonts/…` (efter domæneflytningen) og ellers
   `fillox-dk.netlify.app/fonts/…`, så det virker både før og efter flytningen uden at blive sat
   ind igen. Hjemmesiden sender den header, browseren kræver for at måtte bruge filerne fra
-  Gecko (`netlify.toml`, "/fonts/*"). Virker ingen af dem, bruges Helvetica/Arial; alt andet i
-  temaet virker stadig.
+  Gecko (`netlify.toml`, "/fonts/*"). Virker ingen af dem, hentes samme skrift fra Googles
+  skriftserver som sidste udvej (fx hvis Gecko begynder at håndhæve sine sikkerhedsregler, der
+  i dag kun tillader skrifter fra Google og Gecko selv), og ellers bruges Helvetica/Arial; alt
+  andet i temaet virker stadig.
 - **Længde**: `indsaet-i-gecko.html` er ca. 48 KB (kilden med kommentarer er 67 KB). Tjek efter
   indsættelsen, at slutningen kom med (trin 7). Skærer Gecko teksten af, så kontakt udvikleren
   for en minificeret version (ca. 41 KB).
