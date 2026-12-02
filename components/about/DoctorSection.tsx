@@ -9,9 +9,15 @@ import { AboutHeading, Prose } from "./Prose";
 type DoctorSectionProps = { copy: Omit<AboutPageCopy["doctor"], "image"> & { image?: ImageRef }; member: TeamMember };
 
 /**
- * "En læge, der er en del af hverdagen": the medically responsible doctor, in a sand panel (the
+ * "En læge, der er en del af hverdagen": the medically responsible doctor, in a rose panel (the
  * home of the old "Fagligt ansvarlig" band on /om-os).
  *
+ * - Right under the hero since 2026-12-02 (the Academy section moved to the end), a surface gap
+ *   under it (`mt-surface`, 12 / 24 / 32px), as the rose bands under the home and treatment heroes.
+ *   Rose (`bg-band`, `data-surface="band"`; on-band heading 10.6:1, band-body text 9.9:1, the
+ *   band's link colours) since then: in sand, as before, it made one block with the sand hero
+ *   panel from 1024px (two sand panels, mirrored, 24px apart). /behandlere's Tom band
+ *   (ResponsibleBand) is rose too. Sand until 2026-12-02.
  * - From 768px: his portrait flush left (2 : 3 of the panel, the hero's flush-photo look,
  *   mirrored), the text right: heading, the paragraphs (the opening sentence, `lead`, is the first
  *   one, in the same size and colour since 2026-12-01: no ink lead paragraph inside a section; his
@@ -28,13 +34,18 @@ export function DoctorSection({ copy, member }: DoctorSectionProps) {
   const profile = member.link ?? { label: member.fullName ?? member.name, href: teamMemberHref(member.slug) };
 
   return (
-    <Container as="section" gutter="surface" id={copy.id} aria-labelledby={titleId} className="leading-[1.5]">
-      <div className="overflow-hidden rounded-[24px] bg-sand md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <Container as="section" gutter="surface" id={copy.id} aria-labelledby={titleId} className="mt-surface leading-[1.5]">
+      <div
+        data-surface="band"
+        className="overflow-hidden rounded-[24px] bg-band md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+      >
         {copy.image ? <OwnPhoto image={copy.image} /> : <TeamPortrait member={member} />}
         <div className="px-5 pt-8 pb-10 md:px-10 md:py-14 lg:px-14 lg:py-fluid-72 xl:px-16 2xl:px-20">
-          <AboutHeading id={titleId}>{copy.title}</AboutHeading>
-          <Prose paragraphs={[copy.lead, ...copy.paragraphs]} className="mt-4 md:mt-5" />
-          <ArrowLink href={profile.href} className="mt-7 md:mt-8">
+          <AboutHeading id={titleId} tone="band">
+            {copy.title}
+          </AboutHeading>
+          <Prose paragraphs={[copy.lead, ...copy.paragraphs]} tone="band" className="mt-4 md:mt-5" />
+          <ArrowLink href={profile.href} tone="band" className="mt-7 md:mt-8">
             {profile.label}
           </ArrowLink>
         </div>
@@ -49,10 +60,10 @@ const photoCell = "aspect-[33/34] max-md:max-h-[480px] max-md:w-full md:aspect-a
 /**
  * The section's own photo (`copy.image`, near-square): one crop (`position`) at every width. The
  * column from 768px is 2/5 of the surface band (≈ 290–615px) and as tall as the text (measured
- * before the 2026-12-01 text cut: 822px at 768, 735 at 1024–1280, 783 at 1440, 831 on the 1600
- * canvas; 562 / 538 / 576 / 615 since, so `sizes` asks for a little more than it needs), so the
- * photo is drawn at height × aspect where that is wider than the column (Tom's 0.91 : 1 portrait
- * of 2026-12-02: at 768–1023px, ≈ 510px).
+ * 2026-12-02, with the text of 2026-11-28 back: 720px at 768, 640 at 1024, 612 at 1280, 655 at
+ * 1440, 698 on the 1600 canvas; `sizes` asks for a little more than that needs), so the photo is
+ * drawn at height × aspect where that is wider than the column (Tom's 0.91 : 1 portrait of
+ * 2026-12-02: ≈ 655px at 768, 580 at 1024; from 1280px about the column's width).
  */
 function OwnPhoto({ image }: { image: ImageRef }) {
   const aspect = image.width && image.height ? image.width / image.height : 1;

@@ -1,10 +1,15 @@
 import { Container } from "@/components/ui";
-import type { AboutPageCopy } from "@/content/pages/about";
+import type { RichText } from "@/content/types";
 import { AboutHeading, Prose, Statement } from "./Prose";
 
-type MethodsBandProps = { copy: AboutPageCopy["methods"] };
+/** The copy the band took (`aboutPage.methods` until 2026-12-02; in git at 1e2e0c2). */
+type MethodsBandProps = { copy: { id: string; title: string; paragraphs: readonly RichText[]; statement: string } };
 
 /**
+ * NOT USED since 2026-12-02: the section went from /om-os with its copy (the owner: "Fremfor
+ * fjerne lidt fra hver sektion så fjern måske en sektion"; app/om-os/page.tsx). Kept only until
+ * someone deletes this file; nothing imports it.
+ *
  * "Den rigtige behandling kræver mere end ét værktøj": the page's rose band (`bg-band`), at every
  * width. Heading left and paragraphs right from 1024px (1 : 1.15, as the cream sections); the bold
  * sentence closes the band as a pull statement under a full-width hairline (`band-line`).

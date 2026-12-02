@@ -21,7 +21,7 @@ if (!doctorPhoto) throw new Error(`about: no team member "${doctorSlug}"`);
  *
  * Source (October 2026): the owner's new "Om Fillox" text from their content agency (Google Drive
  * › Fillox › Fillox.dk › "Om Fillox og klinikker", tab "Om Fillox"). Every visible text below is
- * that text, in its order, split into the page's fields. It was VERBATIM until 2026-11-28, when
+ * that text, split into the page's fields. It was VERBATIM until 2026-11-28, when
  * the running text of every section was shortened by 13–16% (the owner: "føler tekst på om os er
  * for langt. i alle sektioner.. måske kan vi minimere det med 10-20%?"): repetition, filler and
  * sentences that restate the heading went, short paragraphs were joined; every fact, promise and
@@ -30,22 +30,26 @@ if (!doctorPhoto) throw new Error(`about: no team member "${doctorSlug}"`);
  * team intro 186 → 157, welcome 106 → 92. Headings, eyebrows and buttons are still the source's
  * words. The team CARDS under the intro are not part of this: they come from content/team.ts
  * (only Tom's long bio was shortened; the others are 115–154 characters of facts), so the
- * team section as a whole is about 3% shorter. The previous wording (the source verbatim) is in
+ * team section as a whole is about 3% shorter. Each text shortened then is marked
+ * "TODO: copy review (2026-11-28, shortened)"; the previous wording (the source verbatim) is in
  * git at b29c5df.
- * On 2026-12-01 the page was cut again, by about 40% (the owner: "Om os side har ALT for meget
- * tekst. Kan vi fjerne noget af det?"): 840 → 517 words as rendered at 1440px (799 → 476 on a
- * phone), 638 → 315 without the team cards, which are untouched (the same cards as on / and
- * /behandlere). The section "Høj kvalitet behøver ikke komme med en høj pris" (`value`) is gone:
- * it restated the hero; its one new point (where the money goes) moved into the hero's
- * paragraph, its welcome ("uanset hvem du er") into `welcome.text`. In the other sections the
- * repetition went (choosing the right treatment was said six times, the same standard in every
- * clinic three times) and so did the skin-quality example (/ny-hos-fillox walks through it).
- * Every fact said only here stayed: Tom as founder and medically responsible doctor who works
- * with the practitioners day to day, Fillox Academy and what it covers, the chain in Norway and
- * Denmark with shared standards, affordable prices, the whole team. Headings, eyebrows, buttons
- * and meta are unchanged, and so are two of the three bold statements (the Academy one is now one
- * sentence). Each text shortened then is marked "TODO: copy review (2026-12-01, shortened)"; the
- * previous wording is in git at 4414923. The fields:
+ * On 2026-12-01 the page was cut by about 40% (the owner: "Om os side har ALT for meget tekst. Kan
+ * vi fjerne noget af det?"): the section "Høj kvalitet behøver ikke komme med en høj pris"
+ * (`value`) went, and every other section was trimmed too (that wording is in git at 1e2e0c2).
+ * On 2026-12-02 the owner preferred whole sections gone to a little cut from each ("Fremfor fjerne
+ * lidt fra hver sektion så fjern måske en sektion. Det vil være bedre"), and Fillox Academy last.
+ * So every section that stays has its full 2026-11-28 text back (git 4414923), and two whole
+ * sections are gone: `value` (it restated the hero) and the rose band "Den rigtige behandling
+ * kræver mere end ét værktøj" (`methods`: choosing the right treatment is what the Academy
+ * section's statement and first paragraph say; its skin-quality example is on /ny-hos-fillox). The
+ * one point of `value` said nowhere else, where the money goes, stays in the hero (the last
+ * sentence of `hero.paragraphs[0]`, from 2026-12-01). The page's order since then (app/om-os):
+ * hero · doctor · consistency · team · academy · welcome. One exception to "full text": the
+ * welcome band keeps only its first half, because with the Academy section right above it its
+ * second half repeated the Academy section's last sentence (`welcome.text`). Words as rendered:
+ * 539 → 668 at 1440px, 492 → 621 on a phone (with the team cards, which are the same; 840 / 799
+ * before 2026-12-01).
+ * The fields:
  * - `title` = the source's headings; `statement` = the sentences the source sets in bold (shown as
  *   pull statements); `lead` = the hero's opening paragraph and the doctor section's opening
  *   sentence (each the first paragraph of its text, the same size and colour as the rest since
@@ -81,21 +85,21 @@ export const aboutPage = {
      */
     title: "Ekspert­behandling skal være for alle.",
     /**
-     * First paragraph of the hero's intro. Without "Det var en af tankerne bag Fillox" and "til
-     * flere" (2026-12-01): the H1 says it, and "Derfor" ties the lead to the H1. Every fact stays;
-     * `meta.description` still matches it.
+     * First paragraph of the hero's intro. Without the source's "fra begyndelsen" ("… tankerne
+     * bag Fillox fra begyndelsen"): with it the lead stayed four lines from 768px, with only "til
+     * at betale." on the fourth, so the shortening did not show in the hero.
      */
-    // TODO: copy review (2026-12-01, shortened)
-    lead: "Derfor tilbyder vi avancerede æstetiske behandlinger med høj medicinsk kvalitet, kompetente behandlere og priser, der er til at betale.",
+    // TODO: copy review (2026-11-28, shortened)
+    lead: "Det var en af tankerne bag Fillox: avancerede æstetiske behandlinger til flere\u00A0– med høj medicinsk kvalitet, kompetente behandlere og priser, der er til at betale.",
     paragraphs: [
-      // The first sentence tightened, and "Til gengæld skal du kunne stille høje krav til
-      // fagligheden" gone (the Academy, doctor and "Samme kompetence" sections say it). The second
-      // sentence is the one point of the dropped quality-and-price section said nowhere else, in
-      // new words (the source: "Vi bruger vores ressourcer på … uddannelse, medicinsk udstyr og gode
-      // produkter"). The source's second paragraph ("Hos Fillox skal du møde dygtige mennesker …")
-      // went too: its "Uanset hvem du er" is in `welcome.text`.
-      // TODO: copy review (2026-12-01, shortened)
-      "En klinik behøver ikke være eksklusiv eller dyr for at være blandt de bedste. Vi bruger pengene på uddannelse, medicinsk udstyr og gode produkter.",
+      // The 2026-11-28 text, and after it the one point of the dropped quality-and-price section
+      // said nowhere else on the page (since 2026-12-01; new words for the source's "Vi bruger
+      // vores ressourcer på … uddannelse, medicinsk udstyr og gode produkter"): where the money
+      // goes, as the reason the reader may "stille høje krav til fagligheden".
+      // TODO: copy review (2026-11-28, shortened; the last sentence 2026-12-01)
+      "Vi mener ikke, at en æstetisk klinik behøver at være eksklusiv eller dyr for at være blandt de bedste. Til gengæld skal du kunne stille høje krav til fagligheden. Vi bruger pengene på uddannelse, medicinsk udstyr og gode produkter.",
+      // The source's words (unchanged).
+      "Hos Fillox skal du møde dygtige mennesker, få ærlig rådgivning og føle dig velkommen. Uanset hvem du er, og hvilken behandling du overvejer.",
     ],
     /**
      * The clinic's group photo (content/photos.ts, 1206 × 1468): four practitioners in Fillox
@@ -120,38 +124,11 @@ export const aboutPage = {
     teamLink: { label: "Mød vores team", href: `#${aboutTeamAnchor}` } satisfies Link,
   },
 
-  /** "Vi uddanner vores egne specialister" (Fillox Academy). */
-  academy: {
-    id: "fillox-academy",
-    title: "Vi uddanner vores egne specialister",
-    // Updated in the agency's Drive doc on 2026-10-15; shortened 2026-11-28 and 2026-12-01. The
-    // source's two sentences in one: it now also says what the dropped paragraph "lærer … at
-    // vurdere, sammenligne og vælge" said.
-    // TODO: copy review (2026-12-01, shortened)
-    statement: "Et godt resultat kræver en behandler, der kan vælge den rette behandling\u00A0– og udføre den korrekt.",
-    paragraphs: [
-      // Two of the source's paragraphs in one ("Derfor investerer vi målrettet i vores behandleres
-      // kompetencer." + "Gennem vores eget uddannelsesprogram, Fillox Academy, arbejder vi …"): the
-      // programme is the investment, and the heading says the rest. The list of subjects is the
-      // source's, without the umbrella "faglig udvikling" (2026-12-01). The paragraph before it
-      // ("Det er let at finde en klinik, der tilbyder rynkebehandling, filler, laser …") went on
-      // 2026-12-01: the statement above and the "mere end ét værktøj" band say it.
-      // TODO: copy review (2026-12-01, shortened)
-      [
-        "I vores eget uddannelsesprogram, ",
-        { text: "Fillox Academy", strong: true },
-        ", arbejder vi systematisk med anatomi, behandlingsmetoder, produktforståelse, risikovurdering og praktiske færdigheder.",
-      ],
-      // Two of the source's paragraphs in one: the customer promise, as the payoff of the training.
-      // TODO: copy review (2026-12-01, shortened)
-      "Du behøver derfor ikke selv vide, hvilken behandling du har brug for. Det hjælper vi dig med.",
-    ] satisfies RichText[],
-  },
-
   /**
    * "En læge, der er en del af hverdagen": the medically responsible doctor. On /om-os this takes
-   * the place of the old "Fagligt ansvarlig" band (`responsible` below stays for /behandlere).
-   * Portrait and profile link come from content/team.ts (`slug`).
+   * the place of the old "Fagligt ansvarlig" band (`responsible` below stays for /behandlere);
+   * right after the hero since 2026-12-02. Portrait and profile link come from content/team.ts
+   * (`slug`).
    */
   doctor: {
     id: "laegen",
@@ -161,14 +138,15 @@ export const aboutPage = {
      * also his team-card portrait further down the page (the owner's choice of 2026-11-25: one
      * photo of him). Until 2026-12-02 it was a photo of him in the clinic, shown here at full
      * height (plant, panelled wall) and so clearly different from the card's close-up; the new
-     * one is a half-length portrait on a plain backdrop, shown unzoomed (measured 2026-12-02: its
-     * whole height at 768–1279px, 91–94% of it at 390px and from 1280px, and about two thirds,
-     * head to chest, in the 480px-high cell at 560–767px), which is close to the team card's crop.
-     * Another cut of the same photo would not tell them apart: from 1280px the cell is about
-     * square, where the 2:3 original shows the same top part; a tighter crop would be drawn 1.5–2×
-     * larger than the 1024px-wide file on a retina screen; and his arms reach the photo's sides,
-     * so the backdrop cannot be widened. A second photo of him (in the
-     * clinic, or from the professional photos in January) would make the two differ again (README).
+     * one is a half-length portrait on a plain backdrop, shown unzoomed. From 768px the photo cell
+     * is as tall as the text column (2/5 of the panel wide), so it shows the photo's whole height
+     * and the middle of its width (measured 2026-12-02 with the restored text: 44% at 768px, 67%
+     * at 1024, 89–97% from 1280; his face and shoulders always, his arms cut at the sides below
+     * 1280); on phones the card's squarer top, 94% of the height. That is still close to the team
+     * card's crop. Another cut of the same photo would not tell them apart: a tighter crop would be
+     * drawn 1.5–2× larger than the 1024px-wide file on a retina screen, and his arms reach the
+     * photo's sides, so the backdrop cannot be widened. A second photo of him (in the clinic, or
+     * from the professional photos in January) would make the two differ again (README).
      * "50% 0%": his face is in the middle of the photo, and the top of the photo stays at the top,
      * so his head is never cut. The alt text may name him. Optional: without the key,
      * DoctorSection shows his team-card crop.
@@ -183,24 +161,23 @@ export const aboutPage = {
     title: "En læge, der er en del af hverdagen",
     /** The source's words (unchanged, 77 characters); a no-break space keeps "på hjemmesiden." together at 320px. */
     lead: "Hos Fillox er den medicinsk ansvarlige læge ikke blot et navn på\u00a0hjemmesiden.",
-    // Shortened 2026-11-28 and 2026-12-01 (three paragraphs in two). His roles and what he does are
-    // all still there: founder, practitioner and international teacher, day to day with the team.
+    // Shortened 2026-11-28 (owner: "føler tekst på om os er for langt … minimere det med 10-20%");
+    // previous wording in git at b29c5df. His roles and what he does are all still there.
     paragraphs: [
-      // "har en central rolle i den faglige udvikling" (generic) gave way to his experience, from
-      // the dropped third paragraph.
-      // TODO: copy review (2026-12-01, shortened)
+      // TODO: copy review (2026-11-28, shortened)
       [
         { text: "Tom Haugland", strong: true, href: teamMemberHref(doctorSlug) },
-        " er grundlægger af Fillox og har stor erfaring som behandler og international underviser.",
+        " er grundlægger af Fillox og har en central rolle i den faglige udvikling af behandlere og klinikker.",
       ],
       // "tæt med" and "underviser internt" (the source: "tæt sammen med vores behandlere, står for
       // intern undervisning"): the same things he does, in fewer words. The list is the source's
       // with "udvikling af behandlingsmetoder" first: as the last item it left the long word
-      // "behandlingsmetoder." alone on the last line at 768 and 1024px. "i det daglige" (2026-12-01)
-      // comes from the dropped third paragraph ("Tom har stor erfaring … ikke kun på eksterne
-      // kurser") and supports the heading.
-      // TODO: copy review (2026-12-01, shortened)
-      "Han arbejder tæt med behandlerne i det daglige, underviser internt og bidrager med udvikling af behandlingsmetoder, medicinsk sparring og vurderinger.",
+      // "behandlingsmetoder." alone on the last line at 768 and 1024px.
+      // TODO: copy review (2026-11-28, shortened)
+      "Han arbejder tæt med behandlerne, underviser internt og bidrager med udvikling af behandlingsmetoder, medicinsk sparring og vurderinger.",
+      // Two of the source's paragraphs in one.
+      // TODO: copy review (2026-11-28, shortened)
+      "Tom har stor erfaring med medicinsk æstetik, både som behandler og international underviser. Det giver medarbejderne adgang til medicinsk ekspertise i det daglige\u00A0– ikke kun på eksterne kurser.",
     ] satisfies RichText[],
   },
 
@@ -208,41 +185,30 @@ export const aboutPage = {
   consistency: {
     id: "samme-kompetence",
     title: "Samme kompetence. Uanset hvilken Fillox du besøger.",
-    // Shortened 2026-11-28 and 2026-12-01: "Kvaliteten må ikke afhænge af, hvilken klinik du
-    // vælger" went (the heading and the statement say it), and so did "Vores behandlere lærer af
-    // hinanden … i et større fællesskab" (generic). The chain, the shared standards, the training
-    // and the continuous development are all still here.
+    // Shortened 2026-11-28 (owner: "føler tekst på om os er for langt … minimere det med 10-20%");
+    // previous wording in git at b29c5df.
     paragraphs: [
-      // TODO: copy review (2026-12-01, shortened)
-      "Fillox er en kæde med klinikker i Norge og Danmark. Derfor har vi fælles faglige standarder, struktureret oplæring og løbende kompetenceudvikling på tværs af klinikkerne.",
+      // Two of the source's paragraphs in one.
+      // TODO: copy review (2026-11-28, shortened)
+      "Fillox er en kæde med klinikker i Norge og Danmark. Kvaliteten må ikke afhænge af, hvilken klinik du vælger.",
+      // TODO: copy review (2026-11-28, shortened)
+      "Derfor har vi fælles faglige standarder, struktureret oplæring og løbende kompetenceudvikling på tværs af klinikkerne.",
+      // TODO: copy review (2026-11-28, shortened)
+      "Vores behandlere lærer af hinanden, deler erfaringer og udvikler sig fagligt i et større fællesskab.",
     ],
     /** The clinic's promise, in the source's words (unchanged). */
     statement:
       "Du skal kunne forvente den samme høje faglige standard, uanset hvilken Fillox-klinik du besøger.",
     /**
-     * The paragraph after the bold sentence (CenteredSection always renders it), without "og
-     * måden, vi bygger klinikker på" since 2026-12-01.
+     * The paragraph after the bold sentence (CenteredSection always renders it). Without the
+     * source's "vores" ("… vi bygger vores klinikker på") it is one line from 768px; with it,
+     * "klinikker på." sat alone on a second. Since 2026-12-02 the Academy section comes further
+     * down (last before the closing band), so the page names "Fillox Academy" here first; with
+     * "og måden, vi bygger klinikker på" the sentence is about the whole chain, not only the
+     * programme the reader meets later. (2026-12-01 to 2026-12-02 it ended after "Fillox Academy".)
      */
-    // TODO: copy review (2026-12-01, shortened)
-    closing: "Det er ambitionen bag Fillox Academy.",
-  },
-
-  /** "Den rigtige behandling kræver mere end ét værktøj" (a rose band). */
-  methods: {
-    id: "mere-end-et-vaerktoej",
-    title: "Den rigtige behandling kræver mere end ét værktøj",
-    // Shortened 2026-11-28 and 2026-12-01: the skin-quality example ("Forestil dig, at du vil
-    // forbedre din hudkvalitet. Måske er en professionel peeling …") went (/ny-hos-fillox walks
-    // through needs and treatments), and so did "Ikke fordi alle skal tilbydes det hele, men fordi
-    // vores behandlere skal kunne vælge" (the statement says it).
-    paragraphs: [
-      // The source's "Det afhænger af din hud, dine ønsker og en faglig vurdering." with its
-      // subject, joined with the source's next sentence.
-      // TODO: copy review (2026-12-01, shortened)
-      "Hvad der virker bedst, afhænger af din hud, dine ønsker og en faglig vurdering. Derfor arbejder vi med et bredt udvalg af dokumenterede behandlingsmetoder og moderne teknologi.",
-    ],
     // TODO: copy review (2026-11-28, shortened)
-    statement: "Vi vil hellere være eksperter i at vælge den rigtige behandling end i at sælge én bestemt.",
+    closing: "Det er ambitionen bag Fillox Academy og måden, vi bygger klinikker på.",
   },
 
   /** "Mød menneskene bag Fillox": the team section's heading and intro, above the grid. */
@@ -251,24 +217,69 @@ export const aboutPage = {
     id: aboutTeamAnchor,
     title: "Mød menneskene bag Fillox",
     paragraphs: [
-      // One sentence since 2026-12-01: "Bag hver behandling står et menneske med sin egen
-      // erfaring, faglige interesse og personlighed." and "Mød vores behandlere" restated the
-      // heading, and the cards under it show each person (the source's "lær dem lidt bedre at
-      // kende" went on 2026-11-28).
-      // TODO: copy review (2026-12-01, shortened)
-      "Find den behandler, du gerne vil booke tid hos.",
+      // The source's words (unchanged).
+      "Bag hver behandling står et menneske med sin egen erfaring, faglige interesse og personlighed.",
+      // Without the source's "lær dem lidt bedre at kende" (the cards under it do that).
+      // TODO: copy review (2026-11-28, shortened)
+      "Mød vores behandlere, og find den, du gerne vil booke tid hos.",
     ],
+  },
+
+  /**
+   * "Vi uddanner vores egne specialister" (Fillox Academy). Last before the closing band since
+   * 2026-12-02 (the owner: "rykke academy del til sidst"); before that right after the hero.
+   * Since the rose band "mere end ét værktøj" went (2026-12-02), its statement and first paragraph
+   * are where the page says that choosing the right treatment takes skill.
+   */
+  academy: {
+    id: "fillox-academy",
+    title: "Vi uddanner vores egne specialister",
+    // Updated in the agency's Drive doc on 2026-10-15. Shortened 2026-11-28 (owner: "føler tekst
+    // på om os er for langt … minimere det med 10-20%"); previous wording in git at b29c5df.
+    // TODO: copy review (2026-11-28, shortened)
+    statement:
+      "Et godt resultat kræver den rette behandling. Endnu vigtigere er en behandler, der kan vælge og udføre den korrekt.",
+    paragraphs: [
+      // The source's sentence with "rynkebehandling" in place of "botox": the owner's Botox rule
+      // (2026-11-25: no prescription-medicine name in visible copy, also on the clinic's own
+      // site) and their answer of 2026-11-26 ("ret det hele som du har skrevet til mig. alt fra
+      // punkt 1-9"); lægemiddelloven § 66, https://www.retsinformation.dk/eli/lta/2023/339.
+      // "laser" is the source's: other clinics' offer, not a Fillox skin laser. Shortened
+      // 2026-11-28, the list of treatments untouched; previous wording in git at b29c5df.
+      // TODO: copy review (2026-11-28, shortened)
+      "Det er let at finde en klinik, der tilbyder rynkebehandling, filler, laser eller hudforbedrende behandlinger. Men det kræver erfaring og faglig forståelse at vide, hvilken der er den rigtige\u00A0– og hvornår en anden løsning giver et bedre resultat.",
+      // Two of the source's paragraphs in one ("Derfor investerer vi målrettet i vores behandleres
+      // kompetencer." + "Gennem vores eget uddannelsesprogram, Fillox Academy, arbejder vi …"): the
+      // programme is the investment, and the heading says the rest. The list of subjects is the
+      // source's.
+      // TODO: copy review (2026-11-28, shortened)
+      [
+        "Derfor har vi vores eget uddannelsesprogram, ",
+        { text: "Fillox Academy", strong: true },
+        ", hvor vi arbejder systematisk med faglig udvikling, anatomi, behandlingsmetoder, produktforståelse, risikovurdering og praktiske færdigheder.",
+      ],
+      // TODO: copy review (2026-11-28, shortened)
+      "Vores behandlere lærer ikke kun at udføre behandlinger, men også at vurdere, sammenligne og vælge mellem dem.",
+      // Two of the source's paragraphs in one.
+      // TODO: copy review (2026-11-28, shortened)
+      "For når du kommer til Fillox, behøver du ikke selv vide, hvilken behandling du har brug for. Det hjælper vi dig med.",
+    ] satisfies RichText[],
   },
 
   /** Closing band "Velkommen til Fillox" with the source's two buttons. */
   welcome: {
     id: "velkommen",
     title: "Velkommen til Fillox",
-    // "den rette behandling" for the source's "den behandling, der passer til dig". Since
-    // 2026-12-01 without "at vise dig, hvad vi kan" and with the source's "Uanset hvem du er" (from
-    // the hero paragraph that went), the welcome the dropped quality-and-price section ended on.
-    // TODO: copy review (2026-12-01, shortened)
-    text: "Uanset hvem du er, glæder vi os til at hjælpe dig med at finde den rette behandling.",
+    // The source's first half ("Vi glæder os til at vise dig, hvad vi kan"), since 2026-12-02.
+    // Its second half ("– og hjælpe dig med at finde den behandling, der passer til dig"; "den rette
+    // behandling" 2026-11-28 to 2026-12-02) went when Fillox Academy moved right above the band:
+    // the Academy section ends "… hvilken behandling du har brug for. Det hjælper vi dig med." and
+    // its statement opens "Et godt resultat kræver den rette behandling", so the band said the same
+    // promise again, a few lines lower ("hjælpe dig med" twice in a row). From 2026-12-01 to
+    // 2026-12-02 the band read "Uanset hvem du er, glæder vi os til at hjælpe dig med at finde den
+    // rette behandling." ("Uanset hvem du er" is back in the hero since then).
+    // TODO: copy review (2026-12-02, shortened)
+    text: "Vi glæder os til at vise dig, hvad vi kan.",
     clinicsCta: { label: "Find din klinik", href: routes.clinics } satisfies Link,
     bookingCta: { label: "Book en konsultation", href: site.booking.href } satisfies Link,
   },

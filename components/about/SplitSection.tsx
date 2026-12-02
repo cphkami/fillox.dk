@@ -11,8 +11,9 @@ type SplitSectionProps = {
 };
 
 /**
- * A text section on cream ("Vi uddanner vores egne specialister"; until 2026-12-01 also "Høj
- * kvalitet behøver ikke …", which the shortened text dropped).
+ * A text section on cream ("Vi uddanner vores egne specialister", the last section before the
+ * closing band since 2026-12-02, after the team; until 2026-12-01 also "Høj kvalitet behøver ikke
+ * …", which the page dropped).
  * - From 1024px two columns (1 : 1.15): the heading, and under it the bold sentence as a pull
  *   statement with an accent rule, left; the paragraphs right, at the reading measure (52ch,
  *   ≈ 74 characters), from the heading's first line.

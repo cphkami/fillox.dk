@@ -8,8 +8,8 @@ type AboutHeroProps = { hero: AboutPageCopy["hero"]; titleId: string };
 /**
  * Om os hero.
  * - Desktop (6om, ≥1024px): sand panel, text left and photo right, min 600px high (680px on the
- *   1600px canvas; the panel spans the surface band). The owner's intro (October 2026) was three
- *   paragraphs (two since 2026-12-01), so the text column is the wider one (1.3 : 1; 1.15 : 1
+ *   1600px canvas; the panel spans the surface band). The owner's intro (October 2026) is three
+ *   paragraphs (two 2026-12-01 to 12-02), so the text column is the wider one (1.3 : 1; 1.15 : 1
  *   from 1280, where the H1 has room) and the H1 one step smaller than
  *   6om's 64px: "Ekspertbehandling" is one long word (≈ 9.05em of Poppins 500), which must fit
  *   the column on one line: 48px at 1024–1279 (`text-h1-xs`: 434px in a 440px column at 1024),
@@ -27,8 +27,9 @@ type AboutHeroProps = { hero: AboutPageCopy["hero"]; titleId: string };
  *   like the home H1); the rest is Figtree. "Mød vores team ↓" (the source's "[Mød vores team]")
  *   is the site's text link: ink over a plum underline, accent on hover. Beside the
  *   button from 768px (6om); below 768px centred under the full-width button (mo has no such
- *   link, but the owner's text puts the team after four long sections, so phones get the jump
- *   too). Its 12px `after:` hit area keeps it ≥ 44px high without touching the button.
+ *   link, but the team comes after the doctor and "Samme kompetence", about 2,700px further down
+ *   on a phone, so phones get the jump too). Its 12px `after:` hit area keeps it ≥ 44px high
+ *   without touching the button.
  */
 export function AboutHero({ hero, titleId }: AboutHeroProps) {
   // The desktop crop (content: `hero.imagePositionDesktop`) as a variable on the panel; from
@@ -44,11 +45,12 @@ export function AboutHero({ hero, titleId }: AboutHeroProps) {
           image={hero.image}
           imgClassName="lg:object-(--about-hero-photo-lg)!"
           // Desktop: the portrait group photo (1206 × 1468 = 0.82) covers the photo column (424 ×
-          // 600px at 1024, 535 × 600 at 1279, 714 × 681 on the 1600 canvas; measured 2026-12-01,
-          // when the shorter intro left the panel at its min-height): it is drawn at the column's
-          // width, or at panel height × 0.82 where that is wider (493px at 1024–1180); from 1280px
-          // the column (≈ 45vw) is the wider. Below 1024px the band's width (280 / 440px high).
-          sizes="(min-width: 1600px) 720px, (min-width: 1280px) 45vw, (min-width: 1024px) 540px, 100vw"
+          // 804px at 1024, 535 × 741 at 1279, 647 × 794 at 1440, 714 × 837 on the 1600 canvas;
+          // measured 2026-12-02 with the three-paragraph intro back, which makes the panel taller
+          // than its min-height): it is drawn at the column's width, or at panel height × 0.82
+          // where that is wider: 609–661px at 1024–1439, 652–714px from 1440. Below 1024px the
+          // band's width (280 / 440px high).
+          sizes="(min-width: 1440px) 720px, (min-width: 1024px) 680px, 100vw"
           priority
           radius="var(--hero-photo-radius)"
           className="mt-2 h-[280px] [--hero-photo-radius:24px] md:h-[440px] lg:order-last lg:mt-0 lg:h-auto lg:min-h-fluid-600/680 lg:[--hero-photo-radius:0px]"

@@ -6,16 +6,23 @@ type CenteredSectionProps = { copy: AboutPageCopy["consistency"] };
 
 /**
  * "Samme kompetence. Uanset hvilken Fillox du besøger.": one centred column on cream, between the
- * two-column sections around it. The heading is centred (balanced lines); the paragraphs are
- * left-aligned at the reading measure (52ch) in the middle of the page; the bold sentence is a
- * centred pull statement between two Sandbeige hairlines (`rule` at 50%, decorative), and the
- * closing sentence follows it.
- * Spacing: 56px above and below on phones, 80px on tablets, 96 → 115px from 1024px.
+ * doctor's panel and the team (since 2026-12-02). The heading is centred (balanced lines); the
+ * paragraphs are left-aligned at the reading measure (52ch) in the middle of the page; the bold
+ * sentence is a centred pull statement between two Sandbeige hairlines (`rule` at 50%, decorative),
+ * and the closing sentence follows it.
+ * Spacing: 56px above on phones, 80px on tablets, 96 → 115px from 1024px. The team follows on the
+ * same cream, so the bottom padding is small (8 / 24 / 24 → 29px) and the team's top padding is
+ * the gap (as the quality-and-price section had above the team until 2026-12-01).
  */
 export function CenteredSection({ copy }: CenteredSectionProps) {
   const titleId = `${copy.id}-title`;
   return (
-    <Container as="section" id={copy.id} aria-labelledby={titleId} className="py-14 leading-[1.5] md:py-20 lg:py-fluid-96">
+    <Container
+      as="section"
+      id={copy.id}
+      aria-labelledby={titleId}
+      className="pt-14 pb-2 leading-[1.5] md:pt-20 md:pb-6 lg:pt-fluid-96 lg:pb-fluid-24"
+    >
       <AboutHeading id={titleId} className="mx-auto max-w-[18em] md:text-center">
         {copy.title}
       </AboutHeading>

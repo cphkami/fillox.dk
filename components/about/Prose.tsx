@@ -91,8 +91,9 @@ const statementTones = {
  * A sentence the source sets in bold, as a pull statement in the review quotes' style
  * (components/ui/ReviewRotator, `size="large"`; no bold quotes, owner 2026-12-01): Figtree 400,
  * 18px / 1.55 on phones, `text-h3-md` / 1.4 from 768px and `text-quote` / 1.35 from 1024px
- * (28 → 32px at 1600), -0.01em from 768px, balanced lines. The section's framing (left rule,
- * hairlines, band rule) sets it apart from the paragraphs on phones. It is part of the text (not
+ * (28 → 32px at 1600), -0.01em from 768px, balanced lines. The section's framing (the Academy
+ * section's left rule, the consistency section's hairlines; the band rule of MethodsBand, off the
+ * page since 2026-12-02) sets it apart from the paragraphs on phones. It is part of the text (not
  * a repeated excerpt), so it is a plain paragraph. Placement and rules come from the section
  * (`className`).
  */

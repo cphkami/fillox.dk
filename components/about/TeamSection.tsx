@@ -10,8 +10,10 @@ type TeamSectionProps = { copy: AboutPageCopy["team"]; members: TeamRosterMember
 /**
  * "Mød menneskene bag Fillox" (6om / mo "Mød vores behandlere", with the owner's new heading and
  * intro, October 2026): the centred heading and its short intro (`text-body`, 52ch; one sentence
- * since 2026-12-01), then the grid. Right after the rose band since 2026-12-01: its own top
- * padding is the gap. The source's "[Mød vores team]" button is the hero's in-page link to this
+ * from 2026-12-01 to 2026-12-02, two again since), then the grid. Between two cream sections since
+ * 2026-12-02 ("Samme kompetence" above, Fillox Academy below): its top padding is the gap above
+ * it, and its bottom padding is small (8 / 24 / 24 → 29px), so the Academy's top padding is the
+ * gap below it. The source's "[Mød vores team]" button is the hero's in-page link to this
  * section (its id is the `behandlere` anchor that the nav and other pages link to).
  * Everyone on the team as an equal card (content/team.ts → teamRoster: also the members who
  * have no profile page or photo yet), in team order (Tom, the
@@ -33,7 +35,7 @@ export function TeamSection({ copy, members, titleId }: TeamSectionProps) {
       as="section"
       id={copy.id}
       aria-labelledby={titleId}
-      className="py-14 md:pt-20 md:pb-10 lg:pt-fluid-96 lg:pb-fluid-40"
+      className="pt-14 pb-2 md:pt-20 md:pb-6 lg:pt-fluid-96 lg:pb-fluid-24"
     >
       <div className="mb-6 max-[560px]:mx-auto max-[560px]:max-w-[26rem] md:mb-14 md:text-center lg:mb-fluid-56">
         <h2

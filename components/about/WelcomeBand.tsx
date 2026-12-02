@@ -10,6 +10,8 @@ type WelcomeBandProps = { copy: AboutPageCopy["welcome"] };
  * then the source's two buttons in its order: "Find din klinik" (outline) and "Book en
  * konsultation" (primary, the page's main action). Side by side from 768px; full-width 52px pills
  * stacked below.
+ * Gap above: the Fillox Academy section's bottom padding (since 2026-12-02; before, the team's)
+ * plus 24px on phones: 80px on phones and tablets, 96 → 115px from 1024px, as before.
  */
 export function WelcomeBand({ copy }: WelcomeBandProps) {
   const titleId = `${copy.id}-title`;
@@ -19,7 +21,7 @@ export function WelcomeBand({ copy }: WelcomeBandProps) {
       gutter="surface"
       id={copy.id}
       aria-labelledby={titleId}
-      className="mt-6 leading-[1.5] md:mt-10 lg:mt-fluid-56"
+      className="mt-6 leading-[1.5] md:mt-0"
     >
       <div
         data-surface="band"
@@ -28,8 +30,8 @@ export function WelcomeBand({ copy }: WelcomeBandProps) {
         <AboutHeading id={titleId} tone="band">
           {copy.title}
         </AboutHeading>
-        {/* Centred, so balanced (ARCHITECTURE → "Line breaks"): "… hjælpe dig med at finde / den
-            rette behandling." was a long line over three words. */}
+        {/* Centred, so balanced (ARCHITECTURE → "Line breaks"): a text that wraps gets even lines,
+            not a long line over a few words (one line from 768px since 2026-12-02). */}
         <p className="mt-3.5 max-w-[44ch] text-body leading-[1.7] text-balance text-band-body md:mt-4 md:leading-[1.75]">{copy.text}</p>
         <div className="mt-7 flex w-full flex-col gap-3 md:mt-9 md:w-auto md:flex-row md:gap-4">
           <ButtonLink href={copy.clinicsCta.href} variant="outline" size="md" mobileSize="lg" fullWidth="mobile">

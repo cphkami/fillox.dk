@@ -461,6 +461,49 @@ nyt er markeret `// TODO: copy review (2026-12-02, Alberte)`. Ingen priser er æ
     "Medarbejder - portræt billede" ligger siden 2/12 kl. 9.06 en fil uden navn (`att.sXTY….jpg`:
     en kvinde i sort Fillox-uniform over en hvid skjorte). Vi bruger ingen foto af en person, du
     ikke har navngivet: skriv, hvem det er.
+- **Om os: hele afsnit væk i stedet for lidt fra hvert** (du, 2/12-2026: "Fremfor fjerne lidt fra
+  hver sektion så fjern måske en sektion. Det vil være bedre. Og teit det vil være bedre at rykke
+  academy del til sidst fx"):
+  - **Tilbage:** alle afsnit, der står på siden, har igen hele teksten fra 28/11 (som før
+    forkortelsen 1/12): toppen ("Det var en af tankerne bag Fillox …", "Til gengæld skal du kunne
+    stille høje krav til fagligheden" og "Hos Fillox skal du møde dygtige mennesker …"), lægen
+    ("har en central rolle i den faglige udvikling …" og "Tom har stor erfaring … ikke kun på
+    eksterne kurser"), "Samme kompetence" ("Kvaliteten må ikke afhænge af …", "Vores behandlere
+    lærer af hinanden …" og "… og måden, vi bygger klinikker på"), teamet ("Bag hver behandling
+    står et menneske …"), Fillox Academy ("Det er let at finde en klinik, der tilbyder
+    rynkebehandling, filler, laser …", "Vores behandlere lærer ikke kun at udføre behandlinger …",
+    "faglig udvikling" i listen over fag og den fremhævede sætning "Et godt resultat kræver den
+    rette behandling. Endnu vigtigere er en behandler, der kan vælge og udføre den korrekt.") og
+    "Velkommen til Fillox" ("Vi glæder os til at vise dig, hvad vi kan", se næste punkt).
+  - **Én undtagelse: "Velkommen til Fillox" har kun første halvdel af sin sætning.** Fillox
+    Academy står nu lige over båndet, og det afsnit slutter med "… behøver du ikke selv vide,
+    hvilken behandling du har brug for. Det hjælper vi dig med." Båndet sagde lige derefter "Vi
+    glæder os til at vise dig, hvad vi kan – og hjælpe dig med at finde den rette behandling.":
+    det samme løfte to gange i træk ("hjælpe dig med" to gange, og "den rette behandling" står
+    også i den fremhævede sætning lige over). Nu står der kun "Vi glæder os til at vise dig, hvad
+    vi kan." (bureauets egne ord, markeret til copy review). Vil du hellere have hele sætningen
+    tilbage, eller en anden afslutning på båndet, så skriv det.
+  - **Taget ud i stedet:** to hele afsnit. "Høj kvalitet behøver ikke komme med en høj pris" (ude
+    siden 1/12: det gentog toppen) og det rosa bånd "Den rigtige behandling kræver mere end ét
+    værktøj" med "Vi vil hellere være eksperter i at vælge den rigtige behandling end i at sælge én
+    bestemt." Det samme siger Fillox Academy-afsnittet ("… hvilken der er den rigtige – og hvornår
+    en anden løsning giver et bedre resultat"). Den ene sætning fra prisafsnittet, der ikke står
+    andre steder, står stadig sidst i toppens andet afsnit: "Vi bruger pengene på uddannelse,
+    medicinsk udstyr og gode produkter."
+  - **Ny rækkefølge:** toppen · lægen · "Samme kompetence" · teamet · Fillox Academy · "Velkommen til
+    Fillox". Før: toppen · Fillox Academy · lægen · "Samme kompetence" · det rosa bånd · teamet ·
+    "Velkommen til Fillox".
+  - **Lægeafsnittet er rosa** (før sandfarvet): det står nu lige under toppen, og på en computer
+    lignede to sandfarvede felter lige efter hinanden ét stort felt. Rosa lige under toppen er som
+    på forsiden og behandlingssiderne, og Tom-båndet nederst på `/behandlere` er også rosa.
+  - "Mød vores team ↓" i toppen og alle links til `/om-os#behandlere` (menuen "Vores behandlere",
+    forsiden, Ledige stillinger, For mænd, behandlingssiderne og bloggen) virker som før. Toms foto
+    står stadig to gange på siden (lægeafsnittet og hans kort), se "Toms portræt" ovenfor; nu med
+    ét afsnit imellem i stedet for to.
+  - **Ord på siden:** 668 i stedet for 539 på en computer (1440 px) og 621 i stedet for 492 på
+    mobilen; før 1/12 var det 840 og 799. Uden behandlerkortene, som ikke er rørt: 444 ord (315
+    efter 1/12, 638 før). Siden er lidt kortere at scrolle på en computer (6385 i stedet for 6491
+    px) og ca. 3 % længere på mobilen (9891 i stedet for 9567 px).
 - **Åbningstider for Frederiksberg og Østerbro** (Alberte: "Opdatér åbningstiderne for
   Frederiksberg og Østerbro til mandag–fredag kl. 9–18 og lørdag kl. 10–17"): begge viser nu
   "Man–fre 9–18 · Lør 10–17" (på mobilen på `/klinikker` "Mandag–fredag 9–18", "Lørdag 10–17";
@@ -701,7 +744,9 @@ nyt er markeret `// TODO: copy review (2026-12-02, Alberte)`. Ingen priser er æ
   fem nye topbilleder på behandlingssiderne har hver sit eget delingsbillede; venteværelset og
   Frederiksbergs kortbillede har intet. De to Botox-før/efter-par er holdt tilbage (se "Fotos
   fra Drive").
-- **Om os er ca. 40 % kortere** (du skrev: "Om os side har ALT for meget tekst. Kan vi fjerne
+- **Om os er ca. 40 % kortere** (**ændret igen 2/12-2026**: hele afsnit væk i stedet, og de andre
+  har deres tekst tilbage; se "Rettet 2/12-2026 (Albertes rettelser)" → "Om os") (du skrev: "Om
+  os side har ALT for meget tekst. Kan vi fjerne
   noget af det?"): 517 ord i stedet for 840 på en computer (476 i stedet for 799 på mobilen), og
   siden er ca. 15 % kortere at scrolle. Behandlerkortene er de samme som på forsiden og
   `/behandlere` og er ikke rørt; overskrifter, knapper og de to fremhævede løfter ("Du skal kunne
@@ -1237,8 +1282,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       "Ved kosmetisk behandling med botulinumtoksin …" og afsnittet "Hvis der er tale om en
       behandling med botulinumtoksin …" under konsultationen (se "Juridisk gennemlæsning"
       nedenfor) — og siden 27/11-2026 de steder, Albertes tekster nævner det (se "Kendt § 66-risiko"
-      nedenfor). Fillox Academy-afsnittet på Om os sagde fra 26/11-2026 "rynkebehandling" (se "Om
-      os" nedenfor); afsnittet er taget ud 1/12-2026, så Om os nævner ikke længere rynkebehandling. Det samme
+      nedenfor). Fillox Academy-afsnittet på Om os siger siden 26/11-2026 "rynkebehandling" (se "Om
+      os" nedenfor; afsnittet var taget ud 1/12-2026 og står der igen siden 2/12-2026). Det samme
       gælder for de andre receptpligtige lægemidler (se "Hyalase").
       Rynkesiderne viser ingen anmeldelser eller "fra"-pris (`treatmentsWithoutReviews` i
       `content/reviews.ts`). Før/efter må vises på jeres egen hjemmeside siden 1/12-2026 (du: "de må
@@ -1350,9 +1395,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         "cirka 15 minutter" og "Den er gratis" er taget ud. Skal det igen stå, at
         lægekonsultationen er gratis? (De tre rynkeartikler siger heller ikke "gratis" om den
         lægefaglige forundersøgelse eller kontrollen.)
-  - [x] **Om os** (du, 26/11-2026: "ret det hele som du har skrevet til mig"; hele afsnittet er
-        taget ud 1/12-2026, se "Rettet 1/12-2026"): bureauets sætning
-        sagde "Det er let at finde en klinik, der tilbyder rynkebehandling, filler, laser eller
+  - [x] **Om os** (du, 26/11-2026: "ret det hele som du har skrevet til mig"; afsnittet var taget
+        ud 1/12-2026 og står der igen siden 2/12-2026, se "Rettet 2/12-2026 (Albertes rettelser)" →
+        "Om os"): bureauets sætning
+        siger "Det er let at finde en klinik, der tilbyder rynkebehandling, filler, laser eller
         hudforbedrende behandlinger." (før "botox"); resten af afsnittet er ordret. Rettet efter din
         Botox-regel som en del af punkt 1, så sig det til bureauet.
 - [x] **Hyalase** (du, 26/11-2026: "ret det hele som du har skrevet til mig. alt fra punkt 1-9"):
@@ -1414,7 +1460,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         indstillingerne tilpasses din hudtype og hårstruktur." (VEJ 9319/2013 pkt. 5.2.1). Sig det til
         bureauet. Til copy review: kortets første sætning gentager overskriften (de andre kort starter
         med "Bruges …" eller "En behandling …").
-  - [x] **Samme problem på Om os** (rettet af os 30/11-2026 som på `/ny-hos-fillox`: "Måske er microneedling eller en injektionsbehandling mere relevant."; sig det til bureauet; hele eksemplet er taget ud 1/12-2026, se "Rettet 1/12-2026") (bureauets tekst): båndet "Den rigtige behandling
+  - [x] **Samme problem på Om os** (rettet af os 30/11-2026 som på `/ny-hos-fillox`: "Måske er microneedling eller en injektionsbehandling mere relevant."; sig det til bureauet; hele eksemplet er taget ud 1/12-2026, se "Rettet 1/12-2026", og hele båndet 2/12-2026, se "Rettet 2/12-2026 (Albertes rettelser)" → "Om os") (bureauets tekst): båndet "Den rigtige behandling
         kræver mere end ét værktøj" siger om hudkvalitet "Måske vil en laserbehandling, microneedling
         eller en injektionsbehandling være mere relevant", men Fillox Danmark har ingen hudlaser, kun
         diodelaser til hårfjerning. Forslag: "Måske vil microneedling eller en injektionsbehandling
@@ -1453,7 +1499,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
 - [ ] **Om os** (`content/pages/about.ts`, bureauets nye tekst): (1) ~~"Og du behøver ikke føle
       dig hjemme i en eksklusiv luksusklinik for at føle dig hjemme hos os." lyder oversat~~:
       fjernet 1/12-2026 sammen med afsnittet "Høj kvalitet behøver ikke komme med en høj pris" (se
-      "Rettet 1/12-2026"). De forkortede sætninger er markeret til copy review; vis bureauet dem. (2) ~~Dr. Toms titel~~: siden 30/11-2026 "Ansvarlig læge" (se "'Dr. Tom' eller 'Tom'"); før løst 25/11-2026 ("lidt mere end
+      "Rettet 1/12-2026"). De forkortede sætninger (siden 2/12-2026 igen dem fra 28/11; se "Rettet
+      2/12-2026 (Albertes rettelser)" → "Om os") er markeret til copy review; vis bureauet dem. (2) ~~Dr. Toms titel~~: siden 30/11-2026 "Ansvarlig læge" (se "'Dr. Tom' eller 'Tom'"); før løst 25/11-2026 ("lidt mere end
       bare læge"): kortene siger nu "Æstetisk læge & grundlægger", Om os, `/behandlere` og hans
       profil "Æstetisk læge · Grundlægger & daglig leder"; profilen nævner også fagligt ansvarlig
       læge og undervisningen (fra fillox.dk og bureauets tekst). Har han en titel mere (fx
