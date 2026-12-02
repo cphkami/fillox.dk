@@ -1550,8 +1550,11 @@ owner's request; the former `text-stat` token (26 → 30px) is gone.
 - Headings the design sets with `line-height: normal` use `leading-[1.1] py-[.2em]` (single
   line identical, a wrapped heading keeps a 1.1 gap); `SectionHeading leading="normal"` does
   this.
-- Line length: body copy stays ≤ ~75 characters, except the blog articles (below). `ch` max
-  widths scale with the font (`max-w-[52ch]`, the `SectionHeading` intro default); text-page
+- Line length: body copy stays ≤ ~75 characters, except the blog articles (below) and section
+  intros: `SectionHeading`'s intro default is `max-w-[56ch]` (≈ 80 characters) since 2026-12-02,
+  when the owner found the home intros at 48ch "stramt" ("burde det ikke være lidt bredere?"); the
+  home Bestsellers and Results intros use the default too. `ch` max
+  widths scale with the font; text-page
   prose uses `md:max-w-[52ch]` (see below). Figtree sets ≈ 1.42 characters per `ch` (Poppins
   ≈ 1.29), so a Poppins-era `ch` width holds ≈ 10% more characters in Figtree (58ch ≈ 82). Re-derived so far: text pages
   (`components/text-page`) `md:max-w-[52ch]` (≈ 74 characters, all widths ≥ 768), the /booking

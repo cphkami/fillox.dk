@@ -103,8 +103,10 @@ export function SectionHeading({
       {intro ? (
         <p
           className={cn(
-            // No single short word alone on the last line ("… fra start til / slut.").
-            "max-w-[52ch] text-body leading-[1.7] text-pretty md:leading-[1.75]",
+            // No single short word alone on the last line ("… fra start til / slut."). 56ch (≈ 80
+            // Figtree characters) for every section intro since 2026-12-02: the owner found the
+            // home intros "stramt" at 48ch ("burde det ikke være lidt bredere?"); it was 52ch here.
+            "max-w-[56ch] text-body leading-[1.7] text-pretty md:leading-[1.75]",
             introGaps[introGap],
             centered && "mx-auto",
             t.intro,

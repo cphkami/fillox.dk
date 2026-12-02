@@ -51,9 +51,9 @@ export function Bestsellers({ copy, items }: { copy: HomePage["bestsellers"]; it
         id="home-bestsellers-title"
         title={copy.title}
         intro={copy.intro}
-        // 48ch, not SectionHeading's 52ch: Figtree fits more characters into a ch than Poppins
-        // did (production's 56ch ran to 75–80 characters a line); 48ch keeps the design's breaks.
-        introClassName="max-md:mt-3 md:max-w-[48ch]"
+        // SectionHeading's 56ch, as every section intro (was 48ch here until 2026-12-02: the owner
+        // found the home intros "stramt").
+        introClassName="max-md:mt-3"
         className="mb-4 md:mb-10 lg:mb-fluid-50"
       />
 

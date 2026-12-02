@@ -68,8 +68,8 @@ export function Results({ copy }: { copy: HomePage["results"] }) {
           align="left"
           leading="normal"
           className="mb-4 lg:mb-fluid-50 lg:text-center"
-          // 48ch, not SectionHeading's 52ch (≤ 70 characters a line in Figtree; see Bestsellers).
-          introClassName="md:max-w-[48ch] lg:mx-auto"
+          // SectionHeading's 56ch, as every section intro (48ch until 2026-12-02; see Bestsellers).
+          introClassName="lg:mx-auto"
         />
 
         <ScrollRow
