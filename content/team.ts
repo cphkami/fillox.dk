@@ -369,7 +369,13 @@ const seeTreatments = { label: "Se behandlinger", href: "#behandlinger" };
  * Where the face sits in a photo, as fractions of the photo's width / height, measured on the
  * file: `x` the nose line, `eyes` and `mouth` the eye and mouth lines.
  */
-type Face = { x: number; eyes: number; mouth: number };
+/**
+ * `keep`: the share of the photo's height, from its top, that a face-sized slot must always show
+ * (Annika: 0.7, so the FILLOX logo on her chest stays in the card; the owner, 2026-12-02: "prøv at
+ * zoom ud af annikas billede på forsiden lidt for at se om logo bliver synlig"). It caps the zoom,
+ * so her face is drawn a little smaller and her eye line sits a little higher than the others'.
+ */
+type Face = { x: number; eyes: number; mouth: number; keep?: number };
 
 /**
  * A photo slot to frame a face in: its shape (`aspect`, width / height), the eye line (`eyes`)
@@ -456,6 +462,10 @@ function faceCrop(image: ImageRef & { width: number; height: number }, face: Fac
     if (1 - zoom * photoHeight * (1 - face.eyes) > slot.eyes + tolerance) {
       zoom = ceil2((1 - slot.eyes - tolerance) / (photoHeight * (1 - face.eyes)));
     }
+  }
+  if (slot.face && face.keep) {
+    // Never crop below `keep` of the photo's height (see Face.keep).
+    zoom = Math.max(1, Math.min(zoom, Math.floor((1 / (face.keep * photoHeight)) * 100) / 100));
   }
   const place = (target: number, u: number, fitted: boolean, exact: number) => {
     const d = fitted ? 1 : overflow;
@@ -1011,7 +1021,7 @@ const members: TeamRosterMember[] = [
 const faces: Record<string, Face> = {
   tom: { x: 0.5, eyes: 0.268, mouth: 0.377 },
   alberte: { x: 0.475, eyes: 0.233, mouth: 0.325 },
-  annika: { x: 0.535, eyes: 0.19, mouth: 0.278 },
+  annika: { x: 0.535, eyes: 0.19, mouth: 0.278, keep: 0.7 },
   mike: { x: 0.48, eyes: 0.24, mouth: 0.33 },
   // 2026-12-02, on frederikke-2026.jpg (1313 × 1914): pupils at rows 722 / 668 (her head is tilted;
   // midpoint 695), the line between the lips at 827 below the middle of her mouth, the middle of

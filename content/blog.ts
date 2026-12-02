@@ -288,7 +288,7 @@ export const allPosts: BlogPost[] = [
       "Mængden afhænger af dine læber og dine ønsker. Her er, hvad der afgør valget, hvad mængderne koster, og hvorfor mange starter med 0,5 ml.",
     // A lip filler treatment in progress (since 2026-12-02; Alberte: "billederne af behandlingerne
     // som jeg har lagt i mapper"; the practitioner preparing a syringe before). Unnamed, and nobody
-    // is named on this page. POSITION_NOTE
+    // is named on this page.
     image: { ...photos.behandlingLaeber, position: "55% 50%" },
     treatmentSlugs: ["lip-filler"],
     relatedPostSlugs: ["lip-filler-for-foerste-gang", "haevelse-og-blaa-maerker", "skinbooster-eller-profhilo"],
@@ -411,7 +411,7 @@ export const allPosts: BlogPost[] = [
     // The waiting room at Fillox Frederiksberg, no person (since 2026-12-02; the photo of a
     // treatment in a white coat is deleted: not Fillox clothing, content/photos.ts). A portrait
     // photo without a link-preview crop, so the post shares the site's default image
-    // (lib/metadata.ts → pageShareImage). VENT_NOTE
+    // (lib/metadata.ts → pageShareImage).
     image: photos.ventevaerelse,
     // Every filler page with a page of its own shows it under "Fra bloggen": the site's only text with
     // the warning signs and the on-call line after a filler (the treatment pages' FAQ only says "kontakt
@@ -952,7 +952,7 @@ export const allPosts: BlogPost[] = [
     // Fillox Frederiksberg's treatment room with the laser cut out of the file: no person, product,
     // syringe, device or treatment (content/photos.ts → behandlingsrum2, checked 2026-12-01). Since
     // 2026-12-02; the window photo before is deleted (Annika: "Alle billeder af Alberte i
-    // ikke-fillox tøj skal fjernes"). ROOM_NOTE
+    // ikke-fillox tøj skal fjernes").
     image: photos.behandlingsrum2,
     treatmentSlugs: ["rynkebehandling"],
     // "Læs også": only posts whose photo has no product, syringe or treatment (see "hvornaar-…" above);

@@ -150,8 +150,8 @@ const categoryImage = (categorySlug: string): ImageRef =>
  *   intro: on lip filler "Efter-billederne er taget lige efter behandlingen, hvor læberne kan
  *   være hævede. Det endelige resultat ses efter cirka en uge." (the page's FAQ and the lip filler
  *   articles say the same);
- * - still never: a pair that is AI-made or edited (the Sunekos eye pair is ChatGPT-made per its
- *   C2PA data; the Botox frown-lines "efter" is an edited copy of its "før", BOTOX › "Billede 11";
+ * - still never: a pair that is AI-made or edited (the Sunekos file "Before and After Eye
+ *   Enhancement" is ChatGPT-made per its C2PA data; the Botox frown-lines "efter" is an edited copy of its "før", BOTOX › "Billede 11";
  *   the gummy smile "efter" looks generated from its "før"; the lips pair laeber › "Billede
  *   28.jpg" carries the marker of Apple's generative "Clean Up" edit), a single "after" shot
  *   without its "before", amounts (ml), time claims ("efter 2 uger"), "uden filter", "samme lys";
@@ -172,7 +172,22 @@ const categoryImage = (categorySlug: string): ImageRef =>
  * - Kæbelinje and Kæbelinje for mænd: one jawline pair from the front (`jawResults`: kaebelinje-1
  *   from "Filler kæbe" › "Billede 11", labelled FØR / EFTER; the chin is slightly raised and the
  *   colour balance pinker in its "efter" half).
- * Not shown (reasons in the README): the pairs listed under "still never"; from the same folders
+ * - Rynkebehandling (2026-12-02, the owner: "det her også før efter til botox … lad os smide det
+ *   på", linking BOTOX › "Billede 11", the composite under "still never"): two pairs of that same
+ *   client from the camera files it was made from (`wrinkleResults`, Drive "Før/efter - Hjemmeside"
+ *   › "BOTOX"): rynker-1 = IMG_0003 (2025-05-07, frowning) / IMG_3206 (2025-05-26, frowning again),
+ *   rynker-2 = IMG_0004 (2025-05-07, brows raised) / IMG_3207 (2025-05-26, brows raised). Order by
+ *   the EXIF dates. The two "efter" files are camera originals; the two "før" files were saved from
+ *   the retouch app TouchRetouch on 2025-05-28 (an app that removes things; what was removed cannot
+ *   be seen: Fillox to confirm against the journal's originals, README). rynker-1's "efter" window
+ *   is 1.164× larger (the camera was closer) and scaled down to the "før" half's pixel size: the one
+ *   pair with a uniform resize, so the face is the same size in both halves.
+ * - Skinbooster: one pair of the eye area after Sunekos (`sunekosResults`, "Før/efter - Hjemmeside"
+ *   › "SUNEKOS" › "Billede 11", the clinic's BEFORE / AFTER composite; its logo and labels are
+ *   outside the crop, so the brows are too). The "after" half is lit warmer.
+ * Not shown (reasons in the README): the pairs listed under "still never"; the gummy smile
+ * screenshots IMG_8600 / IMG_8601 (different distance and light, and the order cannot be read from
+ * the files); from the same folders
  * the single lips shot ("Kubss") and the two shots of one moment ("813C175A", not a before and an
  * after); and the files of the first review (2026-11-24: IMG_7619/7633, the men's lips
  * IMG_7904/7905, "Billede 3", IMG_5189, IMG_7689/7690), none of which is a file in the clinic's
@@ -191,9 +206,17 @@ type Pair = NonNullable<Detail["results"]>[number];
 /**
  * One pair: both halves have the same pixel size and the treated area at the same place, so they
  * share one crop ("50% 50%"). `subject` is what the photo shows ("Læber set forfra"), used in both
- * alt texts; `caption` the treated area only.
+ * alt texts; `caption` the treated area only. `treatment` ends both alt texts: " med filler", or
+ * "" on the rynkebehandling pages, which never name the product (check:market rule 19).
  */
-function resultPair(file: string, width: number, height: number, subject: string, caption: string): Pair {
+function resultPair(
+  file: string,
+  width: number,
+  height: number,
+  subject: string,
+  caption: string,
+  treatment = " med filler",
+): Pair {
   const half = (name: string, alt: string) => ({
     src: `/images/resultater/${file}-${name}.jpg`,
     alt,
@@ -202,8 +225,8 @@ function resultPair(file: string, width: number, height: number, subject: string
     height,
   });
   return {
-    before: half("foer", `${subject} før behandling med filler`),
-    after: half("efter", `Samme klients ${subject.charAt(0).toLowerCase()}${subject.slice(1)} efter behandling med filler`),
+    before: half("foer", `${subject} før behandling${treatment}`),
+    after: half("efter", `Samme klients ${subject.charAt(0).toLowerCase()}${subject.slice(1)} efter behandling${treatment}`),
     caption,
   };
 }
@@ -242,6 +265,31 @@ const jawResults: Results = {
   resultsTitle: "Før og efter",
   resultsIntro: RESULTS_INTRO_SINGLE,
   results: [resultPair("kaebelinje-1", 1254, 537, "Kæbelinje set forfra", "Kæbelinje")],
+};
+
+// Rynkebehandling (2026-12-02): two pairs of one client, the same movement in both halves of each
+// pair, which the intro says (a frown beside a relaxed face would not be a comparison). No product
+// name in the intro, the alt texts or the captions (rule 19); the captions are the price list's
+// areas ("Bekymringsrynke", "Pande").
+// TODO: copy review (alt texts, captions and the intro)
+const wrinkleResults: Results = {
+  resultsTitle: "Før og efter",
+  resultsIntro:
+    "Billeder af en af vores egne klienter, vist med klientens samtykke. Begge par viser den samme person før og efter behandling: Klienten rynker brynene på det første par og løfter dem på det andet. Resultater varierer fra person til person.",
+  results: [
+    resultPair("rynker-1", 840, 490, "Pande og øjne, mens klienten rynker brynene,", "Bekymringsrynken", ""),
+    resultPair("rynker-2", 914, 571, "Pande og øjne, mens klienten løfter brynene,", "Panden", ""),
+  ],
+};
+
+// Skinbooster (2026-12-02): one pair, the eye area after Sunekos (the page's "Sunekos" block and
+// FAQ name the area: "omkring øjnene").
+// TODO: copy review (alt texts, caption and the intro)
+const sunekosResults: Results = {
+  resultsTitle: "Før og efter",
+  resultsIntro:
+    "Billeder af en af vores egne klienter, vist med klientens samtykke. Billederne viser den samme person før og efter behandling med Sunekos omkring øjnene. Resultater varierer fra person til person.",
+  results: [resultPair("sunekos-1", 900, 285, "Øjenparti set forfra", "Omkring øjnene", " med skinbooster")],
 };
 
 // TODO: copy review — the posts are signed "Fillox-holdet" (content/pages/blog.ts → teamAuthor), not
@@ -1125,6 +1173,8 @@ export const treatments: Treatment[] = [
       primaryCta: { label: "Book en konsultation", href: site.booking.href },
       // As on the fillers page: a link to the cards. TODO: copy review (2026-12-02, Alberte)
       secondaryCta: treatmentPage.areas.heroLink,
+      // Before/after after the long-form sections (the owner, 2026-12-02; see "Before/after results").
+      ...wrinkleResults,
       // Order since 2026-12-02 (Alberte: "Samme opbygning på filler- og botoxsiderne"), as
       // /behandlinger/fillers: hero → what it is and how it works ("Hvad er Botox?") → the areas
       // ("Behandlingsområder") → the rest in its earlier order.
@@ -1504,6 +1554,8 @@ export const treatments: Treatment[] = [
       // og spændstighed": the old Ejal40 and Sunekos texts' claims, which her texts no longer make.
       // TODO: copy review (2026-11-26, Alberte)
       goodFor: ["Mere fugt i huden", "En glattere hudstruktur", "Mindre synlige fine linjer", "Hudens struktur og spændstighed"],
+      // Before/after of the eye area after Sunekos (2026-12-02; see "Before/after results").
+      ...sunekosResults,
       faq: [
         {
           // Alberte 2026-12-02 ("Skinboostere og Profhilo"), verbatim. Was the live site's schedules: "Med

@@ -416,6 +416,28 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
     (efter-billederne er redigerede kopier af før-billederne), læbeparret "Billede 28" (redigeret
     med Apples "Ryd op") og enkeltstående efter-billeder. Originalerne af dem kan sættes ind.
   - Lip filler-behandlingsbilledet (IMG_1780) står øverst i artiklen "0,5 eller 1 ml?".
+  - **Vinduesbilledet** blev også prøvet i sort med logo ("gør den også sort og smid fillox logo
+    på brystet"), men du droppede det igen samme aften ("ser ikke godt ud pga. håret"). Det har
+    aldrig været live og er stadig slettet; siderne viser de billeder, de fik tidligere på dagen.
+  - **Annika på forsiden:** hendes billede er zoomet lidt ud på teamkortene, så FILLOX-logoet på
+    brystet kan ses ("prøv at zoom ud af annikas billede"). Hendes ansigt er derfor en smule
+    mindre end de andres (`content/team.ts` → `faces.annika.keep`).
+  - **Før/efter på Rynkebehandling** ("det her også før efter til botox … lad os smide det på"):
+    to par af samme klient, skåret af kamerabillederne i "Før/efter - Hjemmeside › BOTOX":
+    bekymringsrynken (IMG_0003 fra 7/5-2025 og IMG_3206 fra 26/5-2025) og panden (IMG_0004 og
+    IMG_3207, samme datoer). Det sammensatte billede, du linkede til (BOTOX › "Billede 11"), er
+    lavet af IMG_0003, og dets "efter" er "før" med rynkerne fjernet digitalt, så det er de
+    rigtige efter-billeder, der vises. Teksten nævner ikke produktet. Bekræft gerne i journalen,
+    at IMG_0003 og IMG_0004 er som fotograferet (de er gemt fra appen TouchRetouch 28/5-2025).
+  - **Før/efter på Skinbooster:** Sunekos omkring øjnene ("Før/efter - Hjemmeside › SUNEKOS ›
+    Billede 11"; logo og BEFORE/AFTER-tekst er skåret fra, derfor ses brynene ikke). Lyset er
+    varmere på efter-billedet. Sunekos har ikke sin egen side: det står under "Hvilke
+    skinboostere tilbyder vi hos Fillox?" på Skinbooster-siden, i prislisten (Sunekos Performa)
+    og i artiklen "Skinbooster eller Profhilo"; den gamle adresse `/skinbooster/sunekos` sender
+    videre til Skinbooster-siden.
+  - Ikke brugt: gummy smile-skærmbillederne IMG_8600/8601 (forskellig afstand og lys, og man kan
+    ikke se på filerne, hvilket der er før og efter). Sig til, så kommer de på "Andre
+    behandlingsmuligheder".
 
 Fra Albertes mail "Hjemmeside" (2/12-2026, sendt videre af dig; "gør hvad hun skriver"). Hendes
 tekster står, som hun skrev dem; kun stavefejl og grammatik er rettet (listet nedenfor), og alt
