@@ -125,6 +125,7 @@ scripts/check-market.mjs       `npm run check:market` (runs as prebuild): routes
                                profile page → photo, share image, face row) and where practitioners
                                work (clinicSlugs: open clinics, texts agree; "Team" below)
 scripts/ts-hooks.mjs           lets check-market import the site's .ts modules (no build step)
+scripts/gecko-paste.mjs        `npm run gecko:paste`: integrations/gecko/indsaet-i-gecko.html from the theme source
 scripts/make-icons.py          rebuilds app/favicon.ico, icon.png, apple-icon.png from the logo
                                (Python 3 + Pillow; "Favicon and app icons" below)
 components/
@@ -1305,8 +1306,14 @@ its colour changes.
 **Not changed by the palette (yet).** The stock photos with salmon backdrops are gone (November
 2026: the clinic's own photos, see "Photos"; their rose-beige walls sit well with Lys Rosa). The
 Gecko booking theme follows the palette in `integrations/gecko/` (its own light fill `#F4F3EE`,
-because Gecko sits on the white card, not on the offwhite page); the live booking keeps the old
-theme until the new CSS is pasted into Gecko.
+because Gecko sits on the white card, not on the offwhite page). Nothing is installed in Gecko yet
+(checked 2026-12-02: the live booking has Gecko's default look). The owner pastes
+`integrations/gecko/indsaet-i-gecko.html`, built from the commented `fillox-booking-theme.css` by
+`npm run gecko:paste` (comments stripped, ASCII; `check:market` rule 22 fails when the two drift).
+Its fonts are the site's own latin files in `public/fonts/` (Figtree variable, Poppins 500; the
+same files next/font ships), loaded from `fillox.dk` with `fillox-dk.netlify.app` as the second
+source so the theme works before and after the domain move; `netlify.toml` sends
+`Access-Control-Allow-Origin` for Gecko's origin on `/fonts/*`.
 
 The footer shows the bordeaux logo (`site.brand.logoDark`, as the header). Its only button is the
 newsletter's "Tilmeld" (owner, round 4: two CTAs in the footer made no sense); booking is the

@@ -26,3 +26,13 @@
     X-Frame-Options = "SAMEORIGIN"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), browsing-topics=()"
     Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://filloxdanmark.app4.geckobooking.dk https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.g.doubleclick.net https://*.google.com https://*.google.dk https://ad.doubleclick.net https://www.googleadservices.com https://www.facebook.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.g.doubleclick.net https://*.google.com https://*.google.dk https://ad.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://connect.facebook.net https://www.facebook.com https://formspree.io; frame-src https://*.geckobooking.dk https://checkout.dibspayment.eu https://onpay.io https://*.onpay.io https://www.googletagmanager.com; form-action 'self' https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+
+# The Gecko booking theme (integrations/gecko) loads these two font files from the site, from
+# Gecko's own origin: without this header the browser refuses them and the booking falls back to
+# Arial. Stable names (not hashed), so a cache of a week; a new font version gets a new file name.
+# `npm run check:market` (rule 22) checks the origin against config/site.ts → booking.geckoHost.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://filloxdanmark.app4.geckobooking.dk"
+    Cache-Control = "public, max-age=604800"

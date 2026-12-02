@@ -125,6 +125,11 @@
  *     to start with what works: "glem alt det med data mm og bare sat formspree op. det jo lige
  *     til..?". A failed go-live build would also be worse than the note: Netlify keeps serving
  *     the previous build, the noindex preview, on the domain.
+ * 22. the Gecko booking theme: integrations/gecko/indsaet-i-gecko.html (what the owner pastes into
+ *     Gecko) is exactly what `npm run gecko:paste` builds from integrations/gecko/
+ *     fillox-booking-theme.css (comments stripped, ASCII only, no @import, no "&"), and the
+ *     two font files the theme loads exist in public/fonts with a CORS header for Gecko's origin
+ *     in netlify.toml (the theme's @font-face fails without it and falls back to Arial).
  *
  * Notes (never fail the build): clinics without a Gecko calendar id (7), Trustpilot numbers
  * in config/site.ts last checked more than 60 days ago (11), a form that is still at Netlify
@@ -140,6 +145,7 @@ import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 import * as tsHooks from "./ts-hooks.mjs";
+import { GECKO_PASTE, GECKO_SOURCE, buildGeckoPaste } from "./gecko-paste.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const appDir = join(root, "app");
@@ -1436,6 +1442,34 @@ const { securityHeaders, cspDirectives, cspHeaderName } = await importTs("config
             `brand but Revanesse® and no Infini (owner 2026-11-27, Alberte 2026-11-26 and 2026-12-02: microneedling with Dr. Pen)`,
         );
       }
+    }
+  }
+}
+
+// 22. The Gecko theme's paste file is built from its source, and the fonts it loads are served to Gecko.
+{
+  const source = readFileSync(join(root, GECKO_SOURCE), "utf8");
+  let expected = null;
+  try {
+    expected = buildGeckoPaste(source);
+  } catch (error) {
+    errors.push(error.message);
+  }
+  const pastePath = join(root, GECKO_PASTE);
+  if (expected !== null && (!existsSync(pastePath) || readFileSync(pastePath, "utf8") !== expected)) {
+    errors.push(`${GECKO_PASTE} is not built from ${GECKO_SOURCE}: run npm run gecko:paste and commit both`);
+  }
+  const geckoOrigin = `https://${site.booking.provider === "gecko" ? site.booking.geckoHost : ""}`;
+  const fontUrls = [...source.matchAll(/url\("https:\/\/[^/"]+(\/fonts\/[^"]+)"\)/g)].map((m) => m[1]);
+  for (const path of new Set(fontUrls)) {
+    if (!existsSync(join(root, "public", path))) errors.push(`${GECKO_SOURCE} loads ${path}, which is not in public${path}`);
+  }
+  if (fontUrls.length && site.booking.provider === "gecko") {
+    const toml = readFileSync(join(root, "netlify.toml"), "utf8");
+    const block = /\[\[headers\]\]\s*\n\s*for = "\/fonts\/\*"\s*\n\s*\[headers\.values\]([\s\S]*?)(?=\n\s*\[|$)/.exec(toml);
+    const allow = block && /Access-Control-Allow-Origin = "([^"]*)"/.exec(block[1]);
+    if (!allow || allow[1] !== geckoOrigin) {
+      errors.push(`netlify.toml: [[headers]] for = "/fonts/*" needs Access-Control-Allow-Origin = "${geckoOrigin}" (the Gecko theme's fonts)`);
     }
   }
 }

@@ -305,9 +305,10 @@ og for mulighederne bagefter.
   kalenderen (Amager Centret 9466, City2 10524, Frederiksberg 14334, Østerbro 14667) virker **ikke**
   som kalender-id: med `&kal=14667` står City2 stadig valgt (testet 30/11-2026).
 - Kalenderens udseende (skrift, farver, knapper) er et CSS-tema, der sættes ind **i Gecko**:
-  `integrations/gecko/fillox-booking-theme.css`, vejledning i `integrations/gecko/README.md`.
-  Temaet følger hjemmesidens farver og skrifter; ændres de, skal temaet opdateres og sættes ind
-  i Gecko igen.
+  `integrations/gecko/indsaet-i-gecko.html` (bygget af `fillox-booking-theme.css` med
+  `npm run gecko:paste`), vejledning i `integrations/gecko/README.md`. Temaet følger
+  hjemmesidens farver og skrifter og henter skrifterne fra hjemmesiden (`public/fonts`); ændres
+  de, skal temaet opdateres og sættes ind i Gecko igen.
 
 ## Før lancering
 
@@ -335,7 +336,8 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       Frederiksbergs og Østerbros tider (man–fre 9–18, lør 10–17 siden 2/12-2026), også i
       Google-profilerne. → "Gecko og fillox.dk", "Gecko og Google
       Business-profilen".
-- [ ] **Gecko-tema** (ejeren): kopiér temaet ind i Gecko-admin (ca. 5 minutter). → "Gecko-tema".
+- [ ] **Gecko-tema** (ejeren): kopiér `integrations/gecko/indsaet-i-gecko.html` ind i Gecko-admin
+      (ca. 5 minutter; rettet til hjemmesiden 2/12-2026). → "Gecko-tema".
 - [ ] **Google Tag Manager** (den, der styrer containeren): bekræft GTM-KDBJMVF2, ret udløsere og
       samtykke, og flyt Google Ads-konverteringen. → "Bekræft GTM-KDBJMVF2", "GA4 og Google Ads".
 
@@ -435,6 +437,10 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
     skinboostere tilbyder vi hos Fillox?" på Skinbooster-siden, i prislisten (Sunekos Performa)
     og i artiklen "Skinbooster eller Profhilo"; den gamle adresse `/skinbooster/sunekos` sender
     videre til Skinbooster-siden.
+  - **Gecko-temaet** er gennemgået mod Geckos side i dag og rettet til hjemmesiden, som den er nu
+    (priser, knapper, felter, Videre på telefon, trykflader; skrifterne kommer fra hjemmesiden,
+    ikke Google). Det er ikke sat ind i Gecko endnu: kopiér `integrations/gecko/indsaet-i-gecko.html`
+    ind, som `integrations/gecko/README.md` beskriver.
   - **Mobilmenuen** åbner nu med alle punkter lukkede ("burde være lukket for behandlinger når
     man åbner den … det fylder meget når det er expanded"): man trykker selv på Behandlinger,
     Find klinik eller Om os for at folde dem ud. Før stod Behandlinger åben, som i designet.
@@ -1099,10 +1105,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       Gecko-support, hvordan et link vælger et behandlingssted, eller find kalender-id'erne i
       Gecko-admin under kalendere, og send os svaret. Indtil da skriver `/booking` over kalenderen,
       hvilken klinik man skal vælge (se "Booking via Gecko").
-- [ ] **Gecko-tema**: sæt den nye `integrations/gecko/fillox-booking-theme.css` (Figtree,
-      Poppins-overskrifter, Anettes farver fra 10. oktober) ind i Gecko i stedet for det gamle
-      tema, se `integrations/gecko/README.md`. Ellers er kalenderen på `/booking` stadig plum med
-      Poppins.
+- [ ] **Gecko-tema**: sæt `integrations/gecko/indsaet-i-gecko.html` ind i Gecko, se
+      `integrations/gecko/README.md`. Der er intet gammelt tema i Gecko (tjekket 2/12-2026): uden
+      temaet har bookingen på `/booking` Geckos standardudseende (grågrøn Helvetica, små knapper).
 - [ ] **Copy review** — alle `// TODO: copy review` i `content/**` (tekster, der ikke står i
       designet og er skrevet i designets tone):
   - [ ] `content/layout.ts`: SEO-titel/-beskrivelse, alt-tekst på delingsbillede, skjulte
