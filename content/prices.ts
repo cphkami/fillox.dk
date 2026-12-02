@@ -428,23 +428,35 @@ export const pricesPage = {
     /** Anchor id (legacy /finansiering redirects to /priser#finansiering). */
     id: "finansiering",
     eyebrow: "Finansiering",
-    title: "Del betalingen op i rater",
     /*
-     * `text` (desktop box, ≥ 768px) and `textShort` (mobile box, the "Priser" dropdown's teaser)
-     * name the lender and the credit approval (2026-12-01, the owner agreed). Forbrugerombudsmanden's
-     * guidance on credit marketing (November 2026): material that mentions the credit option
-     * names the lender (4.7); credit is never presented as available unconditionally, it
-     * needs credit approval (markedsføringsloven § 11 c; Sundhed+ itself says "Finansiering
-     * forudsætter kreditgodkendelse"); no "nemt", "hurtigt" or "få råd til" claims (§ 11 d). No
-     * "ved booking": the public Gecko booking offers no financing; the old fillox.dk/finansiering
-     * had customers apply online at Sundhed+. No figures, "rentefri" or "gratis" here: cost
-     * figures need the lender's standard information and a legal check first.
-     * `textShort` keeps "Spørg i klinikken." on one line (no-break spaces): without them the
-     * mobile box ended with "i klinikken." alone (412–440px phones), the teaser with "klinikken.".
-     * TODO: copy review (2026-12-01)
+     * Alberte 2026-12-02 (e-mail "Hjemmeside", forwarded by the owner): "Erstat den nuværende
+     * finansieringstekst med information om Sundhed+. Brug Sundhed+ som overskrift." Was "Del
+     * betalingen op i rater" (also the title of the "Priser" dropdown's teaser); the eyebrow stays.
+     * TODO: copy review (2026-12-02, Alberte)
      */
-    text: "Finansieringen sker via Sundhed+ og kræver kreditgodkendelse. Spørg i klinikken, så hjælper vi dig med en løsning, der passer.",
-    textShort: "Via Sundhed+, efter kreditgodkendelse. Spørg i klinikken.",
+    title: "Sundhed+",
+    /*
+     * `text` (desktop box, ≥ 768px): Alberte's text (2026-12-02) without her sentence "Det er gratis
+     * at blive medlem af Sundhed+ og at ansøge om kredit.": "gratis" about the credit is a cost word,
+     * and Forbrugerombudsmandens vejledning (November 2026, 4.3) asks for a full representative
+     * example wherever credit marketing gives a figure or such a cost word. It is left out for good,
+     * settled by the owner on 2026-12-02: "ja glem kredit grænse og det fint med fjerne gratis at
+     * blive medlem osv" (README → "Rettet 2/12-2026"). Her note under the text ("Kreditgrænsen er
+     * udeladt af teksten …") is not copy, and by the same decision no credit limit is on the site.
+     * `textShort` (mobile box, the "Priser" dropdown's teaser): her first and last sentence in
+     * their shortest form (was "Via Sundhed+, efter kreditgodkendelse. Spørg i klinikken."); a
+     * no-break space keeps "din ansøgning." together (the dropdown's 188px column left
+     * "ansøgning." alone on its last line). The dropdown panel keeps its height (449px from 1024px:
+     * the category column sets it; the teaser is 1 + 4 lines, was 1 + 3). Both
+     * texts name the lender (vejledning 4.7) and say that Sundhed+ assesses the application, so the
+     * credit is never offered unconditionally (markedsføringsloven § 11 c; Sundhed+ itself says
+     * "Finansiering forudsætter kreditgodkendelse"). No "nemt", "hurtigt" or "få råd til" (§ 11 d),
+     * no "ved booking" (the public Gecko booking offers no financing; customers apply at
+     * Sundhed+), no figures, "rentefri" or "gratis".
+     * TODO: copy review (2026-12-02, Alberte)
+     */
+    text: "Med en Sundhed+ Kredit kan du dele betalingen for din behandling hos Fillox op. Sundhed+ vurderer din ansøgning ud fra din økonomi og oplyser, hvor meget du eventuelt kan låne, og på hvilke vilkår.",
+    textShort: "Med en Sundhed+ Kredit kan du dele betalingen op. Sundhed+ vurderer din ansøgning.",
     /** Under the text at every width, also in the "Priser" dropdown's teaser (see `creditWarning`). */
     warning: creditWarning,
     cta: { label: "Book tid", href: site.booking.href } satisfies Link,

@@ -51,8 +51,8 @@ export const PORTRAIT_TOP_POSITION = "50% 5%";
  * The profile hero's photo slots (PractitionerHero), width / height at a reference width, with
  * the eye line of the team cards. The crops come from the face table (content/team.ts →
  * framedPortrait), so every face sits at about the same height whatever is above it in the
- * photo. No face size: the hero shows the whole photo where it can (zoom 1), so Tom's
- * stands in the clinic and the others are half-length portraits.
+ * photo. No face size: the hero shows the whole photo where it can (zoom 1): half-length
+ * portraits, Tom's included since 2026-12-02 (his old photo stood in the clinic).
  */
 const HERO_SLOTS = {
   /** Below 640px: 440px high, 366px wide at 390. */

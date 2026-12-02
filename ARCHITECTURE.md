@@ -86,8 +86,9 @@ lib/                           helpers (formatPrice, cn, …); metadata.ts build
                                provider and gives its no-JS form attributes (see "Forms providers"),
                                analytics.ts: Consent Mode, stored choice, GTM loader, cookie deletion
 scripts/check-market.mjs       `npm run check:market` (runs as prebuild): routes.ts ↔ app/ folders,
-                               redirect targets (and the price list's treatment links: the treatment
-                               exists, an #anchor is a section / item id of its long-form page; a
+                               redirect targets (and the price list's and the long-form cards'
+                               treatment links: the treatment exists, an #anchor is a section /
+                               item / card id of its long-form page; a
                                static page inside /behandlinger, e.g. /behandlinger/fillers, is a
                                route, not a treatment: rule 4),
                                the forms (thank-you routes; for forms at Netlify Forms the no-JS
@@ -114,10 +115,11 @@ scripts/check-market.mjs       `npm run check:market` (runs as prebuild): routes
                                "Prescription medicine"); no
                                Botox / botulinum brand in menus, categories, price cards, a
                                treatment's slug, name, titles, headings, lead, one-liner, meta or
-                               alt texts, or on the fillers page (rule 19, except the four menu
-                               labels in `BOTOX_MENU_LABELS`); no "FDA", Juvéderm or Belotero in
+                               alt texts, long-form cards, or on the fillers page (rule 19, except the four menu
+                               labels in `BOTOX_MENU_LABELS`); no "FDA", Juvéderm, Belotero or Infini in
                                any text of content/ (but redirects.ts) or config/site.ts (rule 20:
-                               Revanesse® is the only filler brand, no FDA sentence); security
+                               Revanesse® is the only filler brand, no FDA sentence, microneedling
+                               with Dr. Pen since 2026-12-02); security
                                headers (netlify.toml = config/securityHeaders.ts, the CSP allows the
                                booking provider + GTM + the form providers in use); the team (no photo → no profile page; a
                                profile page → photo, share image, face row) and where practitioners
@@ -158,17 +160,17 @@ public/images/                 fillox/ (the clinic's mood photos), resultater/ (
 | `/` | `6a` / `mf` |
 | (header mega menu, mobile menu) | `mega-menu-v2.webp` (replaces `6menu`) / `mm1`, `mm2`, `mm3` |
 | (header "Priser" dropdown) | no design: dropdown like "Find klinik", built from `content/prices.ts` (nav item kind `"prices"`); a plain link in the mobile menu |
-| `/om-os` | `6om` / `mo` for the hero and the team grid; the rest follows the owner's new "Om Fillox" text (agency, 2026-10; verbatim in `content/pages/about.ts` until 2026-11-28, when the running text of every section was shortened by 13–16% at the owner's request, and cut again by about 40% on 2026-12-01 (the owner: "Om os side har ALT for meget tekst"; 840 → 517 words at 1440px, the team cards untouched; the quality-and-price section "Høj kvalitet behøver ikke komme med en høj pris" dropped, its one new point moved into the hero; previous wording in git at 4414923), see the file's header. The Academy paragraph that said "rynkebehandling" for "botox" (2026-11-26) went with that cut, so /om-os no longer names a wrinkle treatment or another prescription medicine; Tom's team card still names fillers and nose correction): hero (sand panel; "Mød vores team" jumps to `#behandlere`) · Fillox Academy (`SplitSection`) · the doctor (`DoctorSection`, sand panel with his portrait) · "Samme kompetence" (`CenteredSection`) · "mere end ét værktøj" (`MethodsBand`, rose band) · the team (`TeamSection`, anchor `behandlere`) · "Velkommen til Fillox" (`WelcomeBand`, rose band with "Find din klinik" + "Book en konsultation"). The hero photo is the clinic's group photo (four practitioners, unnamed), with a desktop crop in content (`hero.imagePositionDesktop`, 50% 30% from 1024px); the doctor section shows `doctor.image` (`DoctorSection` → `OwnPhoto`): Tom's team photo uncropped at full height (head to hands, the plant, the panelled wall), where his team card further down is a head-and-shoulders close-up (it is the only photo of him, 2026-11-25). The "Ansvarlig læge" band (`ResponsibleBand`, "Ansvarlig læge" · "Tom Haugland" since 2026-11-30; was "Fagligt ansvarlig" · "Æstetisk læge Tom Haugland"; rosa `band` since 2026-11-30, sand before) now closes `/behandlere` only |
+| `/om-os` | `6om` / `mo` for the hero and the team grid; the rest follows the owner's new "Om Fillox" text (agency, 2026-10; verbatim in `content/pages/about.ts` until 2026-11-28, when the running text of every section was shortened by 13–16% at the owner's request, and cut again by about 40% on 2026-12-01 (the owner: "Om os side har ALT for meget tekst"; 840 → 517 words at 1440px, the team cards untouched; the quality-and-price section "Høj kvalitet behøver ikke komme med en høj pris" dropped, its one new point moved into the hero; previous wording in git at 4414923), see the file's header. The Academy paragraph that said "rynkebehandling" for "botox" (2026-11-26) went with that cut, so /om-os no longer names a wrinkle treatment or another prescription medicine; Tom's team card still names fillers and nose correction): hero (sand panel; "Mød vores team" jumps to `#behandlere`) · Fillox Academy (`SplitSection`) · the doctor (`DoctorSection`, sand panel with his portrait) · "Samme kompetence" (`CenteredSection`) · "mere end ét værktøj" (`MethodsBand`, rose band) · the team (`TeamSection`, anchor `behandlere`) · "Velkommen til Fillox" (`WelcomeBand`, rose band with "Find din klinik" + "Book en konsultation"). The hero photo is the clinic's group photo (four practitioners, unnamed), with a desktop crop in content (`hero.imagePositionDesktop`, 50% 30% from 1024px); the doctor section shows `doctor.image` (`DoctorSection` → `OwnPhoto`): Tom's team photo unzoomed ("50% 0%"). Until 2026-12-02 that was his photo in the clinic at full height (head to hands, the plant, the panelled wall), clearly different from his team card's close-up further down; his new portrait (Alberte, 2026-12-02) is half-length on a plain backdrop, so the two crops are now close (it is the only photo of him; a second one would separate them again, README). The "Ansvarlig læge" band (`ResponsibleBand`, "Ansvarlig læge" · "Tom Haugland" since 2026-11-30; was "Fagligt ansvarlig" · "Æstetisk læge Tom Haugland"; rosa `band` since 2026-11-30, sand before) now closes `/behandlere` only |
 | `/behandlere/[slug]` | `6alb` / `ma` (Alberte is the example). Anette's palette: the name (H1) takes `text-emphasis` (plum); the closing "Book tid hos …" band (the design's powder) is the Lys Rosa `band`, like the other pages' closing bands |
 | `/priser` | `6b` / `mp` (mobile unfolded at the owner's request: open cards with the label under the title, no chip current at rest; the mobile menu is unchanged). At 1024–1215px (two narrow columns) every card header is stacked like on mobile, so the header rules of two cards side by side stay level ("Laserpakker, overkrop" and its label fit one row from 1190px, from 1207px with a classic scrollbar). Laser has three cards: single areas, "Laserpakker, overkrop" (`laser-overkrop`, chip "Laser overkrop": the live "Mænd" list, for everyone since 2026-11-26) and "Laserpakker"; each area combination has one price, and no card or row ties a price to gender (owner 2026-11-26; ligestillingsloven § 2). The package rows link to laser hårfjerning |
 | `/behandlinger` | overview built from existing components (no dedicated design). A category with a page of its own either keeps its section, with a link to the page beside "Se priser" (`content/pages/treatments.ts` → `treatmentsOverview.categoryPageLinks`: Fillers, "Læs om fillers"; its jump chip stays an in-page jump), or gets a teaser and a chip that opens the page (For mænd, below) |
-| `/behandlinger/fillers` | no design: "Filler hos Fillox" (Alberte, 2026-11-26: "Opret Filler som underside under Behandlinger"; see "Alberte's corrections"). Static route (`routes.fillers`, wins over `[slug]`, rule 12); page `app/behandlinger/fillers/page.tsx`, copy `content/pages/fillers.ts`. The treatment hero (`TreatmentHero` takes a `TreatmentHeroView`, the hero's part of a TreatmentView: breadcrumb Behandlinger → Fillers, H1 "Filler hos Fillox – vi forbedrer, vi forandrer ikke", her lead, "Book en konsultation", a jump to the cards, the fillers category photo) → "Hvad er filler?" (a long-form plain section, `LongformSections`) → "Behandlingsområder" (`components/treatment/TreatmentCardsSection`: the /behandlinger `TreatmentCard` with the page's own `title` / `text`, her nine cards in her order, each with its treatment's "fra" price and "Læs mere"; 1 / 2 / 3 columns from 0 / 768 / 1024px, an odd last card spans both at 768–1023; "Se alle priser →" to the /priser fillers card) → the closing `BookingBand` ("Book en konsultation"). Structured data: `TreatmentCollectionJsonLd` (CollectionPage + ItemList of the nine pages + BreadcrumbList; no FAQ, no reviews). The module throws when a fillers-category treatment has no card or two cards, or a card's treatment has no `priceFrom`, so the category and this page list the same nine. `content/navigation.ts` → `categoryPages.fillers`: the mega menu's "Alle fillers", the mobile menu's "Se alle fillers", every filler page's breadcrumb (and BreadcrumbList), the home "Filler" bestseller row and /ny-hos-fillox's fillers links go here |
+| `/behandlinger/fillers` | no design: "Filler hos Fillox" (Alberte, 2026-11-26: "Opret Filler som underside under Behandlinger"; see "Alberte's corrections"). Static route (`routes.fillers`, wins over `[slug]`, rule 12); page `app/behandlinger/fillers/page.tsx`, copy `content/pages/fillers.ts`. The treatment hero (`TreatmentHero` takes a `TreatmentHeroView`, the hero's part of a TreatmentView: breadcrumb Behandlinger → Fillers, H1 "Filler hos Fillox – vi forbedrer, vi forandrer ikke", her lead, "Book en konsultation", "Se behandlingsområder" (a jump to the cards), the fillers category photo) → "Hvad er filler?" (a long-form plain section, `LongformSections`) → "Behandlingsområder" (`components/treatment/TreatmentCardsSection`: the /behandlinger `TreatmentCard` (`treatmentCardView(treatment, { title, text })`) with the page's own `title` / `text`, her nine cards in her order, each with its treatment's "fra" price and "Læs mere"; 1 / 2 / 3 columns from 0 / 768 / 1024px, an odd last card spans both at 768–1023; "Se alle priser →" to the /priser fillers card) → the closing `BookingBand` ("Book en konsultation"). The rynkebehandling hub has the same order with the same components (Alberte 2026-12-02, "Samme opbygning på filler- og botoxsiderne"; next rows); the grid's id, heading and hero link are shared (`content/pages/treatments.ts` → `treatmentPage.areas`). Structured data: `TreatmentCollectionJsonLd` (CollectionPage + ItemList of the nine pages + BreadcrumbList; no FAQ, no reviews). The module throws when a fillers-category treatment has no card or two cards, or a card's treatment has no `priceFrom`, so the category and this page list the same nine. `content/navigation.ts` → `categoryPages.fillers`: the mega menu's "Alle fillers", the mobile menu's "Se alle fillers", every filler page's breadcrumb (and BreadcrumbList), the home "Filler" bestseller row and /ny-hos-fillox's fillers links go here |
 | `/behandlinger/[slug]` | template `6c` / Lip filler `mb`. The Botox design (`6bx`) is retired: that page became the rynkebehandling hub (next row). The design's before/after section (`ResultsSection`, "Før og efter") shows the clinic's own pairs on Hage only (moved from Kæbelinje 2026-11-26; see "Photos" → "Before/after"); the design's lip filler pairs were one stock photo with invented captions and are gone. The fillers category has nine pages since 2026-11-26: three of them (`tindinger`, `linjer-og-folder`, `ansigtskonturering`) have only Alberte's card text and the template's fallbacks, except `linjer-og-folder`'s own hero photo (`behandlingsrum3`, since 2026-12-01; see "Alberte's corrections") |
-| `/behandlinger/rynkebehandling` | no design: a long-form page (`detail.sections`, see "Long-form treatment pages") with the owner's agency text, verbatim. Replaces the Botox page: `/behandlinger/botox`, `/behandlinger/botox-for-maend` and the live `/rynkebehandling` redirect here |
+| `/behandlinger/rynkebehandling` | no design: a long-form page (`detail.sections`, see "Long-form treatment pages") with the owner's agency text, verbatim. Replaces the Botox page: `/behandlinger/botox`, `/behandlinger/botox-for-maend` and the live `/rynkebehandling` redirect here. Since 2026-12-02 in the fillers page's order (Alberte: "Samme opbygning på filler- og botoxsiderne"): hero with the lead only, "Book en konsultation" and "Se behandlingsområder" → "Hvad er Botox?" (hers) → "Behandlingsområder" (a section with `cards`, `content/treatments.ts` → `wrinkleAreaCards`: the hub's four areas, the first three text only, then the seven areas of Andre behandlingsmuligheder, each its heading and first paragraph linking to its section there; no prices; "Se alle priser →" to the /priser card) → the "vaelg-behandling" band → "Vi forbedrer, vi forandrer ikke" → konsultation → faglig kompetence → Priser + Find klinik → blog → FAQ → closing band |
 | `/behandlinger/andre-behandlingsmuligheder` | no design: long-form page under the hub (breadcrumb via `detail.parentSlug`, compact H1). Replaces the live `/ovrige-botox-behandlinger` and the lip flip, gummy smile, hyperhidrose and Traptox pages, which redirect here (the first three to their sections `#lip-flip`, `#gummy-smile`, `#svedtendens`; Traptox has no section) |
 | `/behandlinger/for-maend` | no design (owner, round 3: fewer treatments, cleaner, more masculine). Static route (`routes.men`, wins over `[slug]`); copy `content/pages/men.ts`, components `components/men/`. Darker neutrals only: espresso (`bg-heading`) hero + closing band with offwhite text, Sandbeige accents, offwhite pills (sand on hover) and an offwhite focus ring (`components/men/surface.ts`); cream sections on straight hairlines; one sand panel; no rose bands, no reviews (its wrinkle row is "Rynkebehandling", linking to the hub). Prices sit on the treatment rows; the laser packages fold out under the list (`MenPrices`, a native `<details>`: the "Laserpakker, overkrop" card from `content/prices.ts`, the same prices for everyone, never called prices for men). Every "For mænd" link goes here (`content/navigation.ts` → `categoryPages` / `treatmentCategoryHref`); /behandlinger shows a teaser with `id="for-maend"` instead of the category section |
 | `/ny-hos-fillox` | no design: "Ny hos Fillox?", the guide for first-time visitors (`routes.newHere`; see "Ny hos Fillox?") |
-| `/klinikker` | `6kl` / `mk`. Opening hours (`content/clinics.ts`): Frederiksberg and Østerbro share `streetHours` (Man–tir 8–20, Ons–fre 8–16, Lør 9–17: Frederiksberg's, given to Østerbro on Alberte's note and the owner's answer, 2026-11-26), City2 and Amager Centret `centreHours` (Man–fre 10–19, Lør 10–17); all four are closed on Sundays, and a closed day is not listed (owner 2026-11-28: "Søn lukket behøvess ikke a tskriv det"; "Søn lukket" was written out on 27–28 November after Alberte's "City2 og Amager skal begge stå som lukket om søndagen"). The support stays: an entry with `closed: true` (`content/types.ts` → `OpeningHours.closed`) would be shown wherever the hours are (the /klinikker table capitalises "Lukket" with `first-letter:uppercase` in `ClinicCard`) and left out of the Organization JSON-LD (schema.org reads a day without hours as closed; check:market rule 8 checks its day label and that it has no hours) |
+| `/klinikker` | `6kl` / `mk`. Opening hours (`content/clinics.ts`): Frederiksberg and Østerbro share `streetHours` (Man–fre 9–18, Lør 10–17: Alberte, 2026-12-02, "mandag–fredag kl. 9–18 og lørdag kl. 10–17"; from 2026-11-26 Frederiksberg's live-site hours Man–tir 8–20, Ons–fre 8–16, Lør 9–17, given to Østerbro on Alberte's note and the owner's answer), City2 and Amager Centret `centreHours` (Man–fre 10–19, Lør 10–17); all four are closed on Sundays, and a closed day is not listed (owner 2026-11-28: "Søn lukket behøvess ikke a tskriv det"; "Søn lukket" was written out on 27–28 November after Alberte's "City2 og Amager skal begge stå som lukket om søndagen"). The support stays: an entry with `closed: true` (`content/types.ts` → `OpeningHours.closed`) would be shown wherever the hours are (the /klinikker table capitalises "Lukket" with `first-letter:uppercase` in `ClinicCard`) and left out of the Organization JSON-LD (schema.org reads a day without hours as closed; check:market rule 8 checks its day label and that it has no hours) |
 | `/kontakt` | `6ko` / `mc`. The form links to the privacy policy's "14. Kontaktformular" (`/privatlivspolitik#kontaktformular`, `content/pages/legal.ts` → `privacyContactFormAnchor`) with a `text-fine` line above the button at every width (copy `content/pages/contact.ts` → `form.privacy`; link in the text pages' style, one unbroken line, an invisible 15px hit area above and below). mc's consent checkbox was removed (owner 2026-11-26: "ja fjern krydset"; the policy does not rest on consent) |
 | `/blog`, `/blog/[slug]` | `6blog`, `6art` / `mbl`, `mar` (see "Blog"). A post without its written article (`content/blog.ts` → `hasArticleBody`) gets an excerpt page (noindex, not in the sitemap) and shows no reading time anywhere: article header, blog cards, "Læs også" and the treatment pages' article cards (`components/blog/postView.ts` → `readingTime`, `shortReadingTime`) |
 | `/booking` | no design: intro band (eyebrow, H1, then the intro, the 18-year line (`content/layout.ts` → `booking.ageNote`, BEK 834/2014 § 3; also an FAQ on `/ny-hos-fillox`) and the laser line, all three in the intro's style: 16px, `text-lead` from 768px, one gap between them; from 1280px the band splits as `/priser`'s hero: eyebrow + H1 left, the three paragraphs right, bottom-aligned) + the booking provider's embed (`components/booking/BookingEmbed.tsx`, see "Booking providers") + the help block ("Brug for hjælp til at booke?" + phone / e-mail pills; a compact sand band after the card at every width, pills on the right from 768px; hidden while the card shows `BookingUnavailable`, which offers the same phone and e-mail). Owner, 2026-12-01: "Man skal scrolle for at se booking sektionen fordi der så meget tekst på toppen. Kan vi måske rykke det med brug for hjælp til booking til efter booking frame" (before, the help block sat under the intro, beside it from 1280px, and the two notes were `text-small`) |
@@ -195,7 +197,10 @@ hair removal).
 | `/ny-hos-fillox` | "Om Fillox og klinikker", tab "Ny hos Fillox" (**Norwegian**) | `content/pages/new-here.ts`: a faithful Danish translation, pending the agency's review |
 
 The hub is the agency's text except two sections of Alberte's (2026-11-26/27): "Hvad er Botox?" and
-"Vi forbedrer, vi forandrer ikke" (see "Prescription medicine" and "Alberte's corrections").
+"Vi forbedrer, vi forandrer ikke" (see "Prescription medicine" and "Alberte's corrections"). Since
+2026-12-02 its order is the fillers page's (Routes); four agency texts the page then said twice are
+left out (the hero's second and third paragraphs, the heading "Hvilke typer rynker kan behandles?"
+and that section's closing sentence; listed in `content/treatments.ts` and README).
 
 Not published yet (not ready in the Drive): polynukleotider (the author asks for the product
 documentation to be checked first; the skinbooster page describes them in Alberte's words instead,
@@ -225,8 +230,9 @@ Botox (botulinumtoksin) is a prescription medicine and must not be advertised to
   `megaMenu`); the mobile menu's category label and level-2 heading are "Botox"
   (`treatmentCategories` → `mobileName`; `name` stays "Rynkebehandling" for the /behandlinger
   section, its chip and the breadcrumb) with "Se alle botoxbehandlinger" (`content/layout.ts`);
-  the hub's section "Hvad er Botox?" (`id="hvad-er-botox"`, before "Vi forbedrer, vi forandrer
-  ikke", which ends with her 14-day follow-up sentence); and the last sentence of lip filler's FAQ
+  the hub's section "Hvad er Botox?" (`id="hvad-er-botox"`, right under the hero since 2026-12-02;
+  her "Vi forbedrer, vi forandrer ikke", which ends with her 14-day follow-up sentence, comes after
+  the areas and the "vaelg-behandling" band); and the last sentence of lip filler's FAQ
   "Hvorfor vælger nogle at få opløst læbefiller?" ("… kan hyaluronidase bruges til at nedbryde
   filleren …", also in the FAQPage JSON-LD). check:market allows exactly these: rule 19's
   `BOTOX_MENU_LABELS` (the four menu fields, found by the category slug) and rule 18's
@@ -302,14 +308,24 @@ gives `detail.results` (none does today). Today: `rynkebehandling`
   a primary pill, the author's bold placeholders; default an arrow link). `surface`: `plain`
   (heading left, text right from 1024px; consecutive plain sections divided by a hairline), `band`
   (rose band, as "Om behandlingen"), `card` (sand card; consecutive cards side by side from 1024px).
-  Rich text runs (`RichText`) carry bold and links.
+  Rich text runs (`RichText`) carry bold and links. `cards` (since 2026-12-02, the hub's
+  "Behandlingsområder"): the section is the fillers page's card grid (`TreatmentCardsSection`):
+  its H2, the cards (`TreatmentSectionCard`: title, text, optional `href` (the whole card links,
+  "Læs mere →"; without it the card is text only, no hover, no arrow) and `id`) and `cta` as the
+  arrow link beside the H2; no paragraphs, items or closing (LongformSections throws). It has the
+  hairline above it and counts as plain for the next section's. check:market checks a card's link
+  into a treatment page (rule 4) and reads the cards for Botox (rule 19). In the two columns at
+  768–1023px a text-only card never shares a row with a linked one: the last card of a run of
+  either kind with an odd count spans both (the hub's "Smilerynker omkring øjnene", the third of
+  its three text-only cards; on the fillers page, all linked, the odd last card as before).
 - **Closing**: `detail.closing` replaces "Klar til at booke?"; its CTA is also the mobile book
   bar's button. `parentSlug` puts the parent treatment in the breadcrumb instead of the category;
   `metaDescription` when the lead is not a good description.
-- **Links into a page**: section and item ids are stable anchors. `content/redirects.ts` and the
-  price list (`content/prices.ts` → `treatmentSlug` + `treatmentAnchor`, e.g. "Lip flip" →
-  `/behandlinger/andre-behandlingsmuligheder#lip-flip` on /priser) point to them, and
-  `npm run check:market` fails when an anchor is not a section or item id of that page.
+- **Links into a page**: section, item and card ids are stable anchors. `content/redirects.ts`,
+  the price list (`content/prices.ts` → `treatmentSlug` + `treatmentAnchor`, e.g. "Lip flip" →
+  `/behandlinger/andre-behandlingsmuligheder#lip-flip` on /priser) and the cards of a long-form
+  section (the rynkebehandling hub's "Behandlingsområder" → `#lip-flip` …) point to them, and
+  `npm run check:market` fails when an anchor is not a section, item or card id of that page.
 - **Menus and cards**: the "Rynkebehandling" category (`content/navigation.ts`) lists the two pages;
   the mega menu's "Botox" column shows two links (the mobile menu's category is "Botox" too; see
   "Prescription medicine"). The second page's `name` is "Andre
@@ -318,9 +334,9 @@ gives `detail.results` (none does today). Today: `rynkebehandling`
   mobile menu (`mobileMenuName`), cards, breadcrumb and book bar say "Andre behandlingsmuligheder"
   (`detail.title`), and the H1 is the source's full title. On
   /behandlinger a card without a price keeps an empty eyebrow line from 768px, so titles in a row
-  line up.
+  line up (`TreatmentCard` → `priceLine`; off in a grid where no card has a price, the hub's).
 
-### Alberte's corrections (2026-11-26/27)
+### Alberte's corrections (2026-11-26/27, 2026-12-02)
 
 Alberte (kosmetisk sygeplejerske, klinikansvarlig) sent corrections to the home page and the
 treatment pages on 2026-11-26, forwarded by the owner. The owner's decisions (2026-11-26/27): her
@@ -330,6 +346,19 @@ grammar fixed, each listed in the content file's comment); what the site wrote f
 `TODO: copy review (2026-11-26, Alberte)` or `(2026-11-27, Alberte)`. No price changed. README →
 "Albertes rettelser 26.–27/11-2026" lists what is done and her open questions. Team, clinic hours,
 newsletter, logo and contact address: see "Team", "Routes", "Footer newsletter" and "Logo".
+
+Round three, her e-mail "Hjemmeside" of 2026-12-02 (the owner: "gør hvad hun skriver"; marked
+`TODO: copy review (2026-12-02, Alberte)`; README → "Rettet 2/12-2026 (Albertes rettelser)"):
+Frederiksberg and Østerbro Man–fre 9–18 · Lør 10–17 (Routes → `/klinikker`); the /priser
+financing box titled "Sundhed+" in her words, without her "gratis" sentence (see "Credit
+warning"); the skinbooster, Profhilo and microneedling pages below; and "injektion" / "injicere"
+in place of "sprøjte" / "sprøjtes ind" in every treatment and article text (her "HUSK - skriv
+injektion og ikke sprøjte"; the two photo alt texts that describe a syringe in a hand keep
+"sprøjte", and reviews are quoted as written); and one structure for the fillers page and the
+rynkebehandling hub (her "Samme opbygning på filler- og botoxsiderne"; her example screenshot
+was missing from the e-mail): hero with one intro → what it is and how it works → the treatments
+and areas as one card grid → the rest (Routes; "Rynkebehandling hub" below). Photos: Tom's new
+portrait (Team → Portraits); her "Zoom ud på Annikas portræt" is on hold (the owner).
 
 - **Fillers** — the fillers page (Routes) and three new treatment pages for its nine cards:
   `tindinger`, `linjer-og-folder` (marionetlinjer and nasolabiale folder) and `ansigtskonturering`
@@ -359,11 +388,20 @@ newsletter, logo and contact address: see "Team", "Routes", "Footer newsletter" 
 - **"Om behandlingen" blocks** — `detail.aboutBlocks` (`content/types.ts` → `AboutBlock`), rendered
   by `components/treatment/AboutBand` after the `about` paragraphs: an h3 per block at the
   card-title size, with an optional `id` (a stable anchor; the global scroll-padding-top keeps it
-  clear of the header) and `link` (an arrow link under its text). A block with `blocks` is a group:
-  its blocks are h4s one size down, set off by a hairline on the left (one level only; the group's
-  `paragraphs` may be empty), so the outline stays h2 → h3 → h4. `detail.goodForLabel` replaces
-  "Godt til" (kindben: "Godt til dig, der ønsker"). check:market does not check these anchors: keep
-  `ejal-40`, `sunekos` and `polynukleotider` stable (Profhilo links `#polynukleotider`).
+  clear of the header). Its `paragraphs` are `RichText`:
+  a name may lead a paragraph in bold ("**Profhilo Structura** er …", semibold ink on the mobile
+  card, `text-on-band` from 768px, as on the long-form band sections), the only bold in the band
+  (Alberte's bold phrases inside a sentence are set plain). `list` (since 2026-12-02) is a bullet
+  list after the paragraphs, in the text pages' and articles' list shape (`list-disc`, 20px
+  indent, 8px between items) at the band text's size, colour and 52ch measure; an item may lead
+  with a bold name or a link and carry an anchor `id` (a block's `paragraphs` may be empty when
+  it is a title and a list). One level only: the group block (h4s under an h3, set off by a
+  hairline) and the block's arrow link (`link`) were removed on 2026-12-02 with their last content
+  (the skinbooster page's "Vores skinboostere", Profhilo's "Læs om polynukleotider").
+  `detail.goodForLabel` replaces "Godt til" (kindben: "Godt til dig, der ønsker"). check:market
+  does not check these anchors: keep the skinbooster list's `ejal-40`, `sunekos` and
+  `polynukleotider` and microneedling's `nctf` and `exosomer` stable (nothing links them since
+  Profhilo's "Læs om polynukleotider" went on 2026-12-02, but they are the old group's anchors).
 - **Lip filler** — H1 "Lip filler – vi forbedrer, vi forandrer ikke" (`headingAccent`; her heading
   "Læbefiller hos Fillox" is not used), her paragraph as the lead (with its own `metaDescription`,
   ≤ 160), blocks "Hvad er filler?", "Vi bruger Revanesse®" and "Vi starter med at lytte"; facts
@@ -379,18 +417,46 @@ newsletter, logo and contact address: see "Team", "Routes", "Footer newsletter" 
 - **Hage** — a `detail` with only `chinResults` and `sharedFillerFaq`; hero, facts, text and
   prices stay the template's fallbacks.
 - **Skinbooster** — H1 "Skinbooster hos Fillox" (`heading`), her intro as the lead (own meta
-  description), blocks "Hvad er forskellen på skinbooster og filler?", the group "Vores
-  skinboostere" (Ejal40, Sunekos, Polynukleotider) and "Hvilken behandling passer til din hud?";
-  `goodFor` in her words. The PolyPhil eye / classic / med HA rows are tagged `skinbooster` (the
-  "fra" price stays Ejal40's 1.499 kr). The facts and FAQ still cover Ejal40 and Sunekos only.
-  "Ejal40" is her spelling and the maker's (Medixa), on the whole site and the price list since
-  2026-11-27 (was "Ejal 40", as on the live price list).
-- **Profhilo** — one block, "Profhilo Structura og polynukleotider": two neutral facts on Structura
-  from IBSA's own sources (no effect claim; sources in the comment) and "Læs om polynukleotider"
-  → `/behandlinger/skinbooster#polynukleotider`. The Structura price rows were already on the page.
+  description), blocks "Hvad er en skinbooster, og hvordan adskiller Profhilo sig?" (2026-12-02),
+  "Hvad er forskellen på skinbooster og filler?", "Hvilke behandlinger tilbyder vi hos Fillox?"
+  (2026-12-02: a `list` of Sunekos, Ejal40, Polynukleotider and Profhilo, linked to its page; it
+  replaced the group "Vores skinboostere") and "Hvilken behandling passer til din hud?"; `goodFor`
+  in her words. Her third text of 2026-12-02 is the FAQ answer to "Hvor mange behandlinger skal
+  jeg have?" (an FAQ answer is plain text, so the list could not be one). The PolyPhil eye /
+  classic / med HA rows are tagged `skinbooster` (the "fra" price stays Ejal40's 1.499 kr). The
+  facts and the other FAQ answers still cover Ejal40 and Sunekos only. "Ejal40" is her spelling
+  of 2026-11-26 and the maker's (Medixa), on the whole site and the price list since 2026-11-27
+  (was "Ejal 40", as on the live price list; her e-mail of 2026-12-02 writes "Ejal 40" again).
+- **Profhilo** — H1 "Profhilo og Profhilo Structura" (her heading, 2026-12-02), her first
+  paragraph's first two sentences as the lead (own meta description) and its other two ("Det
+  særlige ved Profhilo …") as the `about` paragraph that opens "Om behandlingen" (as one lead it
+  made the tallest hero on the site and put "Book tid" below a 900px-high window at 1024 and
+  1440px), one block "Hvad er forskellen?" (Profhilo and
+  Profhilo Structura each leading a paragraph in bold, then "Begge forløb starter som udgangspunkt
+  med to behandlinger med 30 dages mellemrum …"); `goodFor` from her text. It replaced the IBSA
+  facts on Structura and "Læs om polynukleotider", and the FAQ "Hvor mange behandlinger skal jeg
+  have?" (4–6 weeks, then 1–2 a year), which her course contradicted; the blog article
+  "Skinbooster eller Profhilo" follows her course. The Structura price rows were already on the
+  page. The /behandlinger card (`short`) follows her lead ("Injektionsbehandling med hyaluronsyre
+  til hudens fugt og elasticitet og til let hudslaphed."; it still said "stimulerer kollagen og
+  elastin" until the repair of 2026-12-02).
+- **Microneedling** — H1 "Microneedling med Dr.\u00a0Pen" (her heading, 2026-12-02), her first
+  paragraph as the lead (own meta description), Varighed "ca. 45 min" (her "Behandlingen tager ca.
+  45 minutter.") and Restitution "Nogle dage", her "Godt til" list, one block "Microneedling alene,
+  med NCTF eller med exosomer" (a sentence and a `list`), and two FAQ questions in her words,
+  "Første gang med microneedling?" and "Hvordan ser huden ud bagefter?" (in place of "Er der
+  bivirkninger?" and "Hvornår kan jeg se resultatet?", whose "24–72 timer" and "1–2 uger"
+  contradicted her texts). The Infini text is gone (check:market rule 20 keeps it out). The price list has NCTF 135 HA rows but no exosomer
+  row (README).
 - **Rynkebehandling hub** — her "Hvad er Botox?" (`#hvad-er-botox`) and "Vi forbedrer, vi forandrer
-  ikke" (`#vi-forbedrer`, ending with her 14-day follow-up sentence) as plain sections after the
-  "vaelg-behandling" band.
+  ikke" (`#vi-forbedrer`, ending with her 14-day follow-up sentence) as plain sections. Since
+  2026-12-02 "Hvad er Botox?" is the page's first section (the fillers page's "Hvad er filler?"),
+  followed by "Behandlingsområder" (`#behandlingsomraader`, `wrinkleAreaCards`; the ids
+  `#rynker-i-panden`, `#bekymringsrynken`, `#smilerynker` and `#andre-linjer-og-rynker` are on
+  its cards), the "vaelg-behandling" band (opening with the old section's intro) and "Vi
+  forbedrer …". Andre behandlingsmuligheder's two sections of areas are `otherAreaSections`
+  (above the `treatments` array), so the hub's cards read their headings, first paragraphs and
+  ids; Traptox and "Botox for mænd" get no card (no section on either page).
 - **Price list** — labels only: "Marionetlinjer", "Nasolabiale folder" (live: "Marionettelinjer",
   "Nasolabiale linjer") and "Lip filler · Revanesse® 0,3 / 0,5 / 0,7 / 1,0 ml", looked up by these
   labels in `content/treatments.ts` (lip filler's prices) and `content/blog.ts` (`lipFillerPrice`).
@@ -433,7 +499,7 @@ instalments or financing shows it, in four places:
 |---|---|---|
 | /priser financing box (`FinancingBox`) | `pricesPage.financing.warning` | its own paragraph between the text and the button at every width: the text's size (`text-body`), semibold, the surface's heading colour (`text-heading` on the mobile sand card, `text-on-band` on the band from 768px) |
 | /priser trust band (`TrustBand` `note`, desktop only) | `pricesPage.trustNote` | a second line, centred under the whole row of points (one of them is "Finansiering mulig"): `text-small` semibold, `text-on-band` |
-| Header "Priser" dropdown side card (`PricesDropdown`) | `menuData.ts` → `prices.financing.warning` | under the teaser text (`pricesPage.financing.textShort`; no-break spaces keep "Spørg i klinikken." on one line, here and in the mobile box), before "Læs om finansiering →": 14px semibold ink (the dropdowns do not scale) |
+| Header "Priser" dropdown side card (`PricesDropdown`) | `menuData.ts` → `prices.financing.warning` | under the teaser (title "Sundhed+", `pricesPage.financing.title`, and text `pricesPage.financing.textShort`; a no-break space keeps "din ansøgning." together; the category column sets the panel's 449px height), before "Læs om finansiering →": 14px semibold ink (the dropdowns do not scale) |
 | Treatment hero facts with "Finansiering: Via Sundhed+" | `treatmentPage.financingFactNote` → `hero.factsNote` | under the fact grid, on its left edge: `text-small` semibold `text-heading` (as the H1 and the fact values above it); set whenever the facts include `treatmentPage.financingFact` |
 
 No FAQ question about instalments: the treatment pages' shared FAQ (`faq.fallback`, also in the
@@ -446,14 +512,20 @@ closed accordion question advertises credit while the warning sits in its hidden
   description) carries `creditWarning` where it is shown, as clearly as the mention itself: never
   only inside a closed accordion, a tab or a tooltip.
 - Copy that explains the financing (`pricesPage.financing.text` on the /priser box from 768px,
-  `textShort` on the mobile box and in the dropdown teaser) names the lender, Sundhed+, and says
-  that it needs credit approval ("kræver kreditgodkendelse" in `text`, "efter
-  kreditgodkendelse" in `textShort`; either wording names the approval): Forbrugerombudsmanden's
-  guidance 4.7 (name the lender) and markedsføringsloven § 11 c (credit is not offered
-  unconditionally).
+  `textShort` on the mobile box and in the dropdown teaser; since 2026-12-02 Alberte's text under
+  her heading "Sundhed+", the box's H2 and the teaser's title, with the eyebrow "Finansiering")
+  names the lender, Sundhed+, and says that the credit is not unconditional ("Sundhed+ vurderer
+  din ansøgning ud fra din økonomi og oplyser, hvor meget du eventuelt kan låne, og på hvilke
+  vilkår." in `text`, "Sundhed+ vurderer din ansøgning." in `textShort`; until 2026-12-02
+  "kræver kreditgodkendelse" / "efter kreditgodkendelse"): Forbrugerombudsmanden's guidance 4.7
+  (name the lender) and markedsføringsloven § 11 c (credit is not offered unconditionally).
   Never "ved booking" or "vælg det ved booking" unless the Gecko booking offers financing (it does
   not; customers apply at Sundhed+). No "nemt", "hurtigt" or "få råd til" (§ 11 d), no
-  "rentefri" or "gratis" about the credit. The one-line point "Finansiering mulig" (trust band,
+  "rentefri" or "gratis" about the credit (guidance 4.3: such a cost word needs the full
+  representative example; Alberte's "Det er gratis at blive medlem af Sundhed+ og at ansøge om
+  kredit." is left out for that reason, settled by the owner on 2026-12-02 together with leaving
+  out a credit limit: "ja glem kredit grænse og det fint med fjerne gratis at blive medlem osv",
+  README). The one-line point "Finansiering mulig" (trust band,
   dropdown) does not name the lender; on /priser and in the dropdown the financing copy beside it
   does. The hero fact names it in its value, "Finansiering: Via Sundhed+" (was "Mulig" until
   2026-12-01); it promises no credit, so it carries no approval wording.
@@ -497,8 +569,8 @@ left in `public/images/`.
   than 1.5 : 1 without a `share` crop. A new share photo needs its crop (the alt text must still
   hold for it).
 - **People** (owner, 2026-11-25; the rule is in `content/photos.ts`) — the photos of Tom,
-  Alberte, Annika and Mike are their team portraits only (`public/images/team/<slug>-2026.jpg`, see
-  "Team"); their mood copies (`tom-klinik`, `mike-klinik`, `behandler-portraet-1/2` and their
+  Alberte, Annika and Mike are their team portraits only (`public/images/team/<slug>-2026.jpg`;
+  Tom's `tom-2026-12.jpg` since 2026-12-02, his clinic photo deleted; see "Team"); their mood copies (`tom-klinik`, `mike-klinik`, `behandler-portraet-1/2` and their
   `og-` crops) are deleted. `behandlerVindue` is Alberte too: unnamed, and only beside her own
   name or no practitioner's (the hudforbedring pages show Alberte or no "Din behandler"). A photo
   of a team member never sits right above or beside a different named practitioner, and no
@@ -976,9 +1048,14 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
 - **Members without a profile page** — `content/types.ts` models two kinds: `TeamMember` (has
   `profile` and a portrait `image`: a page at /behandlere/<slug>) and `TeamCardOnlyMember` (no
   `profile`, `link`, `bookingHref`, `authorBio` or share image; `image` optional): a new
-  practitioner whose photo and texts have not arrived (Simone and Frederikke, owner 2026-11-25:
-  only their first names, title and clinics are known, and since Alberte's note of 2026-11-26 their
-  work e-mail; their entries say nothing else).
+  practitioner whose photo and profile texts have not arrived (Simone and Frederikke, owner
+  2026-11-25: only their first names, title and clinics are known, since Alberte's note of
+  2026-11-26 their work e-mail, and since 2026-12-02 Frederikke's own text; their entries say
+  nothing else). A text that comes before the profile page goes on the cards as the others' does:
+  Frederikke's `bio` (her first sentence, word for word), `bioShort` (the same without the title)
+  and `quote` (one short sentence of her quote, word for word, /om-os only, as for everyone), and
+  the whole text, word for word, in `profileText` (`TeamCardOnlyMember`, rendered nowhere) for
+  the profile page, which also needs her photo, treatments and facts.
   `content/team.ts` exports `teamRoster` (everyone, `TeamRosterMember[]`: only the three team
   grids take it) and `team` (`TeamMember[]`, the members with a profile page: generateStaticParams,
   the sitemap, `getTeamMember`, the profile's "Mød resten af teamet" row, "Din behandler" on
@@ -987,8 +1064,13 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   is a 404 (`dynamicParams = false`). In the grids `hasProfilePage(member)` decides the link: a
   card-only member's card is the same card (name, title and the clinics line in the same type and
   places) without a profile link or hover effect; on /om-os and /behandlere its only links are its
-  work contact under the clinics (`ContactLinks`, "Work contact" below), and on the home cards it has
-  none. Its former sentence, "Du møder Simone i Fillox City2 og Fillox Amager Centret." (`bio`), went
+  work contact (`ContactLinks`, "Work contact" below), last in the card at the bottom of the row
+  (`mt-auto`, the profile cards' link spacing) with or without a bio, level with the other cards'
+  "Se hvad … tilbyder →" and with each other (Simone's and Frederikke's share a row; until
+  2026-12-02 it sat right under the clinics, which put Simone's higher than Frederikke's once she
+  had a text). Below 560px (one column) the card is as tall as its content, so nothing moves there.
+  The home cards show no bios and
+  no contact. Its former sentence, "Du møder Simone i Fillox City2 og Fillox Amager Centret." (`bio`), went
   when every card got the clinics line (2026-11-26). In the home scroll row (< 768px) they come
   last: `components/ui/ScrollRow.tsx` → `revealFocusedItem` always aligns the row's last tab stop
   (Mike's card) to the row's start, even when it is already in view, so they show as far as they
@@ -1035,8 +1117,8 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   `components/practitioner/ContactLinks` renders them, each under a label in the fact cards' style
   ("E-mail" / "Instagram", `content/pages/practitioner.ts` → `contact`) as a text link with an
   invisible hit area to ≈ 44px, the list named "Kontakt <name>" for screen readers. Shown in the
-  profile hero under the buttons (`ResolvedProfile.contact`) and at the bottom of a card-only
-  member's card on /om-os and /behandlere.
+  profile hero under the buttons (`ResolvedProfile.contact`) and last in a card-only member's card
+  on /om-os and /behandlere.
 - **check:market** — rule 16: a member without a portrait has no profile page, offers, crops, link,
   booking link, author bio or share image; a member with a profile page has a portrait file with
   its pixel size, a share image file and a face-table row; `team` is exactly the members with a
@@ -1054,9 +1136,18 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   more: `TeamMember.featured` (content/types.ts) is unused, and 6om's wide Tom photo was
   deleted before launch (2026-11).
 - **Portraits** — the owner's new photos of 2026-11-25: `public/images/team/<slug>-2026.jpg`
-  (Tom, Alberte, Annika, Mike: re-encoded from the Drive originals, sRGB, no metadata, never
-  upscaled; new file names so no CDN serves the old ones). Each member with a profile page has a
-  `share` crop (`og-<file>.jpg`, ≈ 1.91 : 1 at the face) for the profile's og:image.
+  (Alberte, Annika, Mike; Tom's since 2026-12-02 is `tom-2026-12.jpg`, Alberte's new photo of
+  him, the old one deleted: re-encoded from the Drive originals, sRGB, no metadata, never
+  upscaled, mozjpeg q86 and the share crops q84; new file names so no CDN serves the old ones).
+  Tom's original is 1024 × 1536 (2:3); it is cut to 1024 × 1128 from the top so it is about as
+  square as the others (0.91–1.06 : 1): a photo narrower than a slot is framed differently from
+  the others there (the 2:3 file showed a smaller face, higher up, in the tall "Din behandler"
+  slots at 768–1279px). It is Alberte's corrected file of that shot (`tom-dr-haugland.png`, the
+  same framing; its C2PA data says it was made with ChatGPT), whose embroidery under the FILLOX
+  logo reads "Dr. Haugland" (the first file said "Dr. Hegsiberg"), used without retouching: the
+  embroidery is in the photo, and the "Tom, not Dr. Tom" rule is about the site's text. Each
+  member with a profile page has a `share` crop (`og-<file>.jpg`, ≈ 1.91 : 1 at the face, Tom's
+  1024 × 536 from the full file) for the profile's og:image.
   Framed from a face table in `content/team.ts` (`faces`: nose line, eye and mouth lines measured
   per file on a 1% grid; `framedPortrait(member, slot)`), so every face in a grid sits on one
   line and at one size: `teamSlots.portrait` (4:5) for the /om-os and /behandlere cards from
@@ -1064,7 +1155,15 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   cards below 768px, `teamSlots.row` (190:268) for the profile's "Mød resten af teamet" row
   (`TeamRow`). The exported `team[].image` and `crops.about` are the 4:5 card crop (avatars, the
   men's page cards). The treatment pages' "Din behandler" uses `CropPhoto`: the card crop, plus
-  `smCrop` (660:400, eyes at 33%) at 640–767px, where the slot is landscape. The profile hero
+  `smCrop` at 640–767px, where the slot is landscape (600–727 × 400) and every photo fills its
+  width: `PRACTITIONER_SM_SLOT` (components/treatment/treatmentView.ts) is computed for the widest
+  frame (727:400) with one face size, Tom's at zoom 1 (his photo is the tightest, and no photo can
+  be drawn narrower than the slot; Alberte's and Annika's, the "Din behandler" photos besides his,
+  are zoomed 1.29× and 1.3× to match; at DPR 2 that draws their 1105 / 976px files ≈ 1.7× / 1.9×,
+  a little soft until larger originals come: README), and the eye line
+  at 48% (≈ 41% at 640px), low enough that no one's hair is cut (Annika's crop starts at her
+  photo's top). Until 2026-12-02 it was 660:400 at zoom 1, eyes at 33%: Tom's face was ≈ 1.3×
+  the others' and his hair touched the top edge at 767px. The profile hero
   crops come from the same table (`components/practitioner/profile.ts` → `HERO_SLOTS`; the sm
   eye line is 31%, so a 4:5 portrait's hair is not cut; the desktop crop takes its horizontal
   position from the narrowest frame, 360 × 636 at 768px, and its vertical one from the 1280 frame;
@@ -1073,7 +1172,12 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   crop is left. On an axis a photo fills exactly in its slot, `faceCrop` puts the photo's top (not
   its middle) at the top, so a frame of another shape that draws the same crop (the profile hero
   below 640px gets wider than tall) never cuts the head. Annika's photo is cut
-  just above her hair, so the zoom rule draws her ≈ 15% larger to reach the common eye line.
+  just above her hair, so the zoom rule draws her ≈ 15% larger to reach the common eye line, which
+  cuts off her FILLOX logo in the 33:34 cards and the landscape "Din behandler" crop. Alberte's "Zoom ud på Annikas portræt, så
+  Fillox-logoet bliver synligt" (2026-12-02) is on hold (the owner: "lad det være for nu"): the
+  file has no room above her head, and the photo, its face row and every crop stay as they were,
+  except the landscape "Din behandler" frame at 640–767px, which since 2026-12-02 zooms it to the
+  common face size like every photo there.
   `sizes` describes the width the photo is drawn at (cover × zoom): `drawnWidthScale` on the team
   cards and the men's page cards (`MenCare`), and per breakpoint from the measured slots in `PractitionerHero` and the treatment
   pages' `PractitionerSection`. A new photo needs its
@@ -1703,10 +1807,15 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
   since the 16px card text of 2026-12-01 also the home bestsellers' phone lines "og\u00a0harmonisering."
   and "bedre\u00a0hudkvalitet.", Tom's approach card "før\u00a0behandlingen.", Annika's short bio
   "og\u00a0muligheder.", the /om-os doctor lead "på\u00a0hjemmesiden." and the newsletter link "Læs
-  vores\u00a0privatlivspolitik" (both forms), which left one word alone at 320–414px;
+  vores\u00a0privatlivspolitik" (both forms), which left one word alone at 320–414px, and
+  Profhilo's "Godt til" item "Let hudslaphed og kreppet\u00a0væv" ("væv" alone at 320px), and
+  a name that must not split, microneedling's "Dr.\u00a0Pen" in the H1 and the lead ("Dr." ended a
+  line of the lead at 360, 375 and 1024px; the meta description keeps the plain space);
   a number range that broke after its dash carries a word joiner, "20–\u206040 minutter" on the
-  men's page, and so does every range in the blog articles' body text, "12–\u206024 timer" in
-  content/blog.ts; titles, excerpts and meta text keep the plain dash). The home H1 keeps
+  men's page and, since 2026-12-02, the FAQ answers "12–\u206024 timer" / "24–\u206072 timer"
+  (skinbooster, Profhilo) and "4–\u20606 ugers" (microneedling), and so does every range in the
+  blog articles' body text, "12–\u206024 timer" in content/blog.ts; titles, excerpts and meta text
+  keep the plain dash, and the FAQPage structured data drops the joiners (`faqQuestion`)). The home H1 keeps
   "Fremhæv din" on one line and is balanced ("Fremhæv din / naturlige skønhed" where it takes two
   lines, 344–620px and 768–928px at the 52px tablet size, never "… naturlige / skønhed" there; one
   line at 640–767px and 936–1023px; "Fremhæv din / naturlige / skønhed" below 344px, where the two

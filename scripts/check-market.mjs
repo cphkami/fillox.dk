@@ -17,8 +17,9 @@
  *    /apple-icon.png, or a file in public/ such as /legacy-sitemap.xml); one
  *    to a treatment page (not a static route inside it, such as /behandlinger/fillers) names an
  *    existing treatment, and its #anchor (if any) is a section or
- *    item id of that page's long-form content (content/types.ts → TreatmentSection); the same for
- *    the price list's links (content/prices.ts → treatmentSlug / treatmentAnchor);
+ *    item (or card) id of that page's long-form content (content/types.ts → TreatmentSection); the
+ *    same for the price list's links (content/prices.ts → treatmentSlug / treatmentAnchor) and the
+ *    links of a long-form section's cards (the rynkebehandling hub's "Behandlingsområder");
  * 5. every form has its thank-you route (routes.contactThanks, routes.newsletterThanks), and the
  *    no-JavaScript targets of the forms that are at Netlify Forms (content/forms.ts →
  *    netlifyNoJsActions: public/__kontakt-sendt.html, public/__nyhedsbrev-tilmeldt.html) forward
@@ -92,8 +93,8 @@
  *     på Botox og filler?" (an open legal question, README).
  * 19. Botox (or another botulinum toxin brand) is named in no menu or category (content/navigation.ts,
  *     the mobile menu's copy in content/layout.ts), no price card, no treatment's slug, name, mobile
- *     menu name, meta title, one-liner, title, heading, lead, meta description or photo alt text,
- *     and nowhere on the fillers page (content/pages/fillers.ts; its cards' treatments are checked
+ *     menu name, meta title, one-liner, title, heading, lead, meta description, photo alt text or
+ *     long-form card (the hub's "Behandlingsområder"), and nowhere on the fillers page (content/pages/fillers.ts; its cards' treatments are checked
  *     as treatments, above): those say "rynkebehandling"
  *     (owner 2026-11-25). Exceptions, exactly these menu labels (`BOTOX_MENU_LABELS`): the mega menu
  *     column of the rynkebehandling pages (eyebrow "Botox", its "Alle …" link), the category's
@@ -651,19 +652,20 @@ for (const slug of treatmentsWithoutReviews) {
 
 // 4 (continued). Links into treatment pages name a treatment that exists, and an anchor its page has.
 {
-  /** Section and item ids of a treatment's long-form content (detail.sections). */
+  /** Section, item and card ids of a treatment's long-form content (detail.sections). */
   const anchorsOf = (treatment) =>
     new Set(
       (treatment.detail?.sections ?? []).flatMap((section) => [
         section.id,
         ...(section.items ?? []).flatMap((item) => (item.id ? [item.id] : [])),
+        ...(section.cards ?? []).flatMap((card) => (card.id ? [card.id] : [])),
       ]),
     );
   const checkTreatmentLink = (where, slug, anchor) => {
     const treatment = treatments.find((t) => t.slug === slug);
     if (!treatment) errors.push(`${where}: "${slug}" is not a treatment in content/treatments.ts`);
     else if (anchor && !anchorsOf(treatment).has(anchor)) {
-      errors.push(`${where}: "#${anchor}" is not a section or item id of the "${slug}" page (detail.sections)`);
+      errors.push(`${where}: "#${anchor}" is not a section, item or card id of the "${slug}" page (detail.sections)`);
     }
   };
   const treatmentsBase = routes.treatments;
@@ -682,6 +684,19 @@ for (const slug of treatmentsWithoutReviews) {
         errors.push(`content/prices.ts "${row.label}": treatmentAnchor without a treatmentSlug`);
       } else if (row.treatmentSlug) {
         checkTreatmentLink(`content/prices.ts "${row.label}"`, row.treatmentSlug, row.treatmentAnchor);
+      }
+    }
+  }
+  // The cards of a long-form section (the rynkebehandling hub's "Behandlingsområder"): a link into a
+  // treatment page names one that exists and an anchor it has.
+  for (const treatment of treatments) {
+    for (const section of treatment.detail?.sections ?? []) {
+      for (const card of section.cards ?? []) {
+        const [path, anchor] = (card.href ?? "").split("#");
+        const match = path.match(new RegExp(`^${treatmentsBase}/([^/?]+)$`));
+        if (match && !routePaths.has(path)) {
+          checkTreatmentLink(`content/treatments.ts "${treatment.slug}" card "${card.title}"`, match[1], anchor);
+        }
       }
     }
   }
@@ -1331,10 +1346,11 @@ const { securityHeaders, cspDirectives, cspHeaderName } = await importTs("config
   }
 
   // 19. Botox (or another botulinum toxin) is named in no menu, category or price card, in no
-  //     treatment's slug, name, title, heading, lead, one-liner, meta text or photo alt text, and
-  //     nowhere on the fillers page (owner 2026-11-25: "Rynkebehandling", never the product, in
-  //     titles, headings, menus, slugs, cards, meta and alt texts). The hub's body (the agency's FAQ
-  //     and consultation paragraph, Alberte's "Hvad er Botox?") is not checked here.
+  //     treatment's slug, name, title, heading, lead, one-liner, meta text, photo alt text or long-form
+  //     card (the hub's "Behandlingsområder"), and nowhere on the fillers page (owner 2026-11-25:
+  //     "Rynkebehandling", never the product, in titles, headings, menus, slugs, cards, meta and alt
+  //     texts). The hub's body (the agency's FAQ and consultation paragraph, Alberte's "Hvad er
+  //     Botox?") is not checked here.
   //     Exception, exactly these menu labels (`BOTOX_MENU_LABELS`): Alberte 2026-11-26 (forwarded by
   //     the owner), "Brug botox som menupunkt i stedet for Rynker"; the owner, told first that
   //     lægemiddelloven § 66 forbids advertising a prescription medicine to the public, also on the
@@ -1369,6 +1385,8 @@ const { securityHeaders, cspDirectives, cspHeaderName } = await importTs("config
         metaDescription: d.metaDescription,
         heroImage: d.heroImage?.alt,
         results: (d.results ?? []).map((pair) => [pair.before.alt, pair.after.alt, pair.caption]),
+        // A long-form section's card grid (the hub's "Behandlingsområder"): cards, as on the fillers page.
+        cards: (d.sections ?? []).flatMap((section) => (section.cards ?? []).map((card) => [card.title, card.text])),
       },
     };
   };
@@ -1391,12 +1409,14 @@ const { securityHeaders, cspDirectives, cspHeaderName } = await importTs("config
   // 20. No FDA (the owner 2026-11-27: "ja ikke fda godkendt det dropper vi.. skal du ikke skrive. det
   //     noget usa noget") and no filler brand but Revanesse® (Alberte 2026-11-26, forwarded by the
   //     owner: "Fjern henvisninger til Infini, Juvéderm og Belotero … Brug Revanesse® som det eneste
-  //     fillermærke"; Infini is still on the microneedling page, an open question, README). Every
+  //     fillermærke"). No Infini either: the microneedling page named it until 2026-12-02, when
+  //     Alberte's "Microneedling med Dr. Pen" replaced that text. Every
   //     export of every content/ module (content/redirects.ts aside: legacy addresses such as
-  //     /hudforbedring/belotero-revive and their notes, never shown) and config/site.ts. Values, not
-  //     source text: comments may quote the decisions. Each treatment is checked once, by its slug
-  //     (textsOf skips it where it is embedded, the `treatments` array included).
-  const FORBIDDEN_NAME = /\bFDA\b|juv[eé]derm|belotero/i;
+  //     /hudforbedring/belotero-revive and /hudforbedring/infini-microneedling and their notes, never
+  //     shown) and config/site.ts. Values, not source text: comments may quote the decisions. Each
+  //     treatment is checked once, by its slug (textsOf skips it where it is embedded, the
+  //     `treatments` array included).
+  const FORBIDDEN_NAME = /\bFDA\b|juv[eé]derm|belotero|\binfini\b/i;
   const contentModules = readdirSync(join(root, "content"), { recursive: true })
     .map((file) => String(file).split(sep).join("/"))
     .filter((file) => file.endsWith(".ts") && file !== "redirects.ts")
@@ -1412,8 +1432,8 @@ const { securityHeaders, cspDirectives, cspHeaderName } = await importTs("config
       const found = FORBIDDEN_NAME.exec(text)?.[0];
       if (found) {
         errors.push(
-          `${where}${path ? ` ${path}` : ""}: names "${found}"; Fillox names no FDA approval and no filler ` +
-            `brand but Revanesse® (owner 2026-11-27, Alberte 2026-11-26)`,
+          `${where}${path ? ` ${path}` : ""}: names "${found}"; Fillox names no FDA approval, no filler ` +
+            `brand but Revanesse® and no Infini (owner 2026-11-27, Alberte 2026-11-26 and 2026-12-02: microneedling with Dr. Pen)`,
         );
       }
     }

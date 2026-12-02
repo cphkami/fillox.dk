@@ -63,9 +63,11 @@ export function Clinics({
                   </p>
                   {clinic.hoursSummary ? (
                     <HoursSummary
-                      // "Man–fre 10–19 · Lør 10–17"
+                      // "Man–fre 10–19 · Lør 10–17". From lg the line may run 8px into the card's right
+                      // padding (`-mr-2`), so the longest one still fits on one line at 1024px and all
+                      // four cards keep one layout (it broke after "·" in two of them at 1024–1039px).
                       parts={splitHours(clinic.hoursSummary)}
-                      className="text-accent lg:mt-2 lg:leading-[1.5]"
+                      className="text-accent lg:mt-2 lg:-mr-2 lg:leading-[1.5]"
                     />
                   ) : null}
                 </>

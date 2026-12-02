@@ -24,8 +24,9 @@ type FinancingBoxProps = {
  * Mobile (mp): sand card with heading, short text and a full-width accent button.
  * Type: the H2 is the heading face (`text-heading` on sand, `text-on-band` on the band), the text
  * Figtree (`text-muted` / `text-band-body`); the button is the primary (accent) pill everywhere.
- * The H2 is balanced (`text-balance`): with the relaxed tracking it no longer fits one 390px
- * line, and an unbalanced wrap would leave "rater" alone on the second.
+ * The H2 is balanced (`text-balance`): the lender's name since 2026-12-02 ("Sundhed+", one
+ * line); the earlier "Del betalingen op i rater" wrapped at 390px, and an unbalanced wrap would
+ * have left "rater" alone on the second line.
  * `data-surface="band-md"`: the band's text selection from 768px only; the mobile sand card
  * keeps the light selection (the band's white highlight is 1.23:1 on sand).
  * Credit warning (owner 2026-12-01; the EU consumer credit directive asks credit advertising for

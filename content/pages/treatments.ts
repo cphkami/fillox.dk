@@ -61,6 +61,20 @@ export const treatmentPage = {
     secondaryCta: { label: "Gratis konsultation", href: site.booking.href } satisfies Link,
   },
 
+  /**
+   * The treatment-area grid of the two pages with one structure (Alberte 2026-12-02, "Samme
+   * opbygning på filler- og botoxsiderne": hero, a short "what it is and how it works", then the
+   * treatments and areas): /behandlinger/fillers (content/pages/fillers.ts) and the rynkebehandling
+   * hub (content/treatments.ts). Its anchor, heading (Alberte's on the fillers page, 2026-11-26)
+   * and the hero's link to it (the fillers page's since 2026-11-26).
+   */
+  areas: {
+    id: "behandlingsomraader",
+    title: "Behandlingsområder",
+    // TODO: copy review (2026-11-26, Alberte: the site's label for her page)
+    heroLink: { label: "Se behandlingsområder", href: "#behandlingsomraader" } satisfies Link,
+  },
+
   about: {
     title: "Om behandlingen",
     goodForLabel: "Godt til",

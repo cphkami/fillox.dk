@@ -157,20 +157,27 @@ export const aboutPage = {
     id: "laegen",
     slug: doctorSlug,
     /**
-     * His photo in the clinic (content/team.ts, 1223 × 1286), which is also his team-card portrait
-     * further down the page (the owner's choice of 2026-11-25; there is no second photo of him in
-     * the clinic's photos, and the old portrait is gone). So it is shown in a clearly
-     * different crop here: unzoomed, the whole photo's height (him from head to hands, the plant
-     * and the panelled wall), where the team card is a head-and-shoulders close-up. 60%: his face
-     * sits at 58% of the width, so the narrow column at 768px keeps it in the middle. The alt
-     * text may name him. Optional: without the key, DoctorSection shows his team-card crop, which
-     * would then be on the page twice.
+     * His portrait (content/team.ts, 1024 × 1128, Alberte's new photo of 2026-12-02), which is
+     * also his team-card portrait further down the page (the owner's choice of 2026-11-25: one
+     * photo of him). Until 2026-12-02 it was a photo of him in the clinic, shown here at full
+     * height (plant, panelled wall) and so clearly different from the card's close-up; the new
+     * one is a half-length portrait on a plain backdrop, shown unzoomed (measured 2026-12-02: its
+     * whole height at 768–1279px, 91–94% of it at 390px and from 1280px, and about two thirds,
+     * head to chest, in the 480px-high cell at 560–767px), which is close to the team card's crop.
+     * Another cut of the same photo would not tell them apart: from 1280px the cell is about
+     * square, where the 2:3 original shows the same top part; a tighter crop would be drawn 1.5–2×
+     * larger than the 1024px-wide file on a retina screen; and his arms reach the photo's sides,
+     * so the backdrop cannot be widened. A second photo of him (in the
+     * clinic, or from the professional photos in January) would make the two differ again (README).
+     * "50% 0%": his face is in the middle of the photo, and the top of the photo stays at the top,
+     * so his head is never cut. The alt text may name him. Optional: without the key,
+     * DoctorSection shows his team-card crop.
      */
     // TODO: copy review (alt text)
     image: {
       ...doctorPhoto,
-      alt: "Tom Haugland i beige uniform i klinikken",
-      position: "60% 25%",
+      alt: "Tom Haugland i beige uniform",
+      position: "50% 0%",
       zoom: undefined,
     } satisfies ImageRef,
     title: "En læge, der er en del af hverdagen",

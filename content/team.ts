@@ -20,12 +20,14 @@ import { formatList } from "@/lib/format";
  *   named Maria are left out (content/reviews.ts; no review named Kubra).
  * - Simone and Frederikke are new ("vi har fået nye profiler, Simone & Frederikke & Tommy-
  *   afventer deres billeder. men så ved du at der skal være placeholders"; "Tommy = Tom", who is
- *   already here). All that is known about them is the first name, the title, the clinics and
- *   (Alberte, 2026-11-26) the work e-mail, and that is all their entries say: no surname, bio,
- *   quote, education, treatments or reviews — do NOT invent any. They are card-only members
- *   (content/types.ts → TeamCardOnlyMember): a card in the three team grids with the placeholder
- *   in the photo's slot, no profile page, no link to one. See
- *   "A new member" at the end of this comment for what to add when photos and texts arrive.
+ *   already here). All that is known about them is the first name, the title, the clinics,
+ *   (Alberte, 2026-11-26) the work e-mail and, for Frederikke, the text the owner sent on
+ *   2026-12-02 (her bio and quote on the cards, the whole text in `profileText`), and that is all
+ *   their entries say: no surname, education, treatments or reviews, and no bio or quote for
+ *   Simone — do NOT invent any. They are card-only members (content/types.ts →
+ *   TeamCardOnlyMember): a card in the three team grids with the placeholder in the photo's
+ *   slot, no profile page, no link to one. See "A new member" at the end of this comment for what
+ *   to add when photos and texts arrive.
  * - Titles ("tom er self læge mm men de andre skriver vi bare kosmetiske sygeplejerske"): Tom
  *   is the doctor, and more than that ("tror også hans titel er lidt mere end bare læge":
  *   ansvarlig læge, grundlægger, daglig leder; sources at his entry); everyone else is
@@ -97,9 +99,11 @@ import { formatList } from "@/lib/format";
  * Photos (the owner, 2026-11-25: new portraits of Tom, Alberte, Annika and Mike, "fjern de
  * nuværende billeder"): public/images/team/<slug>-2026.jpg, re-encoded from the clinic's Drive
  * originals (sRGB, no metadata, never upscaled; new names so no CDN serves the old files; the
- * originals are no larger). They replaced their mood copies (public/images/fillox/
- * behandler-portraet-1.jpg = Alberte, -2.jpg = Annika, tom-klinik.jpg, mike-klinik.jpg), so each
- * photo is now only a portrait (content/photos.ts → People).
+ * originals are no larger; mozjpeg q86, the share crops q84). They replaced their mood copies
+ * (public/images/fillox/behandler-portraet-1.jpg = Alberte, -2.jpg = Annika, tom-klinik.jpg,
+ * mike-klinik.jpg), so each photo is now only a portrait (content/photos.ts → People). Tom's was
+ * replaced again on 2026-12-02 (Alberte): tom-2026-12.jpg (share crop og-tom-2026-12.jpg), new
+ * names for the same reason; Alberte's, Annika's and Mike's are still <slug>-2026.jpg.
  * Each has a link-preview crop (`share`, og-<file>.jpg, ≈ 1.91 : 1 cut at the face) for the
  * profile's og:image. Nobody else in the clinic's photos is identified (content/photos.ts): a
  * photo of someone else is never a stand-in for a member whose photo has not arrived.
@@ -121,6 +125,10 @@ import { formatList } from "@/lib/format";
  *    `link`, `bookingHref`, `bio` / `bioShort` / `quote` and `image.share` (og-<file>.jpg), as on
  *    the entries above. That creates /behandlere/<slug>, puts it in the sitemap and turns the
  *    cards into links. `npm run check:market` (rule 16) fails on a half-finished entry.
+ *    A text can come before the rest (Frederikke, 2026-12-02): `bio` / `bioShort` / `quote` then
+ *    go on the card-only member, whose cards on /om-os and /behandlere show them as the others',
+ *    and the whole text waits in `profileText` for the profile page (which also needs the photo,
+ *    the treatments and the facts); write the profile from it and drop the field.
  */
 
 const profileHref = (slug: string) => `${routes.practitioners}/${slug}`;
@@ -493,14 +501,27 @@ const members: TeamRosterMember[] = [
     // Below 768px (profile eyebrow, /om-os and /behandlere cards): the title on one line at 390px.
     titleShort: "Ansvarlig læge & grundlægger",
     clinicSlugs: worksAt.tom,
-    // In the clinic, grey-beige uniform (the owner, 2026-11-25). Also the /om-os doctor section's
-    // photo, there in a wider crop (content/pages/about.ts).
+    // Grey-beige uniform against a plain backdrop: the new portrait from Alberte (2026-12-02,
+    // Drive "Medarbejder - portræt billede": "Udskift portrættet af Tom med det nye billede, der
+    // ligger i den delte mappe"). It replaced the photo of him in the clinic (tom-2026.jpg,
+    // 2026-11-25), which is deleted. The first file, IMG_2123, had "Dr. Hegsiberg" embroidered
+    // under the FILLOX logo; Alberte then supplied a corrected file of the same shot whose
+    // embroidery reads "FILLOX® Dr. Haugland" (tom-dr-haugland.png, 1024 × 1536, the same framing
+    // pixel for pixel), used as it is: no retouching. The embroidery is part of the photo, not
+    // site text (his texts say "Tom", never "Dr. Tom"). Its C2PA data says it was made with
+    // ChatGPT (gpt-image) on 2026-12-02 from that photo (README → "Toms portræt"). Cut to
+    // 1024 × 1128 from the top (the original's lower 408px, his hands in his pockets, are left
+    // out), so it is about as square as the others (0.91 : 1) and every slot frames it as theirs:
+    // a 2:3 file was drawn whole in the tall "Din behandler" slots at 768–1279px, with a smaller
+    // face higher up than the others'. sRGB (the file has no profile), metadata stripped, not
+    // upscaled; the share crop is 1024 × 536 from row 60 of the full file.
+    // Also the /om-os doctor section's photo, there unzoomed (content/pages/about.ts).
     image: {
-      src: "/images/team/tom-2026.jpg",
+      src: "/images/team/tom-2026-12.jpg",
       alt: "Tom Haugland, ansvarlig læge hos Fillox",
-      width: 1223,
-      height: 1286,
-      share: { src: "/images/team/og-tom-2026.jpg", width: 1200, height: 628 },
+      width: 1024,
+      height: 1128,
+      share: { src: "/images/team/og-tom-2026-12.jpg", width: 1024, height: 536 },
     },
     // Also the "Din behandler" text on /behandlinger/naesekorrektion (no practitionerText there)
     // and his card on / and /behandlere. Shortened 2026-11-28 (owner: "føler tekst på om os er
@@ -756,6 +777,9 @@ const members: TeamRosterMember[] = [
     instagram: "https://www.instagram.com/fillox.annika/",
     // Straight blonde hair, black Fillox uniform (the owner, 2026-11-25). The design's s6bx-annika
     // crop was for her old photo; "Din behandler" frames this one from the face table.
+    // Alberte (2026-12-02): "Zoom ud på Annikas portræt, så Fillox-logoet bliver synligt." On hold
+    // (the owner, 2026-12-02: "så glem billede med annika, lad det være for nu"): the photo is cut
+    // just above her hair, so there is nothing to zoom out to without editing the photo.
     image: {
       src: "/images/team/annika-2026.jpg",
       alt: "Annika, kosmetisk sygeplejerske hos Fillox",
@@ -908,14 +932,15 @@ const members: TeamRosterMember[] = [
     },
   },
   // New practitioners (the owner, 2026-11-25). Card-only members (content/types.ts →
-  // TeamCardOnlyMember): only the first name, the title, the clinics and the work e-mail are known,
-  // and their photos have not arrived, so the team grids draw the placeholder (chosen by the
-  // missing `image`). NOTHING else may be written about them until the owner supplies it: no
-  // surname, bio, quote, education, treatments, experience or reviews. Their cards show the name,
-  // the title, the clinics line every card has (cardClinics) and the e-mail (contactLinks). The
+  // TeamCardOnlyMember): only the first name, the title, the clinics, the work e-mail and
+  // Frederikke's text (2026-12-02) are known, and their photos have not arrived, so the team grids
+  // draw the placeholder (chosen by the missing `image`). NOTHING else may be written about them
+  // until the owner supplies it: no surname, education, treatments, experience or reviews, and no
+  // bio or quote for Simone. Their cards show the name, the title, the clinics line every card has
+  // (cardClinics) and the e-mail (contactLinks), and Frederikke's cards her bio and quote. The
   // card sentence "Du møder Simone i Fillox City2 og Fillox Amager Centret." (`bio`) went when
   // every card got the clinics line (Alberte, 2026-11-26): it only repeated it.
-  // TODO (owner): photos, a few lines about each and their treatments ("A new member" in the
+  // TODO (owner): their photos and treatments, and a few lines about Simone ("A new member" in the
   // header has the three steps).
   {
     slug: "simone",
@@ -931,6 +956,22 @@ const members: TeamRosterMember[] = [
     name: "Frederikke",
     ...nurse,
     clinicSlugs: worksAt.frederikke,
+    // Her text, from the owner (2026-12-02, "Tekst til Frederikke (hjemmeside)"): kept whole in
+    // `profileText` for the profile page she does not have yet. Her cards on /om-os and
+    // /behandlere show part of it, as long as the others' card texts: `bio` is her first sentence
+    // word for word (the whole paragraph, 252 characters, would be the longest card text in the
+    // grids, on a card that also carries her e-mail), `bioShort` (below 768px) that sentence
+    // without the title the card already shows, as the others' short bios do, and `quote` (/om-os)
+    // one short sentence of her quote, word for word.
+    // TODO: copy review (2026-12-02, owner)
+    bio: "Frederikke er kosmetisk sygeplejerske hos Fillox med en stor interesse for æstetik, hudens sundhed og naturlig skønhed.",
+    bioShort: "Har en stor interesse for æstetik, hudens sundhed og naturlig skønhed.",
+    quote: "“Jeg tror ikke på at følge trends eller overbehandle.”",
+    profileText: {
+      bio: "Frederikke er kosmetisk sygeplejerske hos Fillox med en stor interesse for æstetik, hudens sundhed og naturlig skønhed. Hendes tilgang til kosmetiske behandlinger bygger på faglighed, individuelle behov og respekt for det enkelte menneskes naturlige træk.",
+      quote:
+        "For mig handler kosmetisk sygepleje om mere end det ydre. Jeg ser mennesket som en helhed og lægger stor vægt på at lytte, forstå og rådgive ud fra den enkeltes ønsker og behov. Jeg tror ikke på at følge trends eller overbehandle. For mig handler det om at vælge de rette behandlinger med omtanke og altid med respekt for det enkelte ansigts naturlige træk. Jeg brænder for sund hud, klinisk hudpleje og naturlige resultater, hvor vi fremhæver det, der allerede er smukt – uden at ændre det, der gør dig til dig.",
+    },
     // Alberte 2026-11-26: "Frederikke: mail: Frederikke@fillox.dk & instagram: Fillox.Frederikke
     // (kommer snart)" (the address in lower case, as the others).
     email: "frederikke@fillox.dk",
@@ -940,10 +981,13 @@ const members: TeamRosterMember[] = [
 
 /**
  * Faces in each member's `image` (see faceCrop), measured on the files with a 1% grid
- * (2026-11-25). `x` is the middle of the face (between the nose line and the middle of the head:
+ * (2026-11-25; Tom's new photo on 2026-12-02, in pixels: pupils at row 302 of 1128, the line
+ * between the lips at 425, the pupils' midpoint at column 521 and the middle of his head at 504 of
+ * 1024; the corrected "Dr. Haugland" file lines up with it at a 0 px shift, so the row holds).
+ * `x` is the middle of the face (between the nose line and the middle of the head:
  * Alberte, Annika and Mike turn their heads a little); `eyes` the line through both pupils,
  * `mouth` the line between the lips. A member without one keeps `image`'s own crop.
- * Hair tops, for the headroom they leave in the 4:5 card: Tom 8%, Alberte 7.5%, Annika 1.7%,
+ * Hair tops, for the headroom they leave in the 4:5 card: Tom 9.8%, Alberte 7.5%, Annika 1.7%,
  * Mike 5.3% of the photo's height.
  *
  * Measuring a new photo: open the file in an image editor that shows the pointer's position, read
@@ -954,7 +998,7 @@ const members: TeamRosterMember[] = [
  * line. `npm run check:market` (rule 16) fails when a member with a profile page has no row.
  */
 const faces: Record<string, Face> = {
-  tom: { x: 0.58, eyes: 0.225, mouth: 0.295 },
+  tom: { x: 0.5, eyes: 0.268, mouth: 0.377 },
   alberte: { x: 0.475, eyes: 0.233, mouth: 0.325 },
   annika: { x: 0.535, eyes: 0.19, mouth: 0.278 },
   mike: { x: 0.48, eyes: 0.24, mouth: 0.33 },

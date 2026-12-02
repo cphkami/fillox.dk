@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 
 /**
- * Opening hours as one line joined by "·", e.g. ["Man–tir 8–20", "Ons–fre 8–16", "Lør 9–17"]
+ * Opening hours as one line joined by "·", e.g. ["Man–fre 9–18", "Lør 10–17"]
  * (Clinic.hours formatted) or ["Hverdage 10–19", "Weekend 10–17"] (Clinic.hoursSummary split
  * on " · "). A narrow column wraps between parts: a part moves to the next line as a whole and
  * only breaks inside (balanced) when it alone is wider than the box ("Microneedling med NCTF 135

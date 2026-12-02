@@ -162,13 +162,23 @@ export type TreatmentDetailMobile = {
 
 /** A titled block of a treatment page's "Om behandlingen" band (`detail.aboutBlocks`). */
 export type AboutBlock = {
-  /** Anchor id (ASCII, stable), e.g. "polynukleotider": /behandlinger/skinbooster#polynukleotider. */
+  /**
+   * Anchor id on the block (ASCII, stable), as `list[].id` on an item. No block has one today: the
+   * skinbooster page's #polynukleotider is a list item's id since 2026-12-02.
+   */
   id?: string;
   title: string;
-  /** May be empty for a group (`blocks`) whose title only introduces its blocks. */
-  paragraphs: string[];
-  /** Arrow link under the paragraphs, e.g. Profhilo's "Læs om polynukleotider" → the skinbooster page. */
-  link?: Link;
+  /**
+   * May be empty when the block is its title and `list` (the skinbooster page's "Hvilke behandlinger
+   * tilbyder vi hos Fillox?"). Bold runs (`{ text, strong: true }`): only a name that leads its
+   * paragraph ("Profhilo Structura er …"), as on the rynkebehandling band.
+   */
+  paragraphs: RichText[];
+  /**
+   * Bullet list after the paragraphs, e.g. the skinbooster page's products ("Sunekos kombinerer …"):
+   * each item a name in bold and its text. `id`: a stable anchor on the item ("polynukleotider").
+   */
+  list?: { id?: string; text: RichText }[];
 };
 
 /**
@@ -186,6 +196,21 @@ export type TreatmentSectionItem = {
 };
 
 /**
+ * A card of a long-form section's card grid (TreatmentSection.cards): the /behandlinger card
+ * (components/treatment/TreatmentCard: name, text, "Læs mere →") without a price, as on the
+ * fillers page's "Behandlingsområder". With `href` the whole card is the link; without it the card
+ * is text only (an area the page itself covers, e.g. the rynkebehandling hub's "Rynker i panden").
+ */
+export type TreatmentSectionCard = {
+  title: string;
+  text: string;
+  /** The page or #section it opens (/behandlinger/andre-behandlingsmuligheder#lip-flip). */
+  href?: string;
+  /** Anchor id (ASCII, stable; npm run check:market checks links to it), e.g. "rynker-i-panden". */
+  id?: string;
+};
+
+/**
  * A section of a long-form treatment page (Treatment.detail.sections): an h2 with paragraphs,
  * optional h3 items (cards), closing paragraphs and an optional link. Rendered by
  * components/treatment/LongformSections in the order given.
@@ -198,6 +223,14 @@ export type TreatmentSection = {
   paragraphs?: RichText[];
   /** Titled sub-items (h3), set as cards under the text. */
   items?: TreatmentSectionItem[];
+  /**
+   * The section as a grid of treatment cards (components/treatment/TreatmentCardsSection, the
+   * fillers page's "Behandlingsområder"): its heading, these cards and `cta` as the arrow link
+   * beside the heading. Such a section has no paragraphs, items or closing (LongformSections
+   * throws). The rynkebehandling hub's areas (Alberte 2026-12-02: "Samme opbygning på filler- og
+   * botoxsiderne").
+   */
+  cards?: TreatmentSectionCard[];
   /** Paragraphs after the items. */
   closing?: RichText[];
   /**
@@ -296,10 +329,10 @@ export type Treatment = {
     /**
      * More of "Om behandlingen" as titled blocks (an h3 and its paragraphs each), after `about`'s
      * paragraphs, e.g. lip filler's "Hvad er filler?", "Vi bruger Revanesse®", "Vi starter med at lytte".
-     * A block with `blocks` is a group: its title is the h3 and its blocks are h4s under it, e.g. the
-     * skinbooster page's "Vores skinboostere" over its three products (one level only).
+     * One level only: the group block (h4s under an h3, the skinbooster page's "Vores skinboostere")
+     * and the block arrow link went on 2026-12-02 with their last content.
      */
-    aboutBlocks?: (AboutBlock & { blocks?: AboutBlock[] })[];
+    aboutBlocks?: AboutBlock[];
     goodFor?: string[];
     /** Label of the `goodFor` list when it is not "Godt til", e.g. "Godt til dig, der ønsker". */
     goodForLabel?: string;
@@ -491,14 +524,15 @@ export type TeamMember = {
 
 /**
  * A team member who is, for now, only a card in the team grids (home, /om-os, /behandlere): a new
- * practitioner whose photo and texts have not arrived. No `profile` = NO profile page (the URL is
- * a 404 and nothing links to it), so the card is not a link, and the member is never a blog
+ * practitioner whose photo and profile texts have not arrived. No `profile` = NO profile page (the
+ * URL is a 404 and nothing links to it), so the card is not a link, and the member is never a blog
  * author, a "Din behandler" or a card on the men's page.
  *
  * `image` may be missing too: the grids then draw the placeholder in the photo's slot
  * (components/practitioner/PortraitPlaceholder), chosen by this field, never by slug. With an
  * `image` (the photo arrived before the texts) the card shows the photo and still links nowhere.
- * `npm run check:market` (rule 16) checks both states.
+ * `npm run check:market` (rule 16) checks both states. A text that arrives first goes on the
+ * cards as `bio` / `bioShort` / `quote`, and whole in `profileText`.
  */
 export type TeamCardOnlyMember = Pick<
   TeamMember,
@@ -523,6 +557,13 @@ export type TeamCardOnlyMember = Pick<
   link?: undefined;
   bookingHref?: undefined;
   authorBio?: undefined;
+  /**
+   * The member's own text as the owner sent it, word for word, kept for the profile page they do
+   * not have yet: `bio` (third person) and `quote` (first person, without quotation marks).
+   * Rendered nowhere: the cards show `bio` / `bioShort` / `quote`, taken from it. When the profile
+   * is added (content/team.ts → "A new member", step 3), write its texts from this and drop it.
+   */
+  profileText?: { bio: string; quote: string };
 };
 
 /** Anyone on the team: what the team grids take (content/team.ts → `teamRoster`). */

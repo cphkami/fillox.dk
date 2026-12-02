@@ -77,8 +77,9 @@ npm run build            # kører check:market først (prebuild)
   behandlerteksterne, sidernes tekster eller et udgivet indlæg (regel 18). Undtaget er præcis de
   steder, du har accepteret (se "Kendt § 66-risiko, som du har accepteret");
 - en tekst i `content/` (undtagen de gamle adresser i `content/redirects.ts`) eller
-  `config/site.ts` nævner FDA (du, 27/11-2026: "det dropper vi") eller fillermærkerne Juvéderm og
-  Belotero (Alberte: Revanesse® er det eneste fillermærke) (regel 20);
+  `config/site.ts` nævner FDA (du, 27/11-2026: "det dropper vi"), fillermærkerne Juvéderm og
+  Belotero (Alberte: Revanesse® er det eneste fillermærke) eller Infini (microneedling er med Dr. Pen
+  siden 2/12-2026) (regel 20);
 - sikkerheds-headerne i `netlify.toml` ikke er præcis dem i `config/securityHeaders.ts` (navne og
   værdier), en anden `[[headers]]`-blok også sætter en af dem, `next.config.ts` → `headers()`
   (som scriptet kører) ikke sender præcis den liste på `/:path*` (eller sætter en af dem på en
@@ -313,8 +314,9 @@ og for mulighederne bagefter.
 ### Lanceringstjekliste 1/12-2026
 
 Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne spørgsmål, der kan vente
-("Rettet 30/11-2026" lige under listen siger, hvad der blev rettet efter lanceringstjekket, og
-"Rettet 1/12-2026" det, der er rettet siden).
+("Rettet 30/11-2026" lige under listen siger, hvad der blev rettet efter lanceringstjekket,
+"Rettet 2/12-2026 (Albertes rettelser)" det, der er rettet efter Albertes mail "Hjemmeside", og
+"Rettet 1/12-2026" det, der er rettet 1/12).
 
 **Før lancering (i dag, 30/11)**
 
@@ -330,7 +332,8 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       send os svaret eller kalender-id'erne. Indtil da skriver `/booking`, hvilken klinik man skal
       vælge. → "Gecko-kalender-id'er".
 - [ ] **Gecko: navne, priser og tider** (klinikken): laserpakkerne, de nye behandlingsnavne og
-      Østerbros tider, også i Google-profilerne. → "Gecko og fillox.dk", "Gecko og Google
+      Frederiksbergs og Østerbros tider (man–fre 9–18, lør 10–17 siden 2/12-2026), også i
+      Google-profilerne. → "Gecko og fillox.dk", "Gecko og Google
       Business-profilen".
 - [ ] **Gecko-tema** (ejeren): kopiér temaet ind i Gecko-admin (ca. 5 minutter). → "Gecko-tema".
 - [ ] **Google Tag Manager** (den, der styrer containeren): bekræft GTM-KDBJMVF2, ret udløsere og
@@ -391,6 +394,255 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
 - **Favicon og app-ikon** viser nu det fulde logo (du skrev: "favicon skal være det fulde logo"):
   lyst logo på bordeaux, så det kan ses i både lyse og mørke browserfaner. I fanen er logoet meget
   lille (ca. 14 px bredt). Laves af `scripts/make-icons.py`.
+
+**Rettet 2/12-2026 (Albertes rettelser):**
+
+Fra Albertes mail "Hjemmeside" (2/12-2026, sendt videre af dig; "gør hvad hun skriver"). Hendes
+tekster står, som hun skrev dem; kun stavefejl og grammatik er rettet (listet nedenfor), og alt
+nyt er markeret `// TODO: copy review (2026-12-02, Alberte)`. Ingen priser er ændret.
+
+- **Toms portræt** (Alberte: "Udskift portrættet af Tom med det nye billede, der ligger i den
+  delte mappe"): hans nye portræt fra "Medarbejder - portræt billede" står nu på forsiden, på Om os
+  (lægeafsnittet og teamet), på `/behandlere`, øverst på hans profil, i delingsbilledet til hans
+  profil (Facebook, LinkedIn, beskeder) og under "Din behandler" på næsekorrektion. Det gamle foto
+  i klinikken er slettet.
+  - Broderiet: på det første billede (IMG_2123) stod der "Dr. Hegsiberg" under FILLOX-logoet.
+    Alberte har lagt en rettet udgave af samme billede i Drive (`tom-dr-haugland.png`, samme
+    udsnit), hvor der står "FILLOX® Dr. Haugland", og den bruges nu, som den er, uden retouche.
+    Broderiet er en del af fotoet; sitets tekster kalder ham stadig "Tom", ikke "Dr. Tom" (din
+    beslutning 30/11-2026 gælder teksterne).
+  - **Til dig (én gang):** ifølge filens indbyggede oplysninger (C2PA) er den lavet med ChatGPT
+    2/12-2026 ud fra fotoet. Hele billedet er altså gendannet, også ansigtet, ikke kun broderiet
+    (baggrunden er også lidt mørkere og mere grå end før). EU's AI-forordning (art. 50) kan
+    kræve, at et AI-redigeret billede af en rigtig person, der kan tages for et almindeligt foto,
+    oplyses som AI-redigeret; spørg jeres jurist, eller brug et foto fra fotograferingen i januar,
+    når det kommer.
+  - Fotoet er beskåret til et halvportræt (hoved til lige under brystlommen) som de andres, så
+    hans ansigt står på samme linje og i samme størrelse som deres på alle kort; delingsbilledet
+    er skåret fra hele fotoet.
+  - Under "Din behandler" ved 640–767 px (store telefoner på tværs, iPad mini på højkant) står
+    ansigterne nu i samme størrelse og med luft over håret på næsekorrektion (Tom), lip filler
+    (Annika) og hudsiderne (Alberte). Før var Toms ansigt ca. 1,3 gange de andres, og hans hår
+    rørte billedets overkant. Hans foto er tættere beskåret end de andres og kan ikke vises mindre
+    dér, så Albertes og Annikas er zoomet lidt ind til samme størrelse.
+  - **Til dig:** på Om os viser lægeafsnittet og hans kort længere nede nu næsten samme udsnit
+    (det gamle foto stod i hele højden i klinikken, med planten). Et andet udsnit af samme foto
+    skiller dem ikke ad (fra 1280 px er feltet næsten kvadratisk; et tættere udsnit bliver uskarpt,
+    og baggrunden kan ikke gøres bredere, for hans arme går ud til kanten). Det kan et andet foto
+    af ham, fx fra fotograferingen i januar.
+- **Annikas portræt** (Alberte: "Zoom ud på Annikas portræt, så Fillox-logoet bliver synligt."):
+  **sat i bero** (du, 2/12-2026: "så glem billede med annika, lad det være for nu"). Fotoet og
+  udsnittene er som før, undtagen under "Din behandler" på lip filler-siden ved 640–767 px, hvor
+  det er zoomet ca. 1,3× ind til samme ansigtsstørrelse som de andres (se "Toms portræt"; på
+  retina-skærme er det dér lidt blødere end før, til der kommer en større original). Skal hendes
+  udsnit dér være helt som før, bliver Toms ansigt igen ca. 1,3 gange hendes; sig til. Fotoet er beskåret helt tæt over hendes hår, så det kan ikke zoomes ud uden
+  at redigere billedet, og logoet skæres stadig af på de næsten kvadratiske kort (forsiden fra
+  768 px, Om os og `/behandlere` på mobilen) og under "Din behandler" ved 640–767 px; på de høje
+  kort og øverst på hendes profil ses det. Kommer der en original med mere luft over hovedet (fx
+  fra fotograferingen i januar), kan logoet komme med overalt.
+- **Frederikkes tekst** (du, 2/12-2026, "Tekst til Frederikke (hjemmeside)"): hendes kort på Om os
+  og `/behandlere` har nu en tekst som Albertes, Annikas og Mikes:
+  - Kortteksten er din første sætning, ordret: "Frederikke er kosmetisk sygeplejerske hos Fillox
+    med en stor interesse for æstetik, hudens sundhed og naturlig skønhed." På mobilen står den
+    uden titlen, der står lige over, som de andres korte tekster: "Har en stor interesse for
+    æstetik, hudens sundhed og naturlig skønhed."
+  - Citatet (kun på Om os, som de andres) er én kort sætning af hendes citat, ordret: "Jeg tror
+    ikke på at følge trends eller overbehandle." De andres citater er også én kort linje.
+  - Hendes mail står nu nederst på kortet, på linje med de andres "Se hvad … tilbyder →". Simones
+    mail er flyttet med ned, så de to mails står på samme linje i rækken, hvor de står side om
+    side (før stod Simones lige under klinikkerne, højere end Frederikkes). Under 560 px, hvor
+    kortene står i én kolonne, flytter intet sig.
+  - **Hele teksten** (begge sætninger og hele citatet) står ordret i `content/team.ts`
+    (`profileText`) og venter på hendes profilside. Hele afsnittet ville være den længste tekst
+    på kortene. Profilsiden kræver også hendes foto, hvilke behandlinger hun udfører og et par
+    fakta (som "Tilgang" og "Fokus" på de andres profiler). Send dem, så laver vi den.
+  - Foto: hendes kort viser stadig "Billede på vej", til du har bekræftet, hvilket billede i Drive
+    der er hende (du skrev 2/12, at der også ligger portrætter af de nye medarbejdere). I mappen
+    "Medarbejder - portræt billede" ligger siden 2/12 kl. 9.06 en fil uden navn (`att.sXTY….jpg`:
+    en kvinde i sort Fillox-uniform over en hvid skjorte). Vi bruger ingen foto af en person, du
+    ikke har navngivet: skriv, hvem det er.
+- **Åbningstider for Frederiksberg og Østerbro** (Alberte: "Opdatér åbningstiderne for
+  Frederiksberg og Østerbro til mandag–fredag kl. 9–18 og lørdag kl. 10–17"): begge viser nu
+  "Man–fre 9–18 · Lør 10–17" (på mobilen på `/klinikker` "Mandag–fredag 9–18", "Lørdag 10–17";
+  søndag er lukket og står ikke) på `/klinikker`, på forsidens klinikkort, i "Find klinik"-menuen,
+  i mobilmenuen, i footeren og i Googles strukturerede data. Før: man–tir 8–20, ons–fre 8–16, lør
+  9–17. På forsidens klinikkort står tiderne på én linje på alle fire kort, også ved 1024–1039 px
+  (iPad på tværs), hvor City2's og Amager Centrets lidt længere linje før brød over to linjer ved
+  siden af de to andres ene. **Til dig/klinikken:** ret de samme tider i Gecko og i Google Business-profilerne for
+  Fillox Frederiksberg og Fillox Østerbro, så booking, Google og sitet siger det samme.
+- **Sundhed+ som overskrift** (Alberte: "Erstat den nuværende finansieringstekst med information
+  om Sundhed+. Brug Sundhed+ som overskrift."): finansieringsboksen på `/priser` og kortet i
+  "Priser"-menuen hedder nu "Sundhed+" (før "Del betalingen op i rater"; den lille overskrift
+  "Finansiering" over boksen er der stadig). Teksten er hendes (fra 768 px): "Med en Sundhed+
+  Kredit kan du dele betalingen for din behandling hos Fillox op. Sundhed+ vurderer din ansøgning
+  ud fra din økonomi og oplyser, hvor meget du eventuelt kan låne, og på hvilke vilkår." På mobilen
+  og i "Priser"-menuen står den korte udgave: "Med en Sundhed+ Kredit kan du dele betalingen op.
+  Sundhed+ vurderer din ansøgning." (menuen er lige så høj som før). "Advarsel! Lån med omtanke –
+  det koster penge." står stadig under teksten alle steder; faktakortet "Finansiering: Via
+  Sundhed+" og punktet "Finansiering mulig" er uændrede.
+  - **Ikke med, afgjort:** hendes sætning "Det er gratis at blive medlem af Sundhed+ og at ansøge
+    om kredit." Du, 2/12-2026: "ja glem kredit grænse og det fint med fjerne gratis at blive
+    medlem osv". Den er ude for godt (Forbrugerombudsmandens vejledning om kreditmarkedsføring,
+    november 2026, punkt 4.3: et omkostningsord som "gratis" om kreditten kræver et fuldt
+    repræsentativt eksempel).
+  - **Kreditgrænsen, afgjort:** Albertes note (ikke en tekst til sitet) var: "Kreditgrænsen er
+    udeladt af teksten, fordi Sundhed+ oplyser forskellige maksimumsbeløb på sine sider. Bekræft
+    beløbet for Fillox-aftalen, og få den endelige kredittekst godkendt inden publicering." Du,
+    2/12-2026: "ja glem kredit grænse". Sitet nævner intet beløb, og der er intet at bekræfte.
+- **Skinbooster** (Alberte, "Skinboostere og Profhilo"): "Om behandlingen" begynder nu med hendes
+  "Hvad er en skinbooster, og hvordan adskiller Profhilo sig?", og hendes "Hvilke behandlinger
+  tilbyder vi hos Fillox?" står som en punktliste (Sunekos, Ejal40, Polynukleotider og Profhilo,
+  med link til Profhilo-siden) i stedet for "Vores skinboostere" (de tre produkter med hver sin
+  underoverskrift; ellers ville siden beskrive hvert produkt to gange). Hendes "Hvor mange
+  behandlinger skal jeg have?" er nu svaret i FAQ'en (før: Ejal40 igen efter 2–3 uger og 1–2
+  gange om året, Sunekos 3–4 behandlinger med 1–2 ugers mellemrum). Kortere, fordi det nu står i
+  hendes første tekst: "Afhængigt af produktet kan målet være at øge hudens fugtindhold, gøre
+  hudstrukturen mere jævn eller blødgøre fine linjer." er taget ud af "Hvad er forskellen på
+  skinbooster og filler?". Artiklen "Skinbooster eller Profhilo" siger nu som hende, at Profhilo
+  hører til samme gruppe: "…, og Profhilo er et specifikt produkt i samme gruppe." (før "…, mens
+  Profhilo er en behandling for sig."). Med fra "Vores skinboostere": "Vi tilbyder behandlingen i
+  ansigtet, under øjnene og i hårbunden." (polynukleotider). Ude med den: "40 mg hyaluronsyre pr.
+  2 ml", "seks aminosyrer" og "oprenset DNA fra fisk". Vi skriver "Ejal40" (hun skrev "Ejal 40"),
+  som producenten og resten af sitet og prislisten.
+- **Profhilo** (Alberte, "Profhilo og Profhilo Structura"): siden hedder nu "Profhilo og Profhilo
+  Structura" øverst, de to første sætninger af hendes første afsnit er introen, de to sidste
+  ("Det særlige ved Profhilo er dens patenterede teknologi …") står først i "Om behandlingen" (som
+  én intro gjorde de toppen til den højeste på sitet, "Book tid" kom under skærmkanten på en
+  computer, og introen gentog "Godt til"), og derefter hendes "Hvad er forskellen?" med Profhilo,
+  Profhilo Structura og "Begge forløb starter som udgangspunkt med to behandlinger med 30 dages
+  mellemrum. Ved en konsultation …". Rettet: "injekceres i ansigtet, hals delcotte.," →
+  "injiceres i ansigtet, på halsen og i décolletéen.", "kontur - subtil løft og vævsstøtte" →
+  "kontur med et subtilt løft og støtte til vævet". Kortet på `/behandlinger` siger nu det samme
+  som hendes intro: "Injektionsbehandling med hyaluronsyre til hudens fugt og elasticitet og til
+  let hudslaphed." (før "Hyaluronsyre, der stimulerer kollagen og elastin, til løs hud i ansigtet
+  og på halsen."). Hendes note "(HUSK - skriv
+  injektion og ikke sprøjte)" står ikke i teksten (se sidste punkt), og hendes fede "to
+  behandlinger med 30 dages mellemrum" er almindelig tekst (fed bruges kun til navnet først i et
+  afsnit). "Godt til" er skrevet ud fra hendes tekst: "Hudens fugt og elasticitet", "Let
+  hudslaphed og kreppet væv", "Ansigt, hals og décolleté", "Kindernes fylde og kontur". Ude: den
+  gamle tekst (Schweiz, termisk tværbinding, "5 punkter på hver side"), Structura-sætningen fra
+  IBSA's kilder, linket "Læs om polynukleotider" og FAQ'en "Hvor mange behandlinger skal jeg
+  have?" ("Gentag behandlingen 4–6 uger efter …, 1–2 gange om året"), som modsagde hendes 30
+  dage. Artiklen "Skinbooster eller Profhilo" siger nu det samme om forløbet. Profhilo Structura
+  står allerede i prislisten (2 ml: 3.250 / 5.250 kr) og på siden.
+  - **Til Alberte:** "Det gør det muligt at samle en høj og lav koncentration af hyaluronsyre i et
+    produkt, der fordeler sig i vævet." står, som hun skrev det. Mener hun "en høj og en lav
+    koncentration" eller "en høj koncentration af hyaluronsyre med høj og lav molekylvægt"
+    (sætningen før handler om to molekylvægte)? Vi retter sætningen, når hun svarer.
+- **Microneedling** (Alberte, "Microneedling med Dr. Pen"): siden hedder nu "Microneedling med
+  Dr. Pen" øverst ("Dr. Pen" deles aldrig over to linjer, heller ikke i introen), hendes første
+  afsnit er introen, "Varighed" er "ca. 45 min" (hendes
+  "Behandlingen tager ca. 45 minutter."; før ca. 30 min), "Restitution" er "Nogle dage" (hun:
+  "Reaktionen aftager som regel i løbet af nogle dage"; før 1–3 dage), "Godt til" er hendes
+  liste, "Om behandlingen" er "Microneedling alene, med NCTF eller med exosomer" med NCTF og
+  Exosomer som punkter, og FAQ'en har hendes "Første gang med microneedling?" og "Hvordan ser
+  huden ud bagefter?" (det sidste i stedet for "Er der bivirkninger?": "Rødme og ømhed … 24–72
+  timer", som hendes "op til en uge" modsagde). Rettet: "Hydering" → "Hydrering", "Forbedre
+  hudstruktur" → "Bedre hudstruktur" (som de andre punkter), "om hvilket supplement der passer til
+  din hud, dens behov og her din ønsker til resultat" → "hvilket supplement der passer til din
+  hud, dens behov og dine ønsker til resultatet", "hvilke områder og din hud behov" → "hvilke
+  områder og behov i din hud", "struktur/væv" → "struktur", "Oftes anbefaler vi et forløb af 3
+  behandlinger m 4-6 uger mellem" → "Oftest anbefaler vi et forløb på 3 behandlinger med 4–6
+  ugers mellemrum." Ude: Infini-teksten, NCTF 135 HA-sætningen, "Vi behandler oftest ansigt og
+  nakke, men også …", de gamle "Godt til" ("Fine linjer og rynker", "Dehydreret hud", "Grå og
+  blød hud", "Tynd og løs hud") og FAQ'en "Hvornår kan jeg se resultatet?" ("Mange ser en effekt
+  med det samme, men den bedste effekt ses typisk 1–2 uger senere. Vi anbefaler mindst tre
+  behandlinger …"): hendes tekster siger, at forbedringen kommer gradvist over et forløb på 3
+  behandlinger med 4–6 ugers mellemrum, og det svarer "Første gang med microneedling?" nu på.
+  - **Til dig:** prislisten har microneedling alene og med NCTF 135 HA, men ingen række med
+    exosomer (se "Microneedling & Exosomer" under "Priser ændret i WordPress efter kopien"). Skal
+    der en pris på `/priser`?
+  - **Til dig:** `/ny-hos-fillox` viser stadig microneedling under "Jeg oplever, at huden er blevet
+    slappere" (siden sagde før "Tynd og løs hud"; nu "nyt kollagen" og "hudens struktur"). Skal den
+    blive der?
+- **"Injektion", ikke "sprøjte"** (Alberte: "HUSK - skriv injektion og ikke sprøjte"): rettet i
+  alle behandlingstekster og artikler:
+  - Kindben: "Filleren sprøjtes ind med en meget tynd nål" → "Filleren injiceres med en meget tynd
+    nål".
+  - Næsekorrektion: "Filleren sprøjtes ind med en tynd nål" → "Filleren injiceres med en tynd nål".
+  - "Er der bivirkninger?" på Kindben, Kæbelinje, Kæbelinje for mænd, Tear trough og
+    Næsekorrektion: "hvor filleren er sprøjtet ind" → "hvor filleren er injiceret".
+  - "Hvordan foregår behandlingen?" på PRF hud, PRF hår og Hårtab for mænd: "Plasmaet beriges og
+    sprøjtes derefter ind i området" → "… injiceres derefter i området".
+  - PRF hår og Hårtab for mænd, "Om behandlingen": "sprøjtes direkte ind i hovedbunden" →
+    "injiceres direkte i hovedbunden".
+  - Profhilo: "Vi sprøjter produktet ind i 5 punkter …" er væk med hendes nye tekst.
+  - Artiklerne: "Lip filler for første gang" ("derefter sprøjter din behandler filleren ind" →
+    "derefter injicerer din behandler filleren"), "0,5 eller 1 ml?" ("filleren sprøjtes ind" →
+    "filleren injiceres"), "Hævelse og blå mærker" ("hvor filleren er sprøjtet ind" → "hvor
+    filleren er injiceret") og "Skinbooster eller Profhilo" (to steder: "sprøjtes det ind i huden"
+    → "injiceres det i huden", "Produktet sprøjtes ind i 5 punkter" → "Produktet injiceres i 5
+    punkter").
+  - Ikke rettet: alt-teksterne til de to fotos, hvor en behandler holder eller gør en sprøjte klar
+    (de beskriver genstanden på billedet), og anmeldelserne fra Trustpilot (citeres ordret).
+- **Samme opbygning på filler- og botoxsiden** (Alberte: "Kan vi bruge samme enkle opbygning på
+  siderne om filler og botox? Øverst får kunden en kort forklaring på, hvad behandlingen går ud
+  på, og hvordan den virker. Derefter ser kunden, hvilke behandlinger og behandlingsområder vi
+  tilbyder hos Fillox."). Hendes eksempel-skærmbillede manglede i mailen, så fillersiden er
+  forbilledet: `/behandlinger/fillers` havde allerede den opbygning og er uændret. Rynkesiden
+  (`/behandlinger/rynkebehandling`) følger den nu, med de samme byggeklodser:
+  1. Øverst overskriften og én kort intro ("Rynker og fine linjer er en naturlig del af livet …")
+     med "Book en konsultation" og "Se behandlingsområder", som på fillersiden.
+  2. "Hvad er Botox?" (hendes tekst) lige under, som "Hvad er filler?". Den står dermed mere
+     fremme end før (den kendte § 66-risiko, se "Botox og markedsføring").
+  3. "Behandlingsområder" med de samme kort som på fillersiden, 11 i alt: "Rynker i panden",
+     "Bekymringsrynken" og "Smilerynker omkring øjnene" (hele teksten står på kortet),
+     "Andre linjer og rynker" (→ Andre behandlingsmuligheder) og de syv områder fra Andre
+     behandlingsmuligheder: lip flip, gummy smile, nedadgående mundvige, tyggemuskler, platysma,
+     svedtendens (hyperhidrose) og tænderskæren, hver med sin første sætning og "Læs mere" til
+     sit afsnit dér. Ingen priser på kortene (rynkesiderne viser ingen priser); "Se alle priser
+     →" ved overskriften går til rynkekortet på `/priser`, som på fillersiden.
+  4. Resten i samme rækkefølge som før: "Hvilken behandling passer til dine rynker?", "Vi
+     forbedrer, vi forandrer ikke", "Hvad sker der ved en konsultation?", "Faglig kompetence hos
+     Fillox", Priser og Find klinik, artiklerne, FAQ og "Er du i tvivl om, hvor du skal begynde?".
+  - **Taget ud, fordi siden ellers sagde det to gange** (bureauets tekst; sig til, hvis noget skal
+    tilbage): introens to afsnit efter den første, "Der findes forskellige muligheder for at
+    behandle rynker, men hvilken behandling der er relevant, afhænger af både årsagen til
+    rynkerne, hudens tilstand og dine ønsker." (det siger "Hvilken behandling passer til dine
+    rynker?"; sætningen er stadig sidens beskrivelse i Google) og "Hos Fillox møder du behandlere
+    med sundhedsfaglig baggrund, som arbejder efter fælles faglige standarder og får løbende
+    undervisning gennem Fillox Academy. Vi hjælper dig med at forstå mulighederne og finde frem
+    til, hvad der giver mening for dig." (det siger "Faglig kompetence hos Fillox" og det sidste
+    bånd); overskriften "Hvilke typer rynker kan behandles?" (dens fire områder er nu de første
+    kort, og dens indledning "Det er ikke alle rynker, der opstår på samme måde …" står nu øverst
+    i "Hvilken behandling passer til dine rynker?") og dens sidste sætning "Ved en konsultation
+    vurderer vi, hvilke muligheder der er relevante for netop det område, du ønsker rådgivning
+    om." (det siger "Vi forbedrer …" og "Hvad sker der ved en konsultation?"); og vores link
+    "Andre behandlingsmuligheder →" (kortene linker nu dertil).
+  - **Ikke med:** Traptox og "Botox for mænd" har intet kort, fordi ingen af de to sider har et
+    afsnit om dem (Traptox står kun i prislisten; den gamle Botox for mænd-adresse sender til
+    rynkesiden). Det samme gælder prislistens nefertiti lift, rygerynker, nose slimming, bunny
+    lines og brynløft. Skriver Alberte en tekst, får de et kort.
+  - **Til Alberte:** de tre første kort ("Rynker i panden", "Bekymringsrynken", "Smilerynker
+    omkring øjnene") har ingen "Læs mere", for der er ikke mere at læse om dem på sitet. Skal de
+    have en tekst hver, så de ligner de andre kort? Indtil da står de aldrig i række med et kort
+    med "Læs mere": på tablet (768–1023 px, to kolonner) står "Smilerynker omkring øjnene" alene i
+    fuld bredde, fra 1024 px fylder de tre den første række.
+  - **Mobil:** den faste "Book en konsultation"-bjælke nederst dækker ved første visning på en
+    almindelig iPhone (390 × 844) den nederste halvdel af knappen "Se behandlingsområder"; den
+    kommer frem, så snart man ruller. Bjælken opfører sig sådan på alle behandlingssider
+    (designet); fillersiden har ingen bjælke.
+- **Billeder i Drive** (Alberte: "Der er lagt billeder op på drev i mapper, som henviser direkte
+  til filler: læber, filler: kindben, botox m.m"): mapperne "Filler - Læber", "Filler Hage",
+  "Filler kæbe" og "BOTOX" (lagt op 30/11) er gennemgået 1/12-2026. Hvad der står på sitet, og
+  hvad der er holdt tilbage og hvorfor, står under "Fotos fra Drive" → "Gennemgået 1/12-2026".
+  - Der er ingen mappe med kindben i Drive. **Til Alberte:** mangler den at blive lagt op?
+  - Efter gennemgangen kom én fil til i "BOTOX": "BTOX beh.png" (1/12 kl. 17.30). Den er **ikke
+    gennemgået endnu** og står ikke på sitet. Sig til, så gennemgår vi den efter de samme regler
+    som de andre Botox-billeder: stemningsbilleder uden produkt og sprøjte; før/efter er tilladt
+    på jeres egen hjemmeside (med samme tjek i journalen som parret på Hage).
+- **Professionelle billeder i januar** (Alberte: "Derudover får vi professionelle af personale,
+  klinikken, live behandlinger m.m i starten af januar"): noteret, intet at gøre endnu. Når de
+  kommer, kan de erstatte stemningsbillederne (telefonfotos, se "Større originaler" under "Fotos
+  fra Drive") og give Tom et andet foto i lægeafsnittet på Om os (se "Toms portræt" ovenfor).
+  Botox-siderne får stadig kun stemningsbilleder uden produkt og sprøjte.
+- **Stadig åbent fra før:** artiklen "Skinbooster eller Profhilo" beskriver Ejal40 og Sunekos med
+  de gamle tekster (se "Artiklen 'Skinbooster eller Profhilo'" under "Albertes rettelser
+  26.–27/11-2026"); hendes nye linjer om produkterne kunne bruges dér. Det samme gælder
+  artiklens Profhilo-afsnit: det har stadig den gamle tekst fra Profhilo-siden ("termisk
+  tværbinding", "stimulerer hudens egen produktion af kollagen og elastin", "Produktet injiceres i
+  5 punkter på hver side af ansigtet, 1 ml på hver side"), som hendes tekst har erstattet på
+  siden. **Til Alberte:** skal artiklen følge hendes Profhilo-tekst?
 
 **Rettet 1/12-2026 (ingen beløb ændret):**
 
@@ -834,7 +1086,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     - Dr. Toms priskort siger på alle bredder (før kun i booking-båndet, som ikke vises under
       768 px), at hans behandlinger har et specialist-tillæg efter aftale; siden 26/11-2026 undtagen
       næsekorrektion (se "Lægetillægget og Næsekorrektion").
-    - Metateksten på rynkesiden er bureauets sætning forkortet til 146 tegn (siden selv er uændret),
+    - Metateksten på rynkesiden er bureauets sætning forkortet til 146 tegn (siden selv var uændret;
+      siden 2/12-2026 står sætningen ikke længere på siden, se "Rettet 2/12-2026 (Albertes rettelser)"),
       og bloggen hedder "Blog om behandlinger og efterpleje" i søgeresultater.
     - Skærmlæsere kalder hver anmeldelse "dias" (før det engelske "slide"), og de to links "Hage" på
       `/priser` hedder for skærmlæsere "Hage (fillers)" og "Hage (laser hårfjerning)".
@@ -861,7 +1114,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         (Hyalase)" som "Opløsning af filler" og "Lægekonsultation før første botox" som "… før første
         rynkebehandling".
   - [ ] Live hedder overskriften nu **"Microneedling & Exosomer"**. Skal rækkerne på det nye site
-        nævne exosomer? (Vi skriver ikke selv en ny etiket.)
+        nævne exosomer? (Vi skriver ikke selv en ny etiket.) Siden 2/12-2026 nævner
+        microneedlingsiden exosomer (Albertes tekst), men prislisten har ingen række med dem.
 - [ ] **Trustpilot-tallene på lanceringsdagen**: 4,7 og 172 anmeldelser er aflæst 1/10-2026 og står i
       forsidens hero, footer-strimlen og profilernes fakta. Aflæs score og antal på
       https://dk.trustpilot.com/review/fillox.dk, og opdatér `score`, `reviewCount` og `checked` i
@@ -1005,8 +1259,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       "Rynkebehandling".
     - **"Hvad er Botox?"** på rynkesiden (`#hvad-er-botox`): "Botulinumtoksin type A er det aktive
       stof i en række lægemidler …".
-    - **"Vi forbedrer, vi forandrer ikke"** lige efter (`#vi-forbedrer`, hendes tekst). Det nævner
-      ikke produktet, men står under "Hvad er Botox?" og beskriver den behandling ("tilpasses
+    - **"Vi forbedrer, vi forandrer ikke"** længere nede (`#vi-forbedrer`, hendes tekst; siden
+      2/12-2026 står "Hvad er Botox?" lige under toppen og dette afsnit efter behandlingsområderne
+      og "Hvilken behandling passer til dine rynker?"). Det nævner
+      ikke produktet, men står på samme side som "Hvad er Botox?" og beskriver den behandling ("tilpasses
       placering og dosis til din mimik"), og det slutter med et gratis tilbud: "Cirka 14 dage efter
       behandlingen tilbyder vi en gratis opfølgning, hvor vi sammen vurderer resultatet og tager
       stilling til, om der er behov for en justering." Lægemiddelstyrelsen kan læse et gratis
@@ -1171,8 +1427,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       nævner" under "Albertes rettelser 26.–27/11-2026"); egne sider for de fire klinikker (kun
       billeder i Drive; `/klinikker` er uændret); hårtab & hårvækst; skinboosters, microneedling og
       laser-undersiderne (kun overskrifter).
-- [ ] **Rynkesiderne** (`content/treatments.ts`): (1) Linket "Andre behandlingsmuligheder →" på
-      rynkesiden er vores (ikke i bureauets tekst) — ønskes det? (2) Mega-menuen kalder den anden
+- [ ] **Rynkesiderne** (`content/treatments.ts`): (1) ~~Linket "Andre behandlingsmuligheder →" på
+      rynkesiden er vores (ikke i bureauets tekst) — ønskes det?~~ Væk 2/12-2026: kortene under
+      "Behandlingsområder" linker nu til siden (se "Rettet 2/12-2026 (Albertes rettelser)").
+      (2) Mega-menuen kalder den anden
       side "Andre behandlinger" (det fulde navn er for bredt til kolonnen ved 1024px); alle andre
       steder står "Andre behandlingsmuligheder". OK? (3) Sidens titel i søgeresultater er 61 tegn
       (én over vores grænse) — forslag: "Andre kosmetiske og medicinske behandlinger".
@@ -1200,10 +1458,11 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       profil "Æstetisk læge · Grundlægger & daglig leder"; profilen nævner også fagligt ansvarlig
       læge og undervisningen (fra fillox.dk og bureauets tekst). Har han en titel mere (fx
       speciallæge), så skriv den.
-      (3) **Dr. Toms foto**: hans nye portræt (grå uniform, 25/11-2026) er det eneste foto af ham.
-      Lægeafsnittet viser det nu i et bredt udsnit (hele højden: fra hoved til hænder, planten og
-      panelvæggen), og hans behandlerkort længere nede på siden viser samme foto tæt. Har I et
-      andet billede af ham? (4) ~~det lille topbillede~~: løst 24/11-2026 (toppen viser
+      (3) **Dr. Toms foto**: siden 2/12-2026 Albertes nye portræt af ham (grå uniform, lys væg; se
+      "Rettet 2/12-2026 (Albertes rettelser)"), og det er stadig det eneste foto af ham.
+      Lægeafsnittet viste det gamle foto i hele højden (hoved til hænder, planten og panelvæggen),
+      tydeligt anderledes end behandlerkortet længere nede; det nye er et halvportræt, så de to
+      udsnit nu ligner hinanden. Har I et andet billede af ham, fx fra fotograferingen i januar? (4) ~~det lille topbillede~~: løst 24/11-2026 (toppen viser
       gruppebilledet af fire behandlere, uden navne). Fillox Academy-afsnittet har stadig intet
       billede: det har ingen plads til et i sit layout, og vi har ikke opfundet et nyt. De to
       kursusbilleder i Drive kan ikke bruges, som de er: sikkerhedsbrillerne bærer fillermærket
@@ -1211,8 +1470,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
 - [ ] **Behandlere** (`content/team.ts`, `// TODO: copy review`): Dr. Toms "Sådan arbejder …"-kort
       er skrevet i tredje person ud fra Om os. Nye sætninger at godkende (25/11-2026): booking-båndet
       nederst på Albertes, Annikas og Mikes profiler ("Du møder Annika i Fillox Østerbro og Fillox
-      City2. Første konsultation er altid gratis."). Simones og Frederikkes kort har ingen sætning
-      længere (26/11-2026: klinikkerne står på alle kort, se "Hvem arbejder hvor").
+      City2. Første konsultation er altid gratis."). Simones kort har ingen sætning længere
+      (26/11-2026: klinikkerne står på alle kort, se "Hvem arbejder hvor"); Frederikkes har siden
+      2/12-2026 din tekst om hende (se "Rettet 2/12-2026 (Albertes rettelser)" → "Frederikkes
+      tekst"; den korte mobiludgave er vores).
   - [x] **"Uddannet kosmetisk sygeplejerske i Fillox af Dr. Tom"** (Annika) og
         **Autorisationsregisteret** (du, 26/11-2026: "ja annika er sygepljesker osv så det ikke noget
         problem.. alle er udddannet korrekt mm."): Annika er sygeplejerske, og alle behandlere har den
@@ -1275,13 +1536,19 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       Sætningen "Du møder Simone i …" er fjernet, da klinikkerne nu står på kortet. I stedet for et
       foto står en rosa flade med
       forbogstavet og "Billede på vej" i samme størrelse som fotoene, så intet flytter sig, når
-      billedet kommer. Intet andet er skrevet om dem (intet efternavn, ingen uddannelse,
-      behandlinger eller citater), og de har ingen profilside endnu: `/behandlere/simone` og
-      `/behandlere/frederikke` giver 404, intet linker dertil, og deres kort er ikke links.
+      billedet kommer. Intet andet er skrevet om dem (intet efternavn, ingen uddannelse eller
+      behandlinger, og om Simone heller ingen tekst eller citat), og de har ingen profilside endnu:
+      `/behandlere/simone` og `/behandlere/frederikke` giver 404, intet linker dertil, og deres
+      kort er ikke links.
   - [ ] Send deres **fotos** (portræt, gerne som de andres: lys væg, sort Fillox-uniform). Du
-        sender dem senere (25/11-2026: "sender senere").
+        sender dem senere (25/11-2026: "sender senere"). 2/12-2026 skrev du, at der også ligger
+        portrætter af de nye medarbejdere i Drive: skriv, hvilken fil der er hvem.
   - [ ] **Et par linjer om hver** og **hvilke behandlinger de udfører** (kommer også senere). Så
         får de en profilside som de andre og kan stå som "Din behandler" på behandlingssiderne.
+        Frederikkes tekst kom 2/12-2026: hendes kort viser den nu, og hele teksten venter i
+        `content/team.ts` (`profileText`) på profilsiden, som også mangler hendes foto, hendes
+        behandlinger og et par fakta (se "Rettet 2/12-2026 (Albertes rettelser)" → "Frederikkes
+        tekst"). Simones tekst mangler stadig.
   - **Sådan kommer et foto på** (`content/team.ts`, tre trin):
     1. Læg filen i `public/images/team/`, fx `simone-2026.jpg` (et portræt, ca. 4:5 eller mere
        kvadratisk, sRGB, uden metadata, mindst 1000 px bredt; beskær et liggende foto først).
@@ -1295,7 +1562,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     3. Når teksterne kommer: tilføj `profile` (intro, fakta med "Arbejder i", behandlinger,
        booking-bånd), `link`, `bookingHref`, `bio` og `image.share` (`og-<fil>.jpg`, et bredt udsnit
        til delinger), som hos de andre. Så får hun en profilside og en plads i sitemap'et, og
-       kortene bliver links. `npm run check:market` fejler, hvis et trin er halvt gjort.
+       kortene bliver links. `npm run check:market` fejler, hvis et trin er halvt gjort. Kommer
+       en tekst før resten (som Frederikkes), står `bio`, `bioShort` og `quote` på kortene, og
+       hele teksten venter i `profileText`; skriv profilen ud fra den, og fjern feltet.
 - [x] **Maria er stoppet** (gjort: `/behandlere/maria` sender videre; kun underpunkterne er åbne) (du, 25/11-2026: "Maria er ikke længere i Fillox … hun er ude"): hun er
       fjernet overalt (behandlerlisten, forsiden, Om os, `/behandlere`, profilen og hendes foto), og
       `/behandlere/maria` sender videre (308) til Om os → behandlerne. De fem anmeldelser, der
@@ -1321,9 +1590,12 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       os og `/behandlere` fra 560 til 1023 px).
   - [ ] Annikas foto er beskåret helt tæt over håret, så hendes ansigt står lidt større og tættere
         på kanten end de andres på behandlerkortene, under "Din behandler" på lip filler-siden og
-        øverst på hendes profil. Har I en version med mere luft over hovedet?
-  - [ ] Større originaler: de fire nye portrætter er 976–1290 px brede, og Toms foto forstørres op
-        til ca. 1,85× på behandlerkortene. Send gerne de fulde originaler.
+        øverst på hendes profil. Har I en version med mere luft over hovedet? (Alberte bad 2/12-2026
+        om at zoome ud, så Fillox-logoet ses; sat i bero, du: "lad det være for nu".)
+  - [ ] Større originaler: de fire portrætter er 976–1290 px brede. Toms nye portræt (2/12-2026)
+        er 1024 px bredt: skarpt på kortene, men forstørret ca. 1,5× øverst på hans profil på
+        store retina-skærme (det gamle ca. 1,25×); under "Din behandler" ved 640–767 px er Albertes
+        og Annikas fotos zoomet ca. 1,3× (se "Toms portræt"). Send gerne de fulde originaler.
   - Profilernes topbillede viser nu hele hovedet også i smalle vinduer (480–639 px), og ansigtet
     står midt i billedet på iPad på højkant (768–1023 px).
 - [ ] **Booking hos en bestemt behandler**: `/booking?behandler=<slug>` åbner Gecko-kalenderen
@@ -1440,8 +1712,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     (dem, BEK 834 § 37 kræver), kan de komme på lip filler-, skinbooster- og Sunekos-siderne.
     "Billede 4" er ikke et før/efter (begge halvdele er samme øjeblik). Botox-før/efter må vises
     på jeres egen hjemmeside siden 1/12-2026 (se næste punkt).
-  - **Gennemgået 1/12-2026** (mapperne "KLINIKKEN" og "BOTOX"). Lagt på siden: se "Rettet
-    1/12-2026". Holdt tilbage, til originalbillederne kommer (filerne lægges ikke på sitet):
+  - **Gennemgået 1/12-2026** (mapperne "KLINIKKEN", "BOTOX", "Filler - Læber", "Filler Hage" og
+    "Filler kæbe"; "BTOX beh.png", lagt i "BOTOX" 1/12 kl. 17.30, er ikke gennemgået endnu, se
+    "Rettet 2/12-2026 (Albertes rettelser)"). Lagt på siden: se "Rettet 1/12-2026". Holdt
+    tilbage, til originalbillederne kommer (filerne lægges ikke på sitet):
     - Rynkerne mellem brynene (BOTOX › "Billede 11"): de løse hår på begge sider af hovedet er
       ens hår for hår, og ansigtet står på præcis samme sted i de to halvdele. "Efter" er altså en
       redigeret kopi af "før", ikke et nyt billede.
@@ -1617,11 +1891,12 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
 - [ ] **Østerbro** er åben (du, 25/11-2026) på **Nordre Frihavnsgade 13A, 2100 København Ø**
       (postnummer og kortplacering tjekket mod OpenStreetMap). Den står nu som åben klinik på
       /klinikker, i menuerne, i footeren, på /kontakt, på forsiden og i de strukturerede data, og
-      "Få besked"-formularen er fjernet helt. Åbningstider siden 26/11-2026 (Alberte: "Østerbro og
-      Frederiksberg skal vise samme åbningstider"; du: "de tider frb har er de rigtige tider"):
-      Frederiksbergs, man–tir 8–20, ons–fre 8–16, lør 9–17, søn lukket (før dine tider fra
-      25/11-2026: man–fre 9–18, lør 10–17). Ret dem også i Google-profilen og i Gecko (se "Gecko og
-      Google Business-profilen" under "Albertes rettelser 26.–27/11-2026"). **Mangler**: linket til
+      "Få besked"-formularen er fjernet helt. Åbningstider siden 2/12-2026 (Alberte: "Opdatér
+      åbningstiderne for Frederiksberg og Østerbro til mandag–fredag kl. 9–18 og lørdag kl.
+      10–17"): man–fre 9–18, lør 10–17, søn lukket, som Frederiksberg (26/11–2/12-2026 havde begge
+      Frederiksbergs gamle tider, man–tir 8–20, ons–fre 8–16, lør 9–17). Ret dem også i
+      Google-profilen og i Gecko (se "Gecko og Google Business-profilen" under "Albertes rettelser
+      26.–27/11-2026"). **Mangler**: linket til
       klinikkens Google Maps-sted ("Rutevejledning" søger i dag på adressen) og Østerbros
       Gecko-kalender-id (behandlingsstedet "Fillox - Østerbro" har nummer 14667 i Gecko, men det
       virker ikke som kalender-id, testet 30/11-2026; se "Gecko-kalender-id'er"). Alt sættes i
@@ -1724,7 +1999,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       Åbent: långiverens juridiske navn (selskabet bag Sundhed+ Kredit), hvis det skal stå i
       stedet for eller ud over "Sundhed+". (Faktakortet på Hage, Tindinger, Linjer og folder,
       Fillox Signatur og PolyPhil Hair hedder siden 1/12-2026 "Finansiering: Via Sundhed+", så
-      långiveren også er nævnt dér.)
+      långiveren også er nævnt dér.) Siden 2/12-2026 hedder boksen "Sundhed+" med Albertes tekst
+      (se "Rettet 2/12-2026 (Albertes rettelser)"). Afgjort 2/12-2026 (du: "ja glem kredit grænse
+      og det fint med fjerne gratis at blive medlem osv"): sitet nævner ingen kreditgrænse, og
+      hendes "Det er gratis at blive medlem af Sundhed+ og at ansøge om kredit." er ude for godt.
 - [ ] **Premium medlemskab**: live /medlem (500 kr/md., 6.000 kr til behandlinger om året, 20 %
       rabat) findes ikke på det nye site, og /medlem sender videre til `/priser`. Tilbydes
       medlemskabet stadig? (Handelsbetingelserne nævner stadig abonnement.)
@@ -2032,12 +2310,16 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
       sætning). Intro, "Godt til" og korttekster er skrevet om ud fra hendes tekst, så "slankere",
       "hoved og hals" og "slap hud" er væk. Før/efter-parret står nu på Hage (se "Før/efter på Hage").
 - [x] **Skinbooster**: "Skinbooster hos Fillox" med hendes intro og tekster, også "Vores
-      skinboostere" (Ejal40, Sunekos, polynukleotider). PolyPhil-rækkerne står nu på siden.
+      skinboostere" (Ejal40, Sunekos, polynukleotider; siden 2/12-2026 hendes liste "Hvilke
+      behandlinger tilbyder vi hos Fillox?", se "Rettet 2/12-2026 (Albertes rettelser)").
+      PolyPhil-rækkerne står nu på siden.
       "Ejal40" staves nu som hos hende og producenten (Medixa) overalt på sitet, også i prislisten
       og artiklerne (før "Ejal 40").
 - [x] **Profhilo**: "Vi tilbyder også Profhilo Structura fra IBSA Derma, firmaet bag Profhilo. Det
       er et produkt med hyaluronsyre, som er beregnet til at blive injiceret i fedtvævet i siden af
       ansigtet." (fra IBSA's egne kilder, ingen påstand om virkning) og et link til polynukleotider.
+      Siden 2/12-2026 erstattet af hendes "Profhilo og Profhilo Structura" (se "Rettet 2/12-2026
+      (Albertes rettelser)").
 - [x] **Rynkebehandling**: menuen "Botox", "Hvad er Botox?" og "Vi forbedrer, vi forandrer ikke" med
       14-dages-opfølgningen (se "Kendt § 66-risiko").
 - [x] **Prislisten**: "Marionetlinjer" (før "Marionettelinjer"), "Nasolabiale folder" (før
@@ -2046,9 +2328,10 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
 
 **Åbent** (til Alberte, medmindre der står "du")
 
-- [ ] **Godkend vores tekster**: Structura-sætningen på Profhilo-siden; kæbelinjens nye intro (også
-      metatekst), "Godt til" og korttekster (også for mænd og rækken på `/behandlinger/for-maend`);
-      metateksterne på lip filler-, skinbooster- og fillersiden. Og vores rettelser i hendes tekster:
+- [ ] **Godkend vores tekster**: kæbelinjens nye intro (også metatekst), "Godt til" og korttekster
+      (også for mænd og rækken på `/behandlinger/for-maend`); metateksterne på lip filler-,
+      skinbooster- og fillersiden (og siden 2/12-2026 på Profhilo og Microneedling, og Profhilos
+      "Godt til"). Og vores rettelser i hendes tekster:
       "et bredt udvalg af skinboostere" (hun: "bred valg af skinbooster"), "Fagligt ansvarlig" (hun:
       "Faglig ansvarlig", se "Annikas titel"), nyhedsbrevets "og få det seneste nyt" (hun: "og få
       seneste nyt") og polynukleotidernes sidste sætning "Vi tilbyder behandlingen i ansigtet, under
@@ -2088,14 +2371,14 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
       bredt til faktaboksen på en smal mobil). OK?
 - [ ] **Produkter, vi nævner** (hun skrev: "andre steder står der produkter, vi ikke bruger hos
       Fillox"). Bruger I dem, og må teksten stå? Vi retter intet uden svar:
-  - Microneedling: "Infini" (introen og "Om behandlingen") og "NCTF 135 HA" (teksten og fire
-    prisrækker).
+  - Microneedling: "NCTF 135 HA" (fire prisrækker; siden nævner "NCTF"). "Infini" er væk siden
+    2/12-2026 (hendes nye tekst: Dr. Pen).
   - Signatur ansigtsbehandling: "Dr. Dennis Gross" (kort, intro, fakta, tekst, FAQ, prisrække) og
     LED-masken "DRx SpectraLite FaceWare Pro"; FAQ'en siger, at I forhandler hele serien.
-  - Profhilo: "fremstillet i Schweiz med en patenteret teknologi … termisk tværbinding" og
-    "stimulerer produktionen af flere typer kollagen og elastin". IBSA er et schweizisk firma, men vi
-    har ikke kunnet bekræfte, at Profhilo fremstilles i Schweiz (det kan være i Italien): tjek det
-    mod IBSA's produktinformation, eller lad "i Schweiz" ud.
+  - ~~Profhilo~~: "fremstillet i Schweiz …" og "stimulerer produktionen af flere typer kollagen og
+    elastin" er væk fra Profhilo-siden siden 2/12-2026 (hendes nye tekst). Kun artiklen
+    "Skinbooster eller Profhilo" siger stadig "stimulerer … kollagen og elastin" (Profhilos korte
+    tekst i menuer og på kort følger siden 2/12-2026 hendes intro).
   - Sunekos: prislisten siger "Sunekos Performa"; Sunekos 1200, Body og Cell fra fillox.dk er ikke med.
   - Polynukleotider: er PolyPhil eye, classic og med HA dem, hun mener (de står nu med pris på
     skinboostersiden)? Er teksten tjekket mod produktets dokumentation (bureauets forbehold)?
@@ -2123,9 +2406,10 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
       produktnyheder og særlige invitationer", og samtykket dækker kun det. Nyhedsbrevet må stadig
       ikke have tilbud, rabatter, gaver eller konkurrencer, og produktnyheder aldrig om receptpligtig
       medicin. Hvad bliver "særlige invitationer"? En jurist bør læse afsnit 12 sammen med teksten.
-- [ ] **Gecko og Google Business-profilen** (du): ret Østerbros tider, "søndag lukket" på alle fire
-      klinikker og behandlingsnavnene "Marionetlinjer", "Nasolabiale folder" og "Ejal40", så booking
-      og Google siger det samme som sitet.
+- [ ] **Gecko og Google Business-profilen** (du): ret Frederiksbergs og Østerbros tider (man–fre
+      9–18, lør 10–17; Alberte 2/12-2026), "søndag lukket" på alle fire klinikker og
+      behandlingsnavnene "Marionetlinjer", "Nasolabiale folder" og "Ejal40", så booking og Google
+      siger det samme som sitet.
 - [ ] **Billeder fra hendes drev** (kommer): før/efter af læber og hage (Kæbelinje har intet
       før/efter, til der kommer et kæbelinje-par; samme krav som parret på Hage); billeder til
       rynkebehandling (stemningsbilleder uden produkt og sprøjte; før/efter må vises på jeres egen
@@ -2306,7 +2590,7 @@ TIMMA-id'erne fra den nuværende fillox.no: `filloxdrammen`, `filloxlillestrom`,
   (`chinResults` på Hage), og brug kun billeder, I har lov til at bruge dér (`content/photos.ts`, med
   `share`-udsnittene til delingsbilleder; fotoene fra "KLINIKKEN" er Fillox Frederiksberg, og
   `public/images/clinics/frederiksberg.jpg` hører til Frederiksbergs kort og `seoImage`). Lægens foto på Om os (`content/pages/about.ts` →
-  `doctor.image`) er i dag Dr. Toms portræt i et bredt udsnit. Uden nøglen viser afsnittet hans
+  `doctor.image`) er i dag Dr. Toms portræt, uzoomet. Uden nøglen viser afsnittet hans
   udsnit fra behandlerkortet, som så står to gange på siden.
 - **Gamle URL'er**: `content/redirects.ts` er den danske WordPress-liste — erstat den med
   fillox.no's gamle sitemap, så placeringer og links overlever skiftet.

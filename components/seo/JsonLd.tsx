@@ -19,15 +19,19 @@ export function breadcrumbList(crumbs: { label: string; href: string }[]) {
   };
 }
 
+/** Word joiners (U+2060): a line-break hint for the page ("12–⁠24 timer"), not text. */
+const WORD_JOINER = /⁠/g;
+
 /**
  * schema.org Question for an FAQ item (an FAQPage's `mainEntity`): the treatment pages, the men's
- * page and /ny-hos-fillox map their FAQ items with it.
+ * page and /ny-hos-fillox map their FAQ items with it. The structured data gets the plain text,
+ * without the answers' word joiners.
  */
 export function faqQuestion(item: FaqItem) {
   return {
     "@type": "Question",
-    name: item.question,
-    acceptedAnswer: { "@type": "Answer", text: item.answer },
+    name: item.question.replace(WORD_JOINER, ""),
+    acceptedAnswer: { "@type": "Answer", text: item.answer.replace(WORD_JOINER, "") },
   };
 }
 

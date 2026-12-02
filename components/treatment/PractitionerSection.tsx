@@ -17,9 +17,10 @@ const SLOT_H_MOBILE = 400;
  * At every width a photo wider than the slot's shape (known `width`/`height`) is painted
  * slot-height × aspect wide (object-cover), until the viewport is wide enough for the slot to be
  * the wider. From 1024px the slot is ≈ 0.68–0.89 : 1, so the team's 0.95–1.06 : 1 portraits always
- * fill its height there.
+ * fill its height there. At 640–767px the landscape slot (≈ 1.5–1.8 : 1) is filled by the photo's
+ * width, times the `sm` crop's own zoom (`smZoom`: treatmentView → PRACTITIONER_SM_SLOT).
  */
-function photoSizes(image: ImageRef): string {
+function photoSizes(image: ImageRef, smZoom = 1): string {
   const z = Math.max(1, image.zoom ?? 1);
   const aspect = image.width && image.height ? image.width / image.height : 0;
 
@@ -42,6 +43,8 @@ function photoSizes(image: ImageRef): string {
         ? [`(min-width: 768px) ${mdCover}`]
         : [`(min-width: ${mdFrom}px) ${mdBox}`, `(min-width: 768px) ${mdCover}`];
 
+  const sm = [`(min-width: 640px) ${smZoom > 1 ? `calc((100vw - 40px) * ${smZoom})` : "calc(100vw - 40px)"}`];
+
   const mobileBox = z > 1 ? `calc((100vw - 40px) * ${z})` : "calc(100vw - 40px)";
   const mobileCover = `${Math.ceil(SLOT_H_MOBILE * aspect * z)}px`;
   const mobileFrom = Math.ceil(SLOT_H_MOBILE * aspect) + 40;
@@ -52,7 +55,7 @@ function photoSizes(image: ImageRef): string {
         ? [mobileCover]
         : [`(min-width: ${mobileFrom}px) ${mobileBox}`, mobileCover];
 
-  return [...wide, ...md, ...mobile].join(", ");
+  return [...wide, ...md, ...sm, ...mobile].join(", ");
 }
 
 /**
@@ -68,7 +71,7 @@ function photoSizes(image: ImageRef): string {
  *
  * The portrait is framed from the face table (content/team.ts, treatmentView): the 4:5 team-card
  * crop in the portrait slot (≈ 0.6–0.9 : 1 below 640px and from 768px), its own crop at 640–767px,
- * where the full-width slot is landscape.
+ * where the full-width slot is landscape (one face size for everyone there: PRACTITIONER_SM_SLOT).
  */
 export function PractitionerSection({ practitioner: p }: { practitioner: NonNullable<TreatmentView["practitioner"]> }) {
   return (
@@ -81,7 +84,7 @@ export function PractitionerSection({ practitioner: p }: { practitioner: NonNull
         mobile={p.image}
         desktop={p.image}
         sm={p.smCrop}
-        sizes={photoSizes(p.image)}
+        sizes={photoSizes(p.image, p.smCrop.zoom)}
         className="h-[400px] shrink-0 rounded-[18px] md:h-[440px] md:rounded-[24px] lg:h-fluid-520/640"
       />
       <div className="flex flex-col gap-4 md:block">

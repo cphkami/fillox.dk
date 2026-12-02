@@ -154,8 +154,9 @@ export const newHerePage = {
           "Derfor findes der flere behandlingsmuligheder. Under en konsultation vurderer vi din hud og dine ansigtsbevægelser og forklarer, hvad der kan være relevant for det område, du ønsker hjælp til.",
         ],
         // Rynkebehandling: the hub page on lines and wrinkles (types of lines, approaches);
-        // Microneedling: "Fine linjer og rynker" on its page, with a "fra" price (the draft's
-        // differences: lines can also come from the skin's quality); Andre behandlingsmuligheder:
+        // Microneedling: "Fine linjer" on its page (Alberte 2026-12-02; "Fine linjer og rynker"
+        // before), with a "fra" price (the draft's differences: lines can also come from the skin's
+        // quality); Andre behandlingsmuligheder:
         // the hub's other options (lips, sweating, jaw tension), as the brief asked.
         treatments: ["rynkebehandling", "microneedling", "andre-behandlingsmuligheder"],
         // The hub page itself: the category section on /behandlinger only repeats the rows above.
@@ -170,8 +171,11 @@ export const newHerePage = {
           "Med tiden kan huden miste noget af sin spændstighed og fasthed. Måske mærker du det i ansigtet, på halsen eller på kroppen.",
           "Hvad der passer, afhænger blandt andet af hudens kvalitet, det område, du ønsker at behandle, og hvor stor en forandring du ønsker. Vi vurderer, hvilke muligheder der findes, og er tydelige om, hvad du kan forvente.",
         ],
-        // Profhilo: løs hud i ansigtet og på halsen; Skinbooster (Ejal40): slap hud;
-        // Microneedling: tynd og løs hud, also on the body (arms, legs, belly).
+        // Profhilo: "let hudslaphed" on its page (Alberte 2026-12-02; "løs hud i ansigtet og på
+        // halsen" before); Skinbooster: "Hudens struktur og spændstighed" (its "Godt til");
+        // Microneedling: "nyt kollagen", "forbedre hudens struktur" (Alberte 2026-12-02; until then
+        // "Tynd og løs hud", also on the body). Open question whether microneedling stays here
+        // (README → "Rettet 2/12-2026").
         treatments: ["profhilo", "skinbooster", "microneedling"],
         more: categoryLink("Udforsk behandlinger for spændstighed og fasthed", "hudforbedring"),
       },

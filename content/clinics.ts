@@ -32,28 +32,27 @@ const centreHours: OpeningHours[] = [
 ];
 
 /**
- * Home page (6a / mf) line of the same hours, in the other clinics' words ("Man–tir 8–20 · Ons–fre
- * 8–16 · Lør 9–17"). Was fillox.dk/kontakt's "Hverdage 10–19 · Weekend 10–17": with Sunday closed,
- * the weekend is Saturday only.
+ * Home page (6a / mf) line of the same hours, in the other clinics' words ("Man–fre 9–18 · Lør
+ * 10–17"). Was fillox.dk/kontakt's "Hverdage 10–19 · Weekend 10–17": with Sunday closed, the
+ * weekend is Saturday only.
  */
 const centreHoursSummary = "Man–fre 10–19 · Lør 10–17";
 
 /**
- * Frederiksberg and Østerbro share their hours. Alberte 2026-11-26 (forwarded by the owner):
- * "Østerbro og Frederiksberg skal vise samme åbningstider"; the owner answered the same evening
- * that Frederiksberg's hours are the right ones and Østerbro gets the same. Frederiksberg's are
- * fillox.dk/kontakt's: "Man – Tir: 08:00 – 20:00", "Ons – Fre: 08:00 – 16:00", "Lørdag: 09:00 –
- * 17:00", "Søndag: Lukket". Østerbro had the owner's 25 November hours ("9-18 i hverdagene og
- * 10-17 lørdag, søndag er der lukket"). The owner confirmed on 2026-11-27: "de tider frb har er de
- * rigtige tider".
+ * Frederiksberg and Østerbro share their hours. Alberte 2026-12-02 (e-mail "Hjemmeside", forwarded
+ * by the owner): "Opdatér åbningstiderne for Frederiksberg og Østerbro til mandag–fredag kl. 9–18 og
+ * lørdag kl. 10–17" (Sunday closed, not listed). Before: Frederiksberg's fillox.dk/kontakt hours for
+ * both, "Man–tir 8–20 · Ons–fre 8–16 · Lør 9–17" (Alberte 2026-11-26: "Østerbro og Frederiksberg
+ * skal vise samme åbningstider"; the owner 2026-11-27: "de tider frb har er de rigtige tider"). The
+ * new hours are the owner's 25 November hours for Østerbro ("9-18 i hverdagene og 10-17 lørdag").
+ * Gecko and the two Google Business profiles need the same hours (README).
  */
-// TODO: copy review (2026-11-26, Alberte)
+// TODO: copy review (2026-12-02, Alberte)
 const streetHours: OpeningHours[] = [
-  { days: "Man–tir", hours: "8–20" },
-  { days: "Ons–fre", hours: "8–16" },
-  { days: "Lør", hours: "9–17" },
+  { days: "Man–fre", hours: "9–18" },
+  { days: "Lør", hours: "10–17" },
 ];
-const streetHoursSummary = "Man–tir 8–20 · Ons–fre 8–16 · Lør 9–17";
+const streetHoursSummary = "Man–fre 9–18 · Lør 10–17";
 
 /**
  * Clinics in display order (design 6kl / footer).

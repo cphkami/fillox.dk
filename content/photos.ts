@@ -15,7 +15,8 @@ import type { ImageRef } from "./types";
  * Rules (README → "Før lancering" → photos):
  * - People (the owner, 2026-11-25): the photos of Tom (grey-beige uniform), Alberte (black,
  *   arms crossed), Annika (black, smiling) and Mike are now their team portraits
- *   (public/images/team/<slug>-2026.jpg, content/team.ts), so they are no longer mood photos here
+ *   (public/images/team/<slug>-2026.jpg; Tom's is tom-2026-12.jpg since 2026-12-02, a new photo
+ *   from Alberte that replaced his; content/team.ts), so they are no longer mood photos here
  *   ("så kan vi bruge andre billeder andre steder"); their mood copies are gone.
  *   `behandlerVindue` is Alberte too (in white). Every entry here stays UNNAMED (alt texts,
  *   captions, file names), and a photo of a team member never sits right above or beside a

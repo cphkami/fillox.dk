@@ -78,7 +78,10 @@ function Portrait({
  * A card-only member (content/types.ts: no profile page yet): the same card as plain content, with
  * name, title and clinics in the same type and places, and no link to a profile (nothing to hover);
  * its only links are the work contact at the bottom (ContactLinks: the e-mail, Instagram once live),
- * which has no profile page to sit on.
+ * which has no profile page to sit on: at the bottom of the row (`mt-auto`), where the other cards
+ * have their link, with or without a bio, so two card-only members side by side (Simone, and
+ * Frederikke with her text since 2026-12-02) have it on one line. Until 2026-12-02 it sat right
+ * under the clinics.
  */
 export function PractitionerCard({ member, headingLevel: Heading = "h2", priority }: PractitionerCardProps) {
   const href = hasProfilePage(member) ? teamMemberHref(member.slug) : undefined;
@@ -139,8 +142,9 @@ export function PractitionerCard({ member, headingLevel: Heading = "h2", priorit
             </Link>
           </div>
         ) : (
-          // No profile page to carry the work contact, so the card shows it, right under the clinics.
-          <ContactLinks name={member.name} links={contactLinks(member)} className="pt-2 md:pt-1" />
+          // No profile page to carry the work contact, so the card shows it, at the bottom of the row
+          // (`mt-auto`, the CTA's spacing) whether or not there is a bio.
+          <ContactLinks name={member.name} links={contactLinks(member)} className="mt-auto pt-2 md:pt-4" />
         )}
       </div>
     </article>

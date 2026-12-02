@@ -1,16 +1,24 @@
-import type { ReactNode } from "react";
-import { ArrowLink, Container, Eyebrow } from "@/components/ui";
+import { Container, Eyebrow } from "@/components/ui";
 import { treatmentPage as copy } from "@/content/pages/treatments";
-import type { AboutBlock } from "@/content/types";
+import type { AboutBlock, RichText } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { Rich } from "./LongformSections";
 import type { TreatmentView } from "./treatmentView";
 
-function Paragraphs({ items, className }: { items: string[]; className?: string }) {
+/**
+ * A bold run (a name that leads its paragraph or list item, "Profhilo Structura er …") as on the
+ * long-form band sections: ink on the mobile sand card, the band's heading colour from 768px.
+ */
+const strongClassName = "font-semibold text-ink md:text-on-band";
+
+function Paragraphs({ items, className }: { items: RichText[]; className?: string }) {
   if (!items.length) return null;
   return (
     <div className={className}>
-      {items.map((text) => (
-        <p key={text}>{text}</p>
+      {items.map((text, i) => (
+        <p key={i}>
+          <Rich value={text} strongClassName={strongClassName} />
+        </p>
       ))}
     </div>
   );
@@ -24,30 +32,36 @@ function Paragraphs({ items, className }: { items: string[]; className?: string 
 // text of every section (1.8 from 768px until 2026-12-01).
 const text = "grid gap-3.5 text-body leading-[1.7] text-pretty text-muted md:max-w-[52ch] md:leading-[1.75] md:text-band-body";
 
-/** Heading sizes: an h3 block at the card-title size; an h4 (in a group) one step down. */
-const headingClasses = {
-  3: "mb-2 font-heading text-[19px] leading-[1.3] tracking-display text-balance text-heading md:mb-2.5 md:text-h4 md:text-on-band",
-  4: "mb-1.5 font-heading text-[17px] leading-[1.35] tracking-display text-balance text-heading md:mb-2 md:text-lead md:text-on-band",
-} as const;
+/** A block's h3, at the card-title size. */
+const headingClassName =
+  "mb-2 font-heading text-[19px] leading-[1.3] tracking-display text-balance text-heading md:mb-2.5 md:text-h4 md:text-on-band";
 
 /**
- * One titled block: its heading, paragraphs and optional arrow link. `id`: an anchor other pages
- * link to (Profhilo → /behandlinger/skinbooster#polynukleotider); the global scroll-padding-top
- * keeps it clear of the sticky header.
+ * A block's bullet list: the band text's size, colour, leading and measure, with the text pages'
+ * and articles' list shape (disc markers in the text colour, 20px indent, 8px between items).
  */
-function Block({ block, level, children }: { block: AboutBlock; level: 3 | 4; children?: ReactNode }) {
-  const Heading = level === 3 ? "h3" : "h4";
+const listClasses =
+  "grid list-disc gap-2 pl-5 text-body leading-[1.7] text-pretty text-muted md:max-w-[52ch] md:leading-[1.75] md:text-band-body";
+
+/**
+ * One titled block: its h3, paragraphs and optional bullet list. `id` (on the block or a list
+ * item): a stable anchor (/behandlinger/skinbooster#polynukleotider); the global
+ * scroll-padding-top keeps it clear of the sticky header.
+ */
+function Block({ block }: { block: AboutBlock }) {
   return (
     <div id={block.id}>
-      <Heading className={headingClasses[level]}>{block.title}</Heading>
+      <h3 className={headingClassName}>{block.title}</h3>
       <Paragraphs items={block.paragraphs} className={text} />
-      {block.link ? (
-        // Accent on the sand card and on the rose band, as the long-form band sections' links.
-        <p className="mt-4 md:mt-5">
-          <ArrowLink href={block.link.href}>{block.link.label}</ArrowLink>
-        </p>
+      {block.list?.length ? (
+        <ul className={cn(listClasses, block.paragraphs.length > 0 && "mt-3.5")}>
+          {block.list.map((item, i) => (
+            <li key={item.id ?? i} id={item.id} className="pl-0.5">
+              <Rich value={item.text} strongClassName={strongClassName} />
+            </li>
+          ))}
+        </ul>
       ) : null}
-      {children}
     </div>
   );
 }
@@ -56,11 +70,12 @@ function Block({ block, level, children }: { block: AboutBlock; level: 3 | 4; ch
  * "Om behandlingen" (6c/6bx: a rosa band with a bordered "Godt til" box, the design's dark band
  * in Anette's palette, Lys Rosa; mb: sand card with a white "Godt til" box). Titled blocks
  * (detail.aboutBlocks, e.g. lip filler's "Hvad er filler?") follow the paragraphs as h3s in the
- * same column, at the card-title size (19 / 20px → 22); a block may carry an anchor `id` and an
- * arrow link under its text (Profhilo's link to the skinbooster page's polynukleotider block). A
- * group block (`blocks`, the skinbooster page's "Vores skinboostere") is an h3 with its blocks as
- * h4s under it, one size down (17 / 18px → 20) and set off by a hairline on the left, so the
- * outline stays h2 → h3 → h4.
+ * same column, at the card-title size (19 / 20px → 22); a block may carry an anchor `id`. A block's
+ * paragraphs may lead with a name in bold ("Profhilo Structura er …"), and a block may end with a
+ * bullet list (`list`: the skinbooster page's products and microneedling's NCTF / exosomer, an item
+ * may carry an anchor `id`). Group blocks (h4s under an h3, the skinbooster page's "Vores
+ * skinboostere") and a block's arrow link (Profhilo's "Læs om polynukleotider") were removed on
+ * 2026-12-02 with their last content.
  */
 export function AboutBand({ about }: { about: NonNullable<TreatmentView["about"]> }) {
   return (
@@ -89,22 +104,7 @@ export function AboutBand({ about }: { about: NonNullable<TreatmentView["about"]
             // right under the heading when there are none.
             <div className={cn("grid gap-6 md:gap-7 xl:gap-fluid-28", about.paragraphs.length > 0 && "md:mt-7 xl:mt-fluid-28")}>
               {about.blocks.map((block) => (
-                <Block key={block.title} block={block} level={3}>
-                  {block.blocks?.length ? (
-                    // A hairline on the left groups the h4 blocks under their h3 (the sizes alone, 20
-                    // and 18px, are close).
-                    <div
-                      className={cn(
-                        "grid gap-5 border-l border-rule pl-4 md:gap-6 md:border-band-line md:pl-6 xl:gap-fluid-24",
-                        block.paragraphs.length > 0 || block.link ? "mt-5 md:mt-6" : "mt-3 md:mt-4",
-                      )}
-                    >
-                      {block.blocks.map((sub) => (
-                        <Block key={sub.title} block={sub} level={4} />
-                      ))}
-                    </div>
-                  ) : null}
-                </Block>
+                <Block key={block.title} block={block} />
               ))}
             </div>
           ) : null}

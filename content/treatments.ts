@@ -1,4 +1,13 @@
-import type { Bestseller, FaqItem, ImageRef, PriceRow, Treatment } from "./types";
+import type {
+  Bestseller,
+  FaqItem,
+  ImageRef,
+  PriceRow,
+  Treatment,
+  TreatmentSection,
+  TreatmentSectionCard,
+  TreatmentSectionItem,
+} from "./types";
 import { treatmentCategoryHref } from "./navigation";
 import { routes } from "./routes";
 import { blogPage } from "./pages/blog";
@@ -56,7 +65,17 @@ import { site } from "@/config/site";
  * (2026-11-27, the owner: "gør hvad hun skriver og det samme gælder botox"; marked `TODO: copy
  * review (2026-11-27, Alberte)`): "Hvad er Botox?", her 14-day follow-up sentence, "hyaluronidase"
  * in the dissolving FAQ, the Revanesse® FAQ in her words on every filler page, "Vores skinboostere",
- * the Structura text, kæbelinje's lead and "Godt til".
+ * the Structura text, kæbelinje's lead and "Godt til". Round three (2026-12-02, her e-mail
+ * "Hjemmeside", forwarded by the owner; marked `TODO: copy review (2026-12-02, Alberte)`): the
+ * skinbooster page's "Hvad er en skinbooster …", "Hvilke behandlinger tilbyder vi hos Fillox?" (in
+ * place of "Vores skinboostere") and "Hvor mange behandlinger skal jeg have?", the Profhilo page
+ * ("Profhilo og Profhilo Structura") and the microneedling page ("Microneedling med Dr. Pen"), and
+ * "injektion" / "injicere" for "sprøjte" in every treatment text (her "HUSK - skriv injektion og
+ * ikke sprøjte"), and the hub's structure (her "Samme opbygning på filler- og botoxsiderne"): the
+ * fillers page's order, hero with one intro → "Hvad er Botox?" → "Behandlingsområder"
+ * (`wrinkleAreaCards`) → the rest. The agency's sentences stay verbatim; three paragraphs that the
+ * page said twice are left out, and the heading "Hvilke typer rynker kan behandles?" (listed at the
+ * hub and in README → "Rettet 2/12-2026 (Albertes rettelser)").
  *
  * Without a live page (minimal content, generic fallbacks): hage, polyphil-hair, and the three new
  * filler pages (their one-liner is Alberte's card text). Copy marked
@@ -192,10 +211,12 @@ const fillerFaq = {
     question: "Hvornår kan jeg se resultatet?",
     answer: `Resultatet ses med det samme, men der vil være lidt hævelse. ${finalResult}`,
   }),
+  // "injiceret" (was "sprøjtet ind"; Alberte 2026-12-02: "HUSK - skriv injektion og ikke sprøjte").
+  // TODO: copy review (2026-12-02, Alberte)
   sideEffects: {
     question: "Er der bivirkninger?",
     answer:
-      "Rødme, hævelse, kløe, ømhed, ujævnheder og blå mærker er almindelige reaktioner, hvor filleren er sprøjtet ind. De kan komme med det samme eller lidt senere og varer op til en uge. Som ved alle injektioner er der en lille risiko for infektion, så kontakt en læge hurtigst muligt, hvis en betændelsesreaktion varer mere end en uge.",
+      "Rødme, hævelse, kløe, ømhed, ujævnheder og blå mærker er almindelige reaktioner, hvor filleren er injiceret. De kan komme med det samme eller lidt senere og varer op til en uge. Som ved alle injektioner er der en lille risiko for infektion, så kontakt en læge hurtigst muligt, hvis en betændelsesreaktion varer mere end en uge.",
   },
   aftercare: {
     question: "Hvad skal jeg undgå bagefter?",
@@ -253,10 +274,12 @@ const sharedFillerFaq = { faq: fillerFaqFallback, faqShared: true } as const;
 
 /** PRF (skin and hair): fillox.dk/prf-hudbehandling and /prf-mod-hartab. */
 const prfFaq = {
+  // "injiceres derefter i området" (was "sprøjtes derefter ind i området"; Alberte 2026-12-02: "HUSK -
+  // skriv injektion og ikke sprøjte"). TODO: copy review (2026-12-02, Alberte)
   how: {
     question: "Hvordan foregår behandlingen?",
     answer:
-      "Vi tager en lille mængde blod (15 ml) fra en vene i armen og adskiller plasmaet fra resten af blodet i en centrifuge. Plasmaet beriges og sprøjtes derefter ind i området med en meget tynd nål eller med mikroinjektioner.",
+      "Vi tager en lille mængde blod (15 ml) fra en vene i armen og adskiller plasmaet fra resten af blodet i en centrifuge. Plasmaet beriges og injiceres derefter i området med en meget tynd nål eller med mikroinjektioner.",
   },
   before: {
     question: "Hvordan forbereder jeg mig?",
@@ -356,8 +379,10 @@ const prfHarAbout: Pick<Detail, "facts" | "about" | "goodFor" | "faq"> = {
   // No result promised (before: "Det nærer hårsækkene, øger blodcirkulationen og styrker det hår, du
   // har."). Owner 2026-11-26: "ret det hele som du har skrevet til mig. alt fra punkt 1-9"; VEJ
   // 9319/2013 pkt. 6.2, https://www.retsinformation.dk/eli/retsinfo/2013/9319. TODO: copy review
+  // "injiceres direkte i hovedbunden" (was "sprøjtes direkte ind i …"; Alberte 2026-12-02: "HUSK -
+  // skriv injektion og ikke sprøjte"). TODO: copy review (2026-12-02, Alberte)
   about: [
-    "Vi kombinerer PRF (platelet-rich fibrin) fra dit eget blod med mesoterapi, hvor næringsstoffer, vitaminer og mineraler sprøjtes direkte ind i hovedbunden. Det kan nære hårsækkene, øge blodcirkulationen og styrke det hår, du har.",
+    "Vi kombinerer PRF (platelet-rich fibrin) fra dit eget blod med mesoterapi, hvor næringsstoffer, vitaminer og mineraler injiceres direkte i hovedbunden. Det kan nære hårsækkene, øge blodcirkulationen og styrke det hår, du har.",
     "Målet er både at stimulere ny hårvækst og at give håret mere glans og styrke. Behandlingen bruger kroppens egne ressourcer, kræver ingen kirurgi og tilpasses dine behov, og du kan gå direkte tilbage til hverdagen.",
   ],
   goodFor: ["Hårtab", "Tyndere hår", "Mere glans og styrke", "Både mænd og kvinder"],
@@ -441,6 +466,156 @@ const laserFacts = (price: number) => [
   // Was "Ingen, men husk solcreme" (two lines in the fact box, 2026-11-28); the sunscreen advice
   // stands in the FAQ. TODO: copy review
   { label: "Restitution", value: "Ingen" },
+];
+
+/* --------------------------------------- rynkebehandling: the areas of the two pages */
+
+/** The rynkebehandling category's second page, for the areas the hub does not cover. */
+const OTHER_OPTIONS = "andre-behandlingsmuligheder";
+
+/**
+ * Andre behandlingsmuligheder's two sections of areas (the agency's text, verbatim; see the header).
+ * Item ids are linked from the price list (content/prices.ts → treatmentAnchor), the legacy
+ * redirects (content/redirects.ts) and the hub's cards (`wrinkleAreaCards`): keep them stable.
+ */
+const otherAreaSections: TreatmentSection[] = [
+  {
+    id: "kosmetiske-problemstillinger",
+    title: "Kosmetiske problemstillinger",
+    items: [
+      {
+        id: "lip-flip",
+        title: "Lip flip – overlæbens form",
+        navLabel: "Lip flip",
+        paragraphs: [
+          "En lip flip er betegnelsen for en behandling, der har til formål at påvirke overlæbens stilling.",
+          "Den adskiller sig fra en fillerbehandling, hvor der tilføres volumen.",
+          "Hvilken løsning der eventuelt er relevant, afhænger blandt andet af læbernes anatomi og dine ønsker.",
+        ],
+      },
+      {
+        id: "gummy-smile",
+        title: "Gummy smile – synligt tandkød",
+        navLabel: "Gummy smile",
+        paragraphs: [
+          "Når en stor del af tandkødet bliver synligt ved smil, kaldes det ofte gummy smile.",
+          "Det kan skyldes flere forskellige forhold, blandt andet læbens bevægelse og placering, tandstilling eller tandkødets udformning.",
+          "En faglig vurdering er nødvendig for at afgøre årsagen og mulige behandlingsformer.",
+        ],
+      },
+      {
+        id: "nedadgaaende-mundvige",
+        title: "Nedadgående mundvige",
+        navLabel: "Mundvige",
+        paragraphs: [
+          "Mundvigenes placering påvirkes blandt andet af musklernes aktivitet, ansigtets anatomi og ændringer i huden over tid.",
+          "Der findes forskellige muligheder afhængigt af årsagen, men ikke alle er egnede til injektionsbehandling.",
+        ],
+      },
+      {
+        id: "tyggemuskler",
+        title: "Kraftige tyggemuskler og ansigtskontur",
+        navLabel: "Tyggemuskler",
+        paragraphs: [
+          "Tyggemusklernes størrelse kan påvirke ansigtets form og kæbens kontur.",
+          "Hvis du ønsker en vurdering af dette område, ser vi på både anatomi, muskelfunktion og eventuelle gener, før der tages stilling til relevante muligheder.",
+        ],
+      },
+      {
+        id: "platysma",
+        title: "Platysma – synlige halsbånd",
+        navLabel: "Platysma",
+        paragraphs: [
+          "Platysma er en overfladisk muskel på halsen, som hos nogle bliver tydeligere ved bevægelse eller med alderen.",
+          "Synlige halsbånd kan have forskellige årsager, og valg af behandling kræver en individuel vurdering.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "medicinske-problemstillinger",
+    title: "Medicinske problemstillinger",
+    items: [
+      {
+        id: "svedtendens",
+        title: "Overdreven svedtendens",
+        navLabel: "Svedtendens",
+        paragraphs: [
+          "Kraftig svedtendens, også kaldet hyperhidrose, kan påvirke hverdagen betydeligt.",
+          "Svedtendens kan have forskellige årsager, og det er vigtigt at vurdere, om der er behov for yderligere undersøgelse eller behandling.",
+          "Vi kan vejlede om, hvilke muligheder der eventuelt er relevante, og om der er behov for en lægelig vurdering.",
+        ],
+      },
+      {
+        id: "taenderskaeren",
+        title: "Tænderskæren og spændinger i kæben",
+        navLabel: "Tænderskæren",
+        paragraphs: [
+          "Tænderskæren, også kaldet bruksisme, kan være forbundet med slid på tænderne, spændinger eller ubehag i kæben.",
+          "Der findes forskellige mulige årsager og behandlingsformer. Ved symptomer fra tænder eller kæbeled kan en tandlægelig vurdering være nødvendig.",
+        ],
+      },
+    ],
+  },
+];
+
+/** An area of Andre behandlingsmuligheder as a hub card: its heading and first paragraph, linking to it there. */
+function otherAreaCard(item: TreatmentSectionItem): TreatmentSectionCard {
+  const [first] = item.paragraphs;
+  if (!item.id || typeof first !== "string") {
+    throw new Error(`treatments: "${item.title}" needs an id and a plain first paragraph to be a card on the hub`);
+  }
+  return { title: item.title, text: first, href: `${treatmentHref(OTHER_OPTIONS)}#${item.id}` };
+}
+
+/**
+ * The rynkebehandling hub's "Behandlingsområder" (Alberte 2026-12-02, forwarded by the owner: "Samme
+ * opbygning på filler- og botoxsiderne — Kan vi bruge samme enkle opbygning på siderne om filler og
+ * botox? Øverst får kunden en kort forklaring på, hvad behandlingen går ud på, og hvordan den
+ * virker. Derefter ser kunden, hvilke behandlinger og behandlingsområder vi tilbyder hos Fillox.";
+ * her example screenshot was missing from the e-mail): the fillers page's grid
+ * (components/treatment/TreatmentCardsSection), every area the two pages describe, no new text.
+ *
+ * - The hub's own areas first: the agency's items of "Hvilke typer rynker kan behandles?" (that
+ *   section until 2026-12-02; its intro opens the "vaelg-behandling" band, and its closing "Ved en
+ *   konsultation vurderer vi, hvilke muligheder der er relevante for netop det område, du ønsker
+ *   rådgivning om." is left out: "Vi forbedrer …" and "Hvad sker der ved en konsultation?" say it).
+ *   The first three are text only: the hub has no more about them than the card, so there is
+ *   nothing to link to. "Andre linjer og rynker" links to Andre behandlingsmuligheder (the section's
+ *   link until 2026-12-02, "Andre behandlingsmuligheder →"; ours, not the agency's). Ids kept.
+ * - Then every area of Andre behandlingsmuligheder, in its order: its heading and first paragraph,
+ *   linking to its section there (`otherAreaCard`).
+ * - Not here, as neither page has a section on it: Traptox (a price-list row without a link,
+ *   content/prices.ts) and "Botox for mænd" (its old URL redirects to the hub itself). The price
+ *   list's other areas (nefertiti lift, rygerynker, nose slimming, bunny lines, brynløft) have no
+ *   text on the site either.
+ * No prices: the rynkebehandling pages show none (see the header); "Se alle priser" beside the
+ * heading opens the /priser card.
+ */
+// TODO: copy review (2026-12-02, Alberte) — the order and the cards; the texts are the pages' own.
+const wrinkleAreaCards: TreatmentSectionCard[] = [
+  {
+    id: "rynker-i-panden",
+    title: "Rynker i panden",
+    text: "Vandrette linjer i panden opstår ofte, når vi løfter øjenbrynene. Med tiden kan linjerne også være synlige, når ansigtet er afslappet.",
+  },
+  {
+    id: "bekymringsrynken",
+    title: "Bekymringsrynken",
+    text: "De lodrette linjer mellem øjenbrynene opstår gennem musklernes bevægelser, blandt andet når vi koncentrerer os eller kniber øjnene sammen.",
+  },
+  {
+    id: "smilerynker",
+    title: "Smilerynker omkring øjnene",
+    text: "Smilerynker, også kaldet kragetæer, viser sig typisk, når vi smiler. De kan med tiden blive mere fremtrædende.",
+  },
+  {
+    id: "andre-linjer-og-rynker",
+    title: "Andre linjer og rynker",
+    text: "Linjer omkring munden, nedadvendte mundvige og forandringer i hudens struktur kan have andre årsager og kræve en anden tilgang.",
+    href: treatmentHref(OTHER_OPTIONS),
+  },
+  ...otherAreaSections.flatMap((section) => section.items ?? []).map(otherAreaCard),
 ];
 
 /* --------------------------------------------------------------- treatments */
@@ -639,9 +814,11 @@ export const treatments: Treatment[] = [
       ],
       faq: [
         {
+          // "injiceres" (was "sprøjtes ind"; Alberte 2026-12-02: "HUSK - skriv injektion og ikke sprøjte").
+          // TODO: copy review (2026-12-02, Alberte)
           question: "Hvordan foregår behandlingen?",
           answer:
-            "Vi starter med en analyse af dit ansigt, og sammen aftaler vi det ønskede resultat. Filleren sprøjtes ind med en meget tynd nål, og i kinderne placeres den normalt dybere i huden end i andre områder.",
+            "Vi starter med en analyse af dit ansigt, og sammen aftaler vi det ønskede resultat. Filleren injiceres med en meget tynd nål, og i kinderne placeres den normalt dybere i huden end i andre områder.",
         },
         fillerFaq.results("Det endelige resultat ses efter cirka en uge, når hævelsen har lagt sig."),
         fillerFaq.longevity(CHEEKS_JAW_LAST),
@@ -773,9 +950,11 @@ export const treatments: Treatment[] = [
       goodFor: ["Ujævnheder på næseryggen", "Formen på næsespidsen", "Et alternativ til kirurgi"],
       faq: [
         {
+          // "injiceres" (was "sprøjtes ind"; Alberte 2026-12-02: "HUSK - skriv injektion og ikke sprøjte").
+          // TODO: copy review (2026-12-02, Alberte)
           question: "Hvordan foregår behandlingen?",
           answer:
-            "Vi starter med en analyse af din næse, og sammen med lægen aftaler du det ønskede resultat. Filleren sprøjtes ind med en tynd nål under huden og over næsebenet.",
+            "Vi starter med en analyse af din næse, og sammen med lægen aftaler du det ønskede resultat. Filleren injiceres med en tynd nål under huden og over næsebenet.",
         },
         fillerFaq.results("Det endelige resultat ses efter cirka 2 uger, når hævelsen har lagt sig."),
         // No interval from Alberte for this area: the page's own "ca. 6–12 mdr" (facts above).
@@ -866,66 +1045,62 @@ export const treatments: Treatment[] = [
     detail: {
       // The source's H1, "Rynkebehandling – find den rette behandling hos Fillox", in two lines.
       headingAccent: "find den rette behandling hos Fillox",
+      // The hero's one intro (Alberte 2026-12-02: the fillers page's structure, see `wrinkleAreaCards`).
+      // The source's two paragraphs after it are not on the page since: "Der findes forskellige
+      // muligheder for at behandle rynker, men hvilken behandling der er relevant, afhænger af både
+      // årsagen til rynkerne, hudens tilstand og dine ønsker." (the "vaelg-behandling" band says it,
+      // and `metaDescription` keeps it) and "Hos Fillox møder du behandlere med sundhedsfaglig
+      // baggrund, som arbejder efter fælles faglige standarder og får løbende undervisning gennem
+      // Fillox Academy. Vi hjælper dig med at forstå mulighederne og finde frem til, hvad der giver
+      // mening for dig." ("Faglig kompetence hos Fillox" and the closing band say it). README →
+      // "Rettet 2/12-2026 (Albertes rettelser)".
       lead: "Rynker og fine linjer er en naturlig del af livet. Nogle opstår, når vi smiler eller rynker panden, mens andre bliver mere synlige i takt med, at huden ændrer sig.",
-      intro: [
-        "Der findes forskellige muligheder for at behandle rynker, men hvilken behandling der er relevant, afhænger af både årsagen til rynkerne, hudens tilstand og dine ønsker.",
-        "Hos Fillox møder du behandlere med sundhedsfaglig baggrund, som arbejder efter fælles faglige standarder og får løbende undervisning gennem Fillox Academy. Vi hjælper dig med at forstå mulighederne og finde frem til, hvad der giver mening for dig.",
-      ],
       // The source's second paragraph (it says what the page is about), shortened to ≤ 160 characters
-      // (168: cut off in search results); the page shows the source's own sentence. TODO: copy review
+      // (168: cut off in search results). The page showed the source's own sentence until 2026-12-02.
+      // TODO: copy review
       metaDescription:
         "Der findes forskellige muligheder for at behandle rynker. Hvilken behandling der er relevant, afhænger af årsagen, hudens tilstand og dine ønsker.",
       primaryCta: { label: "Book en konsultation", href: site.booking.href },
+      // As on the fillers page: a link to the cards. TODO: copy review (2026-12-02, Alberte)
+      secondaryCta: treatmentPage.areas.heroLink,
+      // Order since 2026-12-02 (Alberte: "Samme opbygning på filler- og botoxsiderne"), as
+      // /behandlinger/fillers: hero → what it is and how it works ("Hvad er Botox?") → the areas
+      // ("Behandlingsområder") → the rest in its earlier order.
       sections: [
+        // Alberte 2026-11-26 (forwarded by the owner), under "Botox": "Hvad er Botox" (her heading
+        // with a question mark, as the page's other question headings), her paragraph verbatim. The
+        // page's short "what it is and how it works" right under the hero since 2026-12-02, as "Hvad
+        // er filler?" on the fillers page (until then after the "vaelg-behandling" band).
+        // It names the product and its active substance (botulinumtoksin type A), a prescription
+        // medicine: lægemiddelloven § 66 forbids advertising it to the public, also on the clinic's
+        // own site (https://www.retsinformation.dk/eli/lta/2023/339). The owner was told and answered
+        // "gør hvad hun skriver og det samme gælder botox" (2026-11-26): an accepted § 66 risk (README
+        // "Før lancering" → "Botox og markedsføring"). Until 2026-11-27 it was held back.
+        // TODO: copy review (2026-11-27, Alberte)
         {
-          id: "typer-af-rynker",
-          title: "Hvilke typer rynker kan behandles?",
+          id: "hvad-er-botox",
+          title: "Hvad er Botox?",
           paragraphs: [
-            "Det er ikke alle rynker, der opstår på samme måde. Derfor findes der heller ikke én behandling, som passer til alle.",
+            "Botulinumtoksin type A er det aktive stof i en række lægemidler. Stoffet dæmper midlertidigt aktiviteten i udvalgte muskler, så de linjer, der opstår, når du for eksempel smiler eller rynker panden, kan blive mindre synlige. Behandlingen bruges blandt andet til pandelinjer, bekymringsrynken mellem brynene og smilerynker ved øjenkrogene.",
           ],
-          items: [
-            {
-              id: "rynker-i-panden",
-              title: "Rynker i panden",
-              paragraphs: [
-                "Vandrette linjer i panden opstår ofte, når vi løfter øjenbrynene. Med tiden kan linjerne også være synlige, når ansigtet er afslappet.",
-              ],
-            },
-            {
-              id: "bekymringsrynken",
-              title: "Bekymringsrynken",
-              paragraphs: [
-                "De lodrette linjer mellem øjenbrynene opstår gennem musklernes bevægelser, blandt andet når vi koncentrerer os eller kniber øjnene sammen.",
-              ],
-            },
-            {
-              id: "smilerynker",
-              title: "Smilerynker omkring øjnene",
-              paragraphs: [
-                "Smilerynker, også kaldet kragetæer, viser sig typisk, når vi smiler. De kan med tiden blive mere fremtrædende.",
-              ],
-            },
-            {
-              id: "andre-linjer-og-rynker",
-              title: "Andre linjer og rynker",
-              paragraphs: [
-                "Linjer omkring munden, nedadvendte mundvige og forandringer i hudens struktur kan have andre årsager og kræve en anden tilgang.",
-              ],
-            },
-          ],
-          closing: [
-            "Ved en konsultation vurderer vi, hvilke muligheder der er relevante for netop det område, du ønsker rådgivning om.",
-          ],
-          // TODO: copy review — not in the source: the hub's only link to its sister page (mundvige,
-          // lip flip, svedtendens …), labelled with that page's name. Remove it if Fillox prefers the
-          // source as written.
-          cta: { label: "Andre behandlingsmuligheder", href: treatmentHref("andre-behandlingsmuligheder") },
+        },
+        // The fillers page's grid (Alberte 2026-12-02), see `wrinkleAreaCards`. No prices on the
+        // cards (the rynkebehandling pages show none); the link beside the heading is the fillers
+        // grid's, to this page's /priser card. TODO: copy review (2026-12-02, Alberte)
+        {
+          id: treatmentPage.areas.id,
+          title: treatmentPage.areas.title,
+          cta: { label: treatmentPage.prices.allPricesLink.label, href: `${routes.prices}#${WRINKLES}` },
+          cards: wrinkleAreaCards,
         },
         {
           id: "vaelg-behandling",
           title: "Hvilken behandling passer til dine rynker?",
           surface: "band",
           paragraphs: [
+            // The intro of the source's "Hvilke typer rynker kan behandles?" (its four areas are the
+            // first cards of "Behandlingsområder" since 2026-12-02, `wrinkleAreaCards`).
+            "Det er ikke alle rynker, der opstår på samme måde. Derfor findes der heller ikke én behandling, som passer til alle.",
             "Valget afhænger først og fremmest af, hvorfor rynkerne er opstået.",
             [
               { text: "Mimiske rynker", strong: true },
@@ -942,24 +1117,11 @@ export const treatments: Treatment[] = [
             "Behandlingerne har forskellige formål, effekter og risici. Det er derfor vigtigt at vælge ud fra en individuel vurdering frem for blot at vælge en behandling ud fra navnet.",
           ],
         },
-        // Alberte 2026-11-26 (forwarded by the owner), under "Botox", in her order: "Hvad er Botox" (her
-        // heading with a question mark, as the page's other question headings) and "Vi forbedrer, vi
-        // forandrer ikke"; her paragraphs verbatim, not the agency's text. Placed right after the band
+        // Alberte 2026-11-26 (forwarded by the owner), under "Botox", after "Hvad er Botox": "Vi
+        // forbedrer, vi forandrer ikke", her paragraphs verbatim, not the agency's text. After the band
         // that introduces the muscle-relaxing treatment for mimic wrinkles, which "Behandlingen" and
-        // "dosis til din mimik" refer to.
-        // "Hvad er Botox?" names the product and its active substance (botulinumtoksin type A), a
-        // prescription medicine: lægemiddelloven § 66 forbids advertising it to the public, also on
-        // the clinic's own site (https://www.retsinformation.dk/eli/lta/2023/339). The owner was told
-        // and answered "gør hvad hun skriver og det samme gælder botox" (2026-11-26): an accepted
-        // § 66 risk (README "Før lancering" → "Botox og markedsføring"). Until 2026-11-27 it was held
-        // back. TODO: copy review (2026-11-27, Alberte)
-        {
-          id: "hvad-er-botox",
-          title: "Hvad er Botox?",
-          paragraphs: [
-            "Botulinumtoksin type A er det aktive stof i en række lægemidler. Stoffet dæmper midlertidigt aktiviteten i udvalgte muskler, så de linjer, der opstår, når du for eksempel smiler eller rynker panden, kan blive mindre synlige. Behandlingen bruges blandt andet til pandelinjer, bekymringsrynken mellem brynene og smilerynker ved øjenkrogene.",
-          ],
-        },
+        // "dosis til din mimik" refer to (and "Hvad er Botox?" at the top), and before the agency's
+        // "Hvad sker der ved en konsultation?".
         // Her second paragraph is the closing sentence she offered: "Hvis Fillox tilbyder gratis
         // opfølgning efter 14 dage, kan teksten afsluttes sådan." The price list already has "Kontrol
         // efter behandling – valgfri, ca. 14 dage efter – gratis" (content/prices.ts → konsultation),
@@ -1109,87 +1271,10 @@ export const treatments: Treatment[] = [
       // TODO: copy review — accessible name of the hero's jump links, and their short labels
       // (`navLabel`, the items' own words).
       jumpLabel: "Problemstillinger på siden",
-      // Item ids are linked from the price list (content/prices.ts → treatmentAnchor) and the legacy
-      // redirects (content/redirects.ts): keep them stable.
+      // The two sections of areas are `otherAreaSections` (above the array; the hub's cards link to
+      // their items): keep the item ids stable.
       sections: [
-        {
-          id: "kosmetiske-problemstillinger",
-          title: "Kosmetiske problemstillinger",
-          items: [
-            {
-              id: "lip-flip",
-              title: "Lip flip – overlæbens form",
-              navLabel: "Lip flip",
-              paragraphs: [
-                "En lip flip er betegnelsen for en behandling, der har til formål at påvirke overlæbens stilling.",
-                "Den adskiller sig fra en fillerbehandling, hvor der tilføres volumen.",
-                "Hvilken løsning der eventuelt er relevant, afhænger blandt andet af læbernes anatomi og dine ønsker.",
-              ],
-            },
-            {
-              id: "gummy-smile",
-              title: "Gummy smile – synligt tandkød",
-              navLabel: "Gummy smile",
-              paragraphs: [
-                "Når en stor del af tandkødet bliver synligt ved smil, kaldes det ofte gummy smile.",
-                "Det kan skyldes flere forskellige forhold, blandt andet læbens bevægelse og placering, tandstilling eller tandkødets udformning.",
-                "En faglig vurdering er nødvendig for at afgøre årsagen og mulige behandlingsformer.",
-              ],
-            },
-            {
-              id: "nedadgaaende-mundvige",
-              title: "Nedadgående mundvige",
-              navLabel: "Mundvige",
-              paragraphs: [
-                "Mundvigenes placering påvirkes blandt andet af musklernes aktivitet, ansigtets anatomi og ændringer i huden over tid.",
-                "Der findes forskellige muligheder afhængigt af årsagen, men ikke alle er egnede til injektionsbehandling.",
-              ],
-            },
-            {
-              id: "tyggemuskler",
-              title: "Kraftige tyggemuskler og ansigtskontur",
-              navLabel: "Tyggemuskler",
-              paragraphs: [
-                "Tyggemusklernes størrelse kan påvirke ansigtets form og kæbens kontur.",
-                "Hvis du ønsker en vurdering af dette område, ser vi på både anatomi, muskelfunktion og eventuelle gener, før der tages stilling til relevante muligheder.",
-              ],
-            },
-            {
-              id: "platysma",
-              title: "Platysma – synlige halsbånd",
-              navLabel: "Platysma",
-              paragraphs: [
-                "Platysma er en overfladisk muskel på halsen, som hos nogle bliver tydeligere ved bevægelse eller med alderen.",
-                "Synlige halsbånd kan have forskellige årsager, og valg af behandling kræver en individuel vurdering.",
-              ],
-            },
-          ],
-        },
-        {
-          id: "medicinske-problemstillinger",
-          title: "Medicinske problemstillinger",
-          items: [
-            {
-              id: "svedtendens",
-              title: "Overdreven svedtendens",
-              navLabel: "Svedtendens",
-              paragraphs: [
-                "Kraftig svedtendens, også kaldet hyperhidrose, kan påvirke hverdagen betydeligt.",
-                "Svedtendens kan have forskellige årsager, og det er vigtigt at vurdere, om der er behov for yderligere undersøgelse eller behandling.",
-                "Vi kan vejlede om, hvilke muligheder der eventuelt er relevante, og om der er behov for en lægelig vurdering.",
-              ],
-            },
-            {
-              id: "taenderskaeren",
-              title: "Tænderskæren og spændinger i kæben",
-              navLabel: "Tænderskæren",
-              paragraphs: [
-                "Tænderskæren, også kaldet bruksisme, kan være forbundet med slid på tænderne, spændinger eller ubehag i kæben.",
-                "Der findes forskellige mulige årsager og behandlingsformer. Ved symptomer fra tænder eller kæbeled kan en tandlægelig vurdering være nødvendig.",
-              ],
-            },
-          ],
-        },
+        ...otherAreaSections,
         {
           id: "individuel-vurdering",
           title: "En individuel vurdering kommer først",
@@ -1278,48 +1363,68 @@ export const treatments: Treatment[] = [
         { label: "Holdbarhed", value: "ca. 6–12 mdr" },
         { label: "Restitution", value: "Op til 24 timer" },
       ],
-      // Alberte 2026-11-26 (forwarded by the owner): "Hvad er forskellen på skinbooster og filler?",
-      // "Vores skinboostere" (three products) and "Hvilken behandling passer til din hud?", verbatim.
-      // "Vores skinboostere" is a group block (since 2026-11-27; before, it had no heading): her
-      // heading as an h3 with the three products under it as h4s (her titles, "Ejal40 · Fokus på
-      // fugt" …), so the outline is "Om behandlingen" → "Vores skinboostere" → the products. Fix: her last polynukleotider sentence, "Tilbyder til ansigt, urner
-      // øjnen og hår", → "Vi tilbyder behandlingen i ansigtet, under øjnene og i hårbunden." (the
-      // price list's PolyPhil classic / med HA, eye and Hair rows, content/prices.ts). Her "40 mg
-      // hyaluronsyre pr. 2 ml" is the source the earlier text lacked ("40 mg", no volume). The block
-      // ids are anchors: Profhilo links #polynukleotider. Polynukleotider: the agency's draft (Drive)
+      // Alberte 2026-11-26 (forwarded by the owner): "Hvad er forskellen på skinbooster og filler?" and
+      // "Hvilken behandling passer til din hud?", verbatim except one sentence (below). Alberte
+      // 2026-12-02 (e-mail "Hjemmeside", "Skinboostere og Profhilo"): "Hvad er en skinbooster, og
+      // hvordan adskiller Profhilo sig?" (first: what the treatment is, as she asks of the filler and
+      // botox pages too) and "Hvilke behandlinger tilbyder vi hos Fillox?" (her list, bold names as she
+      // wrote them), verbatim; her third text is the FAQ's "Hvor mange behandlinger skal jeg have?".
+      // Her list replaces the group "Vores skinboostere" (2026-11-26/27: h4s "Ejal40 · Fokus på fugt",
+      // "Sunekos · Fokus på hudstruktur og fine linjer", "Polynukleotider · Fokus på struktur og
+      // spændstighed", with "40 mg hyaluronsyre pr. 2 ml", "seks aminosyrer", "oprenset DNA fra fisk"
+      // and a "Målet er …" sentence each), which said the same at greater length; it adds Profhilo
+      // (linked to its page). Kept from the group: "Vi tilbyder behandlingen i ansigtet, under øjnene og
+      // i hårbunden." (her 2026-11-26 fix of "Tilbyder til ansigt, urner øjnen og hår"; the price
+      // list's PolyPhil classic / med HA, eye and Hair rows), which the new list does not say. "Ejal40",
+      // not her "Ejal 40": the site's spelling and the maker's (Medixa srl) since 2026-11-27. Left out
+      // of "Hvad er forskellen …": "Afhængigt af produktet kan målet være at øge hudens fugtindhold,
+      // gøre hudstrukturen mere jævn eller blødgøre fine linjer.", which the new first block says
+      // ("for eksempel dens fugt, elasticitet eller struktur"). The list items keep the group's
+      // anchors (#ejal-40, #sunekos, #polynukleotider). Polynukleotider: the agency's draft (Drive)
       // asks for the product documentation to be checked before a categorical text (README).
-      // TODO: copy review (2026-11-26, Alberte)
+      // TODO: copy review (2026-12-02, Alberte)
       aboutBlocks: [
         {
-          title: "Hvad er forskellen på skinbooster og filler?",
+          title: "Hvad er en skinbooster, og hvordan adskiller Profhilo sig?",
           paragraphs: [
-            "En skinbooster er en injektionsbehandling med fokus på hudens kvalitet. Afhængigt af produktet kan målet være at øge hudens fugtindhold, gøre hudstrukturen mere jævn eller blødgøre fine linjer. Filler bruges primært til at tilføre volumen eller fremhæve konturer, for eksempel i læberne, ved kindbenene eller langs kæbelinjen. Begge typer behandling kan indeholde hyaluronsyre, og valget afhænger af, hvad du ønsker at opnå.",
+            "Skinbooster er en samlebetegnelse for behandlinger, der har til formål at forbedre hudens kvalitet, for eksempel dens fugt, elasticitet eller struktur. Produkterne har forskelligt indhold og bruges efter forskellige behandlingsplaner. Profhilo er et specifikt produkt i denne gruppe. Det kombinerer hyaluronsyre med to forskellige molekylvægte og bruges blandt andet, når målet er at forbedre hudens fugt og elasticitet.",
           ],
         },
         {
-          // TODO: copy review (2026-11-27, Alberte)
-          title: "Vores skinboostere",
+          title: "Hvad er forskellen på skinbooster og filler?",
+          paragraphs: [
+            "En skinbooster er en injektionsbehandling med fokus på hudens kvalitet. Filler bruges primært til at tilføre volumen eller fremhæve konturer, for eksempel i læberne, ved kindbenene eller langs kæbelinjen. Begge typer behandling kan indeholde hyaluronsyre, og valget afhænger af, hvad du ønsker at opnå.",
+          ],
+        },
+        {
+          title: "Hvilke behandlinger tilbyder vi hos Fillox?",
           paragraphs: [],
-          blocks: [
+          list: [
             {
-              id: "ejal-40",
-              title: "Ejal40 · Fokus på fugt",
-              paragraphs: [
-                "Ejal40 indeholder 40 mg hyaluronsyre pr. 2 ml. Hyaluronsyre binder vand, og behandlingen kan være relevant, hvis din hud føles tør eller ser mat ud. Målet er et mere fugtmættet og glat udseende med mere glød.",
+              id: "sunekos",
+              text: [
+                { text: "Sunekos", strong: true },
+                " kombinerer hyaluronsyre og aminosyrer. Behandlingen bruges med fokus på hudens fugt og elasticitet og på fine linjer.",
               ],
             },
             {
-              id: "sunekos",
-              title: "Sunekos · Fokus på hudstruktur og fine linjer",
-              paragraphs: [
-                "Sunekos kombinerer hyaluronsyre og seks aminosyrer. Behandlingen kan være relevant, hvis du ønsker en glattere hudstruktur og mindre synlige fine linjer. Målet er en diskret forbedring af hudens udseende, som varierer fra person til person.",
+              id: "ejal-40",
+              text: [
+                { text: "Ejal40", strong: true },
+                " er en hyaluronsyrebaseret skinbooster, der bruges med fokus på hudens fugt og smidighed.",
               ],
             },
             {
               id: "polynukleotider",
-              title: "Polynukleotider · Fokus på struktur og spændstighed",
-              paragraphs: [
-                "Polynukleotider er kæder af DNA-byggesten. I produkter til æstetisk behandling er de ofte fremstillet af oprenset DNA fra fisk. Behandlingen kan være relevant, hvis du ønsker at arbejde med hudens struktur, spændstighed eller fine linjer. Vi tilbyder behandlingen i ansigtet, under øjnene og i hårbunden.",
+              text: [
+                { text: "Polynukleotider", strong: true },
+                " er DNA-fragmenter, der bruges i injektionsbehandlinger med fokus på hudens kvalitet og struktur. Vi tilbyder behandlingen i ansigtet, under øjnene og i hårbunden.",
+              ],
+            },
+            {
+              text: [
+                { text: "Profhilo", strong: true, href: treatmentHref("profhilo") },
+                " er en hyaluronsyrebaseret behandling med fokus på hudens fugt og elasticitet.",
               ],
             },
           ],
@@ -1331,15 +1436,22 @@ export const treatments: Treatment[] = [
           ],
         },
       ],
-      // In Alberte's words (her intro and the polynukleotider block). Was "Slap hud og rynker", "Mørke
-      // rande og poser under øjnene", "Hudtone og elasticitet", "Fugt og spændstighed": the old Ejal40
-      // and Sunekos texts' claims, which her texts no longer make. TODO: copy review (2026-11-26, Alberte)
+      // In Alberte's words (her intro, and her 2026-11-26 polynukleotider heading "Fokus på struktur og
+      // spændstighed"; her 2026-12-02 list says "hudens kvalitet og struktur", "fugt og elasticitet").
+      // Was "Slap hud og rynker", "Mørke rande og poser under øjnene", "Hudtone og elasticitet", "Fugt
+      // og spændstighed": the old Ejal40 and Sunekos texts' claims, which her texts no longer make.
+      // TODO: copy review (2026-11-26, Alberte)
       goodFor: ["Mere fugt i huden", "En glattere hudstruktur", "Mindre synlige fine linjer", "Hudens struktur og spændstighed"],
       faq: [
         {
+          // Alberte 2026-12-02 ("Skinboostere og Profhilo"), verbatim. Was the live site's schedules: "Med
+          // Ejal40 gentager du behandlingen 2–3 uger efter den første og vedligeholder derefter 1–2 gange
+          // om året. Sunekos gives som et forløb på 3–4 behandlinger med 1–2 ugers mellemrum og derefter en
+          // opfølgning cirka hver 6. måned." (still in the blog article "Skinbooster eller Profhilo").
+          // TODO: copy review (2026-12-02, Alberte)
           question: "Hvor mange behandlinger skal jeg have?",
           answer:
-            "Med Ejal40 gentager du behandlingen 2–3 uger efter den første og vedligeholder derefter 1–2 gange om året. Sunekos gives som et forløb på 3–4 behandlinger med 1–2 ugers mellemrum og derefter en opfølgning cirka hver 6. måned.",
+            "Hudens respons udvikler sig gradvist. Når målet er at forbedre hudens kvalitet, planlægger vi derfor ofte flere behandlinger med mellemrum. Det giver tid til at vurdere, hvordan huden reagerer, og om behandlingsplanen skal justeres. Ved konsultationen vurderer vi, hvor mange behandlinger der passer til din hud og det, du gerne vil opnå.",
         },
         {
           question: "Hvornår kan jeg se resultatet?",
@@ -1357,10 +1469,12 @@ export const treatments: Treatment[] = [
         // fillox.dk/skinbooster/ejal-40 and /profhilo: "De første 12 timer … ikke gnide eller massere
         // området … Man bør også undgå … makeup/hudcreme, … sauna, træne samt … ekstra kolde eller varme
         // temperaturer". TODO: fagligt tjek (læge): do the 12 hours cover the second half too?
+        // Word joiners (⁠) after the dashes: "24–" / "72 timer" broke at 320 and 390px
+        // (ARCHITECTURE → "Line breaks"); the FAQPage structured data drops them (faqQuestion).
         {
           question: "Kan jeg gå på arbejde dagen efter?",
           answer:
-            "Ja. Stikkene kan ligne myggestik, men de forsvinder som regel inden for 12–24 timer, og der kan komme et par blå mærker. De første 12 timer skal du lade være med at gnide eller massere området og undgå makeup og hudcreme, sauna, træning og stærk kulde eller varme. Efter Sunekos omkring øjnene kan der være hævelse i 24–72 timer.",
+            "Ja. Stikkene kan ligne myggestik, men de forsvinder som regel inden for 12–⁠24 timer, og der kan komme et par blå mærker. De første 12 timer skal du lade være med at gnide eller massere området og undgå makeup og hudcreme, sauna, træning og stærk kulde eller varme. Efter Sunekos omkring øjnene kan der være hævelse i 24–⁠72 timer.",
         },
       ],
     },
@@ -1370,16 +1484,40 @@ export const treatments: Treatment[] = [
     name: "Profhilo",
     categorySlug: "hudforbedring",
     priceFrom: lowestListPrice("profhilo"),
-    short: "Hyaluronsyre, der stimulerer kollagen og elastin, til løs hud i ansigtet og på halsen.",
+    // The /behandlinger card. From Alberte's lead (2026-12-02: "Profhilo er en injektionsbehandling med
+    // hyaluronsyre. Den bruges til at forbedre hudens fugt og elasticitet og til at behandle let
+    // hudslaphed og kreppet væv."); was "Hyaluronsyre, der stimulerer kollagen og elastin, til løs hud
+    // i ansigtet og på halsen.", the old page's claim her text dropped.
+    // TODO: copy review (2026-12-02, Alberte)
+    short: "Injektionsbehandling med hyaluronsyre til hudens fugt og elasticitet og til let hudslaphed.",
     detail: {
-      // Claims that need documentation are left out (owner 2026-11-26: "ret det hele som du har
-      // skrevet til mig. alt fra punkt 1-9"; lov om markedsføring af sundhedsydelser § 2, stk. 4, VEJ
-      // 9319/2013 pkt. 6.2 and 12, https://www.retsinformation.dk/eli/retsinfo/2013/9319): "en ny type
-      // hyaluronsyre" (fillox.dk/skinbooster/profhilo, which itself names an award from 2016), "…, en
-      // effekt du ikke får med traditionelle fillers" (about) and "Resultatet ses med det samme" (FAQ;
-      // the live page: "Resultaterne … er øjeblikkelige", and also "du ofte kan se en klar forbedring
-      // allerede efter én behandling"). "en type hyaluronsyre" as in content/blog.ts. TODO: copy review
-      lead: "Profhilo er en type hyaluronsyre til løs hud i ansigtet og på halsen. Den stimulerer hudens eget kollagen og elastin for et naturligt resultat.",
+      // Alberte 2026-12-02 (e-mail "Hjemmeside", "Profhilo og Profhilo Structura"): her heading is the
+      // H1 and her first paragraph the lead (as the skinbooster page, 2026-11-26), "Hvad er forskellen?"
+      // the "Om behandlingen" block, verbatim except: her note "(HUSK - skriv injektion og ikke
+      // sprøjte)" (done on the whole site, README), "injekceres i ansigtet, hals delcotte.," → "injiceres
+      // i ansigtet, på halsen og i décolletéen.", "kontur - subtil løft og vævsstøtte" → "kontur med et
+      // subtilt løft og støtte til vævet", her bold "to behandlinger med 30 dages mellemrum" set as
+      // plain text (bold on the site only leads a paragraph, as "Profhilo Structura" here). Her text
+      // replaces: the lead "Profhilo er en type hyaluronsyre til løs hud i ansigtet og på halsen. Den
+      // stimulerer hudens eget kollagen og elastin for et naturligt resultat.", the two "Om
+      // behandlingen" paragraphs ("Profhilo er fremstillet i Schweiz med en patenteret teknologi. Takket
+      // være termisk tværbinding …", "Profhilo stimulerer produktionen af flere typer kollagen og
+      // elastin. Vi sprøjter produktet ind i 5 punkter på hver side af ansigtet, 1 ml på hver side.")
+      // and the block "Profhilo Structura og polynukleotider" (2026-11-27: Structura "beregnet til at
+      // blive injiceret i fedtvævet i siden af ansigtet", from IBSA's own sources, and "Læs om
+      // polynukleotider" → the skinbooster page, which now lists Profhilo too). The Structura prices are
+      // the price list's "Profhilo Structura 2 ml" rows (tagged "profhilo" in content/prices.ts).
+      // Her first paragraph is split: its first two sentences are the lead, the other two ("Det
+      // særlige ved Profhilo …") open "Om behandlingen" (`about`). As one lead it made the tallest
+      // hero on the site (7 lines at 1440px, 10 at 1024; "Book tid" below a 900px-high window) and
+      // repeated the "Godt til" box. "en høj og lav koncentration af hyaluronsyre" is hers, verbatim:
+      // a question to her (README → "Rettet 2/12-2026", Profhilo).
+      // TODO: copy review (2026-12-02, Alberte)
+      heading: "Profhilo og Profhilo Structura",
+      lead: "Profhilo er en injektionsbehandling med hyaluronsyre. Den bruges til at forbedre hudens fugt og elasticitet og til at behandle let hudslaphed og kreppet væv.",
+      // ≤ 160 characters, in her words. TODO: copy review (2026-12-02, Alberte)
+      metaDescription:
+        "Profhilo og Profhilo Structura hos Fillox: injektionsbehandlinger med hyaluronsyre til hudens fugt og elasticitet og til kindernes fylde og kontur.",
       heroImage: categoryImage("hudforbedring"),
       facts: [
         { label: "Pris", value: from(lowestListPrice("profhilo")) },
@@ -1387,42 +1525,35 @@ export const treatments: Treatment[] = [
         { label: "Holdbarhed", value: "ca. 12 mdr" },
         { label: "Restitution", value: "12–24 timer" },
       ],
+      // The rest of her first paragraph (see `lead`). TODO: copy review (2026-12-02, Alberte)
       about: [
-        "Profhilo er fremstillet i Schweiz med en patenteret teknologi. Takket være termisk tværbinding er hyaluronsyren modstandsdygtig over for det enzym, der naturligt nedbryder den, så effekten holder længe.",
-        "Profhilo stimulerer produktionen af flere typer kollagen og elastin. Vi sprøjter produktet ind i 5 punkter på hver side af ansigtet, 1 ml på hver side.",
+        "Det særlige ved Profhilo er dens patenterede teknologi, der med varme stabiliserer to typer hyaluronsyre med forskellig molekylvægt. Det gør det muligt at samle en høj og lav koncentration af hyaluronsyre i et produkt, der fordeler sig i vævet.",
       ],
-      // Alberte 2026-11-26 (forwarded by the owner): "Under skinbooster: PROFHILO mangler du også
-      // Profhilo Structura og polyneokleotider (se matirale om tekst hertil, som Anette har delt med dig
-      // på drev)". Anette's Drive document has no Structura text (only the old Profhilo text) and only a
-      // short polynukleotider intro. So (2026-11-27): two facts about Structura, no performance claim,
-      // from the fact-check of 2026-11-26 (IBSA's press release "IBSA Derma presenta Profhilo
-      // Structura", Milan, 1 October 2024, https://www.ibsaitaly.it/en/dam/jcr:bb96496d-2a97-4424-9fa3-e300d1d8bcae/Comunicato%20Stampa%20-%20IBSA%20Derma%20presenta%20Profhilo%20Structura.pdf;
-      // IBSA group news, https://www.ibsagroup.com/media/news/2024/profhilo-structura-the-new-frontier-in-the-restoration-of-facial-adipose-tissue.html;
-      // the IBSA-sponsored study injected the lateral cheek fat compartment,
-      // https://pmc.ncbi.nlm.nih.gov/articles/PMC10801275/). The official indication, "ripristino del
-      // tessuto adiposo", is left out: it reads as an effect claim. Then the link to Alberte's
-      // polynukleotider text on the skinbooster page. The Structura prices are the price list's
-      // "Profhilo Structura 2 ml" rows (tagged "profhilo" in content/prices.ts), shown in this page's
-      // price section. Was (2026-11-26) only "Vi tilbyder også Profhilo Structura og polynukleotider.".
-      // The facts and the FAQ above are Profhilo's own. "Profhilo" without ®, as on the rest of the
-      // page; "fra IBSA Derma" next to the product's name, so it cannot read as the hyaluronsyre's
-      // origin. TODO: copy review (2026-11-27, Alberte)
       aboutBlocks: [
         {
-          title: "Profhilo Structura og polynukleotider",
+          title: "Hvad er forskellen?",
           paragraphs: [
-            "Vi tilbyder også Profhilo Structura fra IBSA Derma, firmaet bag Profhilo. Det er et produkt med hyaluronsyre, som er beregnet til at blive injiceret i fedtvævet i siden af ansigtet.",
+            [
+              { text: "Profhilo", strong: true },
+              " har fokus på hudens fugt, smidighed og elasticitet og kan injiceres i ansigtet, på halsen og i décolletéen.",
+            ],
+            [
+              { text: "Profhilo Structura", strong: true },
+              " er udviklet til det overfladiske fedtvæv under huden i ansigtet. Med alderen kan fedtvævet ændre fylde og placering, så kinderne bliver fladere eller mere indsunkne. Structura kan være relevant, hvis du ønsker at understøtte kindernes fylde og kontur med et subtilt løft og støtte til vævet.",
+            ],
+            "Begge forløb starter som udgangspunkt med to behandlinger med 30\u00a0dages mellemrum. Ved en konsultation taler vi om, hvad du gerne vil opnå, og vurderer, hvilken behandling der passer bedst til dig, og om der er behov for vedligeholdelse.",
           ],
-          link: { label: "Læs om polynukleotider", href: `${treatmentHref("skinbooster")}#polynukleotider` },
         },
       ],
-      goodFor: ["Løs hud i ansigtet", "Løs hud på halsen", "Naturlige anti-age-resultater"],
+      // In Alberte's words (2026-12-02), as on the skinbooster page. Was "Løs hud i ansigtet", "Løs hud
+      // på halsen", "Naturlige anti-age-resultater". A no-break space in "kreppet væv": "væv"
+      // stood alone on the second line at 320px. TODO: copy review (2026-12-02, Alberte)
+      goodFor: ["Hudens fugt og elasticitet", "Let hudslaphed og kreppet væv", "Ansigt, hals og décolleté", "Kindernes fylde og kontur"],
+      // "Hvor mange behandlinger skal jeg have?" is gone (2026-12-02): its "Gentag behandlingen 4–6 uger
+      // efter den første …, selvom mange ser en tydelig forbedring efter én. Derefter er det en fordel at
+      // vedligeholde 1–2 gange om året." contradicted Alberte's "to behandlinger med 30 dages
+      // mellemrum", which "Om behandlingen" now says.
       faq: [
-        {
-          question: "Hvor mange behandlinger skal jeg have?",
-          answer:
-            "Gentag behandlingen 4–6 uger efter den første for det bedste resultat, selvom mange ser en tydelig forbedring efter én. Derefter er det en fordel at vedligeholde 1–2 gange om året.",
-        },
         {
           question: "Hvornår kan jeg se resultatet?",
           answer:
@@ -1436,10 +1567,11 @@ export const treatments: Treatment[] = [
         // fillox.dk/skinbooster/ejal-40 and /profhilo: "De første 12 timer … ikke gnide eller massere
         // området … Man bør også undgå … makeup/hudcreme, … sauna, træne samt … ekstra kolde eller varme
         // temperaturer". TODO: fagligt tjek (læge): do the 12 hours cover the second half too?
+        // A word joiner (⁠) after the dash: "12–" / "24 timer" broke at 768, 1024 and 1440px.
         {
           question: "Kan jeg gå på arbejde dagen efter?",
           answer:
-            "Ja. Stikkene kan ligne myggestik, men de forsvinder normalt inden for 12–24 timer, og der kan komme et par blå mærker. De første 12 timer skal du lade være med at gnide eller massere området og undgå makeup og hudcreme, sauna, træning og stærk kulde eller varme.",
+            "Ja. Stikkene kan ligne myggestik, men de forsvinder normalt inden for 12–⁠24 timer, og der kan komme et par blå mærker. De første 12 timer skal du lade være med at gnide eller massere området og undgå makeup og hudcreme, sauna, træning og stærk kulde eller varme.",
         },
       ],
     },
@@ -1449,44 +1581,93 @@ export const treatments: Treatment[] = [
     name: "Microneedling",
     categorySlug: "hudforbedring",
     priceFrom: lowestListPrice("microneedling"),
-    // On /behandlinger and Alberte's offers (content/team.ts). "kan give", as the lead (before:
-    // "… egen kollagen for jævnere tekstur og glød."; "eget": kollagen is neuter, as in Profhilo's
-    // lead). Owner 2026-11-26: "ret det hele som du har skrevet til mig. alt fra punkt 1-9"; VEJ
-    // 9319/2013 pkt. 6.2, https://www.retsinformation.dk/eli/retsinfo/2013/9319. TODO: copy review
+    // On /behandlinger and Alberte's offers (content/team.ts). "kan give" (before: "… egen kollagen
+    // for jævnere tekstur og glød."; "eget": kollagen is neuter). Owner 2026-11-26: "ret det hele som
+    // du har skrevet til mig. alt fra punkt 1-9"; VEJ 9319/2013 pkt. 6.2,
+    // https://www.retsinformation.dk/eli/retsinfo/2013/9319. TODO: copy review
     short: "Stimulerer hudens eget kollagen og kan give jævnere tekstur og glød.",
     detail: {
-      // Also the meta description. No result promised (before: "… giver en sund hudkvalitet … Huden
-      // strammes op, fugtes og beroliges."; FAQ "Du ser en effekt med det samme, men den bedste effekt
-      // ses 1–2 uger senere."). Owner 2026-11-26: "ret det hele som du har skrevet til mig. alt fra
-      // punkt 1-9"; VEJ 9319/2013 pkt. 6.2, https://www.retsinformation.dk/eli/retsinfo/2013/9319.
-      // TODO: copy review
-      lead: "Microneedling med Infini kan give en sund hudkvalitet med naturlige ingredienser. Behandlingen kan stramme huden op, fugte og berolige den.",
+      // Alberte 2026-12-02 (e-mail "Hjemmeside", "Microneedling med Dr. Pen"): her heading is the H1 and
+      // her first paragraph the lead (as the skinbooster and Profhilo pages), "Godt til" the box,
+      // "Microneedling alene, med NCTF eller med exosomer" the "Om behandlingen" block (her bullets as
+      // a list), and "Første gang med microneedling?" and "Hvordan ser huden ud bagefter?" FAQ
+      // questions (how many treatments and the days after, as on the other pages). Verbatim except:
+      // "Behandlingen tager ca. 45 minutter." is the Varighed fact (was "ca. 30 min") rather than a
+      // sentence right above it; her bold "Dr. Pen" and that sentence are plain text (bold on the
+      // site only leads a paragraph or list item); "Forbedre hudstruktur" → "Bedre hudstruktur" and
+      // "Hydering." → "Hydrering", like the other points; "om hvilket supplement der passer til din
+      // hud, dens behov og her din ønsker til resultat." → "hvilket supplement der passer til din hud,
+      // dens behov og dine ønsker til resultatet."; "hvilke områder og din hud behov" → "hvilke områder
+      // og behov i din hud"; "forbedring i hudens struktur/væv" → "forbedringen i hudens struktur";
+      // "Oftes anbefaler vi et forløb af 3 behandlinger m 4-6 uger mellem" → "Oftest anbefaler vi et
+      // forløb på 3 behandlinger med 4–6 ugers mellemrum." (a word joiner after the dash: "4–" / "6
+      // ugers" broke at 320–1440px). Restitution "Nogle dage" (was "1–3 dage") after her "Reaktionen aftager som
+      // regel i løbet af nogle dage". Her text replaces: the lead "Microneedling med Infini kan give en
+      // sund hudkvalitet med naturlige ingredienser. Behandlingen kan stramme huden op, fugte og berolige
+      // den.", the "Om behandlingen" paragraphs (Infini-mesoterapi, NCTF 135 HA, "Vi behandler oftest
+      // ansigt og nakke, men også bagsiden af hænderne, indersiden af armene, ben og mave."), "Godt til"
+      // ("Fine linjer og rynker", "Dehydreret hud", "Grå og blød hud", "Tynd og løs hud") and the FAQ
+      // "Er der bivirkninger?" ("Rødme og ømhed i området er normalt i 24–72 timer efter
+      // behandlingen.", which her "kan vare op til en uge" contradicts) and "Hvornår kan jeg se
+      // resultatet?" ("Mange ser en effekt med det samme, men den bedste effekt ses typisk 1–2 uger
+      // senere. Vi anbefaler mindst tre behandlinger for et langtidsholdbart resultat."), which her
+      // "gradvist" and "3 behandlinger med 4–6 ugers mellemrum" contradict; "Første gang med
+      // microneedling?" says how and when. The price list has microneedling alone and with
+      // NCTF 135 HA, no exosomer row (README). TODO: copy review (2026-12-02, Alberte)
+      // A no-break space in "Dr. Pen" (H1 and lead): "Dr." ended a line of the lead at 360, 375 and
+      // 1024px. The meta description keeps the plain space (meta text never carries joiners).
+      heading: "Microneedling med Dr. Pen",
+      lead: "Hos Fillox udfører vi microneedling med Dr. Pen. De fine nåle laver små, kontrollerede mikrokanaler i huden og sætter gang i hudens naturlige helingsproces, hvor der blandt andet dannes nyt kollagen. Det kan gradvist forbedre hudens struktur.",
+      // ≤ 160 characters, in her words. TODO: copy review (2026-12-02, Alberte)
+      metaDescription:
+        "Microneedling med Dr. Pen hos Fillox sætter gang i hudens naturlige helingsproces, hvor der dannes nyt kollagen, og kan gradvist forbedre hudens struktur.",
       heroImage: categoryImage("hudforbedring"),
       facts: [
         { label: "Pris", value: from(lowestListPrice("microneedling")) },
-        { label: "Varighed", value: "ca. 30 min" },
+        { label: "Varighed", value: "ca. 45 min" },
         { label: "Holdbarhed", value: "ca. 12 mdr" },
-        { label: "Restitution", value: "1–3 dage" },
+        { label: "Restitution", value: "Nogle dage" },
       ],
-      about: [
-        "En pen føres forsigtigt hen over huden og skaber tusindvis af mikroskopiske kanaler. Samtidig tilfører vi Infini-mesoterapi med hyaluronsyre, vitaminer, co-enzymer, mineraler, antioxidanter og peptider. Du kan også vælge microneedling med NCTF 135 HA.",
-        "Vi behandler oftest ansigt og nakke, men også bagsiden af hænderne, indersiden af armene, ben og mave.",
+      aboutBlocks: [
+        {
+          title: "Microneedling alene, med NCTF eller med exosomer",
+          paragraphs: [
+            "Ved konsultationen vurderer vi sammen med dig, hvilket supplement der passer til din hud, dens behov og dine ønsker til resultatet.",
+          ],
+          list: [
+            {
+              id: "nctf",
+              text: [
+                { text: "NCTF", strong: true },
+                " indeholder blandt andet hyaluronsyre, som binder vand, og aminosyrer. Det kan være relevant, hvis du ønsker at have ekstra fokus på hudens fugt og glød.",
+              ],
+            },
+            {
+              id: "exosomer",
+              text: [
+                { text: "Exosomer", strong: true },
+                " er små partikler, der indgår i cellernes kommunikation. Sammen med din behandler kan du vælge, hvilke områder og behov i din hud forløbet skal fokusere på, fx ujævn pigmentering, fine linjer, manglende glød eller fugt.",
+              ],
+            },
+          ],
+        },
       ],
-      goodFor: ["Fine linjer og rynker", "Dehydreret hud", "Grå og blød hud", "Tynd og løs hud"],
+      goodFor: ["Aknear og ujævn hudstruktur", "Fine linjer", "Synlige, forstørrede porer", "Bedre hudstruktur", "Hydrering"],
       faq: [
+        {
+          question: "Første gang med microneedling?",
+          answer:
+            "Hvis det er første gang, anbefaler vi typisk et forløb med flere behandlinger. Huden har brug for tid til at hele mellem behandlingerne, og forbedringen i hudens struktur udvikler sig gradvist. Din behandler vurderer, hvor mange behandlinger der passer til din hud og det, du gerne vil opnå. Oftest anbefaler vi et forløb på 3\u00a0behandlinger med 4–\u20606\u00a0ugers mellemrum.",
+        },
         {
           question: "Gør det ondt?",
           answer:
             "Vi lægger bedøvende creme på området før behandlingen, så de fleste beskriver det som ubehag snarere end smerte.",
         },
         {
-          question: "Hvornår kan jeg se resultatet?",
+          question: "Hvordan ser huden ud bagefter?",
           answer:
-            "Mange ser en effekt med det samme, men den bedste effekt ses typisk 1–2 uger senere. Vi anbefaler mindst tre behandlinger for et langtidsholdbart resultat.",
-        },
-        {
-          question: "Er der bivirkninger?",
-          answer: "Rødme og ømhed i området er normalt i 24–72 timer efter behandlingen.",
+            "Lige efter behandlingen kan huden være rød, varm, øm eller let hævet, lidt som ved en mild solskoldning. Reaktionen aftager som regel i løbet af nogle dage, men kan vare op til en uge. Du får vejledning i, hvordan du plejer huden efter behandlingen.",
         },
         {
           question: "Hvad skal jeg undgå bagefter?",

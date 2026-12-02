@@ -157,10 +157,11 @@ export const allPosts: BlogPost[] = [
       // source: content/treatments.ts → lip-filler facts ("30 min", Alberte 2026-11-26; "cirka 20
       // minutter" here until 2026-11-28), about[0] (hyaluronsyre, findes naturligt i huden);
       // fillox.dk/fillers/lip-filler FAQ ("Læberne vil derefter blive renset, inden filleren injiceres
-      // med en meget tynd nål")
+      // med en meget tynd nål"). "injicerer" (was "sprøjter … ind"; Alberte 2026-12-02: "HUSK - skriv
+      // injektion og ikke sprøjte"). TODO: copy review (2026-12-02, Alberte)
       {
         type: "paragraph",
-        text: "Behandlingen tager cirka 30 minutter. Læberne bliver renset, og derefter sprøjter din behandler filleren ind med en meget tynd nål. Filleren er lavet af hyaluronsyre, et stof, der findes naturligt i huden.",
+        text: "Behandlingen tager cirka 30 minutter. Læberne bliver renset, og derefter injicerer din behandler filleren med en meget tynd nål. Filleren er lavet af hyaluronsyre, et stof, der findes naturligt i huden.",
       },
       // source: content/treatments.ts → lip-filler FAQ "Gør behandlingen ondt?", fillerFaq.pain (the
       // local anaesthetic works during the treatment and for a while after; bedøvende creme). Without
@@ -333,9 +334,11 @@ export const allPosts: BlogPost[] = [
       // (local anaesthetic, bedøvende creme); fillox.dk/fillers/lip-filler FAQ ("Læberne vil derefter
       // blive renset, inden filleren injiceres med en meget tynd nål"). Without the active substance
       // (before: "tilsat lidocain, et bedøvelsesmiddel"): owner 2026-11-26, as above. TODO: copy review
+      // "injiceres" (was "sprøjtes ind"; Alberte 2026-12-02: "HUSK - skriv injektion og ikke sprøjte").
+      // TODO: copy review (2026-12-02, Alberte)
       {
         type: "paragraph",
-        text: "Selve behandlingen tager cirka 30 minutter. Læberne bliver renset, og filleren sprøjtes ind med en meget tynd nål. Filleren er tilsat et lokalbedøvende middel, og vil du have bedøvende creme før behandlingen, kan du også få det.",
+        text: "Selve behandlingen tager cirka 30 minutter. Læberne bliver renset, og filleren injiceres med en meget tynd nål. Filleren er tilsat et lokalbedøvende middel, og vil du have bedøvende creme før behandlingen, kan du også få det.",
       },
       { type: "h2", id: "hvis-du-oensker-mere", text: "Hvis du ønsker mere" },
       // source: content/prices.ts → fillers (0,7 and 1,0 ml); content/treatments.ts → lip-filler pricesIntro
@@ -429,10 +432,11 @@ export const allPosts: BlogPost[] = [
       },
       { type: "h2", id: "det-er-normalt", text: "Det er normalt" },
       // source: fillox.dk/fillers/faq-om-fillers-behandling, spørgsmål 1 ("Du kan være rød, hævet og øm …
-      // Dette er normalt og indikerer ikke nogen alvorlige symptomer")
+      // Dette er normalt og indikerer ikke nogen alvorlige symptomer"). "injiceret" (was "sprøjtet ind";
+      // Alberte 2026-12-02: "HUSK - skriv injektion og ikke sprøjte"). TODO: copy review (2026-12-02, Alberte)
       {
         type: "paragraph",
-        text: "Efter en behandling med filler kan du være rød, hævet og øm i det område, der er behandlet. Det er normalt og som regel ikke et tegn på, at noget er galt. Almindelige reaktioner der, hvor filleren er sprøjtet ind, er:",
+        text: "Efter en behandling med filler kan du være rød, hævet og øm i det område, der er behandlet. Det er normalt og som regel ikke et tegn på, at noget er galt. Almindelige reaktioner der, hvor filleren er injiceret, er:",
       },
       // source: fillox.dk/fillers/faq-om-fillers-behandling, spørgsmål 7 (rødme, hævelse, kløe, smerte,
       // stikkende/tappe, fasthed/ujævnheder, blå mærker, misfarvning); content/treatments.ts →
@@ -585,20 +589,28 @@ export const allPosts: BlogPost[] = [
       { type: "h2", id: "til-faelles", text: "Det har de til fælles" },
       // source: content/treatments.ts → lip-filler about[0] (hyaluronsyre findes naturligt i huden),
       // skinbooster FAQ ("Effekten aftager gradvist, fordi hyaluronsyre nedbrydes med tiden"), profhilo
-      // FAQ; fillox.dk/skinbooster/profhilo and /ejal-40 ("ikke-permanente type … fordel at vedligeholde")
+      // FAQ; fillox.dk/skinbooster/profhilo and /ejal-40 ("ikke-permanente type … fordel at vedligeholde").
+      // "injiceres det i huden" (was "sprøjtes det ind i huden"; Alberte 2026-12-02: "HUSK - skriv
+      // injektion og ikke sprøjte"). TODO: copy review (2026-12-02, Alberte)
       {
         type: "paragraph",
-        text: "Hyaluronsyre er et stof, der findes naturligt i huden. Ved både skinboostere og Profhilo sprøjtes det ind i huden, og ingen af dem er permanente: kroppen nedbryder hyaluronsyren over tid, så effekten aftager gradvist, og det er en fordel at vedligeholde behandlingen.",
+        text: "Hyaluronsyre er et stof, der findes naturligt i huden. Ved både skinboostere og Profhilo injiceres det i huden, og ingen af dem er permanente: kroppen nedbryder hyaluronsyren over tid, så effekten aftager gradvist, og det er en fordel at vedligeholde behandlingen.",
       },
       // source: content/treatments.ts → skinbooster lead ("Vi bruger Ejal 40 og Sunekos"), profhilo.
-      // "blandt andet" since 2026-11-28: Alberte's skinbooster page also names polynukleotider.
+      // "blandt andet" since 2026-11-28: Alberte's skinbooster page also names polynukleotider. The
+      // Profhilo half since 2026-12-02 in Alberte's words on the skinbooster page ("Profhilo er et
+      // specifikt produkt i denne gruppe."); was ", mens Profhilo er en behandling for sig.".
+      // TODO: copy review (2026-12-02, Alberte)
       {
         type: "paragraph",
-        text: "Hos Fillox bruger vi blandt andet Ejal40 og Sunekos som skinboostere, mens Profhilo er en behandling for sig.",
+        text: "Hos Fillox bruger vi blandt andet Ejal40 og Sunekos som skinboostere, og Profhilo er et specifikt produkt i samme gruppe.",
       },
       { type: "h2", id: "skinbooster", text: "Skinbooster: Ejal40 og Sunekos" },
-      // source: content/treatments.ts → skinbooster about[0]; fillox.dk/skinbooster/ejal-40 (the "40 mg" on
-      // the treatment page has no source on fillox.dk, so the article leaves it out)
+      // source: content/treatments.ts → skinbooster about[0] (before 2026-11-26); fillox.dk/skinbooster/ejal-40
+      // (the "40 mg" that the treatment page had from 2026-11-26 to 2026-12-02 has no source on
+      // fillox.dk, so the article leaves it out). Alberte's 2026-12-02 product lines on the treatment
+      // page ("Ejal40 er en hyaluronsyrebaseret skinbooster, der bruges med fokus på hudens fugt og
+      // smidighed") are not carried over here yet (README → "Rettet 2/12-2026").
       {
         type: "paragraph",
         text: "Ejal40 er en biorevitaliserende gel med hyaluronsyre, der stimulerer dannelsen af nyt kollagen og elastin. Den bruges til slap hud og rynker og til at forbedre hudtone og elasticitet.",
@@ -620,8 +632,10 @@ export const allPosts: BlogPost[] = [
         ],
       },
       { type: "h2", id: "profhilo", text: "Profhilo" },
-      // source: content/treatments.ts → profhilo lead and about; fillox.dk/skinbooster/profhilo (termisk
-      // tværbinding, modstandsdygtig over for hyaluronidase; kollagen og elastin)
+      // source: content/treatments.ts → profhilo lead and about (before 2026-12-02);
+      // fillox.dk/skinbooster/profhilo (termisk tværbinding, modstandsdygtig over for hyaluronidase;
+      // kollagen og elastin). The Profhilo page has Alberte's text since 2026-12-02; whether this
+      // section should follow it is open (README → "Rettet 2/12-2026", "Stadig åbent fra før").
       {
         type: "paragraph",
         text: "Profhilo er en type hyaluronsyre til løs hud i ansigtet og på halsen. Hyaluronsyren er gjort modstandsdygtig over for det enzym, der naturligt nedbryder den (termisk tværbinding), og den stimulerer hudens egen produktion af kollagen og elastin.",
@@ -630,10 +644,15 @@ export const allPosts: BlogPost[] = [
       // på hver side), FAQ "Hvor mange behandlinger skal jeg have?", "Hvornår kan jeg se resultatet?"
       // ("Mange ser en effekt med det samme"; before: "Resultatet ses med det samme": owner 2026-11-26,
       // "ret det hele som du har skrevet til mig. alt fra punkt 1-9"; VEJ 9319/2013 pkt. 6.2,
-      // https://www.retsinformation.dk/eli/retsinfo/2013/9319). TODO: copy review
+      // https://www.retsinformation.dk/eli/retsinfo/2013/9319). The course since 2026-12-02 in Alberte's
+      // words (the Profhilo page: "Begge forløb starter som udgangspunkt med to behandlinger med 30
+      // dages mellemrum … om der er behov for vedligeholdelse"; was "Behandlingen gentages 4–6 uger
+      // efter den første, og derefter er det en fordel at vedligeholde 1–2 gange om året."), and
+      // "injiceres" (was "sprøjtes ind"; Alberte: "skriv injektion og ikke sprøjte"). The 5 points and
+      // 1 ml are the live site's (no longer on the Profhilo page). TODO: copy review (2026-12-02, Alberte)
       {
         type: "paragraph",
-        text: "Behandlingen tager cirka 20 minutter. Produktet sprøjtes ind i 5 punkter på hver side af ansigtet, 1 ml på hver side. Mange ser en effekt med det samme, og resultatet holder cirka 12 måneder. Behandlingen gentages 4–\u20606 uger efter den første, og derefter er det en fordel at vedligeholde 1–\u20602 gange om året.",
+        text: "Behandlingen tager cirka 20 minutter. Produktet injiceres i 5 punkter på hver side af ansigtet, 1 ml på hver side. Mange ser en effekt med det samme, og resultatet holder cirka 12 måneder. Forløbet starter som udgangspunkt med to behandlinger med 30\u00a0dages mellemrum, og ved konsultationen vurderer vi, om der er behov for vedligeholdelse.",
       },
       { type: "h2", id: "efter-behandlingen", text: "Under og efter behandlingen" },
       // source: content/treatments.ts → skinbooster and profhilo FAQ "Gør det ondt?"
@@ -720,9 +739,10 @@ export const allPosts: BlogPost[] = [
         text: "Overvejer du rynkebehandling for første gang? Her er forløbet hos Fillox, fra den første konsultation til kontrollen bagefter.",
       },
       { type: "h2", id: "du-behoever-ikke-vide-det", text: "Du behøver ikke vide, hvad du skal have" },
-      // source: content/treatments.ts → rynkebehandling sections "typer-af-rynker" ("Det er ikke alle
+      // source: content/treatments.ts → rynkebehandling section "vaelg-behandling" ("Det er ikke alle
       // rynker, der opstår på samme måde. Derfor findes der heller ikke én behandling, som passer til
-      // alle") and "vaelg-behandling" (muskler, tab af volumen, hudens kvalitet); FAQ "Kan jeg få hjælp,
+      // alle", the intro of "typer-af-rynker" until 2026-12-02; muskler, tab af volumen, hudens
+      // kvalitet); FAQ "Kan jeg få hjælp,
       // hvis jeg aldrig har fået rynkebehandling før?" (konsultation uden at vide, hvilken behandling)
       {
         type: "paragraph",
@@ -826,8 +846,9 @@ export const allPosts: BlogPost[] = [
         text: "Rynker og fine linjer er en naturlig del af livet, og hvordan du har det med dem, er personligt. Om en behandling giver mening for dig, afhænger af, hvorfor linjerne er der, og af, hvad du selv ønsker.",
       },
       { type: "h2", id: "forskellige-aarsager", text: "Rynker har forskellige årsager" },
-      // source: content/treatments.ts → rynkebehandling lead and section "typer-af-rynker" (items
-      // "Rynker i panden", "Bekymringsrynken", "Smilerynker omkring øjnene", "Andre linjer og rynker")
+      // source: content/treatments.ts → rynkebehandling lead and its area cards (`wrinkleAreaCards`,
+      // the items of the section "typer-af-rynker" until 2026-12-02: "Rynker i panden",
+      // "Bekymringsrynken", "Smilerynker omkring øjnene", "Andre linjer og rynker")
       {
         type: "paragraph",
         text: "Nogle linjer opstår, når vi smiler eller rynker panden. Andre bliver mere synlige i takt med, at huden ændrer sig. Typiske eksempler er:",

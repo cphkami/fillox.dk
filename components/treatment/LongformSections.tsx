@@ -2,11 +2,15 @@ import Link from "next/link";
 import { ArrowLink, ButtonLink, Container, inlineLinkClasses as linkClasses } from "@/components/ui";
 import type { RichSpan, RichText, TreatmentSection, TreatmentSectionItem } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { TreatmentCardsSection } from "./TreatmentCardsSection";
 
 /**
  * Body of a long-form treatment page (Treatment.detail.sections, e.g. /behandlinger/rynkebehandling):
  * the sections in their order, each an h2 with its text, optional h3 cards and a link.
  *
+ * - `cards`: the section is a grid of treatment cards (TreatmentCardsSection, as the fillers page's
+ *   "Behandlingsområder"; heading, cards and the `cta` beside the heading). It counts as plain
+ *   for the hairline above the next plain section, and has one above itself.
  * - "plain" (default): on the page, on the content gutter. From 1024px the heading sits left and
  *   the text right (the 1 : 1.4 split of the practitioner and FAQ sections); the cards span both
  *   columns, text after them goes back to the text column. Two plain sections in a row are
@@ -29,6 +33,7 @@ export function LongformSections({ sections }: { sections: TreatmentSection[] })
         const previous = groups[i - 1];
         if (group.kind === "cards") return <CardGroup key={group.sections[0]?.id} sections={group.sections} />;
         const { section } = group;
+        if (section.cards?.length) return <CardsSection key={section.id} section={section} />;
         if (section.surface === "band") return <BandSection key={section.id} section={section} />;
         return (
           <PlainSection
@@ -74,9 +79,10 @@ const textClasses = "grid gap-4 text-body leading-[1.7] text-pretty md:leading-[
 
 /**
  * Inline rich text: plain runs, bold runs (`strongClassName`) and links. A bold run inside a link
- * is only semibold and keeps the link's colour (components/ui/inlineLink).
+ * is only semibold and keeps the link's colour (components/ui/inlineLink). Also used by the "Om
+ * behandlingen" band's blocks (AboutBand).
  */
-function Rich({ value, strongClassName }: { value: RichText; strongClassName: string }) {
+export function Rich({ value, strongClassName }: { value: RichText; strongClassName: string }) {
   if (typeof value === "string") return <>{value}</>;
   return value.map((span: RichSpan, i) => {
     if (typeof span === "string") return <span key={i}>{span}</span>;
@@ -219,6 +225,24 @@ function PlainSection({ section, first, afterPlain }: { section: TreatmentSectio
         ) : null}
       </div>
     </Container>
+  );
+}
+
+/**
+ * A section with `cards`: the fillers page's "Behandlingsområder" grid (TreatmentCardsSection),
+ * its `cta` as the arrow link beside the heading. Text of its own has no place there.
+ */
+function CardsSection({ section }: { section: TreatmentSection }) {
+  if (section.paragraphs?.length || section.items?.length || section.closing?.length) {
+    throw new Error(`LongformSections: "${section.id}" has cards and text; a card grid has its heading and cards only`);
+  }
+  return (
+    <TreatmentCardsSection
+      id={section.id}
+      title={section.title}
+      link={section.cta ? { label: section.cta.label, href: section.cta.href } : undefined}
+      cards={section.cards ?? []}
+    />
   );
 }
 

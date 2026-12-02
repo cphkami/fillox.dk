@@ -97,7 +97,7 @@ export type TreatmentView = {
   about?: {
     paragraphs: string[];
     mobileParagraphs?: string[];
-    /** Titled blocks after the paragraphs (an h3 each, optional anchor id and arrow link; detail.aboutBlocks). */
+    /** Titled blocks after the paragraphs (an h3 each, optional anchor id and bullet list; detail.aboutBlocks). */
     blocks?: NonNullable<Treatment["detail"]>["aboutBlocks"];
     listLabel: string;
     items: string[];
@@ -168,11 +168,22 @@ const overviewHref = routes.treatments;
 const overviewLabel = mainNav.find((n) => n.kind === "treatments")?.label ?? "";
 
 /**
- * "Din behandler" photo slot at 640–767px: full width (≈ 600–727px) and 400px high, so landscape.
- * Zoom 1 (the photo fills it by its width), eye line a third down. The other widths use the 4:5
- * team-card crop: the slot is a portrait there (≈ 0.7–0.9 : 1, PractitionerSection).
+ * "Din behandler" photo slot at 640–767px: full width (600–727px) and 400px high, so landscape,
+ * and the photo always fills it by its width (cover), so a face is drawn larger as the slot
+ * widens. The other widths use the 4:5 team-card crop: the slot is a portrait there (≈ 0.7–0.9 :
+ * 1, PractitionerSection).
+ *
+ * One face size for everyone (content/team.ts → faceCrop zooms each photo to `face`): Tom's face
+ * at zoom 1, the largest of the portraits (his photo is the tightest: eye to mouth ≈ 12% of its
+ * width, the others' 8.5–9.3%), since no photo can be drawn narrower than the slot. Without it
+ * (zoom 1 for all, until 2026-12-02) his face was ≈ 1.3× Alberte's and Annika's there. The crop
+ * is computed for the widest frame (727 × 400 at 767px), where the faces are largest and the
+ * headroom smallest; narrower frames show a little more around the head. The eye line sits a
+ * little below the middle (48% at 767px, ≈ 41% at 640px) so the hair is never cut: Annika's photo
+ * ends just above her hair, so her crop starts at the photo's top (≈ 14–17px of wall above her
+ * hair, as before), and Mike's, the tallest hair for his face size, keeps ≈ 10px.
  */
-const PRACTITIONER_SM_SLOT = { aspect: 660 / 400, eyes: 0.33 };
+const PRACTITIONER_SM_SLOT = { aspect: 727 / 400, eyes: 0.48, face: 0.219 };
 
 /** The treatment a "for mænd" variant borrows prices and practitioner from (see priceAliases). */
 function aliasTarget(treatment: Treatment): Treatment | undefined {

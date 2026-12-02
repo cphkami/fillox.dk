@@ -21,6 +21,13 @@ import { treatmentPage } from "./treatments";
  * meta title and description, the breadcrumb, the hero's link to the cards, "Se alle priser" and
  * the closing band's heading and line (the treatment pages' own).
  *
+ * Structure (Alberte 2026-12-02, "Samme opbygning på filler- og botoxsiderne … Øverst får kunden en
+ * kort forklaring på, hvad behandlingen går ud på, og hvordan den virker. Derefter ser kunden,
+ * hvilke behandlinger og behandlingsområder vi tilbyder hos Fillox."): this page already had it,
+ * and the rynkebehandling hub now has the same order (hero with one intro → "Hvad er Botox?" →
+ * "Behandlingsområder" in the same TreatmentCardsSection → the rest); the grid's id, heading and
+ * the hero's link to it are shared (content/pages/treatments.ts → treatmentPage.areas).
+ *
  * Prices: each card's "fra" price is its treatment's `priceFrom`, the lowest price-list row tagged
  * with it (content/prices.ts), never typed here. Every card links to its treatment page ("Læs
  * mere"). Three areas got a page for this (content/treatments.ts): "Tindinger", "Linjer og folder"
@@ -152,9 +159,10 @@ export const fillersPage = {
      * filler pages, never on a rynkebehandling page; no practitioner is named here).
      */
     image: heroImage,
-    // Alberte's CTA ("Book en konsultation") and a link to the cards. TODO: copy review
+    // Alberte's CTA ("Book en konsultation") and a link to the cards (shared with the rynkebehandling
+    // hub, which has the same structure since 2026-12-02). TODO: copy review
     primaryCta: { label: "Book en konsultation", href: site.booking.href } satisfies Link,
-    secondaryCta: { label: "Se behandlingsområder", href: "#behandlingsomraader" } satisfies Link,
+    secondaryCta: treatmentPage.areas.heroLink,
   },
 
   /** "Hvad er filler?": a long-form plain section (components/treatment/LongformSections). */
@@ -169,9 +177,10 @@ export const fillersPage = {
     },
   ] satisfies TreatmentSection[],
 
+  /** Alberte's heading and cards; id and heading shared with the rynkebehandling hub's grid. */
   areas: {
-    id: "behandlingsomraader",
-    title: "Behandlingsområder",
+    id: treatmentPage.areas.id,
+    title: treatmentPage.areas.title,
     /** To the fillers card on /priser (every row of the nine pages). */
     pricesLink: { label: treatmentPage.prices.allPricesLink.label, href: `${routes.prices}#${priceCard.id}` } satisfies Link,
     cards: areaCards.map((card) => ({ ...card, treatment: fillerTreatment(card.slug) })),

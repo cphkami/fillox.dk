@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BookingBand } from "@/components/treatment/BookingBand";
 import { LongformSections } from "@/components/treatment/LongformSections";
+import { treatmentCardView } from "@/components/treatment/TreatmentCard";
 import { TreatmentCardsSection } from "@/components/treatment/TreatmentCardsSection";
 import { TreatmentCollectionJsonLd } from "@/components/treatment/TreatmentCollectionJsonLd";
 import { TreatmentHero, type TreatmentHeroView } from "@/components/treatment/TreatmentHero";
@@ -32,9 +33,11 @@ const hero: TreatmentHeroView = {
  * generateStaticParams never yields "fillers" (check:market rule 12).
  *
  * Order: the treatment page's hero (sand panel, breadcrumb Behandlinger → Fillers, H1 with its
- * second line, lead, "Book en konsultation") → "Hvad er filler?" (a long-form plain section) →
- * "Behandlingsområder" (nine /behandlinger cards with "fra" price and "Læs mere") → the closing rose
- * band ("Book en konsultation"). Copy: content/pages/fillers.ts.
+ * second line, lead, "Book en konsultation", "Se behandlingsområder") → "Hvad er filler?" (a
+ * long-form plain section) → "Behandlingsområder" (nine /behandlinger cards with "fra" price and
+ * "Læs mere") → the closing rose band ("Book en konsultation"). The rynkebehandling hub has the
+ * same order and components up to its cards (Alberte 2026-12-02: "Samme opbygning på filler- og
+ * botoxsiderne"). Copy: content/pages/fillers.ts.
  */
 export default function FillersPage() {
   return (
@@ -55,7 +58,7 @@ export default function FillersPage() {
         id={copy.areas.id}
         title={copy.areas.title}
         link={copy.areas.pricesLink}
-        cards={copy.areas.cards}
+        cards={copy.areas.cards.map((card) => treatmentCardView(card.treatment, card))}
       />
       <BookingBand id={copy.cta.id} title={copy.cta.title} text={copy.cta.text} cta={copy.cta.cta} />
     </>

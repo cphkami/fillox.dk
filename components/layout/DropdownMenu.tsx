@@ -118,9 +118,10 @@ export function LinksDropdown({
  * promo-card style) with the trust points and a financing teaser linking to the financing box.
  * The teaser ends with the credit warning (owner 2026-12-01, content/prices.ts → creditWarning):
  * a paragraph of its own before the link, 14px semibold ink (the dropdowns' fixed sizes), so it
- * reads as part of the offer, not as fine print. The teaser text (the /priser box's mobile text)
- * keeps "Spørg i klinikken." on one line with no-break spaces in content, as in the box: in the
- * 188px column it reads "Via Sundhed+, efter / kreditgodkendelse. / Spørg i klinikken.".
+ * reads as part of the offer, not as fine print. The teaser (since 2026-12-02 the title "Sundhed+"
+ * and the /priser box's mobile text) keeps "din ansøgning." together with a no-break space in
+ * content: in the 188px column it reads "Med en Sundhed+ Kredit kan / du dele betalingen op. /
+ * Sundhed+ vurderer / din ansøgning.". The category column sets the panel's height (449px).
  */
 export function PricesDropdown({
   prices,

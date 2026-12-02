@@ -18,7 +18,7 @@ type DoctorSectionProps = { copy: Omit<AboutPageCopy["doctor"], "image"> & { ima
  *   name in bold links to his profile) and "Se hvad Tom tilbyder →" (content/team.ts → link).
  * - Below 768px: the portrait on top of the card (the team cards' squarer 33:34 crop), the text
  *   under it.
- * - The photo: the section's own (`copy.image`, his photo in the clinic), else his team-card
+ * - The photo: the section's own (`copy.image`, his portrait unzoomed), else his team-card
  *   portrait cropped from the face table (content/team.ts → framedPortrait), so his face sits as
  *   on the team cards. The photo cell is as tall as the text (min 480px); `sizes` asks for the
  *   width the cover crop draws.
@@ -48,9 +48,11 @@ const photoCell = "aspect-[33/34] max-md:max-h-[480px] max-md:w-full md:aspect-a
 
 /**
  * The section's own photo (`copy.image`, near-square): one crop (`position`) at every width. The
- * column from 768px is 2/5 of the surface band (≈ 290–615px) and as tall as the text (measured:
- * 822px at 768, 735 at 1024–1280, 783 at 1440, 831 on the 1600 canvas), so the photo is drawn at
- * height × aspect where that is wider than the column (≈ 780–790px for his photo).
+ * column from 768px is 2/5 of the surface band (≈ 290–615px) and as tall as the text (measured
+ * before the 2026-12-01 text cut: 822px at 768, 735 at 1024–1280, 783 at 1440, 831 on the 1600
+ * canvas; 562 / 538 / 576 / 615 since, so `sizes` asks for a little more than it needs), so the
+ * photo is drawn at height × aspect where that is wider than the column (Tom's 0.91 : 1 portrait
+ * of 2026-12-02: at 768–1023px, ≈ 510px).
  */
 function OwnPhoto({ image }: { image: ImageRef }) {
   const aspect = image.width && image.height ? image.width / image.height : 1;

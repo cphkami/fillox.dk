@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MenTeaser } from "@/components/men/MenTeaser";
 import { BookingBand } from "@/components/treatment/BookingBand";
-import { TreatmentCard } from "@/components/treatment/TreatmentCard";
+import { TreatmentCard, treatmentCardView } from "@/components/treatment/TreatmentCard";
 import { ArrowLink, ButtonLink, Container, Photo, ScrollRow } from "@/components/ui";
 import { site } from "@/config/site";
 import { categoryPages, treatmentCategories } from "@/content/navigation";
@@ -162,7 +162,7 @@ export default function TreatmentsOverviewPage() {
                 >
                   {items.map((t, i) => (
                     <li key={t.slug} className={cn(count % 2 === 1 && i === count - 1 && "md:max-lg:col-span-2")}>
-                      <TreatmentCard treatment={t} />
+                      <TreatmentCard card={treatmentCardView(t)} />
                     </li>
                   ))}
                 </ul>
