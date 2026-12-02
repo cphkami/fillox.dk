@@ -976,6 +976,16 @@ const members: TeamRosterMember[] = [
     // (kommer snart)" (the address in lower case, as the others).
     email: "frederikke@fillox.dk",
     // TODO: Instagram "https://www.instagram.com/fillox.frederikke/" once the account is live ("kommer snart").
+    // Her portrait (the owner, 2026-12-02: "ja billed er er frederike"; Drive "Medarbejder -
+    // portræt billede", att.sXTY….jpg): the full 1313 × 1914 frame, Display P3 → sRGB, metadata
+    // stripped, mozjpeg q82 like the others. Its face row below lines her eyes up with the others'.
+    image: {
+      src: "/images/team/frederikke-2026.jpg",
+      alt: "Frederikke, kosmetisk sygeplejerske hos Fillox",
+      width: 1313,
+      height: 1914,
+      position: "40% 30%",
+    },
   } satisfies TeamCardOnlyMember,
 ];
 
@@ -1002,6 +1012,10 @@ const faces: Record<string, Face> = {
   alberte: { x: 0.475, eyes: 0.233, mouth: 0.325 },
   annika: { x: 0.535, eyes: 0.19, mouth: 0.278 },
   mike: { x: 0.48, eyes: 0.24, mouth: 0.33 },
+  // 2026-12-02, on frederikke-2026.jpg (1313 × 1914): pupils at rows 722 / 668 (her head is tilted;
+  // midpoint 695), the line between the lips at 827 below the middle of her mouth, the middle of
+  // the face at column 528.
+  frederikke: { x: 0.402, eyes: 0.363, mouth: 0.432 },
 };
 
 /** True when `slug` has a row in the face table (npm run check:market, rule 16). */
