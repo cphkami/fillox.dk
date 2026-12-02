@@ -38,12 +38,15 @@ function rowClasses(expanded = false) {
  * Burger button + fullscreen mobile menu (< 1024px; designs mm1/mm2/mm3).
  * Accordions for Behandlinger / Find klinik / Om os, a sliding level 2 per
  * treatment category, and a fixed "Book tid" + Trustpilot footer.
+ *
+ * Every accordion is closed when the menu opens (the owner, 2026-12-02: the design, mm1, opened
+ * "Behandlinger", which filled the screen for a visitor who wanted the prices or a clinic).
  */
 export function MobileMenu({ items, categories, clinics, navLabel, homeLabel }: MobileMenuProps) {
   const pathname = usePathname();
   const ariaCurrent = useAriaCurrent();
   const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState<Section | null>("treatments");
+  const [expanded, setExpanded] = useState<Section | null>(null);
   const [level2, setLevel2] = useState(false);
   const [categorySlug, setCategorySlug] = useState<string | null>(null);
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -139,7 +142,7 @@ export function MobileMenu({ items, categories, clinics, navLabel, homeLabel }: 
   }, [open]);
 
   const openMenu = () => {
-    setExpanded("treatments");
+    setExpanded(null);
     setLevel2(false);
     setCategorySlug(null);
     restoreFocus.current = false;

@@ -435,6 +435,9 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
     skinboostere tilbyder vi hos Fillox?" på Skinbooster-siden, i prislisten (Sunekos Performa)
     og i artiklen "Skinbooster eller Profhilo"; den gamle adresse `/skinbooster/sunekos` sender
     videre til Skinbooster-siden.
+  - **Mobilmenuen** åbner nu med alle punkter lukkede ("burde være lukket for behandlinger når
+    man åbner den … det fylder meget når det er expanded"): man trykker selv på Behandlinger,
+    Find klinik eller Om os for at folde dem ud. Før stod Behandlinger åben, som i designet.
   - Ikke brugt: gummy smile-skærmbillederne IMG_8600/8601 (forskellig afstand og lys, og man kan
     ikke se på filerne, hvilket der er før og efter). Sig til, så kommer de på "Andre
     behandlingsmuligheder".
