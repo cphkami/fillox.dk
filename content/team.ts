@@ -649,7 +649,8 @@ const members: TeamRosterMember[] = [
     email: "alberte@fillox.dk",
     instagram: "https://www.instagram.com/fillox.alberte/",
     // In black, arms crossed (the owner, 2026-11-25: "alberte har også i hvid man brug den i sort
-    // det bedre"; the white one by the window is a mood photo, content/photos.ts → behandlerVindue).
+    // det bedre"; the white one by the window was a mood photo until 2026-12-02 and is deleted:
+    // Annika, "Alle billeder af Alberte i ikke-fillox tøj skal fjernes", content/photos.ts).
     image: {
       src: "/images/team/alberte-2026.jpg",
       alt: "Alberte, kosmetisk sygeplejerske hos Fillox",

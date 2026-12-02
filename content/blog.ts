@@ -38,10 +38,15 @@ import { formatPrice } from "@/lib/format";
  * Images: the clinic's own mood photos (content/photos.ts; the design's were stock), one per post,
  * all different. Never the team portraits (public/images/team/, content/team.ts; owner 2026-11-25:
  * their mood copies are deleted) and never a person who is named on the same page; syringe photos
- * (`sproejte`, `behandlerSproejte`) only on filler and skin posts. `position` keeps the face in the
- * wide crops (the article header is 2.32 : 1). Only `spejl` (1548px) fills the article header's
- * 1440px at 1x; the other files are 782–1135px wide and are drawn up to 1.84× there on the 1600
- * canvas (README: larger originals requested).
+ * (`behandlerSproejte`, and the lip filler treatment `behandlingLaeber`) only on filler and skin
+ * posts. `position` keeps the face in the wide crops (the article header is 2.32 : 1). Only `spejl`
+ * (1548px) fills the article header's 1440px at 1x; the other files are 854–1135px wide and are
+ * drawn up to 1.69× there on the 1600 canvas (`behandlerFolder`; README: larger originals
+ * requested). Since 2026-12-02 (Annika, fagligt ansvarlig: "Alle billeder af Alberte i ikke-fillox
+ * tøj skal fjernes"; content/photos.ts → "Fillox clothing only"): "Hævelse og blå mærker" shows the
+ * waiting room (was the treatment in a white coat), "De første 24 timer …" the treatment room
+ * without the laser (was the window photo), and "0,5 eller 1 ml?" the lip filler treatment (was
+ * `sproejte`, now only the filler pages' hero).
  * TODO: copy review (image choice + alt).
  */
 
@@ -281,9 +286,10 @@ export const allPosts: BlogPost[] = [
     // TODO: copy review
     excerpt:
       "Mængden afhænger af dine læber og dine ønsker. Her er, hvad der afgør valget, hvad mængderne koster, og hvorfor mange starter med 0,5 ml.",
-    // The whole head (12% cut the crown) and the syringe in the 2.32 : 1 article header; at 4% the
-    // crown has a little air at 1024–1600 and the syringe runs from the glove to the bottom edge.
-    image: { ...photos.sproejte, position: "55% 4%" },
+    // A lip filler treatment in progress (since 2026-12-02; Alberte: "billederne af behandlingerne
+    // som jeg har lagt i mapper"; the practitioner preparing a syringe before). Unnamed, and nobody
+    // is named on this page. POSITION_NOTE
+    image: { ...photos.behandlingLaeber, position: "55% 50%" },
     treatmentSlugs: ["lip-filler"],
     relatedPostSlugs: ["lip-filler-for-foerste-gang", "haevelse-og-blaa-maerker", "skinbooster-eller-profhilo"],
     // TODO: fagligt tjek (læge) + copy review
@@ -402,11 +408,17 @@ export const allPosts: BlogPost[] = [
     // ≤ 160 characters: also the meta description, the share text and the JSON-LD description.
     excerpt:
       "Lidt hævelse og et par blå mærker er almindeligt efter filler. Her er, hvad du kan forvente, hvordan du passer på området, og hvornår du skal kontakte os.",
-    image: photos.behandlingKlient,
+    // The waiting room at Fillox Frederiksberg, no person (since 2026-12-02; the photo of a
+    // treatment in a white coat is deleted: not Fillox clothing, content/photos.ts). A portrait
+    // photo without a link-preview crop, so the post shares the site's default image
+    // (lib/metadata.ts → pageShareImage). VENT_NOTE
+    image: photos.ventevaerelse,
     // Every filler page with a page of its own shows it under "Fra bloggen": the site's only text with
     // the warning signs and the on-call line after a filler (the treatment pages' FAQ only says "kontakt
-    // en læge" after a week). Not the skin pages (skinbooster, Profhilo): they name Alberte as "Din
-    // behandler", and the woman in the white coat on this post's photo is not identified (README).
+    // en læge" after a week). Not the skin pages (skinbooster, Profhilo): until 2026-12-02 because
+    // they name Alberte as "Din behandler" and this post's photo showed a practitioner nobody had
+    // identified. The photo shows no person now, so they could list it too (not done: the article
+    // is written about filler).
     // The three filler pages of 2026-11-26 (Alberte: tindinger, linjer-og-folder, ansigtskonturering)
     // added; they name no practitioner.
     treatmentSlugs: [
@@ -937,10 +949,11 @@ export const allPosts: BlogPost[] = [
     excerpt:
       "Hvad du skal være opmærksom på efter en rynkebehandling: hvornår du kan træne igen, hvilke reaktioner du kan få, og hvornår du skal kontakte os.",
     excerptShort: "Hvornår du kan træne igen, og hvornår du skal kontakte os.",
-    // A practitioner by a bright window in a light wrap top: no product, syringe or treatment. Not
-    // named anywhere on this page (no practitioner section, the post is signed by the team). 38%: hair
-    // to neck in the 2.32 : 1 article header (the default 30% cut the chin).
-    image: { ...photos.behandlerVindue, position: "45% 38%" },
+    // Fillox Frederiksberg's treatment room with the laser cut out of the file: no person, product,
+    // syringe, device or treatment (content/photos.ts → behandlingsrum2, checked 2026-12-01). Since
+    // 2026-12-02; the window photo before is deleted (Annika: "Alle billeder af Alberte i
+    // ikke-fillox tøj skal fjernes"). ROOM_NOTE
+    image: photos.behandlingsrum2,
     treatmentSlugs: ["rynkebehandling"],
     // "Læs også": only posts whose photo has no product, syringe or treatment (see "hvornaar-…" above);
     // the filler aftercare article is linked at the end instead.

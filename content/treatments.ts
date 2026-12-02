@@ -129,60 +129,119 @@ const categoryImage = (categorySlug: string): ImageRef =>
  * Before/after results (detail.resultsTitle / resultsIntro / results, components/treatment/
  * ResultsSection): the clinic's own photos of its own clients, shown with their consent (the
  * owner, 2026-11-24; the written consent per client stays in the journal, README). Files:
- * public/images/resultater/<pair>-foer.jpg / -efter.jpg, cut from the clinic's composites with
- * the SAME crop and no other edit on both halves (no retouching, exposure or colour change; the
- * clinic's logo, frame and labels are left out).
+ * public/images/resultater/<pair>-foer.jpg / -efter.jpg, cut from the clinic's composites: crop
+ * only, both halves the same pixel size, no other edit (no resizing, retouching, exposure or
+ * colour change; the clinic's logo, frame, labels and divider are left out). hage-1 uses the same
+ * window on both halves; in the pairs of 2026-12-02 the window is shifted a few pixels between the
+ * halves (never scaled) so the treated area sits at the same place in both, and laeber-1's "efter"
+ * half, upside-down in the composite, is turned 180° (lossless).
  *
  * Rules (a legal check of 2026-11-24, README → "Før lancering"; lov om markedsføring af
- * sundhedsydelser § 2, VEJ 9319/2013 pkt. 6.2 and 12, BEK 834/2014 § 37):
+ * sundhedsydelser § 2, VEJ 9319/2013 pkt. 6.2 and 12, BEK 834/2014 § 37), relaxed on 2026-12-02
+ * by the clinic (Alberte: "Hvad med billederne af behandlingerne som jeg har lagt i mapper";
+ * Annika, fagligt ansvarlig: "synes også vi mangler billederne af behandlingerne"; forwarded by
+ * the owner):
  * - same person on both halves, which the intro says; the order follows the clinic's composite
- *   (top = before) and the visible change: confirm it in the journal (README); nothing about
- *   amounts, time since treatment, light or filters;
- * - no "after" taken right after treatment (redness, swelling, an injection mark, fresh aftercare
- *   gloss on treated lips), no make-up, exposure or sharpness difference that flatters the
- *   "after", and the same head pose on both halves (a tilted head changes how the chin and lips
- *   read);
+ *   (its "FØR" / "EFTER" labels, else top = before) and the visible change: confirm it in the
+ *   journal (README); nothing about amounts, time since treatment, light or filters;
+ * - REAL pairs from the clinic are shown even when the head pose or the light differs slightly
+ *   between the halves, or when the "after" is taken right after treatment (until 2026-12-02 such
+ *   pairs were held back). An "after" taken right after treatment needs the honest note in the
+ *   intro: on lip filler "Efter-billederne er taget lige efter behandlingen, hvor læberne kan
+ *   være hævede. Det endelige resultat ses efter cirka en uge." (the page's FAQ and the lip filler
+ *   articles say the same);
+ * - still never: a pair that is AI-made or edited (the Sunekos eye pair is ChatGPT-made per its
+ *   C2PA data; the Botox frown-lines "efter" is an edited copy of its "før", BOTOX › "Billede 11";
+ *   the gummy smile "efter" looks generated from its "før"; the lips pair laeber › "Billede
+ *   28.jpg" carries the marker of Apple's generative "Clean Up" edit), a single "after" shot
+ *   without its "before", amounts (ml), time claims ("efter 2 uger"), "uden filter", "samme lys";
  * - the caption is the treated area only; "Resultater varierer fra person til person" in the intro;
  * - Botox before/after may be shown on the clinic's own website, never on social media (the owner,
  *   2026-12-01: "de må gerne vises på egne hjemmesider … bare ikke på sociale medier"); og:image and
  *   the structured data use the hero, never a pair. On the Botox pages the intro, alt texts and
  *   caption never name the product ("før og efter behandling"); check:market rule 19 reads the alt
  *   texts and captions, not the intro.
- * Shown today: one chin-and-lips profile on Hage. It was on Kæbelinje until Alberte's note of
- * 2026-11-26 (forwarded by the owner): "Skift det nuværende billede til et, da det[e]r før/efter
- * billede af hage", so it moved to the chin page; Kæbelinje shows no pair until the new photos
- * arrive (Drive: "Filler —> læber (før/efter) eller hage (før/efter)"). Held back (reasons in the
- * README): the lip pairs, the men's lip pair, three more chin profiles (IMG_5189: different head
- * pose, light and sharpness), the Sunekos eye pair (AI-made, per its C2PA data) and, until the
- * original photos arrive, the two Botox pairs of 2026-12-01: the frown lines between the brows
- * (BOTOX › "Billede 11"; its "efter" half is an edited copy of the "før" half) and the gummy smile
- * (its "efter" half looks generated from the "før" half).
+ * Shown today (Drive folders "Filler - Læber", "Filler Hage", "Filler kæbe"; README lists the
+ * source file of each pair and what the clinic must confirm):
+ * - Lip filler: three lips pairs (`lipResults`: laeber-1 from "Billede 28-kopi", labelled FØR /
+ *   EFTER; laeber-2 and laeber-3 from two unlabelled screenshots, top = before);
+ * - Hage: two chin profiles (`chinResults`: hage-1, on Kæbelinje until Alberte's note of
+ *   2026-11-26, "Skift det nuværende billede til et, da det[e]r før/efter billede af hage";
+ *   hage-2 from "Filler Hage" › "Billede 28", unlabelled, top = before; the head is tilted back in
+ *   its "før" half and level in its "efter" half);
+ * - Kæbelinje and Kæbelinje for mænd: one jawline pair from the front (`jawResults`: kaebelinje-1
+ *   from "Filler kæbe" › "Billede 11", labelled FØR / EFTER; the chin is slightly raised and the
+ *   colour balance pinker in its "efter" half).
+ * Not shown (reasons in the README): the pairs listed under "still never"; from the same folders
+ * the single lips shot ("Kubss") and the two shots of one moment ("813C175A", not a before and an
+ * after); and the files of the first review (2026-11-24: IMG_7619/7633, the men's lips
+ * IMG_7904/7905, "Billede 3", IMG_5189, IMG_7689/7690), none of which is a file in the clinic's
+ * three folders.
  */
+/** The intro's three sentences, the same on every page with pairs of several clients. */
+const RESULTS_INTRO =
+  "Billeder af vores egne klienter, vist med deres samtykke. Hvert par viser den samme person før og efter behandling med filler. Resultater varierer fra person til person.";
+/** The same for a page with one pair. */
+const RESULTS_INTRO_SINGLE =
+  "Billeder af en af vores egne klienter, vist med klientens samtykke. Billederne viser den samme person før og efter behandling med filler. Resultater varierer fra person til person.";
+
+type Results = Pick<Detail, "resultsTitle" | "resultsIntro" | "results">;
+type Pair = NonNullable<Detail["results"]>[number];
+
+/**
+ * One pair: both halves have the same pixel size and the treated area at the same place, so they
+ * share one crop ("50% 50%"). `subject` is what the photo shows ("Læber set forfra"), used in both
+ * alt texts; `caption` the treated area only.
+ */
+function resultPair(file: string, width: number, height: number, subject: string, caption: string): Pair {
+  const half = (name: string, alt: string) => ({
+    src: `/images/resultater/${file}-${name}.jpg`,
+    alt,
+    position: "50% 50%",
+    width,
+    height,
+  });
+  return {
+    before: half("foer", `${subject} før behandling med filler`),
+    after: half("efter", `Samme klients ${subject.charAt(0).toLowerCase()}${subject.slice(1)} efter behandling med filler`),
+    caption,
+  };
+}
+
 // TODO: copy review (alt texts, captions and the intro). Caption "Hage og læber" kept from the
-// clinic's composite: Fillox to confirm whether the lips were treated too (else "Hage").
-const chinResults: Pick<Detail, "resultsTitle" | "resultsIntro" | "results"> = {
+// clinic's composite: Fillox to confirm whether the lips were treated too (else "Hage"). The
+// second pair (2026-12-02) is captioned "Hage": its folder is "Filler Hage" (the lips look fuller
+// in its "efter" half too: Fillox to confirm, README).
+const chinResults: Results = {
   resultsTitle: "Før og efter",
-  resultsIntro:
-    "Billeder af en af vores egne klienter, vist med klientens samtykke. Billederne viser den samme person før og efter behandling med filler. Resultater varierer fra person til person.",
+  resultsIntro: RESULTS_INTRO,
   results: [
-    {
-      before: {
-        src: "/images/resultater/hage-1-foer.jpg",
-        alt: "Hage og læber i profil før behandling med filler",
-        position: "50% 50%",
-        width: 863,
-        height: 363,
-      },
-      after: {
-        src: "/images/resultater/hage-1-efter.jpg",
-        alt: "Samme klients hage og læber i profil efter behandling med filler",
-        position: "50% 50%",
-        width: 863,
-        height: 363,
-      },
-      caption: "Hage og læber",
-    },
+    resultPair("hage-1", 863, 363, "Hage og læber i profil", "Hage og læber"),
+    resultPair("hage-2", 890, 374, "Hage i profil", "Hage"),
   ],
+};
+
+// Lip filler (2026-12-02). The "efter" photos are taken right after treatment (glossy, swollen
+// lips), so the intro says so, with the page's own "cirka en uge" (FAQ "Hvornår kan jeg se
+// resultatet?" on the filler pages, the lip filler articles in content/blog.ts). The three alt
+// texts differ by the angle, so a screen reader tells the pairs apart.
+// TODO: copy review (alt texts, captions and the intro)
+const lipResults: Results = {
+  resultsTitle: "Før og efter",
+  resultsIntro: `${RESULTS_INTRO} Efter-billederne er taget lige efter behandlingen, hvor læberne kan være hævede. Det endelige resultat ses efter cirka en uge.`,
+  results: [
+    resultPair("laeber-1", 1056, 446, "Læber set skråt fra siden", "Læber"),
+    resultPair("laeber-2", 548, 232, "Læber set skråt forfra", "Læber"),
+    resultPair("laeber-3", 1160, 490, "Læber set forfra", "Læber"),
+  ],
+};
+
+// Kæbelinje and Kæbelinje for mænd (2026-12-02): one pair, a jawline from the front.
+// TODO: copy review (alt texts, caption and the intro)
+const jawResults: Results = {
+  resultsTitle: "Før og efter",
+  resultsIntro: RESULTS_INTRO_SINGLE,
+  results: [resultPair("kaebelinje-1", 1254, 537, "Kæbelinje set forfra", "Kæbelinje")],
 };
 
 // TODO: copy review — the posts are signed "Fillox-holdet" (content/pages/blog.ts → teamAuthor), not
@@ -704,8 +763,9 @@ export const treatments: Treatment[] = [
       // live site does not say who performs lip filler, so no "udføres af".
       practitionerSlug: "annika",
       practitionerQuote: "Jeg er først tilfreds, når du er glad og tilfreds.",
-      // No results section yet: the clinic's lip pairs are held back (see "Before/after results"
+      // "Før og efter": the clinic's three lips pairs (since 2026-12-02; see "Before/after results"
       // above and the README). The design's three pairs were one stock photo with invented captions.
+      ...lipResults,
       pricesTitle: "Vælg din mængde",
       pricesIntro:
         "Din behandler anbefaler mængden ved konsultationen. Mange starter med 0,5 ml og bygger på senere.",
@@ -849,11 +909,12 @@ export const treatments: Treatment[] = [
       // og en mere markant profil, så du kan fremstå slankere i ansigtet." (no slimming claim in her
       // text). TODO: copy review (2026-11-27, Alberte)
       lead: "Med filler kan vi fremhæve kæbelinjens kontur og give en tydeligere overgang mellem kæbe og hals. Målet er en kæbelinje, der harmonerer med dine naturlige træk.",
-      // The fillers category photo (no person named on the page). Its before/after pair moved to
-      // Hage (Alberte 2026-11-26: it is a chin; see "Before/after results" above): no results
-      // section here until a kæbelinje pair arrives. TODO: copy review (2026-11-26, Alberte)
+      // The fillers category photo (no person named on the page). Its first before/after pair moved
+      // to Hage (Alberte 2026-11-26: it is a chin; see "Before/after results" above); the jawline
+      // pair from "Filler kæbe" is here since 2026-12-02. TODO: copy review (2026-11-26, Alberte)
       heroImage: categoryImage("fillers"),
       ...kaebelinjeAbout,
+      ...jawResults,
     },
   },
   {
@@ -862,7 +923,8 @@ export const treatments: Treatment[] = [
     categorySlug: "fillers",
     priceFrom: lowestListPrice("hage"),
     short: "Filler, der kan give hagen mere form og balance i profilen.", // TODO: copy review (no live page)
-    // The before/after pair (from Kæbelinje, Alberte 2026-11-26: "før/efter billede af hage") and
+    // The before/after pairs (the first from Kæbelinje, Alberte 2026-11-26: "før/efter billede af
+    // hage"; the second from "Filler Hage", 2026-12-02) and
     // the filler FAQ's Revanesse® question (`fillerFaqFallback`); hero, facts, "Om behandlingen" and
     // prices stay the template's fallbacks (no `lead`: the one-liner, and the shared meta description
     // with the price). TODO: copy review (2026-11-26, Alberte)
@@ -1729,9 +1791,10 @@ export const treatments: Treatment[] = [
       // TODO: copy review
       lead: "Klinisk ansigtsbehandling med Dr. Dennis Gross: peeling, gel-maske og LED-lys for glød, bedre hudstruktur og fugt.",
       // The skincare shelves at Fillox Frederiksberg (since 2026-12-01; the hudforbedring window
-      // photo before, which the other skin pages keep). No person: "Din behandler: Alberte" below.
-      // TODO: copy review (image choice)
-      heroImage: photos.hudplejeHylder,
+      // photo before). Since 2026-12-02 the photo of every skin page (the window photo is deleted,
+      // content/pages/treatments.ts → categoryImages.hudforbedring). No person: "Din behandler:
+      // Alberte" below. TODO: copy review (image choice)
+      heroImage: categoryImage("hudforbedring"),
       // fillox.dk/hudforbedring/infini-microneedling-copy: ca. 60 min, restitution 1–3 dage, no
       // stated longevity. Its FAQ is the microneedling page's (pen, numbing cream), so it is not used.
       facts: [
@@ -1822,6 +1885,8 @@ export const treatments: Treatment[] = [
       heading: "Kæbelinje for\u00a0mænd",
       heroImage: categoryImage("for-maend"),
       ...kaebelinjeAboutMen,
+      // The jawline pair of Kæbelinje (2026-12-02; the same treatment, and the pair fits this page).
+      ...jawResults,
     },
   },
   {

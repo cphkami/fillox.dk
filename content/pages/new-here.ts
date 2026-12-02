@@ -89,13 +89,16 @@ export type NewHereNeed = {
 
 /**
  * Hero photo (from 1024px only), also the share image (its link-preview crop): a smiling
- * practitioner by a bright window, a friendly first face for new clients (the clinic's own photo,
- * content/photos.ts), unnamed, and no practitioner is named on this page. No product, syringe or
- * treatment: the page also leads to the rynkebehandling pages. Until 2026-11-25 this was the
- * smiling practitioner in black, now Annika's team portrait (content/team.ts).
+ * practitioner in the black Fillox uniform with a white marking pencil by a hand mirror, a friendly
+ * first face for new clients (the clinic's own photo, content/photos.ts → behandlerBlyant; also
+ * the rynkebehandling hub's hero). Nobody has named her, and no practitioner is named on this
+ * page. No product, syringe or treatment: the page also leads to the rynkebehandling pages. Until
+ * 2026-12-02 this was the practitioner by a window in a light wrap top, deleted since (Annika:
+ * "Alle billeder af Alberte i ikke-fillox tøj skal fjernes"). 90% 26% (the photo's default): at
+ * 1024px the tall slot shows the right 70% of the photo, her whole face and the mirror.
  */
 // TODO: copy review (image choice + alt text)
-const heroImage: ImageRef = photos.behandlerVindue;
+const heroImage: ImageRef = photos.behandlerBlyant;
 
 export const newHerePage = {
   path: routes.newHere,

@@ -346,20 +346,26 @@ export const treatmentPage = {
     // Botox is a prescription medicine: only photos without product, syringe or treatment
     // (content/photos.ts → rules). The hub shows the practitioner with a marking pencil and a hand
     // mirror (since 2026-12-01; the leaflet photo before): its "Læs mere" cards show the room, the
-    // mirror and the window (content/blog.ts), and a photo is never twice on one page. Nobody has
+    // mirror and the room without the laser (content/blog.ts), and a photo is never twice on one page. Nobody has
     // named her, and the hub names no practitioner. 90%: from 1024px the long-form hero is a tall,
     // narrow slot that shows about three fifths of the photo's width at 1024px; this keeps her
     // whole face in it. 26%: the 768–1023px strip ends above the hand mirror's rim (30% left a
     // sliver of it at the bottom edge at 768px). Checked at 320–430, 768–1023 and 1024–1600.
     rynkebehandling: { ...photos.behandlerBlyant, position: "90% 26%" },
-    // The window photo is Alberte (the owner, 2026-11-25), unnamed here: every hudforbedring page
-    // with a "Din behandler" shows Alberte, so it never sits beside another practitioner's name.
-    hudforbedring: photos.behandlerVindue,
+    // The lit skincare shelves at Fillox Frederiksberg, no person (the Signatur ansigtsbehandling
+    // hero since 2026-12-01, every skin page's since 2026-12-02): the window photo these pages
+    // showed is deleted (Annika, fagligt ansvarlig: "Alle billeder af Alberte i ikke-fillox tøj
+    // skal fjernes"). Products in frame, brands unreadable: fine on the skin pages, never on the
+    // rynkebehandling pages.
+    hudforbedring: photos.hudplejeHylder,
     // Fillox Frederiksberg's room with the diode laser (the owner, 2026-12-01: "Diode laser"; brand
     // plate removed). Also the laser for mænd hero (content/treatments.ts). 88%: the chair and the
     // laser both stay in the narrow crop from 1024px.
     "laser-harfjerning": { ...photos.behandlingsrumLaser, position: "88% 55%" },
-    hartab: photos.behandlingKlient,
+    // The empty treatment room, as on hårtab for mænd below (PRF hår and its men's page are one
+    // treatment), since 2026-12-02: the photo of a treatment in a white coat is deleted (not Fillox
+    // clothing; content/photos.ts → "Fillox clothing only").
+    hartab: photos.behandlingsrum,
     // The empty treatment room on the "for mænd" pages (kæbelinje and hårtab for mænd), also the
     // /behandlinger/for-maend share image. It was Mike's photo until that became his team portrait
     // (the owner, 2026-11-25); no other photo shows a man, and these pages name no practitioner.

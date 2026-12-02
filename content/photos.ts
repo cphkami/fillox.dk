@@ -18,21 +18,36 @@ import type { ImageRef } from "./types";
  *   (public/images/team/<slug>-2026.jpg; Tom's is tom-2026-12.jpg since 2026-12-02, a new photo
  *   from Alberte that replaced his; content/team.ts), so they are no longer mood photos here
  *   ("så kan vi bruge andre billeder andre steder"); their mood copies are gone.
- *   `behandlerVindue` is Alberte too (in white). Every entry here stays UNNAMED (alt texts,
- *   captions, file names), and a photo of a team member never sits right above or beside a
- *   different named practitioner, where it would read as that person; nor does an unnamed
- *   practitioner's face sit next to a named author. Nobody else in these photos is identified:
- *   never name a person in any other photo. `behandlerBlyant` shows a practitioner nobody has
- *   named: only on a page that names no practitioner.
+ *   Every entry here stays UNNAMED (alt texts, captions, file names), and a photo of a team
+ *   member never sits right above or beside a different named practitioner, where it would read
+ *   as that person; nor does an unnamed practitioner's face sit next to a named author. Nobody
+ *   else in these photos is identified: never name or guess a person in any other photo.
+ *   `behandlerBlyant` shows a practitioner nobody has named: only on a page that names no
+ *   practitioner.
+ * - Fillox clothing only (Annika, fagligt ansvarlig, 2026-12-02, forwarded by the owner: "Alle
+ *   billeder af Alberte i ikke-fillox tøj skal fjernes"): `behandlerVindue` (behandler-vindue.jpg:
+ *   Alberte by a window in a light wrap top) is deleted with its og- crop and never comes back.
+ *   `behandlingKlient` (behandling-klient.jpg: Alberte in a white coat treating a client, the home
+ *   hero) is RETOUCHED at the owner's request the same day ("kan du evt prøve at lave det billede
+ *   på forsiden om således at det ligner at Alberte har Fillox tøj på"; then "lad os smide det
+ *   live"): the white coat is recoloured to black with its folds kept, and a FILLOX logo is drawn
+ *   on the chest panel as embroidery, clear of the lapel seam and the sleeve (the owner moved it
+ *   there in four rounds). Nothing else in the photo is changed. The original, in white, is in git
+ *   before 2026-12-02 and must not come back. The owner wants to look for another hero photo later
+ *   (professional photos are due in January). Every practitioner in a photo here wears black, and
+ *   the Fillox logo shows in all but `sproejte` (her arm and hair cover the chest; see its note).
+ *   A new photo of a practitioner in other clothes is not added.
  * - Rynkebehandling pages and Botox posts (Botox is a prescription medicine): only photos without
- *   a product, syringe, needle or vial, and no treatment in progress — `behandlingsrum`, `spejl`,
- *   `behandlerVindue`. `behandlerFolder` qualifies too (checked 2026-11-25: the leaflet's print is
+ *   a product, syringe, needle or vial, and no treatment in progress — `behandlingsrum`, `spejl`.
+ *   `behandlerFolder` qualifies too (checked 2026-11-25: the leaflet's print is
  *   unreadable, no product shown), and so do `behandlerBlyant` (a white marking pencil and a hand
  *   mirror, only Fillox's own logo) and `behandlingsrum2` (the laser is cut out of the file; both
  *   checked 2026-12-01). A mood photo is never captioned as a result; before/after pairs
  *   (content/treatments.ts) may be shown on the site since 2026-12-01, Botox ones included (the
  *   owner: "de må gerne vises på egne hjemmesider … bare ikke på sociale medier"). `sproejte` and
- *   `behandlerSproejte` show a syringe: fillers and skin pages only. Not on the Botox pages or
+ *   `behandlerSproejte` show a syringe: fillers and skin pages only. `behandlingLaeber` shows a
+ *   lip filler treatment in progress (a syringe at a client's lips): filler pages and filler posts
+ *   only. Not on the Botox pages or
  *   /ny-hos-fillox either: `behandlingsrum3` (boxes on a shelf), `behandlingsrumLaser` (a device),
  *   `hudplejeHylder` and `ventevaerelse` (products in frame). Check the image itself, not a
  *   description of it, before a photo goes on a Botox page.
@@ -47,9 +62,9 @@ import type { ImageRef } from "./types";
  *   (the safety glasses carry the "croma" filler brand, next to the face: no crop removes it); the
  *   photo with a Profhilo box (device advertising with a practitioner's endorsement); the single
  *   "after" shots of clients right after treatment (they read as results, and one shows a filler
- *   brand on a mirror); a team member's portrait (IMG_2005: a new photo is coming) and two
- *   portraits whose people are not named yet (IMG_1780, D49354D3). The before/after pairs are in
- *   content/treatments.ts.
+ *   brand on a mirror); a team member's portrait (IMG_2005: a new photo is coming) and a photo
+ *   whose person is not named yet (D49354D3). IMG_1780, held back with it until 2026-12-02, is
+ *   `behandlingLaeber` now, unnamed. The before/after pairs are in content/treatments.ts.
  * - Files are 781–1548px wide: none is wide enough for a full-bleed slot (see `sizes` notes in
  *   the components and the README).
  */
@@ -58,14 +73,39 @@ type Photo = Required<Pick<ImageRef, "src" | "alt" | "position" | "width" | "hei
 
 // TODO: copy review (alt texts): written from what each photo shows.
 export const photos = {
-  /** A practitioner in a white coat treating a client who lies in the chair (no product shown). */
+  /**
+   * A lip filler treatment in progress: a practitioner in black Fillox scrubs and black gloves
+   * holds a syringe at the lips of a client who lies in the chair (Drive › "Filler - Læber" ›
+   * IMG_1780; Alberte, 2026-12-02: "billederne af behandlingerne som jeg har lagt i mapper").
+   * Nobody in it is named or guessed: unnamed, as every photo here, and never right above or
+   * beside a named practitioner. A syringe and a treatment: filler pages and filler posts only,
+   * never the rynkebehandling pages, their posts or /ny-hos-fillox. Not a result: never captioned
+   * as one. The client's face shows in profile (README: her consent covers the website). The
+   * "0,5 eller 1 ml?" post. Subjects: the practitioner's face ≈ 54% × 42%, the
+   * syringe at the client's lips ≈ 45% × 77%, the client's head 15–46% of the width.
+   */
+  behandlingLaeber: {
+    src: "/images/fillox/behandling-laeber.jpg",
+    alt: "Behandler i sort Fillox-uniform og sorte handsker behandler en klients læber",
+    position: "55% 50%",
+    width: 1091,
+    height: 1180,
+    share: { src: "/images/fillox/og-behandling-laeber.jpg", width: 1091, height: 573 },
+  },
+  /**
+   * A practitioner treating a client who lies in the chair (no product shown): the home hero.
+   * Retouched 2026-12-02 at the owner's request (see "Fillox clothing only" above): her coat is
+   * black and carries a FILLOX logo. Unnamed, as every photo here. A new file name
+   * (behandling-klient-2.jpg): the image optimizer and browsers cache by URL, and the old name
+   * kept serving the white coat.
+   */
   behandlingKlient: {
-    src: "/images/fillox/behandling-klient.jpg",
-    alt: "Behandler i hvid kittel og handsker behandler en klient, der ligger i behandlingsstolen",
+    src: "/images/fillox/behandling-klient-2.jpg",
+    alt: "Behandler i sort Fillox-tøj og handsker behandler en klient, der ligger i behandlingsstolen",
     position: "45% 62%",
     width: 972,
     height: 1183,
-    share: { src: "/images/fillox/og-behandling-klient.jpg", width: 972, height: 510 },
+    share: { src: "/images/fillox/og-behandling-klient-2.jpg", width: 972, height: 510 },
   },
   /** An empty treatment room: white chair, plant, round mirror, rose-beige walls. */
   behandlingsrum: {
@@ -117,10 +157,12 @@ export const photos = {
   },
   /**
    * Fillox Frederiksberg's waiting room: armchair, flowers, lit shelves with skincare products
-   * (not on the Botox pages or /ny-hos-fillox). The home testimonial (decorative); no share crop,
-   * as no page shares it. 50% 80%: the landscape slot (1024–1600px) shows the whole bouquet, its
-   * vase and the table top with the shelves and doorway above; at 55% the bouquet was cut in half
-   * at the bottom edge (checked 2026-12-01).
+   * (not on the Botox pages or /ny-hos-fillox). The home testimonial (decorative) and, since
+   * 2026-12-02, the "Hævelse og blå mærker" post. No share crop: no 1.91 : 1 strip of the portrait
+   * shows the armchair, the bouquet and the shelves the alt text names, so the post shares the
+   * site's default image (lib/metadata.ts → pageShareImage). 50% 80%: the landscape slot
+   * (1024–1600px) shows the whole bouquet, its vase and the table top with the shelves and doorway
+   * above; at 55% the bouquet was cut in half at the bottom edge (checked 2026-12-01).
    */
   ventevaerelse: {
     src: "/images/fillox/ventevaerelse.jpg",
@@ -131,8 +173,8 @@ export const photos = {
   },
   /**
    * Lit skincare shelves at Fillox Frederiksberg (no person; the brands on the boxes are not
-   * readable). Products in frame: not on the Botox pages or /ny-hos-fillox. The Signatur
-   * ansigtsbehandling hero.
+   * readable). Products in frame: not on the Botox pages or /ny-hos-fillox. The hero of every
+   * skin page (Signatur ansigtsbehandling since 2026-12-01, the others since 2026-12-02).
    */
   hudplejeHylder: {
     src: "/images/fillox/hudpleje-hylder.jpg",
@@ -143,7 +185,10 @@ export const photos = {
     height: 1080,
     share: { src: "/images/fillox/og-hudpleje-hylder.jpg", width: 1072, height: 563 },
   },
-  /** A woman, seen from behind, looking at herself in a white hand mirror. */
+  /**
+   * A woman, seen from behind, looking at herself in a white hand mirror. The lip filler hero, the
+   * home "Skinbooster" card (since 2026-12-02), /content-creator and a rynkebehandling post.
+   */
   spejl: {
     src: "/images/fillox/spejl.jpg",
     alt: "Kvinde ser sig selv i et hvidt håndspejl foran en rosabeige væg",
@@ -163,10 +208,12 @@ export const photos = {
   },
   /**
    * A practitioner preparing a syringe (fillers only): Alberte (the owner, 2026-11-25: "den billede
-   * af alberte lip filler"), unnamed here as every photo. Her bun touches the top edge, so it is
+   * af alberte lip filler"), unnamed here as every photo. She wears black, as in her portrait, but
+   * no Fillox logo is in view: kept on 2026-12-02 ("ikke-fillox tøj" was read as the white
+   * clothes; README asks Fillox whether this one may stay). Her bun touches the top edge, so it is
    * not used where faces line up in a row (the home cards). Small file (782px): soft where it is
-   * drawn wider, as in the blog article header (up to 1.84× on the 1600 canvas; README asks for a
-   * larger original).
+   * drawn wider (it was the "0,5 eller 1 ml?" post's photo until 2026-12-02, 1.84× in the article
+   * header). The filler pages' hero.
    */
   sproejte: {
     src: "/images/fillox/sproejte.jpg",
@@ -209,7 +256,8 @@ export const photos = {
    * The video frame's left edge showed part of a client (hair, a white top) that the pencil points
    * at: both files leave it out (the photo from x 144, the share crop from x 50 and above the
    * client's head), so no client and no treatment is in frame. A soft video frame (1062px): fine at
-   * 1x, never in a wide slot such as the blog article header. The rynkebehandling hub's hero.
+   * 1x, never in a wide slot such as the blog article header. The rynkebehandling hub's hero and,
+   * since 2026-12-02, the /ny-hos-fillox hero (no practitioner is named on either page).
    */
   behandlerBlyant: {
     src: "/images/fillox/behandler-blyant.jpg",
@@ -218,18 +266,6 @@ export const photos = {
     width: 1062,
     height: 1149,
     share: { src: "/images/fillox/og-behandler-blyant.jpg", width: 1156, height: 607 },
-  },
-  /**
-   * A practitioner by a bright window (no product). Small file (830px): no wide slots. Alberte (the
-   * owner), unnamed here: only beside her own name or no practitioner's (see "People" above).
-   */
-  behandlerVindue: {
-    src: "/images/fillox/behandler-vindue.jpg",
-    alt: "Behandler med langt lyst hår i en lys slå-om-trøje ved et vindue",
-    position: "45% 30%",
-    width: 830,
-    height: 1010,
-    share: { src: "/images/fillox/og-behandler-vindue.jpg", width: 830, height: 436 },
   },
   /**
    * Four practitioners on and around a white sofa (unnamed). 15%: the wide phone and tablet crops

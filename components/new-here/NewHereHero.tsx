@@ -10,10 +10,11 @@ import type { NewHerePage } from "@/content/pages/new-here";
  * subtitle (19px, `text-h4` from 768px, leading 1.35, balanced; as the men's hero hook and the
  * closing line of "Hvad er forskellen på behandlingerne?").
  *
- * Photo `sizes`: the portrait photo (behandler-vindue.jpg, 830 × 1010 = 0.82) covers a slot
- * 424 × 660px at 1024 (painted 660 × 0.82 ≈ 541px wide), 605 × 668 at 1440 and 668 × 720 from
- * 1600 (painted at the slot's width): 640px up to 1599, 690px from 1600, as for the near-square
- * photo before it.
+ * Photo `sizes`: the photo (behandler-blyant.jpg, 1062 × 1149 = 0.92, since 2026-12-02) covers a
+ * slot 424 × 660px at 1024 (painted 660 × 0.92 ≈ 610px wide), 536 × 600 at 1280 (555px), 605 × 660
+ * at 1440 (610px), 631 × 683 at 1500 and 668 × 720 from 1600 (painted at the slot's width from
+ * ≈ 1450px): 640px up to 1519, 690px from 1520 (measured 2026-12-02; recompute when the photo
+ * changes).
  */
 export function NewHereHero({ hero, titleId }: { hero: NewHerePage["hero"]; titleId: string }) {
   return (
@@ -48,7 +49,7 @@ export function NewHereHero({ hero, titleId }: { hero: NewHerePage["hero"]; titl
         </div>
         <Photo
           image={hero.image}
-          sizes="(min-width: 1600px) 690px, (min-width: 1024px) 640px, 1px"
+          sizes="(min-width: 1520px) 690px, (min-width: 1024px) 640px, 1px"
           priority
           className="min-h-fluid-600/720 max-lg:hidden"
         />

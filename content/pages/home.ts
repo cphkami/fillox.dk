@@ -47,9 +47,12 @@ export const homePage = {
     leadShort: "Trygge, professionelle behandlinger, udført af læger og sygeplejersker og tilpasset din egen anatomi.",
     primaryCta: { label: ui.bookCta, href: site.booking.href } satisfies Link,
     secondaryCta: { label: ui.seePrices, href: routes.prices } satisfies Link,
-    // The clinic's own photo (content/photos.ts). The practitioner's face sits at ≈ 45% × 58%; 62%
-    // keeps it in the landscape crops below 1024px, and her hands and the client's face in the
-    // portrait column from 1024px. TODO: copy review (alt text)
+    // The clinic's own photo (content/photos.ts → behandlingKlient), retouched 2026-12-02 at the
+    // owner's request: the practitioner's white coat is black with a FILLOX logo (Annika: "Alle
+    // billeder af Alberte i ikke-fillox tøj skal fjernes"; the owner: "lad os smide det live").
+    // The practitioner's face sits at ≈ 45% × 58%; 62% keeps it in the landscape crops below
+    // 1024px, and her hands and the client's face in the portrait column from 1024px. The owner
+    // wants to look at other hero photos later. TODO: copy review (alt text)
     image: photos.behandlingKlient satisfies ImageRef,
     stats: [
       // Owner, 2026-11-25: "10.000+ behandlinger er det vi har lavet indtil videre" (treatments done so far).
@@ -102,7 +105,8 @@ export const homePage = {
      * Mood photos of the clinic, each linking to a treatment; the caption is the treatment's name.
      * Not results: no client's result and no before/after here, no year or amount in the caption.
      * The clinic's before/after pairs are on the treatment pages (content/treatments.ts →
-     * `results`; Hage so far). No rynkebehandling card: Botox is a prescription medicine.
+     * `results`: Lip filler, Hage, Kæbelinje). No rynkebehandling card: Botox is a prescription
+     * medicine.
      * `alt: ""`: the visible caption names the link, so the photo is decorative there (as on the
      * team cards and blog cards); its description would only lengthen the link's name.
      */
@@ -130,7 +134,14 @@ export const homePage = {
         href: treatmentHref("kaebelinje"),
       },
       {
-        image: { ...photos.behandlerVindue, alt: "" },
+        // A woman, seen from behind, looking at her face in a hand mirror (since 2026-12-02; the
+        // window photo it showed is deleted, Annika: "Alle billeder af Alberte i ikke-fillox tøj
+        // skal fjernes"). A person on the same rose-beige wall as the two other cards, her
+        // reflected eyes near their eye line (≈ 35% of the card); the skin pages' own photo, the
+        // skincare shelves, broke the row (no person, orange boxes). Not a result, as on the lip
+        // filler page, where it is the hero: no client's name, no before/after, no claim. The
+        // photo's default 75% keeps the whole mirror in the 5 : 6 card (it shows 55% of the width).
+        image: { ...photos.spejl, alt: "" },
         caption: treatmentName("skinbooster"),
         href: treatmentHref("skinbooster"),
       },

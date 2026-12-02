@@ -397,6 +397,26 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
 
 **Rettet 2/12-2026 (Albertes rettelser):**
 
+- **Billeder, sent 2/12** (Alberte: "Hvad med billederne af behandlingerne som jeg har lagt i
+  mapper"; Annika: "Alle billeder af Alberte i ikke-fillox tøj skal fjernes og ja synes også vi
+  mangler billederne af behandlingerne"):
+  - Billedet ved vinduet (lys kåbe) er slettet. Det stod øverst på "Ny hos Fillox?", på
+    hudsiderne, på forsidens Skinbooster-kort og i én artikel; de pladser har fået billeder, vi
+    havde i forvejen.
+  - Forsidens topbillede (hvid kittel) er retoucheret efter dit ønske ("kan du evt prøve at lave
+    det billede på forsiden om således at det ligner at Alberte har Fillox tøj på"): kitlen er
+    farvet sort med folderne bevaret, og et FILLOX-logo er tegnet som broderi på brystet (du
+    flyttede det på plads i fire omgange og skrev "lad os smide det live"). Resten af billedet er
+    urørt. Filen hedder nu `behandling-klient-2.jpg`. Du vil kigge efter et andet topbillede
+    senere; de professionelle billeder kommer i januar.
+  - Før/efter fra Albertes mapper: tre læbepar på Lip filler, et ekstra hagepar på Hage og et
+    kæbelinjepar på Kæbelinje og Kæbelinje for mænd. Under læbeparrene står: "Efter-billederne er
+    taget lige efter behandlingen, hvor læberne kan være hævede. Det endelige resultat ses efter
+    cirka en uge." Ikke brugt: Sunekos-øjnene (lavet med ChatGPT ifølge filen), de to Botox-par
+    (efter-billederne er redigerede kopier af før-billederne), læbeparret "Billede 28" (redigeret
+    med Apples "Ryd op") og enkeltstående efter-billeder. Originalerne af dem kan sættes ind.
+  - Lip filler-behandlingsbilledet (IMG_1780) står øverst i artiklen "0,5 eller 1 ml?".
+
 Fra Albertes mail "Hjemmeside" (2/12-2026, sendt videre af dig; "gør hvad hun skriver"). Hendes
 tekster står, som hun skrev dem; kun stavefejl og grammatik er rettet (listet nedenfor), og alt
 nyt er markeret `// TODO: copy review (2026-12-02, Alberte)`. Ingen priser er ændret.
