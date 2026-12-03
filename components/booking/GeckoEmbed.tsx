@@ -14,6 +14,8 @@ type GeckoEmbedProps = {
   icCode: string;
   /** Accessible name for the injected iframe (content/layout.ts → booking.iframeTitle). */
   title: string;
+  /** Shown in the card until the calendar's document has loaded (content/layout.ts → booking.loading). */
+  loadingText?: string;
   /**
    * Shown instead of the calendar when it cannot load: in a <noscript> (no JavaScript), at once when
    * iframe.js fails (blocked by an ad blocker or the CSP, Gecko down), and after FALLBACK_DELAY_MS
@@ -36,21 +38,29 @@ type GeckoEmbedProps = {
  * Without the calendar the card would be an empty white box under an intro that says "i kalenderen
  * herunder", so `fallback` (the phone and the e-mail) takes its place (see the prop).
  */
-export function GeckoEmbed({ host, icCode, title, fallback, className }: GeckoEmbedProps) {
+export function GeckoEmbed({ host, icCode, title, loadingText, fallback, className }: GeckoEmbedProps) {
   preconnect(`https://${host}`);
   const src = `https://${host}/site/iframe.js?icCode=${icCode}`;
   const containerId = `gecko_${icCode}`;
   const containerRef = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
+  // Already there after a client-side navigation back to /booking (no hydration then); on a first
+  // load the server HTML and the first client render both start with the loading line.
+  const [loaded, setLoaded] = useState(
+    () => typeof document !== "undefined" && document.getElementById(`iframe_${icCode}`) !== null,
+  );
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
     const frameId = `iframe_${icCode}`;
+    // iframe.js inserts the iframe with its src in the markup, so its "load" is the calendar's own
+    // document: until then the card shows `loadingText`.
     const rename = () => {
       const frame = document.getElementById(frameId);
       if (!(frame instanceof HTMLIFrameElement) || !container.contains(frame)) return false;
       frame.title = title;
+      frame.addEventListener("load", () => setLoaded(true), { once: true });
       return true;
     };
     if (rename()) return;
@@ -77,7 +87,16 @@ export function GeckoEmbed({ host, icCode, title, fallback, className }: GeckoEm
           <div role="status">{failed ? fallback : null}</div>
         </>
       ) : null}
-      <div ref={containerRef} id={containerId} className={className} />
+      {/* The loading line lies over the top of the (still blank) calendar instead of above it, so
+          nothing moves when it goes (no layout shift). */}
+      <div className="relative">
+        {loadingText && !loaded && !failed ? (
+          <p className="pointer-events-none absolute inset-x-0 top-0 px-3 pt-10 text-center text-body-sm text-muted md:pt-14">
+            {loadingText}
+          </p>
+        ) : null}
+        <div ref={containerRef} id={containerId} className={className} />
+      </div>
       <Script
         id={`gecko-booking-${icCode}`}
         src={src}

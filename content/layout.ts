@@ -265,6 +265,12 @@ export const layoutCopy = {
     // TODO: copy review (not in the design)
     iframeTitle: "Online booking hos Fillox",
     /**
+     * In the booking card until the calendar has loaded (2026-12-03): the card was a blank white
+     * box for a second or more on a phone (components/booking/GeckoEmbed.tsx).
+     */
+    // TODO: copy review (not in the design)
+    loading: "Kalenderen indlæses …",
+    /**
      * In the booking card when the calendar cannot load: without JavaScript, when the provider's
      * script is blocked or fails, or when no calendar has appeared after a few seconds
      * (components/booking/BookingUnavailable.tsx). The phone and e-mail buttons under it come from

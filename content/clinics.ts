@@ -109,7 +109,9 @@ export const clinics: Clinic[] = withBookingLinks([
     slug: "frederiksberg",
     name: "Frederiksberg",
     fullName: "Fillox Frederiksberg",
-    address: ["Rathsacksvej 1", "1852 Frederiksberg"],
+    // 1862 Frederiksberg C (OpenStreetMap for the address and for the Google place's coordinates,
+    // 2026-12-02). The old fillox.dk and this site until then said "1852 Frederiksberg", a typo.
+    address: ["Rathsacksvej 1", "1862 Frederiksberg C"],
     // The same hours as Østerbro (streetHours above).
     hours: streetHours,
     hoursSummary: streetHoursSummary,

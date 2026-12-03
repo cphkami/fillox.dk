@@ -74,6 +74,7 @@ export function BookingEmbed({ className }: { className?: string }) {
             host={booking.geckoHost}
             icCode={booking.geckoIcCode}
             title={layoutCopy.booking.iframeTitle}
+            loadingText={layoutCopy.booking.loading}
             fallback={<BookingUnavailable />}
             className="mx-auto xl:max-w-[1184px]"
           />

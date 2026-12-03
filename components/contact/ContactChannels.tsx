@@ -74,10 +74,14 @@ export function ContactChannels({ channels, label }: ContactChannelsProps) {
                 >
                   <ResponsiveText mobile={channel.valueShort} desktop={channel.value} />
                 </span>
+                {/* Below 768px the note is a third line under the value (the phone hours, the reply
+                    time, the on-call number); the design (mc) hid it, so on a phone the hours
+                    appeared nowhere on the site (2026-12-03). */}
+                <span className="mt-1 block text-small text-muted md:hidden">{channel.note}</span>
               </span>
-              {/* Mobile shows an arrow instead of the note; screen readers still get the note.
-                  text-small: 14px as in the design, 15px at 1600+ where the card is wide. */}
-              <span className={cn("shrink-0 text-right text-small max-md:sr-only", accent ? "text-band-body" : "text-muted")}>
+              {/* From 768px the note sits on the right, as in 6ko. text-small: 14px as in the design,
+                  15px at 1600+ where the card is wide. */}
+              <span className={cn("shrink-0 text-right text-small max-md:hidden", accent ? "text-band-body" : "text-muted")}>
                 {channel.note}
               </span>
               {linked ? (

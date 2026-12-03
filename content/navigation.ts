@@ -23,10 +23,16 @@ export const mainNav: NavItem[] = [
   },
   /** Mobile menu shows Blog as a top-level row; desktop keeps it in the footer. */
   { kind: "link", label: "Blog", href: routes.blog },
+  /**
+   * Kontakt as its own row in the mobile menu (2026-12-03): until then it was only the last item
+   * under "Om os", on 42 of 49 pages the only link to /kontakt. The desktop header keeps it under
+   * "Om os" (and in the footer).
+   */
+  { kind: "link", label: "Kontakt", href: routes.contact },
 ];
 
 /** Items hidden from the desktop header (still shown in the mobile menu). */
-export const desktopHiddenNav: string[] = [routes.blog];
+export const desktopHiddenNav: string[] = [routes.blog, routes.contact];
 
 /**
  * Treatment categories: the sections of /behandlinger (in this order) and the mobile menu's
@@ -184,6 +190,7 @@ export const footerNav: Link[] = [
   { label: "Blog", href: routes.blog },
   { label: "Content creator", href: routes.creator },
   { label: "Ledige stillinger", href: routes.jobs },
+  { label: "Kontakt", href: routes.contact },
 ];
 
 export const legalNav: Link[] = [

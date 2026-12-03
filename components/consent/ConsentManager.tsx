@@ -142,8 +142,10 @@ export function ConsentManager() {
           "rounded-[20px] border border-line bg-white p-5 text-body text-ink shadow-float motion-safe:animate-fade-in",
           // Above the treatment pages' book bar (64px + 8px gap) while it is shown (not inert).
           "max-md:[html:has([data-mobile-book-bar]:not([inert]))_&]:bottom-[calc(max(10px,env(safe-area-inset-bottom))+72px)]",
-          // From 768px: a card on the canvas's left surface margin, 30em wide (480 → 540px with the type scale).
-          "md:right-auto md:bottom-6 md:left-[max(var(--gutter-surface),calc((100vw-var(--canvas-max))/2+var(--gutter-surface)))] md:max-h-[calc(100dvh-140px)] md:w-[30em] md:max-w-[calc(100vw-2*var(--gutter-surface))] md:p-6 xl:p-fluid-24/28",
+          // From 768px: a card on the canvas's RIGHT surface margin, 30em wide (480 → 540px with the type
+          // scale): over the photo half of the split heroes, not over their "Book tid" (on the left
+          // until 2026-12-03, where it covered the home hero's buttons at 1280-1440px).
+          "md:left-auto md:bottom-6 md:right-[max(var(--gutter-surface),calc((100vw-var(--canvas-max))/2+var(--gutter-surface)))] md:max-h-[calc(100dvh-140px)] md:w-[30em] md:max-w-[calc(100vw-2*var(--gutter-surface))] md:p-6 xl:p-fluid-24/28",
         )}
       >
         <h2

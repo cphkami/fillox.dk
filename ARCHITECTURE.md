@@ -483,7 +483,9 @@ in the content file's header.
 
 Navigation: "Ny hos Fillox?" is the second item of the "Om os" menu (`content/navigation.ts` →
 `mainNav`: the header dropdown and the mobile menu's "Om os" accordion; on that page the "Om os"
-trigger is marked current) and a footer link (`footerNav`, after "Om os").
+trigger is marked current) and a footer link (`footerNav`, after "Om os"). "Kontakt" is under "Om
+os" in the header and, since 2026-12-03, also its own row in the mobile menu (after Blog;
+`desktopHiddenNav` keeps it out of the desktop header) and the last footer link.
 
 ## Credit warning
 
@@ -752,7 +754,9 @@ type `ClinicBookingIds`).
   `<BookingEmbed />` and the help block under it (hidden by CSS while the card's `role="status"`
   region has content or its `<noscript>` has elements, i.e. while `BookingUnavailable` shows).
   Adding a provider = a variant in `BookingConfig` + a case there
-  (the `never` default makes TypeScript list the missing case).
+  (the `never` default makes TypeScript list the missing case). `GeckoEmbed` shows
+  `booking.loading` ("Kalenderen indlæses …") until the calendar iframe's own `load` event
+  (2026-12-03: the card was a blank white box until then).
 - Links are provider-neutral and built by `lib/booking.ts`: `clinicBookingHref()` →
   `/booking?geckoCalendarId=12` (Gecko preselects the clinic) or `/booking?klinik=<slug>`;
   `practitionerBookingHref()` → `/booking?behandler=<slug>`. `withBookingLinks()` sets every

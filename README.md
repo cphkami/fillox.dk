@@ -441,6 +441,18 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
     (priser, knapper, felter, Videre på telefon, trykflader; skrifterne kommer fra hjemmesiden,
     ikke Google). Det er ikke sat ind i Gecko endnu: kopiér `integrations/gecko/indsaet-i-gecko.html`
     ind, som `integrations/gecko/README.md` beskriver.
+  - **Fra gennemgangen af sitet (3/12-2026):**
+    - Frederiksbergs postnummer er **1862 Frederiksberg C** (stod som 1852 overalt, også på det
+      gamle site). Tjek, at Google-profilen siger det samme.
+    - Fotos og logoer gemmes 7 dage i browseren (før blev de hentet igen ved hvert besøg).
+    - "Kontakt" er sin egen linje i mobilmenuen og står sidst i footerens links (før kun under
+      "Om os").
+    - Telefontider, svartid og akutnummeret står under kortene på /kontakt på en telefon (før
+      skjult under 768 px).
+    - Prisrækker, der er links, har en lille "›" efter prisen på en touchskærm.
+    - Cookie-boksen står i nederste **højre** hjørne fra 768 px, så den ikke dækker "Book tid" på
+      forsiden.
+    - Bookingkortet viser "Kalenderen indlæses …", indtil kalenderen er der.
   - **Mobilmenuen** åbner nu med alle punkter lukkede ("burde være lukket for behandlinger når
     man åbner den … det fylder meget når det er expanded"): man trykker selv på Behandlinger,
     Find klinik eller Om os for at folde dem ud. Før stod Behandlinger åben, som i designet.
@@ -2562,7 +2574,7 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
       `undefined`, så forsvinder "Online booking af laser hårfjerning åbner 1. januar 2027." fra
       `/priser`, de to laser-sider, laserpakkerne på `/behandlinger/for-maend` og `/booking` (åbner
       Gecko laser før, så gør det samme dag).
-- [ ] **Billedernes cache** (første uge): billeder i `public/` og fra `/_next/image` får
+- [x] **Billedernes cache** (rettet 3/12-2026: `netlify.toml` → `/images/*` og `/brand/*`): billeder i `public/` og fra `/_next/image` får
       `cache-control: public,max-age=0,must-revalidate` på Netlify, så browseren spørger igen ved hvert
       besøg (ca. 15 kald på forsiden). Tilføj i `netlify.toml` `[[headers]]` for `/images/*` og
       `/brand/*` med `Cache-Control = "public, max-age=604800, must-revalidate"` (7 dage; filnavnene

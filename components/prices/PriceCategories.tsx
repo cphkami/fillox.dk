@@ -217,7 +217,16 @@ export function PriceCategories({ categories, chipsLabel }: PriceCategoriesProps
                             </>
                           ) : null}
                         </dt>
-                        <dd className="font-semibold whitespace-nowrap text-heading tabular-nums">{row.price}</dd>
+                        <dd className="font-semibold whitespace-nowrap text-heading tabular-nums">
+                          {row.price}
+                          {/* On touch screens (no hover) a linked row looked like a plain one: "›" after the
+                              price, as the mobile menu's treatment rows ("fra 999 kr ›"). */}
+                          {row.href ? (
+                            <span aria-hidden="true" className="hidden font-normal text-accent pointer-coarse:inline">
+                              &nbsp;›
+                            </span>
+                          ) : null}
+                        </dd>
                       </div>
                     );
                   })}
