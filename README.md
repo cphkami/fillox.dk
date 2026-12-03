@@ -490,15 +490,21 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
   - **Fra Alberte (3/12-2026)** ("nyt læbebillede før/efter af en mand … i stedet for det første
     før/efter billede, som ikke er et før/efter billede"; "billede op af Simone"; "billede op af
     PRF hår"):
-    - Det første læbepar på Lip filler ("Billede 28-kopi") er fjernet. Siden viser nu to læbepar.
+    - Det første læbepar på Lip filler ("Billede 28-kopi") er fjernet. Mandens læbepar står nu
+      først (du: "du må godt bruge de billeder, de er fint og kun gemt i den app"), så siden har
+      igen tre par. IMG_2119 er før (tyndere overlæbe, tørre læber), IMG_2118 er efter (fyldigere,
+      blanke læber, et lille stikmærke). Bekræft rækkefølgen i journalen. Før-skærmbilledet var
+      zoomet mere ind; det er gjort 6,5 % mindre, så overskæg og hage står ens i begge halvdele.
+      Efter-billedet er kun beskåret.
+    - FØR/EFTER-mærkerne er mindre fra 768 til 1279 px (som på telefon). Før dækkede de en del af
+      overlæben i de små billeder i den bredde.
     - Simones portræt (IMG_4344) står på hendes kort på forsiden, på Om os og på `/behandlere`.
       Det var taget med frontkameraet og derfor spejlvendt (FILLOX-logoet stod bagvendt), så det
       er vendt rigtigt. Ellers er billedet urørt.
-    - **Ikke brugt endnu:** mandens læbepar (IMG_2118/2119). Efter-billedet IMG_2118 er redigeret
-      med Apples "Ryd op" (AI) ifølge filen, og redigerede før/efter-billeder bruges ikke. Send
-      de originale fotos fra telefonens kamerarulle, så kommer parret på i stedet for det fjernede.
-    - **Ikke brugt:** PRF hår (IMG_2117) er lavet med ChatGPT ifølge filen. Send de to originale
-      fotos, og skriv, hvilket der er før.
+    - **Ikke brugt:** PRF hår (IMG_2117). Filen er tegnet af ChatGPT (ikke bare gemt dér):
+      ChatGPT laver et nyt billede, som da det tegnede Albertes ansigt om på forsidebilledet. Har
+      Alberte de to fotos, hun gav ChatGPT, så send dem; de kan sættes sammen (kun beskåret) på
+      PRF hår og Hårtab for mænd.
 
 Fra Albertes mail "Hjemmeside" (2/12-2026, sendt videre af dig; "gør hvad hun skriver"). Hendes
 tekster står, som hun skrev dem; kun stavefejl og grammatik er rettet (listet nedenfor), og alt

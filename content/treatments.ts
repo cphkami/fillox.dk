@@ -130,10 +130,11 @@ const categoryImage = (categorySlug: string): ImageRef =>
  * ResultsSection): the clinic's own photos of its own clients, shown with their consent (the
  * owner, 2026-11-24; the written consent per client stays in the journal, README). Files:
  * public/images/resultater/<pair>-foer.jpg / -efter.jpg, cut from the clinic's composites: crop
- * only, both halves the same pixel size, no other edit (no resizing, retouching, exposure or
- * colour change; the clinic's logo, frame, labels and divider are left out). hage-1 uses the same
- * window on both halves; in the pairs of 2026-12-02 the window is shifted a few pixels between the
- * halves (never scaled) so the treated area sits at the same place in both.
+ * only, both halves the same pixel size, no other edit (no retouching, exposure or colour change,
+ * and no resizing except one uniform scale where one half is closer or zoomed in more: rynker-1
+ * and laeber-4, below; the clinic's logo, frame, labels and divider are left out). hage-1 uses the
+ * same window on both halves; in the other pairs of 2026-12-02 the window is shifted a few pixels
+ * between the halves (never scaled) so the treated area sits at the same place in both.
  *
  * Rules (a legal check of 2026-11-24, README → "Før lancering"; lov om markedsføring af
  * sundhedsydelser § 2, VEJ 9319/2013 pkt. 6.2 and 12, BEK 834/2014 § 37), relaxed on 2026-12-02
@@ -153,7 +154,13 @@ const categoryImage = (categorySlug: string): ImageRef =>
  *   Enhancement" is ChatGPT-made per its C2PA data; the Botox frown-lines "efter" is an edited copy of its "før", BOTOX › "Billede 11";
  *   the gummy smile "efter" looks generated from its "før"; the lips pair laeber › "Billede
  *   28.jpg" carries the marker of Apple's generative "Clean Up" edit), a single "after" shot
- *   without its "before", amounts (ml), time claims ("efter 2 uger"), "uden filter", "samme lys";
+ *   without its "before", amounts (ml), time claims ("efter 2 uger"), "uden filter", "samme lys".
+ *   One exception, the owner's (2026-12-03, on the man's lips below): a photo with Apple's "Clean
+ *   Up" marker may be used when the owner vouches for it ("du må godt bruge de billeder, de er fint
+ *   og kun gemt i den app"; Clean Up erases a spot in a real photo). That word covers IMG_2118
+ *   only: "Billede 28.jpg" stays out unless the owner says the same about it. An image that
+ *   ChatGPT or another generator drew (C2PA "c2pa.created", trainedAlgorithmicMedia) is not a
+ *   photo and stays out;
  * - the caption is the treated area only; "Resultater varierer fra person til person" in the intro;
  * - Botox before/after may be shown on the clinic's own website, never on social media (the owner,
  *   2026-12-01: "de må gerne vises på egne hjemmesider … bare ikke på sociale medier"); og:image and
@@ -162,10 +169,21 @@ const categoryImage = (categorySlug: string): ImageRef =>
  *   texts and captions, not the intro.
  * Shown today (Drive folders "Filler - Læber", "Filler Hage", "Filler kæbe"; README lists the
  * source file of each pair and what the clinic must confirm):
- * - Lip filler: two lips pairs (`lipResults`: laeber-2 and laeber-3 from two unlabelled
- *   screenshots, top = before). laeber-1 ("Billede 28-kopi", labelled FØR / EFTER) went on
- *   2026-12-03: Alberte, forwarded by the owner, "det første før/efter billede, som ikke er et
- *   før/efter billede" (both halves show glossy lips right after treatment);
+ * - Lip filler: three lips pairs (`lipResults`). laeber-4 first (2026-12-03, Alberte, forwarded
+ *   by the owner: "nyt læbebillede før/efter af en mand der gerne må komme på hjemmesiden i stedet
+ *   for det første før/efter billede"): a man's lips, "Filler - Læber" › IMG_2119 (før: thinner
+ *   upper lip, dry, fine lines) / IMG_2118 (efter: fuller, glossy, an injection dot on the lower
+ *   lip), two screenshots without labels, the order by the visible change. IMG_2118 carries Apple
+ *   Photos' "Clean Up" marker (IMG_2119, saved the same way, does not), used on the owner's word
+ *   (the exception above); what was erased is not visible (the injection dot and a bluish mark on
+ *   the upper lip are still there). The "før" screenshot is zoomed in more: it is scaled by 0.935
+ *   (Lanczos) so the moustache and chin line up with the "efter" (registered with the lips masked
+ *   out; the head is turned 1–3° differently, so the outer cheeks differ by up to ≈30 px), then
+ *   each is cut to a 1124 × 554 window, offset by the registration (efter (80, 150) in IMG_2118,
+ *   før (2, 168) in the scaled IMG_2119); the "efter" is crop only. Then laeber-2 and laeber-3
+ *   from two unlabelled screenshots, top = before. laeber-1 ("Billede 28-kopi", labelled FØR /
+ *   EFTER) went on 2026-12-03: Alberte, "det første før/efter billede, som ikke er et før/efter
+ *   billede" (both halves show glossy lips right after treatment);
  * - Hage: two chin profiles (`chinResults`: hage-1, on Kæbelinje until Alberte's note of
  *   2026-11-26, "Skift det nuværende billede til et, da det[e]r før/efter billede af hage";
  *   hage-2 from "Filler Hage" › "Billede 28", unlabelled, top = before; the head is tilted back in
@@ -181,8 +199,8 @@ const categoryImage = (categorySlug: string): ImageRef =>
  *   the EXIF dates. The two "efter" files are camera originals; the two "før" files were saved from
  *   the retouch app TouchRetouch on 2025-05-28 (an app that removes things; what was removed cannot
  *   be seen: Fillox to confirm against the journal's originals, README). rynker-1's "efter" window
- *   is 1.164× larger (the camera was closer) and scaled down to the "før" half's pixel size: the one
- *   pair with a uniform resize, so the face is the same size in both halves.
+ *   is 1.164× larger (the camera was closer) and scaled down to the "før" half's pixel size: a
+ *   uniform resize (as laeber-4's "før"), so the face is the same size in both halves.
  * - Skinbooster: one pair of the eye area after Sunekos (`sunekosResults`, "Før/efter - Hjemmeside"
  *   › "SUNEKOS" › "Billede 11", the clinic's BEFORE / AFTER composite; its logo and labels are
  *   outside the crop, so the brows are too). The "after" half is lit warmer.
@@ -192,11 +210,10 @@ const categoryImage = (categorySlug: string): ImageRef =>
  * the single lips shot ("Kubss") and the two shots of one moment ("813C175A", not a before and an
  * after); and the files of the first review (2026-11-24: IMG_7619/7633, the men's lips
  * IMG_7904/7905, "Billede 3", IMG_5189, IMG_7689/7690), none of which is a file in the clinic's
- * three folders. Added by Alberte on 2026-12-03, not shown: a man's lips, "Filler - Læber" ›
- * IMG_2119 / IMG_2118 (screenshots; IMG_2118, the fuller and glossier "efter", carries Apple
- * Photos' "Clean Up" marker, IPTC DigitalSourceType compositeWithTrainedAlgorithmicMedia: an
- * AI-edited after, so the pair waits for the camera originals; it is meant to replace laeber-1),
- * and PRF hair, "PRF - Hår" › IMG_2117.PNG (made with ChatGPT, gpt-image, per its C2PA data).
+ * three folders. Added by Alberte on 2026-12-03, not shown: PRF hair, "PRF - Hår" › IMG_2117.PNG
+ * (drawn by ChatGPT, gpt-image, per its C2PA data: "c2pa.created", trainedAlgorithmicMedia, so the
+ * hair in it is generated, not photographed; the file names no source photos). If it was made
+ * from two photos of a client, those can go on the PRF hair pages as a pair (crop only).
  */
 /** The intro's three sentences, the same on every page with pairs of several clients. */
 const RESULTS_INTRO =
@@ -258,6 +275,7 @@ const lipResults: Results = {
   resultsTitle: "Før og efter",
   resultsIntro: `${RESULTS_INTRO} Efter-billederne er taget lige efter behandlingen, hvor læberne kan være hævede. Det endelige resultat ses efter cirka en uge.`,
   results: [
+    resultPair("laeber-4", 1124, 554, "Læber og overskæg set forfra", "Læber"),
     resultPair("laeber-2", 548, 232, "Læber set skråt forfra", "Læber"),
     resultPair("laeber-3", 1160, 490, "Læber set forfra", "Læber"),
   ],
@@ -816,8 +834,8 @@ export const treatments: Treatment[] = [
       // live site does not say who performs lip filler, so no "udføres af".
       practitionerSlug: "annika",
       practitionerQuote: "Jeg er først tilfreds, når du er glad og tilfreds.",
-      // "Før og efter": the clinic's three lips pairs (since 2026-12-02; see "Before/after results"
-      // above and the README). The design's three pairs were one stock photo with invented captions.
+      // "Før og efter": the clinic's three lips pairs (since 2026-12-02; laeber-4, a man's lips,
+      // replaced laeber-1 on 2026-12-03; see "Before/after results" above and the README). The design's three pairs were one stock photo with invented captions.
       ...lipResults,
       pricesTitle: "Vælg din mængde",
       pricesIntro:

@@ -647,7 +647,11 @@ på sociale medier"; og:image and the JSON-LD use the hero, never a pair), with 
 and caption that do not name the product. Never shown: a pair that is edited or AI-made, e.g.
 the composite BOTOX › "Billede 11" (its "efter" half is an edited copy of its "før" half; the
 real photos of that client are the Rynkebehandling pairs), the gummy smile composite (its "efter"
-looks generated from its "før") and the ChatGPT-made Sunekos file. The gummy smile screenshots
+looks generated from its "før"), the ChatGPT-made Sunekos file and the ChatGPT-made PRF hair
+composite (IMG_2117). One exception, the owner's word of 2026-12-03: the man's lips on Lip filler
+(laeber-4), whose "efter" screenshot IMG_2118 carries Apple Photos' "Clean Up" marker ("du må
+godt bruge de billeder, de er fint og kun gemt i den app"). It covers that file only; "Billede
+28" (also marked) stays out. The gummy smile screenshots
 IMG_8600 / IMG_8601 wait for the clinic's word on their order; README → "Rettet 2/12-2026".
 
 `components/treatment/ResultsSection` picks a layout from the halves' aspect (`width` / `height`):
@@ -1697,7 +1701,8 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
   stop ("25. nov. 2026": article byline on mobile, review dates).
   Every review rotator draws Trustpilot squares (`stars="trustpilot"`: home, profiles, treatment
   pages; plum text stars on home and profiles until 2026-12-03). The before/after "EFTER" badge is
-  plum at every width. Below 768px a treatment page lists its blog posts as the /blog rows
+  plum at every width, and both badges keep the compact pill (8px inset) up to 1280px (the larger
+  one from `md` covered the lips in the 95–128px high frames at 768–1279). Below 768px a treatment page lists its blog posts as the /blog rows
   (`blog/PostCard`, 88px photo; text-only cards until 2026-12-03); the closing band's button drops
   its "·" there ("Book Lip filler fra 999 kr", the price one unbreakable piece), so a wrapped pill
   never ends a line with the dot.

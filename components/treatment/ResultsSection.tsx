@@ -94,11 +94,14 @@ function Half({ image, tone, sizes, className, style }: HalfProps) {
     <div className="relative min-w-0" style={style}>
       <Photo image={image} sizes={sizes} className={className} />
       {/* The shared badge (text-micro semibold +.12em uppercase) at every width; until 2026-12-01
-          it was sentence case without tracking below 768px. */}
+          it was sentence case without tracking below 768px. The compact pill (8px inset, 3px
+          padding) holds up to 1280px: at 768–1279 the frames are only 95–128px high, and the
+          larger pill (14px inset) covered a third of the frame, on Lip filler the upper lip
+          (2026-12-03). */}
       <span
         aria-hidden="true"
         className={cn(
-          "absolute top-2 left-2 rounded-full px-2.5 py-[3px] text-micro font-semibold tracking-[.12em] uppercase md:top-3.5 md:left-3.5 md:px-3.5 md:py-1.5",
+          "absolute top-2 left-2 rounded-full px-2.5 py-[3px] text-micro font-semibold tracking-[.12em] uppercase xl:top-3.5 xl:left-3.5 xl:px-3.5 xl:py-1.5",
           // Plum "EFTER" at every width (2026-12-03; light like "FØR" below 768px until then). One
           // colour pair per tone: cn() does not merge, so "bg-cream bg-accent" would let the CSS
           // order decide.

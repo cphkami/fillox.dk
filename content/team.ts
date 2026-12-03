@@ -967,8 +967,9 @@ const members: TeamRosterMember[] = [
     // iPhone front camera, 2316 × 3088, Display P3). The front camera saved it mirrored (the
     // FILLOX logo on her top read backwards), so it is flipped back; otherwise the whole frame,
     // scaled to 1500 × 2000, P3 → sRGB, metadata stripped, mozjpeg q82. The file carries Apple
-    // Photos' "Clean Up" marker (done on the phone before upload): fine for a staff portrait, never
-    // for a client's before/after (content/treatments.ts → "still never").
+    // Photos' "Clean Up" marker (done on the phone before upload): fine for a staff portrait; on a
+    // client's before/after only on the owner's word (content/treatments.ts → "still never" and
+    // its one exception).
     image: {
       src: "/images/team/simone-2026.jpg",
       alt: "Simone, kosmetisk sygeplejerske hos Fillox",
