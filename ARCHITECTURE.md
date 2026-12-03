@@ -1059,8 +1059,9 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   rynkebehandling"), the free consultation last (9 cards: three full rows of thirds from 72rem,
   rows of 2 from 768px with the last card full width, `offerSpan`). Names, texts and prices come
   from `content/treatments.ts` and the price list (`treatmentOffer`, `fromPrice`, `facialFillers`,
-  `wrinkleOffer`), so a card never drifts from /priser; the wrinkle card is "Rynkebehandling" on
-  Alberte's, Annika's and Mike's profiles, never the product name (see "Prescription medicine").
+  `wrinkleOffer`; `fillersInGeneral` and `newNurseOffers` for Simone and Frederikke, whose cards
+  are areas), so a card never drifts from /priser; the wrinkle card is "Rynkebehandling" on every
+  nurse's profile, never the product name (see "Prescription medicine").
   An offer's `treatmentSlug` also picks "Din behandler" on a treatment page that does not name
   its own (`detail.practitionerSlug`, `practitionerBySlug`): the first member in team order who
   offers it (`components/treatment/treatmentView.ts` → `findPractitioner`). Lip filler names
@@ -1077,10 +1078,13 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
 - **Members without a profile page** — `content/types.ts` models two kinds: `TeamMember` (has
   `profile` and a portrait `image`: a page at /behandlere/<slug>) and `TeamCardOnlyMember` (no
   `profile`, `link`, `bookingHref`, `authorBio` or share image; `image` optional): a new
-  practitioner whose profile texts have not arrived (Simone and Frederikke, owner
-  2026-11-25: only their first names, title and clinics are known, since Alberte's note of
-  2026-11-26 their work e-mail, their own texts (Frederikke 2026-12-02, Simone 2026-12-03) and
-  their portraits (Frederikke 2026-12-02, Simone 2026-12-03); their entries say nothing else). A
+  practitioner whose profile texts have not arrived. Nobody is card-only since 2026-12-03:
+  Simone and Frederikke (new on 2026-11-25) were, until their portraits, their own texts and the
+  areas they perform had arrived (the owner, 2026-12-03); both now have a profile page whose
+  offers are AREAS (`newNurseOffers`: fillers without an area, rynkebehandling, skinbooster,
+  microneedling, consultation, follow-up), because which treatments they do not perform is not
+  known yet (README), and no review section (no review names them). The model, the placeholder
+  and the rules below stay for the next new member. A
   text that comes before the profile page goes on the cards as the others' does: `bio` (the
   member's first sentence, word for word), `bioShort` (the same, shorter, without the name or
   title the card already shows) and `quote` (one short sentence of the member's quote, word for
@@ -1097,16 +1101,17 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   places) without a profile link or hover effect; on /om-os and /behandlere its only links are its
   work contact (`ContactLinks`, "Work contact" below), last in the card at the bottom of the row
   (`mt-auto`, the profile cards' link spacing) with or without a bio, level with the other cards'
-  "Se hvad … tilbyder →" and with each other (Simone's and Frederikke's share a row; until
-  2026-12-02 it sat right under the clinics, which put Simone's higher than Frederikke's once she
-  had a text). Below 560px (one column) the card is as tall as its content, so nothing moves there.
+  "Se hvad … tilbyder →" and with each other (Simone's and Frederikke's shared a row until
+  2026-12-03, when both got profile pages; until 2026-12-02 it sat right under the clinics, which
+  put Simone's higher than Frederikke's once she had a text). Below 560px (one column) the card is as tall as its content, so nothing moves there.
   The home cards show no bios and
   no contact. Its former sentence, "Du møder Simone i Fillox City2 og Fillox Amager Centret." (`bio`), went
-  when every card got the clinics line (2026-11-26). In the home scroll row (< 768px) they come
-  last: `components/ui/ScrollRow.tsx` → `revealFocusedItem` always aligns the row's last tab stop
-  (Mike's card) to the row's start, even when it is already in view, so they show as far as they
-  fit while the focused card stays fully visible (at 390px Simone whole, Frederikke in part; the
-  arrow keys scroll the rest).
+  when every card got the clinics line (2026-11-26). A card-only member's home card has no tab
+  stop; in the home scroll row (< 768px) such cards come last, and
+  `components/ui/ScrollRow.tsx` → `revealFocusedItem` always aligns the row's last tab stop to the
+  row's start, even when it is already in view, so they show as far as they fit while the focused
+  card stays fully visible (the arrow keys scroll the rest). Since 2026-12-03 every home card is a
+  link (the last tab stop is Frederikke's).
   Adding the photo and later the texts is three steps (team.ts header, "A new member"; README →
   "Nye behandlere").
 - **Portrait placeholder** — `components/practitioner/PortraitPlaceholder.tsx`, one component for

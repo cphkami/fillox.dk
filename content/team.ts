@@ -1,4 +1,4 @@
-import type { ImageRef, PriceValue, TeamCardOnlyMember, TeamMember, TeamOffer, TeamRosterMember } from "./types";
+import type { ImageRef, PriceValue, TeamMember, TeamOffer, TeamRosterMember } from "./types";
 import { openClinics } from "./clinics";
 import { routes } from "./routes";
 import { priceCards } from "./prices";
@@ -21,13 +21,14 @@ import { formatList } from "@/lib/format";
  * - Simone and Frederikke are new ("vi har fået nye profiler, Simone & Frederikke & Tommy-
  *   afventer deres billeder. men så ved du at der skal være placeholders"; "Tommy = Tom", who is
  *   already here). All that is known about them is the first name, the title, the clinics,
- *   (Alberte, 2026-11-26) the work e-mail and the texts the owner sent (Frederikke's on
- *   2026-12-02, Simone's on 2026-12-03: their bio and quote on the cards, the whole text in
- *   `profileText`), and that is all their entries say: no surname, education, treatments or
- *   reviews — do NOT invent any. They are card-only members (content/types.ts →
- *   TeamCardOnlyMember): a card in the three team grids (their portraits since 2026-12-02 and
- *   2026-12-03; the placeholder fills the photo's slot until one arrives), no profile page, no
- *   link to one. See "A new member" at the end of this comment for what to add when texts arrive.
+ *   (Alberte, 2026-11-26) the work e-mail, the texts the owner sent (Frederikke's on 2026-12-02,
+ *   Simone's on 2026-12-03, word for word in a comment at each entry), their portraits and the
+ *   areas they perform (the owner, 2026-12-03), and that is all their entries say: no surname,
+ *   education or reviews — do NOT invent any. Until 2026-12-03 they were card-only members
+ *   (content/types.ts → TeamCardOnlyMember: a card in the three team grids, the placeholder in the
+ *   photo's slot until the portrait arrives, no profile page); since then both have a profile
+ *   page, so nobody is card-only now. See "A new member" at the end of this comment for the
+ *   steps the next new member takes.
  * - Titles ("tom er self læge mm men de andre skriver vi bare kosmetiske sygeplejerske"): Tom
  *   is the doctor, and more than that ("tror også hans titel er lidt mere end bare læge":
  *   ansvarlig læge, grundlægger, daglig leder; sources at his entry); everyone else is
@@ -73,24 +74,27 @@ import { formatList } from "@/lib/format";
  *   Jessica; filler: Jh, who names no area) and rynkebehandling (the owner, 2026-11-25: "ja hun
  *   laver også rynkebehandling"). Names, short texts and prices come
  *   from content/treatments.ts and the price list (content/prices.ts), so they never drift from
- *   /priser; the wrinkle card is `wrinkleOffer` on all three profiles (never the product name).
+ *   /priser; the wrinkle card is `wrinkleOffer` on every nurse's profile (never the product name).
  * - An offer's `treatmentSlug` also makes treatment pages without a practitioner of their own
  *   pick the first member who offers it as "Din behandler" (components/treatment/treatmentView.ts;
  *   a treatment nobody offers shows no practitioner block). So only treatments whose page already
  *   has its practitioner (lip filler → Annika, set on the page itself (content/treatments.ts →
  *   practitionerSlug; the owner, 2026-11-25: "ok"), so Alberte's lip filler offer, the first in
- *   team order, does not take it over; næsekorrektion → Tom; skinbooster and Alberte's skin offers →
- *   Alberte, who comes first; the rynkebehandling hub is a long-form page and shows no
+ *   team order, does not take it over; næsekorrektion → Tom; skinbooster → Annika, set on the
+ *   page since 2026-12-03 (its hero photo shows her); Alberte's other skin offers → Alberte, who
+ *   comes first; the rynkebehandling hub is a long-form page and shows no
  *   practitioner, content/types.ts, so the nurses' wrinkle offers pick nobody) carry one; Tom's
  *   chin and contouring offers and the nurses' "Fillers i ansigtet" are unlinked, so kindben,
  *   kæbelinje and hage keep their pages as they are. A card-only member has no offers, so no
- *   treatment page can pick one.
+ *   treatment page can pick one. Simone's and Frederikke's offers (`newNurseOffers`, 2026-12-03)
+ *   are areas: their linked cards (skinbooster, microneedling, the rynkebehandling hub) change no
+ *   page, since each already has its practitioner or shows none.
  * - `experience` only where it is documented: Tom (education and roles on /om-os, and "Annika
  *   er uddannet … i Fillox af Dr. Tom"). The others have no dated education on the live site.
  *
  * Customer reviews are not kept here: every profile shows the verified Trustpilot reviews that
  * name the practitioner (content/reviews.ts → reviewSets.practitioners), filled up with general
- * reviews; a profile without a review of its own would show none. `profile.reviews` is
+ * reviews; a profile without a review of its own shows none (Simone and Frederikke today). `profile.reviews` is
  * deprecated and ignored.
  *
  * Card links: every member with a profile has `profile.offers`, so their cards say "Se hvad X
@@ -130,7 +134,8 @@ import { formatList } from "@/lib/format";
  *    show them as the others', and the whole text waits in `profileText` for the profile page,
  *    which also needs the treatments the member performs (the facts and the "Sådan arbejder jeg"
  *    cards are written from the text, as the others' are from their quotes); write the profile
- *    from it and drop the field.
+ *    from it, keep the text word for word in a comment at the entry, and drop the field (done
+ *    for both on 2026-12-03).
  */
 
 const profileHref = (slug: string) => `${routes.practitioners}/${slug}`;
@@ -355,6 +360,41 @@ const followUpOffer: TeamOffer = {
   description: "Valgfri kontrol cirka 14 dage efter din behandling.",
   price: consultationPrice("Kontrol efter behandling"),
 };
+
+/**
+ * Fillers as an area, naming no part of the face: Simone and Frederikke perform fillers "undtaget
+ * bestemt[e]" ones (the owner, 2026-12-03), and which ones is not known. The description is the
+ * fillers page's own phrase ("diskrete forbedringer, der fremhæver dine naturlige træk",
+ * content/pages/fillers.ts), the price the price list's lowest filler price (næsekorrektion, the
+ * doctor's, left out): 999 kr is lip filler 0,3 ml, as "Fillers fra 999 kr" elsewhere on the site.
+ * If lip filler turns out to be one of the exceptions, the card's price must follow (README; the
+ * same goes for the skinbooster card's 1.499 kr, Ejal40, and the wrinkle card's 799 kr). No
+ * `treatmentSlug`: see "Offers" above.
+ */
+const fillersInGeneral: TeamOffer = {
+  name: "Fillers",
+  description: "Diskrete forbedringer, der fremhæver dine naturlige træk.",
+  price: fromPrice("lip-filler", "kindben", "kaebelinje", "hage", "linjer-og-folder", "tear-trough", "tindinger", "ansigtskonturering"),
+};
+
+/**
+ * What Simone and Frederikke offer (the owner, 2026-12-03: "De begge udfører filler/skinbooster,
+ * botox, laser (når det kommer) og microneedling - så alle områder undtaget bestemt filler/botox og
+ * skinboster behandlinger"): one card per AREA, since the exceptions are not known (README asks):
+ * fillers without an area, rynkebehandling under the hub's name (`wrinkleOffer`, never the product
+ * name), skinbooster and microneedling with their pages' own one-liners, then the free
+ * consultation and follow-up. Six cards: two rows of three. Laser is not here until the owner
+ * says it has come ("når det kommer"; online booking of laser opens 2027-01-01, README). The linked cards change no page's "Din behandler": skinbooster names Annika
+ * on the page, Alberte comes first for microneedling, and the rynkebehandling hub shows nobody.
+ */
+const newNurseOffers = (name: string): TeamOffer[] => [
+  fillersInGeneral,
+  wrinkleOffer,
+  treatmentOffer("skinbooster"),
+  treatmentOffer("microneedling"),
+  consultationOffer(name),
+  followUpOffer,
+];
 
 /** Offers section heading and buttons, e.g. "Det tilbyder Annika dig" / "Book hos Annika". */
 const offersCopy = (name: string) => ({
@@ -944,41 +984,22 @@ const members: TeamRosterMember[] = [
       },
     },
   },
-  // New practitioners (the owner, 2026-11-25). Card-only members (content/types.ts →
-  // TeamCardOnlyMember): only the first name, the title, the clinics, the work e-mail, their own
-  // texts (Frederikke 2026-12-02, Simone 2026-12-03) and their portraits (Frederikke 2026-12-02,
-  // Simone 2026-12-03) are known; a member without `image` would get the placeholder in the team
-  // grids (chosen by the missing `image`). NOTHING else may be written about them until the owner
-  // supplies it: no surname, education, treatments, experience or reviews beyond what their texts
-  // say. Their cards show the name, the title, the clinics line every card has (cardClinics), the
-  // e-mail (contactLinks) and their bio and quote. The card sentence "Du møder Simone i Fillox
-  // City2 og Fillox Amager Centret." (`bio`) went when every card got the clinics line (Alberte,
-  // 2026-11-26): it only repeated it.
-  // TODO (owner): their treatments ("A new member" in the header has the three steps).
+  // New practitioners (the owner, 2026-11-25), with a profile page since 2026-12-03. Known about
+  // them: the first name, the title, the clinics, the work e-mail, their portraits (Frederikke
+  // 2026-12-02, Simone 2026-12-03), their own texts (the same days) and what they perform (the
+  // owner, 2026-12-03: "De begge udfører filler/skinbooster, botox, laser (når det kommer) og
+  // microneedling - så alle områder undtaget bestemt filler/botox og skinboster behandlinger").
+  // Which treatments the exceptions are is not known (README asks), so their offers name AREAS
+  // only (`newNurseOffers`). NOTHING else may be written about them until the owner supplies it:
+  // no surname, education, experience or reviews, and nothing beyond what their texts say. Intro,
+  // facts and "Sådan arbejder jeg" are written from their texts, as the others' are from their
+  // quotes: the cards are first person and only rephrase the member's own quote lightly ("den
+  // enkeltes" → "dine"). Neither has a review that names her (content/reviews.ts), so their
+  // profiles show no review section.
   {
     slug: "simone",
     name: "Simone",
     ...nurse,
-    clinicSlugs: worksAt.simone,
-    // Her text, from the owner (2026-12-03, "Simones tekst"): kept whole, word for word, in
-    // `profileText` for the profile page she does not have yet (two paragraphs and her quote; the
-    // quote without its quotation marks). Her cards on /om-os and /behandlere show part of it, as
-    // Frederikke's do: `bio` is her first paragraph, one sentence, word for word (181 characters:
-    // between Mike's 154 and Tom's 221); `bioShort` (below 768px) the core of that sentence in its
-    // own words ("kombinerer … sin kliniske erfaring med en særlig passion for æstetik"), verb
-    // first and without the name the card already shows, as the others' short bios: two lines at
-    // 360–430px like theirs (with "Baggrund fra primærsektoren og ortopædkirurgien, …" it was
-    // three, or two with 2px to spare at 390px); `quote` (/om-os) the first sentence of her
-    // quote, word for word.
-    // TODO: copy review (2026-12-03, owner)
-    bio: "Med en sundhedsfaglig baggrund fra primærsektoren og ortopædkirurgien kombinerer Simone sin kliniske erfaring med en særlig passion for æstetik, hudpleje og kosmetiske behandlinger.",
-    bioShort: "Kombinerer klinisk erfaring med en særlig passion for\u00a0æstetik.",
-    quote: "“For mig er det vigtigt, at du føler dig set, hørt og tryg.”",
-    profileText: {
-      bio: "Med en sundhedsfaglig baggrund fra primærsektoren og ortopædkirurgien kombinerer Simone sin kliniske erfaring med en særlig passion for æstetik, hudpleje og kosmetiske behandlinger.\n\nSom behandler er Simone nærværende, omhyggelig og har et skarpt øje for detaljen. Hun lægger stor vægt på ærlig rådgivning og individuel behandling med fokus på at fremhæve din naturlige skønhed og skabe harmoniske resultater. Faglighed, tryghed og patientsikkerhed er altid i centrum.",
-      quote:
-        "For mig er det vigtigt, at du føler dig set, hørt og tryg. Med udgangspunkt i dine ønsker og min faglige vurdering finder vi sammen frem til den behandling, der passer bedst til dig og understøtter din naturlige skønhed.",
-    },
     // Alberte 2026-11-26: "Simone: mail: simone@fillox.dk & instagram: Fillox.simone (kommer snart)".
     email: "simone@fillox.dk",
     // TODO: Instagram "https://www.instagram.com/fillox.simone/" once the account is live ("kommer snart").
@@ -989,36 +1010,101 @@ const members: TeamRosterMember[] = [
     // scaled to 1500 × 2000, P3 → sRGB, metadata stripped, mozjpeg q82. The file carries Apple
     // Photos' "Clean Up" marker (done on the phone before upload): fine for a staff portrait; on a
     // client's before/after only on the owner's word (content/treatments.ts → "still never" and
-    // its one exception).
+    // its one exception). Since 2026-12-03 simone-2026-12.jpg: the same file with the top 320 rows
+    // of wall cut off (jpegtran, lossless; 1500 × 1680), so her eye line sits at 28% of the file
+    // as in the others' portraits: the profile hero draws the whole photo where it can (zoom 1),
+    // and with the wall above her head her face sat 9–21 points lower and smaller than the others'
+    // below 1280px. The team cards zoom to one face size, so they show the same crop as before.
+    // A new name: the image optimizer and browsers cache by URL. Share crop: rows 120–908 of the
+    // file, scaled to 1200 × 630.
     image: {
-      src: "/images/team/simone-2026.jpg",
+      src: "/images/team/simone-2026-12.jpg",
       alt: "Simone, kosmetisk sygeplejerske hos Fillox",
       width: 1500,
-      height: 2000,
-      position: "51% 30%",
+      height: 1680,
+      share: { src: "/images/team/og-simone-2026-12.jpg", width: 1200, height: 630 },
     },
-  } satisfies TeamCardOnlyMember,
+    clinicSlugs: worksAt.simone,
+    // Her text, from the owner (2026-12-03, "Simones tekst"), word for word:
+    //   "Med en sundhedsfaglig baggrund fra primærsektoren og ortopædkirurgien kombinerer Simone
+    //   sin kliniske erfaring med en særlig passion for æstetik, hudpleje og kosmetiske
+    //   behandlinger.
+    //   Som behandler er Simone nærværende, omhyggelig og har et skarpt øje for detaljen. Hun
+    //   lægger stor vægt på ærlig rådgivning og individuel behandling med fokus på at fremhæve din
+    //   naturlige skønhed og skabe harmoniske resultater. Faglighed, tryghed og patientsikkerhed
+    //   er altid i centrum.
+    //   ”For mig er det vigtigt, at du føler dig set, hørt og tryg. Med udgangspunkt i dine ønsker
+    //   og min faglige vurdering finder vi sammen frem til den behandling, der passer bedst til dig
+    //   og understøtter din naturlige skønhed.”"
+    // Cards (/om-os, /behandlere): `bio` is her first paragraph, one sentence, word for word (181
+    // characters: between Mike's 154 and Tom's 221); `bioShort` (below 768px) the core of that
+    // sentence in its own words ("kombinerer … sin kliniske erfaring med en særlig passion for
+    // æstetik"), verb first and without the name the card already shows, as the others' short
+    // bios: two lines at 360–430px like theirs (with "Baggrund fra primærsektoren og
+    // ortopædkirurgien, …" it was three, or two with 2px to spare at 390px); `quote` (/om-os) the
+    // first sentence of her quote, word for word.
+    // TODO: copy review (2026-12-03, owner)
+    bio: "Med en sundhedsfaglig baggrund fra primærsektoren og ortopædkirurgien kombinerer Simone sin kliniske erfaring med en særlig passion for æstetik, hudpleje og kosmetiske behandlinger.",
+    bioShort: "Kombinerer klinisk erfaring med en særlig passion for\u00a0æstetik.",
+    quote: "“For mig er det vigtigt, at du føler dig set, hørt og tryg.”",
+    link: { label: "Se hvad Simone tilbyder", href: profileHref("simone") },
+    bookingHref: bookWith("simone"),
+    // Profile (2026-12-03), from her text only. TODO: copy review (2026-12-03, owner)
+    profile: {
+      // Her first paragraph, word for word. `introShort` (below 768px, and the meta description:
+      // the route takes the first of the two that is 70–160 characters, and the paragraph is 181)
+      // is the same sentence without its opening clause, her words in the main-clause order
+      // ("kombinerer Simone sin …" → "Simone kombinerer sin …"); the clause it drops is the
+      // "Baggrund" fact right under the hero.
+      intro:
+        "Med en sundhedsfaglig baggrund fra primærsektoren og ortopædkirurgien kombinerer Simone sin kliniske erfaring med en særlig passion for æstetik, hudpleje og kosmetiske behandlinger.",
+      introShort:
+        "Simone kombinerer sin kliniske erfaring med en særlig passion for æstetik, hudpleje og kosmetiske behandlinger.",
+      primaryCta: { label: "Book tid hos Simone", href: bookWith("simone") },
+      secondaryCta: seeTreatments,
+      // Three cards, as in 6alb ("Arbejder i" first): her clinics (the owner), her background
+      // ("en sundhedsfaglig baggrund fra primærsektoren og ortopædkirurgien") and what she weighs
+      // ("Hun lægger stor vægt på ærlig rådgivning og individuel behandling").
+      facts: [
+        worksInFact(worksAt.simone),
+        { label: "Baggrund", value: "Primærsektor & ortopædkirurgi" },
+        { label: "Tilgang", value: "Ærlig rådgivning" },
+      ],
+      // Her quote, in three cards: the first sentence word for word, the second in two parts: up to
+      // "… der passer bedst til dig" word for word, and its end ("… finder vi sammen frem til den
+      // behandling, der … understøtter din naturlige skønhed") as a sentence of its own with the
+      // same verb and object. Her second paragraph (third person) is not turned into "jeg" cards.
+      approach: {
+        eyebrow: "Sådan arbejder jeg",
+        title: "Det er vigtigt for mig",
+        items: [
+          {
+            title: "Set, hørt og tryg",
+            text: "For mig er det vigtigt, at du føler dig set, hørt og tryg.",
+          },
+          {
+            title: "Dine ønsker, min vurdering",
+            text: "Med udgangspunkt i dine ønsker og min faglige vurdering finder vi sammen frem til den behandling, der passer bedst til dig.",
+            textShort: "Vi tager udgangspunkt i dine ønsker og min faglige vurdering.",
+          },
+          {
+            title: "Din naturlige skønhed",
+            text: "Sammen finder vi frem til den behandling, der understøtter din naturlige skønhed.",
+          },
+        ],
+      },
+      offers: { ...offersCopy("Simone"), items: newNurseOffers("Simone") },
+      booking: {
+        title: "Book tid hos Simone",
+        text: bookingText("Simone", worksAt.simone),
+        cta: { label: "Book tid hos Simone", href: bookWith("simone") },
+      },
+    },
+  },
   {
     slug: "frederikke",
     name: "Frederikke",
     ...nurse,
-    clinicSlugs: worksAt.frederikke,
-    // Her text, from the owner (2026-12-02, "Tekst til Frederikke (hjemmeside)"): kept whole in
-    // `profileText` for the profile page she does not have yet. Her cards on /om-os and
-    // /behandlere show part of it, as long as the others' card texts: `bio` is her first sentence
-    // word for word (the whole paragraph, 255 characters, would be the longest card text in the
-    // grids, on a card that also carries her e-mail), `bioShort` (below 768px) that sentence
-    // without the title the card already shows, as the others' short bios do, and `quote` (/om-os)
-    // one short sentence of her quote, word for word.
-    // TODO: copy review (2026-12-02, owner)
-    bio: "Frederikke er kosmetisk sygeplejerske hos Fillox med en stor interesse for æstetik, hudens sundhed og naturlig skønhed.",
-    bioShort: "Har en stor interesse for æstetik, hudens sundhed og naturlig skønhed.",
-    quote: "“Jeg tror ikke på at følge trends eller overbehandle.”",
-    profileText: {
-      bio: "Frederikke er kosmetisk sygeplejerske hos Fillox med en stor interesse for æstetik, hudens sundhed og naturlig skønhed. Hendes tilgang til kosmetiske behandlinger bygger på faglighed, individuelle behov og respekt for det enkelte menneskes naturlige træk.",
-      quote:
-        "For mig handler kosmetisk sygepleje om mere end det ydre. Jeg ser mennesket som en helhed og lægger stor vægt på at lytte, forstå og rådgive ud fra den enkeltes ønsker og behov. Jeg tror ikke på at følge trends eller overbehandle. For mig handler det om at vælge de rette behandlinger med omtanke og altid med respekt for det enkelte ansigts naturlige træk. Jeg brænder for sund hud, klinisk hudpleje og naturlige resultater, hvor vi fremhæver det, der allerede er smukt – uden at ændre det, der gør dig til dig.",
-    },
     // Alberte 2026-11-26: "Frederikke: mail: Frederikke@fillox.dk & instagram: Fillox.Frederikke
     // (kommer snart)" (the address in lower case, as the others).
     email: "frederikke@fillox.dk",
@@ -1026,14 +1112,87 @@ const members: TeamRosterMember[] = [
     // Her portrait (the owner, 2026-12-02: "ja billed er er frederike"; Drive "Medarbejder -
     // portræt billede", att.sXTY….jpg): the full 1313 × 1914 frame, Display P3 → sRGB, metadata
     // stripped, mozjpeg q82 like the others. Its face row below lines her eyes up with the others'.
+    // Since 2026-12-03 frederikke-2026-12.jpg: the same file with the top 208 rows of wall cut off
+    // (jpegtran, lossless; 1313 × 1706), for the profile hero, as Simone's above. Share crop: rows
+    // 162–851 of the file, scaled to 1200 × 630.
     image: {
-      src: "/images/team/frederikke-2026.jpg",
+      src: "/images/team/frederikke-2026-12.jpg",
       alt: "Frederikke, kosmetisk sygeplejerske hos Fillox",
       width: 1313,
-      height: 1914,
-      position: "40% 30%",
+      height: 1706,
+      share: { src: "/images/team/og-frederikke-2026-12.jpg", width: 1200, height: 630 },
     },
-  } satisfies TeamCardOnlyMember,
+    clinicSlugs: worksAt.frederikke,
+    // Her text, from the owner (2026-12-02, "Tekst til Frederikke (hjemmeside)"), word for word:
+    //   "Frederikke er kosmetisk sygeplejerske hos Fillox med en stor interesse for æstetik, hudens
+    //   sundhed og naturlig skønhed. Hendes tilgang til kosmetiske behandlinger bygger på
+    //   faglighed, individuelle behov og respekt for det enkelte menneskes naturlige træk.
+    //   [her quote, five sentences:] For mig handler kosmetisk sygepleje om mere end det ydre. Jeg ser mennesket som en helhed
+    //   og lægger stor vægt på at lytte, forstå og rådgive ud fra den enkeltes ønsker og behov. Jeg
+    //   tror ikke på at følge trends eller overbehandle. For mig handler det om at vælge de rette
+    //   behandlinger med omtanke og altid med respekt for det enkelte ansigts naturlige træk. Jeg
+    //   brænder for sund hud, klinisk hudpleje og naturlige resultater, hvor vi fremhæver det, der
+    //   allerede er smukt – uden at ændre det, der gør dig til dig."
+    // Cards (/om-os, /behandlere), as long as the others' card texts: `bio` is her first sentence
+    // word for word (the whole paragraph, 255 characters, would be the longest card text in the
+    // grids), `bioShort` (below 768px) that sentence without the title the card already shows, as
+    // the others' short bios do, and `quote` (/om-os) one short sentence of her quote, word for word.
+    // TODO: copy review (2026-12-02, owner)
+    bio: "Frederikke er kosmetisk sygeplejerske hos Fillox med en stor interesse for æstetik, hudens sundhed og naturlig skønhed.",
+    bioShort: "Har en stor interesse for æstetik, hudens sundhed og naturlig skønhed.",
+    quote: "“Jeg tror ikke på at følge trends eller overbehandle.”",
+    link: { label: "Se hvad Frederikke tilbyder", href: profileHref("frederikke") },
+    bookingHref: bookWith("frederikke"),
+    // Profile (2026-12-03), from her text only. TODO: copy review (2026-12-03, owner)
+    profile: {
+      // Her first sentence, word for word (one intro at every width, as the others).
+      intro:
+        "Frederikke er kosmetisk sygeplejerske hos Fillox med en stor interesse for æstetik, hudens sundhed og naturlig skønhed.",
+      primaryCta: { label: "Book tid hos Frederikke", href: bookWith("frederikke") },
+      secondaryCta: seeTreatments,
+      // Three cards, as in 6alb ("Arbejder i" first): her clinics (the owner; Alberte's table), her
+      // approach ("Hendes tilgang … bygger på faglighed, individuelle behov …"; "med omtanke" is
+      // her quote's) and what she burns for ("sund hud, klinisk hudpleje og naturlige resultater").
+      facts: [
+        worksInFact(worksAt.frederikke),
+        { label: "Tilgang", value: "Faglighed & omtanke" },
+        { label: "Fokus", value: "Sund hud & klinisk hudpleje" },
+      ],
+      // Her quote, lightly rephrased, in three cards: sentence 2 ("den enkeltes" → "dine"),
+      // sentence 3 with sentence 4 up to "med omtanke" (its "respekt for det enkelte ansigts
+      // naturlige træk" is what the third card says; with it the card was five lines beside two
+      // of three) and sentence 5 word for word. Sentence 1 ("For mig handler kosmetisk sygepleje om
+      // mere end det ydre.") is the cards' theme: its last words are the heading (her only "tror"
+      // is "tror ikke på", so "Det tror jeg på" sat oddly above that card).
+      approach: {
+        eyebrow: "Sådan arbejder jeg",
+        title: "Mere end det ydre",
+        items: [
+          {
+            title: "Hele mennesket",
+            text: "Jeg ser mennesket som en helhed og lægger stor vægt på at lytte, forstå og rådgive ud fra dine ønsker og behov.",
+            textShort: "Jeg lytter, forstår og rådgiver ud fra dine ønsker og behov.",
+          },
+          {
+            title: "Med omtanke",
+            text: "Jeg tror ikke på at følge trends eller overbehandle. For mig handler det om at vælge de rette behandlinger med omtanke.",
+            textShort: "Jeg tror ikke på at følge trends eller overbehandle.",
+          },
+          {
+            title: "Det, der gør dig til dig",
+            text: "Jeg brænder for sund hud, klinisk hudpleje og naturlige resultater, hvor vi fremhæver det, der allerede er smukt – uden at ændre det, der gør dig til dig.",
+            textShort: "Vi fremhæver det, der allerede er smukt – uden at ændre det, der gør dig til dig.",
+          },
+        ],
+      },
+      offers: { ...offersCopy("Frederikke"), items: newNurseOffers("Frederikke") },
+      booking: {
+        title: "Book tid hos Frederikke",
+        text: bookingText("Frederikke", worksAt.frederikke),
+        cta: { label: "Book tid hos Frederikke", href: bookWith("frederikke") },
+      },
+    },
+  },
 ];
 
 /**
@@ -1062,11 +1221,14 @@ const faces: Record<string, Face> = {
   // 2026-12-02, on frederikke-2026.jpg (1313 × 1914): pupils at rows 722 / 668 (her head is tilted;
   // midpoint 695), the line between the lips at 827 below the middle of her mouth, the middle of
   // the face at column 528.
-  frederikke: { x: 0.402, eyes: 0.363, mouth: 0.432 },
+  // Measured on frederikke-2026.jpg; since 2026-12-03 the file is cut 208 rows lower
+  // (frederikke-2026-12.jpg, 1313 × 1706): eyes (695 − 208) / 1706, mouth (827 − 208) / 1706.
+  frederikke: { x: 0.402, eyes: 0.285, mouth: 0.363 },
   // 2026-12-03, on simone-2026.jpg (1500 × 2000): pupils at rows 794 / 787 (midpoint 790), the
   // line between the lips at 945, the middle of the face at column 772 (nose line 775, middle of
-  // the head 770).
-  simone: { x: 0.515, eyes: 0.395, mouth: 0.473 },
+  // the head 770). The file is cut 320 rows lower the same day (simone-2026-12.jpg, 1500 × 1680):
+  // eyes (790 − 320) / 1680, mouth (945 − 320) / 1680.
+  simone: { x: 0.515, eyes: 0.28, mouth: 0.372 },
 };
 
 /** True when `slug` has a row in the face table (npm run check:market, rule 16). */

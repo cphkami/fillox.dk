@@ -73,8 +73,8 @@ function Portrait({ member }: { member: { slug: string; image: ImageRef; crops?:
  * name, title and clinics in the same type and places, and no link to a profile (nothing to hover);
  * its only links are the work contact (ContactLinks: the e-mail, Instagram once live), which has no
  * profile page to sit on: last in the card at the bottom of the row (`mt-auto`), where the other
- * cards have their link, with or without a bio, so two card-only members side by side (Simone
- * and Frederikke, with their texts since 2026-12-03 and 2026-12-02) have it on one line. Until
+ * cards have their link, with or without a bio, so two card-only members side by side have it
+ * on one line (Simone and Frederikke until 2026-12-03, when they got profile pages). Until
  * 2026-12-02 it sat right under the clinics.
  */
 export function TeamMemberCard({ member }: { member: TeamRosterMember }) {

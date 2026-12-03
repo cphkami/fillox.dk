@@ -521,14 +521,32 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
     - Begge er også sidernes delingsbilleder (`og-*.jpg`). `npm run check:market` (regel 23)
       fejler, hvis et af de to billeder sættes på en anden side.
     - [ ] Bekræft, at de to klienters samtykke dækker hjemmesiden (deres ansigter ses).
+  - **Profilsider til Simone og Frederikke** (du, 3/12-2026: "De begge udfører filler/skinbooster,
+    botox, laser (når det kommer) og microneedling …"): `/behandlere/simone` og
+    `/behandlere/frederikke` findes nu, bygget som Annikas og Mikes: portræt, intro (deres egen
+    første sætning, ordret), tre faktakort (klinikker og to stikord fra deres tekst), "Sådan
+    arbejder jeg" (deres eget citat i tre kort; ændringerne står lige nedenfor), seks
+    behandlingskort på områdeniveau og booking. Ingen anmeldelser nævner dem endnu, så siderne har
+    intet anmeldelsesafsnit. Se "Nye behandlere" for de åbne spørgsmål.
+    - **Hvad der er ændret i deres citater på kortene:** Frederikkes: "den enkeltes ønsker" er
+      blevet til "dine ønsker", fjerde sætning stopper efter "med omtanke", og hendes første
+      sætning er overskriften ("Mere end det ydre"). Simones: første sætning står ordret, og
+      anden sætning er delt i to kort ("… den behandling, der passer bedst til dig" og "Sammen
+      finder vi frem til den behandling, der understøtter din naturlige skønhed").
+    - **Ikke vist endnu:** Simones andet afsnit ("Som behandler er Simone nærværende …") og
+      Frederikkes anden sætning ("Hendes tilgang …") står kun som stikord i faktakortene. Sig
+      til, hvis hele teksten skal stå på profilen.
+    - **Portrætterne er beskåret foroven** (kun beskåret, 320 og 208 rækker væg), så deres
+      ansigter står i samme højde og størrelse som de andres øverst på profilen på telefon og
+      tablet. Kortene på forsiden og Om os viser samme udsnit som før.
   - **Simones tekst** (du, 3/12-2026, "Simones tekst"): hendes kort på Om os og `/behandlere` har
     nu en tekst som de andres. Kortteksten er hendes første afsnit, ordret ("Med en
     sundhedsfaglig baggrund fra primærsektoren og ortopædkirurgien kombinerer Simone …"). På
     mobilen står kernen af den sætning kort, som de andres: "Kombinerer klinisk erfaring med en
     særlig passion for æstetik." Citatet (kun på Om os) er første sætning af hendes citat, ordret:
     "For mig er det vigtigt, at du føler dig set, hørt og tryg." Hele teksten (begge afsnit og
-    hele citatet) står ordret i `content/team.ts` (`profileText`) og venter på profilsiden, som
-    kun mangler, hvilke behandlinger hun udfører.
+    hele citatet) står ordret som kommentar ved hendes post i `content/team.ts`; profilsiden er
+    lavet ud fra den samme dag (punktet ovenfor).
 
 Fra Albertes mail "Hjemmeside" (2/12-2026, sendt videre af dig; "gør hvad hun skriver"). Hendes
 tekster står, som hun skrev dem; kun stavefejl og grammatik er rettet (listet nedenfor), og alt
@@ -585,10 +603,10 @@ nyt er markeret `// TODO: copy review (2026-12-02, Alberte)`. Ingen priser er æ
     mail er flyttet med ned, så de to mails står på samme linje i rækken, hvor de står side om
     side (før stod Simones lige under klinikkerne, højere end Frederikkes). Under 560 px, hvor
     kortene står i én kolonne, flytter intet sig.
-  - **Hele teksten** (begge sætninger og hele citatet) står ordret i `content/team.ts`
-    (`profileText`) og venter på hendes profilside. Hele afsnittet ville være den længste tekst
-    på kortene. Profilsiden kræver også, hvilke behandlinger hun udfører (fakta som "Tilgang" og
-    "Fokus" skrives ud fra teksten, som på de andres profiler). Send dem, så laver vi den.
+  - **Hele teksten** (begge sætninger og hele citatet) står ordret som kommentar ved hendes post
+    i `content/team.ts`. Hele afsnittet ville være den længste tekst på kortene. Profilsiden er
+    lavet ud fra teksten 3/12-2026, da du havde skrevet, hvilke områder hun udfører (se
+    "Profilsider til Simone og Frederikke").
   - Foto: hendes portræt står på kortet siden 2/12-2026 (filen uden navn i "Medarbejder -
     portræt billede", `att.sXTY….jpg`; du bekræftede samme dag, at det er hende: "ja billed er er
     frederike").
@@ -1518,7 +1536,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         afsnit?
   - [x] **"fra 799 kr" for rynkebehandling** (dækket af § 66-risikoen, du accepterede 27/11-2026; beløbene er prislistens) står stadig i menuerne, på forsiden (bestseller #01),
         på siden for mænd og i behandlernes priskort ("Rynkebehandling" lige over
-        kundeanmeldelserne hos Alberte, Annika og Mike, `wrinkleOffer` i `content/team.ts`). Er en
+        kundeanmeldelserne hos Alberte, Annika og Mike; siden 3/12-2026 også på Simones og Frederikkes
+        profiler, dér uden anmeldelser; `wrinkleOffer` i `content/team.ts`). Er en
         pris ved siden af behandlingen i orden?
   - [ ] **Siden for mænd** (`content/pages/men.ts`): FAQ-svaret "Hvor lang tid tager det?" bruger
         nu rynkesidens ord (lægefaglig forundersøgelse, mindst to dages betænkningstid);
@@ -1647,7 +1666,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
 - [ ] **Behandlere** (`content/team.ts`, `// TODO: copy review`): Dr. Toms "Sådan arbejder …"-kort
       er skrevet i tredje person ud fra Om os. Nye sætninger at godkende (25/11-2026): booking-båndet
       nederst på Albertes, Annikas og Mikes profiler ("Du møder Annika i Fillox Østerbro og Fillox
-      City2. Første konsultation er altid gratis."). Frederikkes og Simones kort har siden 2/12 og
+      City2. Første konsultation er altid gratis."; siden 3/12-2026 også på Simones og
+      Frederikkes). Frederikkes og Simones kort har siden 2/12 og
       3/12-2026 jeres tekster om dem (se "Rettet 2/12-2026 (Albertes rettelser)" → "Frederikkes
       tekst" og "Simones tekst"; de korte mobiludgaver er vores).
   - [x] **"Uddannet kosmetisk sygeplejerske i Fillox af Dr. Tom"** (Annika) og
@@ -1678,7 +1698,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       Mike = frb og Amager / Annika = Østerbro og city2 / Alberte = FRB"; Albertes tabel 26/11-2026
       siger det samme, men giver Frederikke også Frederiksberg): det står ét sted,
       `clinicSlugs` i `content/team.ts`, og alle tekster om, hvor en behandler arbejder, bygges
-      derfra: kortet "Arbejder i" øverst på Albertes, Annikas og Mikes profiler (med klinikkernes
+      derfra: kortet "Arbejder i" øverst på sygeplejerskernes profiler (med klinikkernes
       korte navne som i designet, fx "Frederiksberg & Amager Centret"), linjen med klinikkerne under
       titlen på alle behandlerkort (forsiden, Om os og `/behandlere`, siden 26/11-2026: "Vis også,
       hvilke afdelinger hver behandler er tilknyttet") og booking-båndet nederst på profilerne (med
@@ -1707,23 +1727,35 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
 - [ ] **Nye behandlere: Simone og Frederikke** (du, 25/11-2026: "vi har fået nye profiler, Simone &
       Frederikke … afventer deres billeder. men så ved du at der skal være placeholders"; "Tommy" er
       Dr. Tom). De står på forsiden, på Om os og på `/behandlere` som kort nr. 5 og 6, så der igen er
-      to hele rækker af tre, med navn, "Kosmetisk sygeplejerske" og klinikkerne, og på Om os og
-      `/behandlere` deres arbejdsmail (simone@fillox.dk, frederikke@fillox.dk; Alberte 26/11-2026).
+      to hele rækker af tre, med navn, "Kosmetisk sygeplejerske" og klinikkerne; indtil 3/12-2026
+      stod deres arbejdsmail (simone@fillox.dk, frederikke@fillox.dk; Alberte 26/11-2026) på
+      kortene på Om os og `/behandlere`.
       Sætningen "Du møder Simone i …" er fjernet, da klinikkerne nu står på kortet. Indtil
       fotoene kom, stod der en rosa flade med forbogstavet og "Billede på vej" i samme størrelse,
-      så intet flyttede sig. Intet andet er skrevet om dem end deres egne tekster (intet efternavn,
-      ingen uddannelse eller behandlinger), og de har ingen profilside endnu:
-      `/behandlere/simone` og `/behandlere/frederikke` giver 404, intet linker dertil, og deres
-      kort er ikke links.
+      så intet flyttede sig. Intet andet er skrevet om dem end deres egne tekster og de områder,
+      du har nævnt (intet efternavn, ingen uddannelse). **Siden 3/12-2026 har begge en
+      profilside** (`/behandlere/simone`, `/behandlere/frederikke`), og deres kort linker dertil
+      ("Se hvad Simone tilbyder →"); mailen står nu øverst på profilen i stedet for på kortet.
   - [x] Deres **fotos**: Frederikkes kom 2/12-2026 og Simones 3/12-2026 (Alberte: "Jeg har lagt
         billede op af Simone"). Begge står på kortene i stedet for pladsholderen.
-  - [ ] **Hvilke behandlinger de udfører** (kommer senere). Så får de en profilside som de
-        andre og kan stå som "Din behandler" på behandlingssiderne.
-        Frederikkes tekst kom 2/12-2026 og Simones 3/12-2026: deres kort viser dem nu, og hele
-        teksterne venter i `content/team.ts` (`profileText`) på profilsiderne (se "Rettet
-        2/12-2026 (Albertes rettelser)" → "Frederikkes tekst" og "Simones tekst"). Fotos og
-        tekster er der nu for begge: det eneste, der mangler, er **hvilke behandlinger de
-        udfører**.
+  - [x] **Hvilke behandlinger de udfører** (du, 3/12-2026: "De begge udfører filler/skinbooster,
+        botox, laser (når det kommer) og microneedling - så alle områder undtaget bestemt
+        filler/botox og skinboster behandlinger"): profilsiderne er lavet ud fra det. Kortene
+        under "Det tilbyder … dig" er **områder**, ikke enkeltbehandlinger: Fillers,
+        Rynkebehandling, Skinbooster, Microneedling, Gratis konsultation og Gratis kontrol.
+        Intro, fakta og "Sådan arbejder jeg" er skrevet ud fra deres egne tekster. Ingen
+        behandlingsside har skiftet "Din behandler" (tjekket for alle 22 behandlingssider).
+  - [ ] **Hvilke bestemte behandlinger laver de ikke?** (filler, botox og skinbooster.) Så kan
+        kortene nævne de enkelte behandlinger som hos de andre (fx Lip filler og "Fillers i
+        ansigtet"), og de to kan stå som "Din behandler" på flere sider. Indtil da viser kortene
+        områdets laveste listepris: Fillers fra 999 kr (= Lip filler 0,3 ml), Skinbooster fra
+        1.499 kr (= Ejal40) og Rynkebehandling fra 799 kr. Laver de ikke netop den behandling,
+        skal prisen på kortet rettes.
+  - [ ] **Laser** kommer på deres profiler, når I siger til (du: "når det kommer"; online booking
+        af laser åbner 1/1-2027).
+  - [x] **Deres tekster**: Frederikkes kom 2/12-2026 og Simones 3/12-2026 (se "Rettet 2/12-2026
+        (Albertes rettelser)" → "Frederikkes tekst" og "Simones tekst"). De står ordret som
+        kommentar ved hver post i `content/team.ts`.
   - **Sådan kommer et foto på** (`content/team.ts`, tre trin):
     1. Læg filen i `public/images/team/`, fx `simone-2026.jpg` (et portræt, ca. 4:5 eller mere
        kvadratisk, sRGB, uden metadata, mindst 1000 px bredt; beskær et liggende foto først).
@@ -1739,7 +1771,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
        til delinger), som hos de andre. Så får hun en profilside og en plads i sitemap'et, og
        kortene bliver links. `npm run check:market` fejler, hvis et trin er halvt gjort. Kommer
        en tekst før resten (som Frederikkes), står `bio`, `bioShort` og `quote` på kortene, og
-       hele teksten venter i `profileText`; skriv profilen ud fra den, og fjern feltet.
+       hele teksten venter i `profileText`; skriv profilen ud fra den, gem teksten ordret som
+       kommentar ved posten, og fjern feltet (gjort for Simone og Frederikke 3/12-2026).
 - [x] **Maria er stoppet** (gjort: `/behandlere/maria` sender videre; kun underpunkterne er åbne) (du, 25/11-2026: "Maria er ikke længere i Fillox … hun er ude"): hun er
       fjernet overalt (behandlerlisten, forsiden, Om os, `/behandlere`, profilen og hendes foto), og
       `/behandlere/maria` sender videre (308) til Om os → behandlerne. De fem anmeldelser, der
@@ -2458,7 +2491,8 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
 - [x] **Behandlere**: "Kosmetisk sygeplejerske" overalt, også på forsidens kort; Alberte er
       "Klinikansvarlig" og Annika "Fagligt ansvarlig" (se "Titler"). Alle behandlerkort viser
       klinikkerne (Frederikke: Østerbro og Frederiksberg). Arbejdsmail og Instagram står på
-      Albertes, Annikas og Mikes profiler; Simones og Frederikkes kort viser mailen.
+      Albertes, Annikas og Mikes profiler; Simones og Frederikkes profiler viser mailen
+      (Instagram kommer).
 - [x] **Klinikker**: Østerbro har Frederiksbergs tider (se "Østerbro"); søndag skrives ikke (lukket
       på alle fire, se "Søndag lukket").
 - [x] **Nyhedsbrevet**: "Få nyt fra Fillox" og hendes tekst i footeren, på `/blog` og som formålet i
@@ -2575,7 +2609,7 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
 - [x] **"Alle botoxbehandlinger"** (del af Botox-menuen, du accepterede 27/11-2026; `check:market` regel 19) (mega-menuen) og "Se alle botoxbehandlinger" (mobilmenuen): er
       linkteksten OK? Siderne hedder "Rynkebehandling" og "Andre behandlingsmuligheder".
 - [ ] **Instagram for Simone og Frederikke** ("kommer snart"): sig til, når fillox.simone og
-      fillox.frederikke er oprettet, så kommer de på kortene (`content/team.ts` → `instagram`).
+      fillox.frederikke er oprettet, så kommer de på deres profiler (`content/team.ts` → `instagram`).
 - [x] **Favicon og app-ikon** (du): de var et sandfarvet "OX" på plum. Afgjort 30/11-2026 ("favicon
       skal være det fulde logo"): det fulde logo, lyst på bordeaux (`scripts/make-icons.py`).
 - [ ] **Nyhedsbrevets indhold** (du): tilmeldingen lover nu "det seneste nyt om vores behandlinger,
