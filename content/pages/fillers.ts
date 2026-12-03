@@ -140,7 +140,7 @@ export const fillersPage = {
       "Filler hos Fillox: diskrete forbedringer, der fremhæver dine naturlige træk. Se behandlingsområderne, fra læber og kindben til kæbelinje, med priser.",
   },
 
-  /** Share image: the hero photo (its link-preview crop, content/photos.ts → behandlingLaeber). */
+  /** Share image: the hero photo (its link-preview crop, content/photos.ts → behandlingsrum). */
   shareImage: heroImage,
 
   /** The category's name: the breadcrumb's last crumb (this page), as on the filler pages. */
@@ -158,8 +158,8 @@ export const fillersPage = {
     titleAccent: "vi forbedrer, vi forandrer ikke",
     lead: "Hos Fillox arbejder vi med diskrete forbedringer, der fremhæver dine naturlige træk. Måske ønsker du at genskabe lidt fylde, fremhæve en kontur eller skabe mere balance mellem ansigtets forskellige områder. Vi tager udgangspunkt i dit ansigt og det, du ønsker at opnå.",
     /**
-     * The fillers category photo, as on the filler pages (a practitioner with a syringe: fine on
-     * filler pages, never on a rynkebehandling page; no practitioner is named here).
+     * The fillers category photo, as on the filler pages (the empty treatment room since
+     * 2026-12-03; content/pages/treatments.ts → categoryImages).
      */
     image: heroImage,
     // Alberte's CTA ("Book en konsultation") and a link to the cards (shared with the rynkebehandling

@@ -383,7 +383,8 @@ portrait (Team → Portraits); her "Zoom ud på Annikas portræt" is on hold (th
   "Signatur ansigtsbehandling" exists too; `treatmentPage.brandNames` keeps the capital in "Læs mere
   om Fillox Signatur"). Their `short` is her card text; everything else is the template's fallback
   (except `linjer-og-folder`'s hero photo, `behandlingsrum3` since 2026-12-01; tindinger and
-  ansigtskonturering keep the fillers category's photo, `behandlingLaeber` since 2026-12-03). Their
+  ansigtskonturering keep the fillers category's photo, the empty room `behandlingsrum` since the
+  evening of 2026-12-03; `behandlingLaeber` for a few hours before). Their
   fallback "Om behandlingen", and hage's, is Alberte's filler text of 2026-12-03 ("Filler – naturlig
   balance og harmoni", an h3 block with three paragraphs, `treatmentPage.fallbackAbout.categoryBlocks.fillers`,
   in place of the category sentence and the shared paragraph; `treatmentView` uses a category's
@@ -568,9 +569,10 @@ left in `public/images/`.
   since 2026-12-03, Alberte: "Kunne vi eventuelt bruge gruppebilledet i stedet?"; her retouched
   `behandlingKlient` before), home treatment cards,
   home testimonial (`ventevaerelse`, decorative), /behandlinger hero, `categoryImages` /
-  `defaultImage` (the fillers category's `behandlingLaeber`, a filler treatment, since 2026-12-03, is
-  also the /behandlinger/fillers hero and share image; `sproejte` before, deleted: Alberte holds
-  Botox in it) and the lip filler (`klientSpejl`: a woman with a hand mirror right after her treatment,
+  `defaultImage` (the fillers category's `behandlingsrum`, the empty room, since 2026-12-03, is
+  also the /behandlinger/fillers hero and share image: the owner wanted no photo of Alberte on the
+  filler pages, and no treatment photo shows another practitioner; `behandlingLaeber` for a few
+  hours before it, `sproejte` before that, deleted: Alberte holds Botox in it) and the lip filler (`klientSpejl`: a woman with a hand mirror right after her treatment,
   the owner's choice on 2026-12-03; `spejl` before), skinbooster (`behandlingSkinbooster`: a
   treatment in progress, same day; the other skin pages keep `hudplejeHylder`), PRF hår
   (`behandlingPrfHar`: a PRF injection in the scalp, 2026-12-03), næsekorrektion and tear trough

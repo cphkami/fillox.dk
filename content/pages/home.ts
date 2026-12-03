@@ -132,8 +132,8 @@ export const homePage = {
         href: treatmentHref("lip-filler"),
       },
       {
-        // A filler treatment in progress (content/photos.ts → behandlingLaeber, the fillers category
-        // photo and so the kæbelinje page's hero too), since 2026-12-03: Alberte, "finde et andet
+        // A filler treatment in progress (content/photos.ts → behandlingLaeber; the fillers category
+        // photo and the kæbelinje page's hero only for a few hours on 2026-12-03), since 2026-12-03: Alberte, "finde et andet
         // billede til kæbelinje" (it was `behandlerFolder`, a practitioner reading a leaflet). No
         // photo shows a jawline treatment yet (README asks), and the whole photo shows a syringe at a
         // client's lips, which would read as lip filler under "Kæbelinje": zoomed 1.45 from the top

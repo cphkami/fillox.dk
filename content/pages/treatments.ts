@@ -365,15 +365,18 @@ export const treatmentPage = {
    */
   // TODO: copy review (image choice + alt texts)
   categoryImages: {
-    // A filler treatment in progress (content/photos.ts → behandlingLaeber), since 2026-12-03: the
-    // photo before, `sproejte` (Alberte preparing a syringe), shows Botox, not filler (Alberte:
-    // "Billedet under kindben skal udskiftes, da jeg på det nuværende billede står med Botox og ikke
-    // filler"), so it left every filler page and the fillers page. A syringe and a treatment: filler
-    // pages only, never the rynkebehandling pages. No practitioner is named on these pages (kindben,
-    // kæbelinje, hage, tindinger, Fillox Signatur; tear trough and næsekorrektion, which name Tom,
-    // have the empty room). The photo's default 55% 50% keeps the practitioner's face and the
-    // syringe at the client's lips in every slot.
-    fillers: photos.behandlingLaeber,
+    // The empty treatment room (no person, no product), as on tear trough and næsekorrektion, since
+    // the evening of 2026-12-03 (the owner: "på mange af de sider er det stadig billede af alberte..
+    // fx.. Kæbelinje Kindben Hage … kan vi ikke bruge nogle andre billeder eller andre medarbejdere
+    // måske?"). The clinic's Drive has no treatment photo of another practitioner (checked the same
+    // day: every photo of a treatment shows the same practitioner, except Annika's skinbooster photo,
+    // which shows a needle by the eye and stays on the skinbooster page). So every filler page
+    // without its own photo (kindben, kæbelinje, hage, tindinger, Fillox Signatur) and the fillers
+    // page show the same room as tear trough and næsekorrektion; lip filler and linjer og folder keep
+    // their own. Before: `behandlingLaeber` (a lip filler treatment, earlier that day) and `sproejte`
+    // (deleted: Alberte holds Botox in it). The treatment photos of the other practitioners from the
+    // photo shoot in January can replace it (README).
+    fillers: photos.behandlingsrum,
     // Botox is a prescription medicine: only photos without product, syringe or treatment
     // (content/photos.ts → rules). The hub shows the practitioner with a marking pencil and a hand
     // mirror (since 2026-12-01; the leaflet photo before): its "Læs mere" cards show the room, the

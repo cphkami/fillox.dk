@@ -551,8 +551,15 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
             behandlerne og artiklerne siger stadig gratis kontrol. Er kontrollen stadig gratis,
             eller skal de også ændres?
     - **Kindben**: billedet, hvor Alberte står med Botox, er fjernet fra alle filler-sider og fra
-      fillersiden; de viser nu lip filler-behandlingsbilledet (tear trough og næsekorrektion, som
-      Tom udfører, viser behandlingsrummet).
+      fillersiden. Samme aften (du: "på mange af de sider er det stadig billede af alberte.. fx..
+      Kæbelinje Kindben Hage"): Kindben, Kæbelinje, Hage, Tindinger, Fillox Signatur og fillersiden
+      viser nu behandlingsrummet (uden personer), ligesom tear trough og næsekorrektion. I Drive er
+      der intet behandlingsbillede af andre medarbejdere end Alberte (Annikas skinbooster-billede
+      viser en nål ved øjet og bliver på skinbooster-siden). Lip filler og Linjer og folder har
+      deres egne billeder. Forsidens kæbelinje-kort og artiklen "0,5 eller 1 ml?" viser stadig lip
+      filler-behandlingsbilledet.
+      - [ ] Behandlingsbilleder af de andre behandlere (fx fra fotograferingen i januar) kan
+            erstatte rummet på filler-siderne.
     - **Tear trough**: Albertes tekst, ordret: titlen er overskriften, undertitlen indleder introen
       (med sætningen om Tom), og hendes syv afsnit og to underoverskrifter står under "Om
       behandlingen". "Udføres af: Tom (læge)", "Din behandler: Tom" og "v. Tom (læge)" ved prisen

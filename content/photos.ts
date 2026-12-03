@@ -53,7 +53,8 @@ import type { ImageRef } from "./types";
  *   owner: "de må gerne vises på egne hjemmesider … bare ikke på sociale medier").
  *   `behandlerSproejte` shows a syringe: fillers and skin pages only. `behandlingLaeber` shows a
  *   lip filler treatment in progress (a syringe at a client's lips): filler pages, filler posts and
- *   the home "Kæbelinje" card only (since 2026-12-03 the fillers category photo). `behandlingPrfHar`
+ *   the home "Kæbelinje" card only (the fillers category photo for a few hours on 2026-12-03, until
+ *   the owner asked for photos without Alberte on the filler pages: `behandlingsrum` since). `behandlingPrfHar`
  *   shows a PRF injection in a client's scalp: the PRF hair page only. `behandlingSkinboosterHals`
  *   shows a skinbooster treatment of a client's neck: the home "Skinbooster" card (skin pages too,
  *   if asked). `behandlingSkinbooster`
@@ -97,9 +98,11 @@ export const photos = {
    * beside a named practitioner. A syringe and a treatment: filler pages and filler posts only,
    * never the rynkebehandling pages, their posts or /ny-hos-fillox. Not a result: never captioned
    * as one. The client's face shows in profile (README: her consent covers the website). The
-   * "0,5 eller 1 ml?" post and, since 2026-12-03, the fillers category photo (every filler page
-   * without its own hero, the fillers page and its share image; content/pages/treatments.ts →
-   * categoryImages) and the home "Kæbelinje" card, in place of `sproejte`, which shows Botox.
+   * "0,5 eller 1 ml?" post and, since 2026-12-03, the home "Kæbelinje" card (in place of
+   * `behandlerFolder`). The same day it was the fillers category photo for a few hours (in place of
+   * `sproejte`, which shows Botox), until the owner asked for other photos than Alberte on the
+   * filler pages ("kan vi ikke bruge nogle andre billeder eller andre medarbejdere måske?"):
+   * the empty room `behandlingsrum` since (content/pages/treatments.ts → categoryImages).
    * Subjects: the practitioner's face ≈ 54% × 42%, the syringe at the client's lips ≈ 45% × 77%,
    * the client's head 15–46% of the width.
    */
@@ -229,7 +232,12 @@ export const photos = {
     height: 1183,
     share: { src: "/images/fillox/og-behandling-klient-4.jpg", width: 972, height: 510 },
   },
-  /** An empty treatment room: white chair, plant, round mirror, rose-beige walls. */
+  /**
+   * An empty treatment room: white chair, plant, round mirror, rose-beige walls. No person, no
+   * product: the default category photo and, since 2026-12-03, the fillers category photo (every
+   * filler page without its own hero, the fillers page and its share image), also tear trough,
+   * næsekorrektion, PRF hair's Polyphil page and the "for mænd" pages.
+   */
   behandlingsrum: {
     src: "/images/fillox/behandlingsrum.jpg",
     alt: "Behandlingsrum med hvid behandlingsstol, en grøn plante og et rundt spejl på en rosabeige væg",

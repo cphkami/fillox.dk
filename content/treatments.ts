@@ -1025,9 +1025,10 @@ export const treatments: Treatment[] = [
       // og en mere markant profil, så du kan fremstå slankere i ansigtet." (no slimming claim in her
       // text). TODO: copy review (2026-11-27, Alberte)
       lead: "Med filler kan vi fremhæve kæbelinjens kontur og give en tydeligere overgang mellem kæbe og hals. Målet er en kæbelinje, der harmonerer med dine naturlige træk.",
-      // The fillers category photo (no person named on the page). Its first before/after pair moved
-      // to Hage (Alberte 2026-11-26: it is a chin; see "Before/after results" above); the jawline
-      // pair from "Filler kæbe" is here since 2026-12-02. TODO: copy review (2026-11-26, Alberte)
+      // The fillers category photo (the empty room since 2026-12-03; no person named on the page).
+      // Its first before/after pair moved to Hage (Alberte 2026-11-26: it is a chin; see
+      // "Before/after results" above); the jawline pair from "Filler kæbe" is here since 2026-12-02.
+      // TODO: copy review (2026-11-26, Alberte)
       heroImage: categoryImage("fillers"),
       ...kaebelinjeAbout,
       ...jawResults,
@@ -1077,8 +1078,10 @@ export const treatments: Treatment[] = [
       // ≤ 160 characters: her title, her P2's "genskaber tabt volumen", her subtitle and Tom.
       metaDescription:
         "Tear trough hos Fillox: filler under øjnene, der genskaber tabt volumen for et friskere udtryk. Udføres udelukkende af Tom, vores ansvarlige læge.",
-      // Not the fillers category photo (a practitioner treating a client), which would sit above
-      // "Din behandler: Tom": the empty treatment room, as on næsekorrektion. TODO: copy review
+      // The empty treatment room, as on næsekorrektion: never a photo of a practitioner, which
+      // would sit above "Din behandler: Tom" (the fillers category photo is the same room since
+      // 2026-12-03; set here so a later category photo of a practitioner never lands on this page).
+      // TODO: copy review
       heroImage: photos.behandlingsrum,
       facts: [
         { label: "Pris", value: from(lowestListPrice("tear-trough")) },
@@ -1151,9 +1154,10 @@ export const treatments: Treatment[] = [
       // 2026-11-26: "ret det hele som du har skrevet til mig. alt fra punkt 1-9"; VEJ 9319/2013
       // pkt. 6.2, https://www.retsinformation.dk/eli/retsinfo/2013/9319. TODO: copy review
       lead: "Næsekorrektion med filler, et ikke-kirurgisk næsejob, kan rette ujævnheder langs næseryggen og ændre formen på næsespidsen. Udføres af Tom, vores ansvarlige læge.",
-      // Not the fillers category photo (behandlingLaeber, a practitioner treating a client; `sproejte`
-      // until 2026-12-03), which would sit above "Din behandler: Tom", who performs the treatment: the
-      // empty treatment room, no person. TODO: copy review (image choice)
+      // The empty treatment room, no person: never a photo of a practitioner, which would sit above
+      // "Din behandler: Tom", who performs the treatment (the fillers category photo is the same room
+      // since 2026-12-03; set here so a later category photo of a practitioner never lands on this
+      // page). TODO: copy review (image choice)
       heroImage: photos.behandlingsrum,
       facts: [
         { label: "Pris", value: from(lowestListPrice("naesekorrektion")) },
@@ -1229,8 +1233,9 @@ export const treatments: Treatment[] = [
     short: "Blødgør nasolabiale folder fra næsen til mundvigene eller marionetlinjer fra mundvigene ned mod hagen.",
     detail: {
       // Fillox Frederiksberg's second treatment room (since 2026-12-01; the fillers category's
-      // syringe photo before, which still opens the other filler pages). No person, and no
-      // practitioner is named on the page. TODO: copy review (image choice)
+      // syringe photo before). No person, and no practitioner is named on the page. The other filler
+      // pages show the clinic's other empty room since 2026-12-03 (categoryImages). TODO: copy
+      // review (image choice)
       heroImage: photos.behandlingsrum3,
       ...sharedFillerFaq,
     },
