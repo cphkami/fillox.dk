@@ -444,6 +444,9 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
     (priser, knapper, felter, Videre på telefon, trykflader; skrifterne kommer fra hjemmesiden,
     ikke Google). Det er ikke sat ind i Gecko endnu: kopiér `integrations/gecko/indsaet-i-gecko.html`
     ind, som `integrations/gecko/README.md` beskriver.
+  - **Tallene i forsidens top** (10.000+ behandlinger, 4 klinikker, 4,7 Trustpilot): tal og tekst
+    har samme farve, teksten er almindelig skrift i stedet for grå versaler med bred spatiering,
+    og der er lige stor afstand uden lodrette streger ("spiller ikke med resten af header").
   - **Forsidebilledet lavet om (3/12-2026):** i første version var den sorte farve gået ind over
     venstre kant af Albertes læber og hage ("hendes læber flækker … du sku kun ændre farve på
     trøje + logo"). Nu er hendes ansigt helt uden for det, der farves: hver pixel i ansigtet er

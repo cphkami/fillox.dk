@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { ButtonLink, Container, Eyebrow, Photo, ResponsiveText, TrustpilotRating } from "@/components/ui";
 import type { HomePage } from "@/content/pages/home";
-import { cn } from "@/lib/cn";
 
 /**
  * Front page hero (6a / mf): sand panel with eyebrow, H1, lead, CTAs, Trustpilot and
@@ -70,21 +69,19 @@ export function Hero({ hero }: { hero: HomePage["hero"] }) {
           <TrustpilotRating size="sm" linked className="md:hidden" />
           <TrustpilotRating size="md" linked className="mb-11 max-md:hidden" />
 
-          {/* Proof points, kept secondary to the H1, lead and CTA (owner): numbers at lead size
-              (16px below md, the size of the mobile lead; 18 → 20px from md), Poppins 500 in the
-              heading colour, not the accent of the CTA, over 12–13px labels, with 20px either
-              side of the dividers. Below md the 12px labels need a 16px column gap to read as
-              three stats (12px below 360px, where 16 would push "Trustpilot" past the panel's
-              padding). */}
-          <dl className="grid grid-cols-[repeat(3,minmax(max-content,1fr))] gap-2 border-t border-rule pt-3 max-[359px]:gap-x-3 min-[360px]:max-md:gap-x-4 md:flex md:gap-5 md:border-0 md:pt-0">
-            {hero.stats.map((stat, i) => (
-              <div key={stat.label} className={cn("flex flex-col", i > 0 && "md:border-l md:border-rule md:pl-5")}>
-                <dt className="order-2 mt-1 text-[12px] leading-[1.4] tracking-[1px] text-muted uppercase max-[374px]:tracking-[.5px] md:text-micro md:tracking-[2px]">
-                  {stat.label}
-                </dt>
-                <dd className="order-1 font-heading text-[16px] leading-[1.2] text-heading md:text-lead">
-                  {stat.value}
-                </dd>
+          {/* Proof points, kept secondary to the H1, lead and CTA (owner): the number in the
+              heading font, the label under it in the text font, BOTH in the heading colour, in
+              sentence case, with even gaps and no dividers (the owner, 2026-12-03: the grey
+              uppercase labels with wide tracking, the second colour and the dividers "spiller
+              ikke med resten af header"; until then 12-13px uppercase muted labels, numbers at
+              lead size, 20px either side of sandbeige dividers). Numbers 20px (22 at 1600),
+              labels 15px (16 at 1280+); gaps 20px below 360px (the three fit a 320px phone),
+              28px on phones, 40px from 768 (48 at 1600). */}
+          <dl className="flex flex-wrap gap-x-7 gap-y-3 max-[359px]:gap-x-5 md:gap-x-10 xl:gap-x-fluid-40">
+            {hero.stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col">
+                <dt className="order-2 mt-0.5 text-[15px] leading-[1.4] text-heading md:text-body-sm">{stat.label}</dt>
+                <dd className="order-1 font-heading text-[20px] leading-[1.2] text-heading md:text-h4">{stat.value}</dd>
               </div>
             ))}
           </dl>
