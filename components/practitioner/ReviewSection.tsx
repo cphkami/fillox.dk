@@ -31,6 +31,9 @@ export function ReviewSection({ selection, name, titleId }: ReviewSectionProps) 
           labelledBy={titleId}
           surface="light"
           size="large"
+          // One star style for every review on the site (2026-12-03): Trustpilot squares, as on the
+          // treatment pages; plum text stars here until then.
+          stars="trustpilot"
           align="center"
           valign="start"
           className="w-full"

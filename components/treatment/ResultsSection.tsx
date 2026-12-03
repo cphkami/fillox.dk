@@ -98,8 +98,11 @@ function Half({ image, tone, sizes, className, style }: HalfProps) {
       <span
         aria-hidden="true"
         className={cn(
-          "absolute top-2 left-2 rounded-full bg-cream px-2.5 py-[3px] text-micro font-semibold tracking-[.12em] text-ink uppercase md:top-3.5 md:left-3.5 md:px-3.5 md:py-1.5",
-          tone === "after" && "md:bg-accent md:text-on-accent",
+          "absolute top-2 left-2 rounded-full px-2.5 py-[3px] text-micro font-semibold tracking-[.12em] uppercase md:top-3.5 md:left-3.5 md:px-3.5 md:py-1.5",
+          // Plum "EFTER" at every width (2026-12-03; light like "FØR" below 768px until then). One
+          // colour pair per tone: cn() does not merge, so "bg-cream bg-accent" would let the CSS
+          // order decide.
+          tone === "after" ? "bg-accent text-on-accent" : "bg-cream text-ink",
         )}
       >
         {tone === "before" ? copy.results.before : copy.results.after}

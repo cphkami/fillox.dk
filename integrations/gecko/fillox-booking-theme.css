@@ -1,9 +1,11 @@
 /* Fillox theme for Gecko Booking (fillox.dk/booking). Paste into Gecko, see README.md. */
 /* Fonts: the site's own latin files (public/fonts, the same as next/font ships),
    not an @import from Google Fonts, which held the whole booking page blank
-   while Google was slow. fillox.dk first (after the domain move); until then
-   that request fails and the netlify.app copy answers. Both send the CORS
-   header Gecko's origin needs (netlify.toml). Third: the same font from Google's
+   while Google was slow. fillox-dk.netlify.app first: it answers now and keeps
+   answering after the domain move (fillox.dk is the old WordPress site until
+   then, whose 404 took 2-3 s, so every booking step flashed Arial first); then
+   fillox.dk. Both send the CORS header Gecko's origin needs (netlify.toml); a
+   later redirect from netlify.app to fillox.dk must leave /fonts/* out. Third: the same font from Google's
    font server, only reached when both fail, e.g. if Gecko starts enforcing its
    Content-Security-Policy (report-only on 2026-12-02; its font-src allows
    fonts.gstatic.com but not fillox.dk). Then Helvetica / Arial. */
@@ -12,8 +14,8 @@
   font-style: normal;
   font-weight: 300 900;
   font-display: swap;
-  src: url("https://fillox.dk/fonts/figtree-latin.woff2") format("woff2"),
-    url("https://fillox-dk.netlify.app/fonts/figtree-latin.woff2") format("woff2"),
+  src: url("https://fillox-dk.netlify.app/fonts/figtree-latin.woff2") format("woff2"),
+    url("https://fillox.dk/fonts/figtree-latin.woff2") format("woff2"),
     url("https://fonts.gstatic.com/s/figtree/v9/_Xms-HUzqDCFdgfMm4S9DaRvzig.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -23,8 +25,8 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("https://fillox.dk/fonts/poppins-500-latin.woff2") format("woff2"),
-    url("https://fillox-dk.netlify.app/fonts/poppins-500-latin.woff2") format("woff2"),
+  src: url("https://fillox-dk.netlify.app/fonts/poppins-500-latin.woff2") format("woff2"),
+    url("https://fillox.dk/fonts/poppins-500-latin.woff2") format("woff2"),
     url("https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLGT9Z1xlFd2JQEk.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }

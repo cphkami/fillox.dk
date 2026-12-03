@@ -26,6 +26,12 @@ export const consentCopy = {
   title: "Cookies på fillox.dk",
   /** First layer. Consent is optional, and where to change it later, are said up front. */
   text: "Vi vil gerne bruge cookies til statistik og til at måle og målrette vores annoncer hos Google og Meta (Facebook og Instagram). Det sker kun, hvis du siger ja, og du kan altid ændre dit valg under “Cookieindstillinger” nederst på siden.",
+  /**
+   * The same below 768px, shorter (2026-12-03: the banner covered 42% of a 390px screen, the home
+   * H1 and both hero buttons; the owner prefers short copy). Where to change the choice later is in
+   * the privacy policy and the footer's "Cookieindstillinger".
+   */
+  textShort: "Vi bruger kun cookies til statistik og annoncer (Google og Meta), hvis du siger ja.",
   privacyLink: { label: "Læs mere om cookies", href: `${routes.privacy}#${privacyCookiesAnchor}` },
 
   /** "Accepter alle" and "Afvis alle" are shown with the same size, style and place (Datatilsynet). */

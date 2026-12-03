@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useSyncExternalStore, type KeyboardEvent, type Ref } from "react";
 import { createPortal } from "react-dom";
-import { Button, inlineLinkClasses as linkClasses } from "@/components/ui";
+import { Button, inlineLinkClasses as linkClasses, ResponsiveText } from "@/components/ui";
 import { consentCopy as copy } from "@/content/consent";
 import { consentCategories, fullConsent, noConsent, type ConsentCategory } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
@@ -171,7 +171,16 @@ export function ConsentManager() {
 
         {view === "main" ? (
           <p className="mt-3 leading-[1.6] text-pretty text-muted">
-            {copy.text} {privacyLink}
+            <ResponsiveText mobile={copy.textShort} desktop={copy.text} /> {privacyLink}
+            {/* Below 768px "Tilpas" is a text button here instead of a third full-width button
+                (2026-12-03), so the banner leaves the page's heading and buttons visible.
+                "Accepter alle" and "Afvis alle" keep the same size, style and place. */}
+            <span className="md:hidden">
+              {" · "}
+              <button type="button" className={cn(linkClasses, "cursor-pointer")} onClick={() => consentStore.showSettings()}>
+                {copy.customize}
+              </button>
+            </span>
           </p>
         ) : (
           <fieldset className="mt-3">
@@ -212,7 +221,7 @@ export function ConsentManager() {
             <Button
               variant="outline"
               size="mdTight"
-              className={cn(buttonPadding, "col-span-full md:col-span-1")}
+              className={cn(buttonPadding, "col-span-full max-md:hidden md:col-span-1")}
               onClick={() => consentStore.showSettings()}
             >
               {copy.customize}

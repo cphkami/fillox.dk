@@ -1692,6 +1692,12 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
   mobile menu, home cards), the address muted. Text links in the footer (menu, legal, clinic
   names) turn `footer-accent` with an underline on hover. A short date keeps the month's full
   stop ("25. nov. 2026": article byline on mobile, review dates).
+  Every review rotator draws Trustpilot squares (`stars="trustpilot"`: home, profiles, treatment
+  pages; plum text stars on home and profiles until 2026-12-03). The before/after "EFTER" badge is
+  plum at every width. Below 768px a treatment page lists its blog posts as the /blog rows
+  (`blog/PostCard`, 88px photo; text-only cards until 2026-12-03); the closing band's button drops
+  its "·" there ("Book Lip filler fra 999 kr", the price one unbreakable piece), so a wrapped pill
+  never ends a line with the dot.
   Blog cards in columns on a treatment page (`treatment/RelatedPosts`) are the /blog card
   (`blog/PostCard`): its paddings, 19 → 22px title (`text-card-title`), two-tone meta line (accent label, muted
   semibold reading time) and, in three columns, its 340 × 220 photo shape; only the label

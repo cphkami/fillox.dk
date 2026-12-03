@@ -133,9 +133,8 @@ indhold ind, du gemte i trin 5) og gem. Bookingen ser ud som før med det samme.
   plum fokusramme. Den fjerner Gecko ellers.
 - **Skrifterne Figtree og Poppins** hentes fra hjemmesiden selv (`public/fonts/`), ikke fra
   Google: besøgende kontakter ikke Google på bookingsiderne, og bookingen venter ikke på en
-  fremmed server. Temaet prøver først `fillox.dk/fonts/…` (efter domæneflytningen) og ellers
-  `fillox-dk.netlify.app/fonts/…`, så det virker både før og efter flytningen uden at blive sat
-  ind igen. Hjemmesiden sender den header, browseren kræver for at måtte bruge filerne fra
+  fremmed server. Temaet henter dem fra `fillox-dk.netlify.app/fonts/…` (virker både før og
+  efter domæneflytningen) og ellers fra `fillox.dk/fonts/…`, så det skal ikke sættes ind igen. Hjemmesiden sender den header, browseren kræver for at måtte bruge filerne fra
   Gecko (`netlify.toml`, "/fonts/*"). Virker ingen af dem, hentes samme skrift fra Googles
   skriftserver som sidste udvej (fx hvis Gecko begynder at håndhæve sine sikkerhedsregler, der
   i dag kun tillader skrifter fra Google og Gecko selv), og ellers bruges Helvetica/Arial; alt

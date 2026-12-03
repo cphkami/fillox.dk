@@ -177,7 +177,7 @@ export const megaMenu: MegaMenuContent = {
     eyebrow: "Gratis konsultation",
     title: "I tvivl om, hvad du skal vælge?",
     text: "Vores behandlere hjælper dig med at finde den rigtige behandling. Helt uforpligtende.",
-    cta: { label: "Book konsultation", href: site.booking.href },
+    cta: { label: "Book en konsultation", href: site.booking.href },
   },
 };
 

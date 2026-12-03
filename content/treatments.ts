@@ -1637,6 +1637,8 @@ export const treatments: Treatment[] = [
       // a question to her (README → "Rettet 2/12-2026", Profhilo).
       // TODO: copy review (2026-12-02, Alberte)
       heading: "Profhilo og Profhilo Structura",
+      // Compact size: at the page H1 size it broke into three lines with one word alone from 1024px.
+      headingSize: "compact",
       lead: "Profhilo er en injektionsbehandling med hyaluronsyre. Den bruges til at forbedre hudens fugt og elasticitet og til at behandle let hudslaphed og kreppet væv.",
       // ≤ 160 characters, in her words. TODO: copy review (2026-12-02, Alberte)
       metaDescription:

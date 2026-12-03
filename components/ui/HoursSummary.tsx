@@ -30,7 +30,9 @@ export function HoursSummary({
         <span key={i} className="min-w-0 text-balance">
           {/* Inline text (no-break spaces around the dot, about .75em wide), not an inline-block:
               the hover underline of a link around the label then runs through the separator. */}
-          {i > 0 ? <span className="-ml-[.75em]">{"\u00a0·\u00a0"}</span> : null}
+          {/* tracking-normal: in a tracked label (2px, the profile eyebrows) the separator was 6px
+              wider than the .75em it is pulled back, so a wrapped second line started 6px in. */}
+          {i > 0 ? <span className="-ml-[.75em] tracking-normal">{"\u00a0·\u00a0"}</span> : null}
           {part}
         </span>
       ))}

@@ -29,6 +29,9 @@ export function Testimonial({ testimonial }: { testimonial: HomePage["testimonia
             label={testimonial.label}
             surface="band-lg"
             size="large"
+            // One star style for every review on the site (2026-12-03): Trustpilot squares, as on the
+            // treatment pages; plum text stars here until then.
+            stars="trustpilot"
             align="center-lg-start"
           />
           {/* 20px under the controls (the link's hit area reaches 12px up), centred like the card

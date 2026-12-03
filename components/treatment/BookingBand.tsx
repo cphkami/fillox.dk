@@ -7,6 +7,9 @@ import type { Link } from "@/content/types";
  * with the primary (accent) button, as on every band (Lys Rosa in Anette's palette; the design's
  * dark band had a light pill).
  */
+/** "Book X\u00a0· fra 999 kr" → ["Book X", "fra 999 kr"] (the separator of booking.cta). */
+const ctaParts = (label: string) => label.split(/\u00a0·\s/);
+
 export function BookingBand({ id, title, text, cta }: { id: string; title: string; text: string | string[]; cta: Link }) {
   return (
     <Container as="section" id={id} gutter="surface" aria-labelledby={`${id}-title`} className="mt-surface leading-[1.5]">
@@ -38,7 +41,20 @@ export function BookingBand({ id, title, text, cta }: { id: string; title: strin
           fullWidth="mobile"
           className="max-md:whitespace-normal"
         >
-          {cta.label}
+          {/* "Book Lip filler · fra 999 kr" (content/pages/treatments.ts → booking.cta). Below 768px
+              without the "·" ("Book Lip filler fra 999 kr"), and the price is one unbreakable
+              piece: a wrapped pill then reads "Book Signatur ansigtsbehandling / fra 999 kr"
+              instead of ending line one with the dot (centred lines cannot clip it; 2026-12-03). */}
+          {ctaParts(cta.label).length === 2 ? (
+            // One span: the button is a flex box, so loose pieces would become separate flex items.
+            <span className="text-center">
+              {ctaParts(cta.label)[0]}
+              <span className="max-md:hidden">{"\u00a0·"}</span>{" "}
+              <span className="inline-block">{ctaParts(cta.label)[1]}</span>
+            </span>
+          ) : (
+            cta.label
+          )}
         </ButtonLink>
       </div>
     </Container>

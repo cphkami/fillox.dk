@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ButtonLink, Container, Eyebrow, Photo } from "@/components/ui";
+import { PostCard } from "@/components/blog/PostCard";
 import { blogPostHref, hasArticleBody } from "@/content/blog";
 import { treatmentPage as copy } from "@/content/pages/treatments";
 import { cn } from "@/lib/cn";
@@ -75,7 +76,16 @@ export function RelatedPosts({ posts }: { posts: NonNullable<TreatmentView["post
         ) : null}
       </div>
 
-      <ul className={cn("flex flex-col gap-4 md:grid md:gap-fluid-24", layout.grid)}>
+      {/* Below 768px the /blog rows (88px photo, "Filler · 2 min", title), as on /blog and under
+          the articles ("Læs også"); text-only cards here until 2026-12-03. */}
+      <ul className="flex flex-col gap-4 md:hidden">
+        {posts.items.map((post) => (
+          <li key={post.slug}>
+            <PostCard post={post} />
+          </li>
+        ))}
+      </ul>
+      <ul className={cn("flex flex-col gap-4 max-md:hidden md:grid md:gap-fluid-24", layout.grid)}>
         {posts.items.map((post) => {
           const kind = post.kind ?? post.category;
           // An excerpt-only post claims no reading time (content/blog.ts → hasArticleBody).

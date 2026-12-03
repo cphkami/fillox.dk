@@ -459,6 +459,19 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
     - Nye søgetitler med "København" på alle behandlingssider og hovedsiderne (se "Titler i
       søgeresultaterne").
     - "Opløsning af filler" er 999 kr (ejeren); Gecko viser 899 DKK og skal rettes dér.
+    - Ens på tværs af sider: anmeldelser har Trustpilot-stjerner overalt (forsiden og profilerne
+      havde plum tekststjerner); "EFTER"-mærket på før/efter er plum også på telefon; knappen
+      hedder "Book en konsultation" overalt (Ny hos Fillox og menuen sagde "Book konsultation");
+      "Læs mere om …" på behandlingssiderne viser artiklerne med foto på telefon, som /blog.
+    - Profhilo-overskriften står på to linjer på computer (før tre, med ét ord alene).
+    - Alberte og Annikas titel over navnet: anden linje starter nu lige under første på telefon.
+    - Den afsluttende knap ("Book Lip filler · fra 999 kr") ender ikke længere en linje med "·" på
+      små telefoner: under 768 px står der "Book Lip filler fra 999 kr", og prisen flytter samlet
+      ned, når knappen bryder.
+    - Cookie-boksen på telefon er kortere (to linjer tekst, "Tilpas" som link ved "Læs mere om
+      cookies"): 26 % af skærmen mod 42 % før. "Accepter alle" og "Afvis alle" er uændrede.
+    - Gecko-temaet henter skrifterne fra `fillox-dk.netlify.app` først (det gamle WordPress-site
+      svarede langsomt på `fillox.dk/fonts`, så teksten skiftede skrift efter 2–3 sekunder).
   - **Mobilmenuen** åbner nu med alle punkter lukkede ("burde være lukket for behandlinger når
     man åbner den … det fylder meget når det er expanded"): man trykker selv på Behandlinger,
     Find klinik eller Om os for at folde dem ud. Før stod Behandlinger åben, som i designet.
@@ -2362,8 +2375,8 @@ fakta ændret):
 - [ ] **Overskrifter og knapper, der stadig bryder skævt** (kræver et valg): "Samme kompetence.
       Uanset / hvilken Fillox du besøger." på Om os (forslag: brud mellem de to sætninger);
       "Filler hos / Fillox" ved 1024–1179 px; "Book din / konsultation" i sidekortet på
-      Handelsbetingelser og Privatlivspolitik; og knappen "Book Signatur ansigtsbehandling · /
-      fra 999 kr" på små mobiler (prikken står sidst på linjen). Må vi rette dem? ~~De store
+      Handelsbetingelser og Privatlivspolitik. Må vi rette dem? (Knappen "Book Signatur
+      ansigtsbehandling · / fra 999 kr" er rettet 3/12-2026.) ~~De store
       sideoverskrifter har tre størrelser på tablet (52, 56 og 64 px)~~: rettet 1/12-2026, nu 52
       px (blog, booking, artikler, Om os, Priser og For mænd har deres egen), se "Rettet
       1/12-2026".

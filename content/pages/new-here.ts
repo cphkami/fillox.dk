@@ -58,7 +58,9 @@ const title = "Ny hos Fillox?";
 const needsId = "hjaelp";
 
 /** Book a consultation: the draft's "Bestill konsultasjon" (the booking calendar). */
-const consultationCta: Link = { label: "Book konsultation", href: site.booking.href };
+// "Book en konsultation", as on Om os, Fillers, Rynkebehandling and Behandlere (2026-12-03; was
+// "Book konsultation", from the author's draft).
+const consultationCta: Link = { label: "Book en konsultation", href: site.booking.href };
 
 /** A treatment page link. Throws when the treatment is gone (never link a page we do not have). */
 function treatmentLink(label: string, slug: string): Link {
