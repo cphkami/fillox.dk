@@ -21,10 +21,10 @@ import { formatList } from "@/lib/format";
  * - Simone and Frederikke are new ("vi har fået nye profiler, Simone & Frederikke & Tommy-
  *   afventer deres billeder. men så ved du at der skal være placeholders"; "Tommy = Tom", who is
  *   already here). All that is known about them is the first name, the title, the clinics,
- *   (Alberte, 2026-11-26) the work e-mail and, for Frederikke, the text the owner sent on
- *   2026-12-02 (her bio and quote on the cards, the whole text in `profileText`), and that is all
- *   their entries say: no surname, education, treatments or reviews, and no bio or quote for
- *   Simone — do NOT invent any. They are card-only members (content/types.ts →
+ *   (Alberte, 2026-11-26) the work e-mail and the texts the owner sent (Frederikke's on
+ *   2026-12-02, Simone's on 2026-12-03: their bio and quote on the cards, the whole text in
+ *   `profileText`), and that is all their entries say: no surname, education, treatments or
+ *   reviews — do NOT invent any. They are card-only members (content/types.ts →
  *   TeamCardOnlyMember): a card in the three team grids (their portraits since 2026-12-02 and
  *   2026-12-03; the placeholder fills the photo's slot until one arrives), no profile page, no
  *   link to one. See "A new member" at the end of this comment for what to add when texts arrive.
@@ -125,10 +125,12 @@ import { formatList } from "@/lib/format";
  *    `link`, `bookingHref`, `bio` / `bioShort` / `quote` and `image.share` (og-<file>.jpg), as on
  *    the entries above. That creates /behandlere/<slug>, puts it in the sitemap and turns the
  *    cards into links. `npm run check:market` (rule 16) fails on a half-finished entry.
- *    A text can come before the rest (Frederikke, 2026-12-02): `bio` / `bioShort` / `quote` then
- *    go on the card-only member, whose cards on /om-os and /behandlere show them as the others',
- *    and the whole text waits in `profileText` for the profile page (which also needs the photo,
- *    the treatments and the facts); write the profile from it and drop the field.
+ *    A text can come before the rest (Frederikke, 2026-12-02; Simone, 2026-12-03): `bio` /
+ *    `bioShort` / `quote` then go on the card-only member, whose cards on /om-os and /behandlere
+ *    show them as the others', and the whole text waits in `profileText` for the profile page,
+ *    which also needs the treatments the member performs (the facts and the "Sådan arbejder jeg"
+ *    cards are written from the text, as the others' are from their quotes); write the profile
+ *    from it and drop the field.
  */
 
 const profileHref = (slug: string) => `${routes.practitioners}/${slug}`;
@@ -943,22 +945,40 @@ const members: TeamRosterMember[] = [
     },
   },
   // New practitioners (the owner, 2026-11-25). Card-only members (content/types.ts →
-  // TeamCardOnlyMember): only the first name, the title, the clinics, the work e-mail,
-  // Frederikke's text (2026-12-02) and their portraits (Frederikke 2026-12-02, Simone 2026-12-03)
-  // are known; a member without `image` would get the placeholder in the team grids (chosen by
-  // the missing `image`). NOTHING else may be written about them
-  // until the owner supplies it: no surname, education, treatments, experience or reviews, and no
-  // bio or quote for Simone. Their cards show the name, the title, the clinics line every card has
-  // (cardClinics) and the e-mail (contactLinks), and Frederikke's cards her bio and quote. The
-  // card sentence "Du møder Simone i Fillox City2 og Fillox Amager Centret." (`bio`) went when
-  // every card got the clinics line (Alberte, 2026-11-26): it only repeated it.
-  // TODO (owner): their treatments, and a few lines about Simone ("A new member" in the header has
-  // the three steps).
+  // TeamCardOnlyMember): only the first name, the title, the clinics, the work e-mail, their own
+  // texts (Frederikke 2026-12-02, Simone 2026-12-03) and their portraits (Frederikke 2026-12-02,
+  // Simone 2026-12-03) are known; a member without `image` would get the placeholder in the team
+  // grids (chosen by the missing `image`). NOTHING else may be written about them until the owner
+  // supplies it: no surname, education, treatments, experience or reviews beyond what their texts
+  // say. Their cards show the name, the title, the clinics line every card has (cardClinics), the
+  // e-mail (contactLinks) and their bio and quote. The card sentence "Du møder Simone i Fillox
+  // City2 og Fillox Amager Centret." (`bio`) went when every card got the clinics line (Alberte,
+  // 2026-11-26): it only repeated it.
+  // TODO (owner): their treatments ("A new member" in the header has the three steps).
   {
     slug: "simone",
     name: "Simone",
     ...nurse,
     clinicSlugs: worksAt.simone,
+    // Her text, from the owner (2026-12-03, "Simones tekst"): kept whole, word for word, in
+    // `profileText` for the profile page she does not have yet (two paragraphs and her quote; the
+    // quote without its quotation marks). Her cards on /om-os and /behandlere show part of it, as
+    // Frederikke's do: `bio` is her first paragraph, one sentence, word for word (181 characters:
+    // between Mike's 154 and Tom's 221); `bioShort` (below 768px) the core of that sentence in its
+    // own words ("kombinerer … sin kliniske erfaring med en særlig passion for æstetik"), verb
+    // first and without the name the card already shows, as the others' short bios: two lines at
+    // 360–430px like theirs (with "Baggrund fra primærsektoren og ortopædkirurgien, …" it was
+    // three, or two with 2px to spare at 390px); `quote` (/om-os) the first sentence of her
+    // quote, word for word.
+    // TODO: copy review (2026-12-03, owner)
+    bio: "Med en sundhedsfaglig baggrund fra primærsektoren og ortopædkirurgien kombinerer Simone sin kliniske erfaring med en særlig passion for æstetik, hudpleje og kosmetiske behandlinger.",
+    bioShort: "Kombinerer klinisk erfaring med en særlig passion for\u00a0æstetik.",
+    quote: "“For mig er det vigtigt, at du føler dig set, hørt og tryg.”",
+    profileText: {
+      bio: "Med en sundhedsfaglig baggrund fra primærsektoren og ortopædkirurgien kombinerer Simone sin kliniske erfaring med en særlig passion for æstetik, hudpleje og kosmetiske behandlinger.\n\nSom behandler er Simone nærværende, omhyggelig og har et skarpt øje for detaljen. Hun lægger stor vægt på ærlig rådgivning og individuel behandling med fokus på at fremhæve din naturlige skønhed og skabe harmoniske resultater. Faglighed, tryghed og patientsikkerhed er altid i centrum.",
+      quote:
+        "For mig er det vigtigt, at du føler dig set, hørt og tryg. Med udgangspunkt i dine ønsker og min faglige vurdering finder vi sammen frem til den behandling, der passer bedst til dig og understøtter din naturlige skønhed.",
+    },
     // Alberte 2026-11-26: "Simone: mail: simone@fillox.dk & instagram: Fillox.simone (kommer snart)".
     email: "simone@fillox.dk",
     // TODO: Instagram "https://www.instagram.com/fillox.simone/" once the account is live ("kommer snart").
@@ -986,7 +1006,7 @@ const members: TeamRosterMember[] = [
     // Her text, from the owner (2026-12-02, "Tekst til Frederikke (hjemmeside)"): kept whole in
     // `profileText` for the profile page she does not have yet. Her cards on /om-os and
     // /behandlere show part of it, as long as the others' card texts: `bio` is her first sentence
-    // word for word (the whole paragraph, 252 characters, would be the longest card text in the
+    // word for word (the whole paragraph, 255 characters, would be the longest card text in the
     // grids, on a card that also carries her e-mail), `bioShort` (below 768px) that sentence
     // without the title the card already shows, as the others' short bios do, and `quote` (/om-os)
     // one short sentence of her quote, word for word.

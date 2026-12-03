@@ -1067,13 +1067,14 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   `profile`, `link`, `bookingHref`, `authorBio` or share image; `image` optional): a new
   practitioner whose profile texts have not arrived (Simone and Frederikke, owner
   2026-11-25: only their first names, title and clinics are known, since Alberte's note of
-  2026-11-26 their work e-mail, since 2026-12-02 Frederikke's own text, and their portraits
-  (Frederikke 2026-12-02, Simone 2026-12-03); their entries say nothing else). A text that comes
-  before the profile page goes on the cards as the others' does:
-  Frederikke's `bio` (her first sentence, word for word), `bioShort` (the same without the title)
-  and `quote` (one short sentence of her quote, word for word, /om-os only, as for everyone), and
-  the whole text, word for word, in `profileText` (`TeamCardOnlyMember`, rendered nowhere) for
-  the profile page, which also needs her treatments and facts.
+  2026-11-26 their work e-mail, their own texts (Frederikke 2026-12-02, Simone 2026-12-03) and
+  their portraits (Frederikke 2026-12-02, Simone 2026-12-03); their entries say nothing else). A
+  text that comes before the profile page goes on the cards as the others' does: `bio` (the
+  member's first sentence, word for word), `bioShort` (the same, shorter, without the name or
+  title the card already shows) and `quote` (one short sentence of the member's quote, word for
+  word, /om-os only, as for everyone), and the whole text, word for word, in `profileText`
+  (`TeamCardOnlyMember`, rendered nowhere) for the profile page, which also needs the treatments
+  the member performs (the facts and "Sådan arbejder jeg" cards are written from the text).
   `content/team.ts` exports `teamRoster` (everyone, `TeamRosterMember[]`: only the three team
   grids take it) and `team` (`TeamMember[]`, the members with a profile page: generateStaticParams,
   the sitemap, `getTeamMember`, the profile's "Mød resten af teamet" row, "Din behandler" on
