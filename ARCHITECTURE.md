@@ -1548,9 +1548,10 @@ tracking stay as they are. All tokens follow one formula, a → b:
 | 52 | `text-h1-sm` | 60 | smaller desktop H1 (blog, booking) |
 | 64 | `text-h1` | 76 | page H1 from 1024px (52px at 768–1023, see "Like for like") |
 
-The hero stat numbers are `text-h4` (Poppins, 20px on phones), kept secondary to the H1 at the
-owner's request, over a sentence-case label in `text-body-sm`, both in the heading colour, with
-even gaps and no dividers (the owner, 2026-12-03); the former `text-stat` token (26 → 30px) is gone.
+The home hero's proof points are one quiet line under the Trustpilot rating, at its size
+(`text-small`): "10.000+ behandlinger · 4 klinikker · 4,7 på Trustpilot", numbers semibold in the
+heading colour, the rest muted (the owner, 2026-12-03: secondary, not primary); the former
+`text-stat` token (26 → 30px) is gone.
 
 `text-ui` is the variable `--font-ui`, not a clamp: 15px below 1280px, then
 `clamp(16px, 12px + 0.3125vw, 17px)`. The main ladder at 1600px is 18 → 22 → 28 → 38 → 48 →
@@ -1813,8 +1814,8 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
     +.2em) and the shared badge (`text-micro` semibold +.12em: the /klinikker photo badge, the
     Før / Efter photo labels, "Åbner snart" on a card), both at every width. The home hero eyebrow
     is the standard one (6a drew it muted 14px 600 +.2em), the /priser one accent (6b: taupe).
-    The home hero stat labels are not eyebrows: sentence-case text in the heading colour, as the
-    numbers (2026-12-03; uppercase muted 12px until then).
+    The home hero's proof line is running text, not eyebrows (2026-12-03; uppercase muted 12px
+    labels under larger numbers until then).
   - Inline links in running text: one class (`components/ui/inlineLink`: Figtree 500, accent, 1px
     underline 3px below; on a band and in the footer only the colours change), bold runs
     `font-semibold text-ink` (`text-on-band` on a band); a bold run inside a link stays semibold

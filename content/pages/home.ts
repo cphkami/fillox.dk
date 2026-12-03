@@ -54,11 +54,16 @@ export const homePage = {
     // 1024px, and her hands and the client's face in the portrait column from 1024px. The owner
     // wants to look at other hero photos later. TODO: copy review (alt text)
     image: photos.behandlingKlient satisfies ImageRef,
+    /**
+     * One quiet line under the Trustpilot rating, read as a sentence: "10.000+ behandlinger · 4
+     * klinikker · 4,7 på Trustpilot" (the owner, 2026-12-03: "kan godt lide forslag B og måske gør
+     * det lidt mindre. husk det sekundær"). The value is bold, the label follows it in lower case.
+     */
     stats: [
       // Owner, 2026-11-25: "10.000+ behandlinger er det vi har lavet indtil videre" (treatments done so far).
-      { value: "10.000+", label: "Behandlinger" },
-      { value: "4", label: "Klinikker" },
-      { value: `${formatDecimal(site.trustpilot.score)} ★`, label: "Trustpilot" },
+      { value: "10.000+", label: "behandlinger" },
+      { value: "4", label: "klinikker" },
+      { value: formatDecimal(site.trustpilot.score), label: "på Trustpilot" },
     ] satisfies Stat[],
   },
 

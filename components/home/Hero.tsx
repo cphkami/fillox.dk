@@ -67,24 +67,28 @@ export function Hero({ hero }: { hero: HomePage["hero"] }) {
           {/* The Trustpilot label is `text-small` everywhere (hero, mobile menu, footer pill, the
               treatment pages' score card); the mobile hero was 13px until 2026-12-01. */}
           <TrustpilotRating size="sm" linked className="md:hidden" />
-          <TrustpilotRating size="md" linked className="mb-11 max-md:hidden" />
+          {/* 12px above the proof line: the two lines read as one group (44px until 2026-12-03). */}
+          <TrustpilotRating size="md" linked className="mb-3 max-md:hidden" />
 
-          {/* Proof points, kept secondary to the H1, lead and CTA (owner): the number in the
-              heading font, the label under it in the text font, BOTH in the heading colour, in
-              sentence case, with even gaps and no dividers (the owner, 2026-12-03: the grey
-              uppercase labels with wide tracking, the second colour and the dividers "spiller
-              ikke med resten af header"; until then 12-13px uppercase muted labels, numbers at
-              lead size, 20px either side of sandbeige dividers). Numbers 20px (22 at 1600),
-              labels 15px (16 at 1280+); gaps 20px below 360px (the three fit a 320px phone),
-              28px on phones, 40px from 768 (48 at 1600). */}
-          <dl className="flex flex-wrap gap-x-7 gap-y-3 max-[359px]:gap-x-5 md:gap-x-10 xl:gap-x-fluid-40">
-            {hero.stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col">
-                <dt className="order-2 mt-0.5 text-[15px] leading-[1.4] text-heading md:text-body-sm">{stat.label}</dt>
-                <dd className="order-1 font-heading text-[20px] leading-[1.2] text-heading md:text-h4">{stat.value}</dd>
-              </div>
+          {/* Proof points, secondary to the H1, lead and CTA: one quiet line at the Trustpilot
+              label's size (`text-small`, 14 → 15px), right under it, read as a sentence:
+              "10.000+ behandlinger · 4 klinikker · 4,7 på Trustpilot", the numbers semibold in the
+              heading colour, the rest muted (the owner, 2026-12-03, "forslag B … lidt mindre …
+              sekundær"; stacked numbers over uppercase labels with dividers until then). When
+              the line wraps (phones), a whole item moves down and its "·" falls outside the box
+              and is clipped, so no line starts with a dot (as HoursSummary). */}
+          <p className="flex flex-wrap gap-x-[.75em] overflow-hidden text-small leading-[1.6] text-muted">
+            {hero.stats.map((stat, i) => (
+              <span key={stat.label} className="whitespace-nowrap">
+                {i > 0 ? (
+                  <span aria-hidden="true" className="-ml-[.75em]">
+                    {"\u00a0·\u00a0"}
+                  </span>
+                ) : null}
+                <span className="font-semibold text-heading">{stat.value}</span> {stat.label}
+              </span>
             ))}
-          </dl>
+          </p>
         </div>
 
         {/* From lg the portrait photo (0.8) is cover-cropped into the right column: up to
