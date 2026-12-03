@@ -427,7 +427,7 @@ export const treatmentPage = {
 export const treatmentsOverview = {
   // TODO: copy review (meta, intro and category intros are not in the design)
   meta: {
-    title: "Behandlinger",
+    title: "Æstetiske behandlinger i København",
     description:
       // "rynkebehandling" in place of "botox" (a prescription medicine), 2026-10.
       "Se alle behandlinger hos Fillox: fillers, rynkebehandling, hudforbedring, laser hårfjerning og behandling af hårtab. Konsultation og kontrol er altid gratis.",

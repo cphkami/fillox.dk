@@ -400,7 +400,7 @@ export const priceCards: PriceCard[] = [
 /** Page copy for /priser. */
 export const pricesPage = {
   meta: {
-    title: "Priser",
+    title: "Priser på æstetiske behandlinger i København",
     // TODO: copy review — "rynkebehandling" in place of "botox" (a prescription medicine; 2026-10).
     description:
       "Se alle priser på fillers, rynkebehandling, hudforbedring, laser hårfjerning og hårtab. Konsultation og kontrol er altid gratis.",

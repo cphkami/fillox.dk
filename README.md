@@ -332,6 +332,9 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       efter "Book i Fillox Østerbro". Spørg Gecko, hvordan et link vælger et behandlingssted, og
       send os svaret eller kalender-id'erne. Indtil da skriver `/booking`, hvilken klinik man skal
       vælge. → "Gecko-kalender-id'er".
+- [ ] **Gecko: "Opløsning af filler" koster 999 kr** (ejeren 3/12-2026), men Gecko viser 899 DKK:
+      ret prisen i Gecko-admin. Skriv også priserne ens i Gecko (fx "1.699 DKK", ikke "1.699,00 DKK"
+      eller "0,00 DKK"; se `integrations/gecko/README.md`).
 - [ ] **Gecko: navne, priser og tider** (klinikken): laserpakkerne, de nye behandlingsnavne og
       Frederiksbergs og Østerbros tider (man–fre 9–18, lør 10–17 siden 2/12-2026), også i
       Google-profilerne. → "Gecko og fillox.dk", "Gecko og Google
@@ -453,6 +456,9 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
     - Cookie-boksen står i nederste **højre** hjørne fra 768 px, så den ikke dækker "Book tid" på
       forsiden.
     - Bookingkortet viser "Kalenderen indlæses …", indtil kalenderen er der.
+    - Nye søgetitler med "København" på alle behandlingssider og hovedsiderne (se "Titler i
+      søgeresultaterne").
+    - "Opløsning af filler" er 999 kr (ejeren); Gecko viser 899 DKK og skal rettes dér.
   - **Mobilmenuen** åbner nu med alle punkter lukkede ("burde være lukket for behandlinger når
     man åbner den … det fylder meget når det er expanded"): man trykker selv på Behandlinger,
     Find klinik eller Om os for at folde dem ud. Før stod Behandlinger åben, som i designet.
@@ -1872,13 +1878,12 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       `seoImage` i `content/clinics.ts`; Frederiksberg har sit eget siden 1/12-2026, de tre andre
       kort viser samme behandlingsrum), og gerne større originaler af jeres fotos (se
       "Opløsning" ovenfor).
-- [ ] **Titler i søgeresultaterne**: behandlingssiderne og flere andre sider har korte titler ("Hage ·
-      Fillox", "Kindben · Fillox", "Priser · Fillox", "Om os · Fillox"), som på det gamle site
-      ("Kindben – Fillox"). Titler med behandlingsform og by (højst 60 tegn) er en nem gevinst ved
-      lanceringen, fx "Filler i hagen i København · Fillox", "Filler i kindben i København · Fillox",
-      "Priser på behandlinger · Fillox" (aldrig et receptpligtigt produkt). Skal vi skrive dem, eller
-      gør bureauet? (Bloggen hedder "Blog om behandlinger og efterpleje · Fillox" fra 25/11-2026, og
-      Toms profil bruger hans korte titel, "Tom Haugland – Ansvarlig læge & grundlægger".)
+- [x] **Titler i søgeresultaterne** (skrevet 3/12-2026, ejeren: "ja skriv nye titler med
+      København"): alle behandlingssider og Behandlinger, For mænd, Fillers, Priser, Klinikker, Om os,
+      Kontakt, Behandlere og Booking har en titel med behandlingsform og by, højst 60 tegn, fx "Filler
+      i hagen i København · Fillox", "Priser på æstetiske behandlinger i København · Fillox". Aldrig
+      et receptpligtigt produkt (check:market regel 19). Forsiden havde allerede "København";
+      bloggen, profilerne og de juridiske sider er uændrede.
 - [ ] **Netlify Forms** (*kun for formularer, der ligger hos Netlify: i dag nyhedsbrevet, se
       "Formularerne væk fra Netlify" øverst*): formularerne ses under Forms efter
       første deploy; slå notifikationer til, kun til en mailboks, som kun behandlerne læser (se

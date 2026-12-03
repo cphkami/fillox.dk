@@ -88,7 +88,9 @@ const phoneNoBreak = site.contact.phone.replace(/ /g, " ");
 
 export const contactPage = {
   meta: {
-    title: "Kontakt",
+    // Names the brand, so no " · Fillox" after it (absoluteTitle; the owner, 2026-12-03: titles with København).
+    title: "Kontakt Fillox i København",
+    absoluteTitle: true,
     // TODO: copy review (meta description is not in the design; built from the hero text)
     description: `Spørgsmål til en behandling eller en booking? Ring på ${site.contact.phone}, skriv til ${site.contact.email} eller send os en besked, så svarer en behandler dig.`,
   },

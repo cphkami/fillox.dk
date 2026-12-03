@@ -21,7 +21,9 @@ export type ClinicMapPin = {
 
 export const clinicsPage = {
   meta: {
-    title: "Find klinik",
+    // Names the brand, so no " · Fillox" after it (absoluteTitle; the owner, 2026-12-03: titles with København).
+    title: "Fillox' 4 klinikker i København og omegn",
+    absoluteTitle: true,
     // TODO: copy review (meta description is not in the design; built from the hero text).
     // Present tense since 25/11-2026: the owner says Østerbro is open.
     description:

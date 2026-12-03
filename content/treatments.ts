@@ -732,6 +732,7 @@ export const treatments: Treatment[] = [
   {
     slug: "lip-filler",
     name: "Lip filler",
+    metaTitle: "Lip filler i København",
     categorySlug: "fillers",
     priceFrom: lowestListPrice("lip-filler"),
     short: "Naturlig volumen og symmetri, formet efter din læbeform og anatomi.",
@@ -885,6 +886,7 @@ export const treatments: Treatment[] = [
   {
     slug: "kindben",
     name: "Kindben",
+    metaTitle: "Filler i kindben i København",
     categorySlug: "fillers",
     priceFrom: lowestListPrice("kindben"),
     // No result promised (before: "Filler, der giver markerede kindben og genopretter …"; lead
@@ -940,6 +942,7 @@ export const treatments: Treatment[] = [
   {
     slug: "kaebelinje",
     name: "Kæbelinje",
+    metaTitle: "Filler i kæbelinjen i København",
     categorySlug: "fillers",
     priceFrom: lowestListPrice("kaebelinje"),
     // No result promised (before: "Filler, der giver …"; lead "Filler i kæbelinjen giver … og du
@@ -968,6 +971,7 @@ export const treatments: Treatment[] = [
   {
     slug: "hage",
     name: "Hage",
+    metaTitle: "Filler i hagen i København",
     categorySlug: "fillers",
     priceFrom: lowestListPrice("hage"),
     short: "Filler, der kan give hagen mere form og balance i profilen.", // TODO: copy review (no live page)
@@ -984,6 +988,7 @@ export const treatments: Treatment[] = [
   {
     slug: "tear-trough",
     name: "Tear trough",
+    metaTitle: "Tear trough – filler under øjnene i København",
     categorySlug: "fillers",
     priceFrom: lowestListPrice("tear-trough"),
     // "kan" (before: "… der mindsker hulhed …"; lead "… der giver volumen, mindsker mørke rande og
@@ -1025,6 +1030,7 @@ export const treatments: Treatment[] = [
   {
     slug: "naesekorrektion",
     name: "Næsekorrektion",
+    metaTitle: "Næsekorrektion med filler i København",
     categorySlug: "fillers",
     priceFrom: lowestListPrice("naesekorrektion"),
     // "Tom, vores ansvarlige læge" (the owner, 2026-11-30: "drop dr. tom. Tom så tittlen som
@@ -1099,6 +1105,7 @@ export const treatments: Treatment[] = [
   {
     slug: "tindinger",
     name: "Tindinger",
+    metaTitle: "Filler i tindingerne i København",
     categorySlug: "fillers",
     priceFrom: lowestListPrice("tindinger"),
     short: "Genskab fylde ved tindingerne, og blødgør overgangen mellem pande og kindben.",
@@ -1109,6 +1116,7 @@ export const treatments: Treatment[] = [
     // folder", both tagged with this page).
     slug: "linjer-og-folder",
     name: "Linjer og folder",
+    metaTitle: "Nasolabiale folder og marionetlinjer i København",
     categorySlug: "fillers",
     priceFrom: lowestListPrice("linjer-og-folder"),
     short: "Blødgør nasolabiale folder fra næsen til mundvigene eller marionetlinjer fra mundvigene ned mod hagen.",
@@ -1129,7 +1137,7 @@ export const treatments: Treatment[] = [
     name: "Fillox Signatur",
     mobileMenuName: "Fillox Signatur (ansigtskonturering)",
     // It names the brand, so no " · Fillox" after it (as the fillers page, absoluteTitle).
-    metaTitle: "Fillox Signatur – ansigtskonturering",
+    metaTitle: "Fillox Signatur – ansigtskonturering i København",
     metaTitleAbsolute: true,
     categorySlug: "fillers",
     priceFrom: lowestListPrice("ansigtskonturering"),
@@ -1149,9 +1157,9 @@ export const treatments: Treatment[] = [
     // the home bestseller show it; the page itself shows none (its "Priser" section links to /priser).
     priceFrom: lowestListPrice("rynkebehandling"),
     short: "Mimiklinjer og udvalgte kosmetiske behandlingsområder.",
-    // TODO: copy review — search/share title: the H1 without "hos Fillox" (the title template
-    // already adds " · Fillox").
-    metaTitle: "Rynkebehandling – find den rette behandling",
+    // Search title with the city (the owner, 2026-12-03); until then "Rynkebehandling – find den
+    // rette behandling". Never a product name (check:market rule 19).
+    metaTitle: "Rynkebehandling i København",
     detail: {
       // The source's H1, "Rynkebehandling – find den rette behandling hos Fillox", in two lines.
       headingAccent: "find den rette behandling hos Fillox",
@@ -1352,10 +1360,9 @@ export const treatments: Treatment[] = [
     // No "fra" price: the page has none, and the price list's rows for these areas link to it.
     // TODO: copy review — one-liner for cards (/behandlinger), from the page's intro wording.
     short: "Vurdering af fx læbernes form, kraftig svedtendens eller spændinger i kæbemusklerne.",
-    // The source's own title, the H1. With " · Fillox" it is 61 characters, one over the ≤ 60 rule
-    // (`metaTitle`, content/types.ts): kept, as search results cut titles by width rather than by
-    // count. TODO: copy review — or shorten to "Andre kosmetiske og medicinske behandlinger".
-    metaTitle: "Andre kosmetiske og medicinske behandlingsmuligheder",
+    // Search title with the city (the owner, 2026-12-03: "skriv nye titler med København"); until
+    // then the H1, "Andre kosmetiske og medicinske behandlingsmuligheder" (61 characters with " · Fillox").
+    metaTitle: "Andre behandlingsmuligheder i København",
     detail: {
       // Breadcrumb, book bar, /behandlinger card; the H1 is the source's full title.
       title: "Andre behandlingsmuligheder",
@@ -1441,6 +1448,7 @@ export const treatments: Treatment[] = [
   {
     slug: "skinbooster",
     name: "Skinbooster",
+    metaTitle: "Skinbooster i København: Ejal40, Sunekos m.fl.",
     categorySlug: "hudforbedring",
     // Ejal40 · 1 behandling (the price list; also "fra 1.499 kr" on Alberte's profile). The
     // design's home bestseller row (6a/mf) said "fra 999 kr"; the live list confirms 1.499 kr.
@@ -1596,6 +1604,7 @@ export const treatments: Treatment[] = [
   {
     slug: "profhilo",
     name: "Profhilo",
+    metaTitle: "Profhilo og Profhilo Structura i København",
     categorySlug: "hudforbedring",
     priceFrom: lowestListPrice("profhilo"),
     // The /behandlinger card. From Alberte's lead (2026-12-02: "Profhilo er en injektionsbehandling med
@@ -1693,6 +1702,7 @@ export const treatments: Treatment[] = [
   {
     slug: "microneedling",
     name: "Microneedling",
+    metaTitle: "Microneedling i København",
     categorySlug: "hudforbedring",
     priceFrom: lowestListPrice("microneedling"),
     // On /behandlinger and Alberte's offers (content/team.ts). "kan give" (before: "… egen kollagen
@@ -1794,6 +1804,7 @@ export const treatments: Treatment[] = [
   {
     slug: "prf-hud",
     name: "PRF hud",
+    metaTitle: "PRF til huden i København",
     categorySlug: "hudforbedring",
     priceFrom: lowestListPrice("prf-hud"),
     short: "Kroppens egne vækstfaktorer til naturlig hudforbedring.",
@@ -1832,6 +1843,7 @@ export const treatments: Treatment[] = [
   {
     slug: "signatur-ansigtsbehandling",
     name: "Signatur ansigtsbehandling",
+    metaTitle: "Signatur ansigtsbehandling i København",
     categorySlug: "hudforbedring",
     priceFrom: lowestListPrice("signatur-ansigtsbehandling"),
     short: "Peeling, maske og LED med Dr. Dennis Gross.",
@@ -1877,6 +1889,7 @@ export const treatments: Treatment[] = [
   {
     slug: "laser-harfjerning",
     name: "Laser hårfjerning",
+    metaTitle: "Laser hårfjerning i København",
     categorySlug: "laser-harfjerning",
     priceFrom: lowestListPrice("laser-harfjerning"),
     // The design's "Permanent hårfjerning …" (6alb) is an overstated claim: the page's own FAQ says it
@@ -1895,6 +1908,7 @@ export const treatments: Treatment[] = [
   {
     slug: "prf-har",
     name: "PRF hår",
+    metaTitle: "PRF til hår og hovedbund i København",
     categorySlug: "hartab",
     priceFrom: lowestListPrice("prf-har"),
     // On /behandlinger and in the team's offers. "kan", as `prfHarAbout` (before: "…, der styrker
@@ -1910,6 +1924,7 @@ export const treatments: Treatment[] = [
   {
     slug: "polyphil-hair",
     name: "PolyPhil Hair",
+    metaTitle: "PolyPhil Hair til hovedbunden i København",
     categorySlug: "hartab",
     priceFrom: lowestListPrice("polyphil-hair"),
     short: "Behandlingskur med polynukleotider til hovedbunden ved tyndt hår.", // TODO: copy review (no live page)
@@ -1919,6 +1934,7 @@ export const treatments: Treatment[] = [
   {
     slug: "kaebelinje-for-maend",
     name: "Kæbelinje for mænd",
+    metaTitle: "Kæbelinje for mænd i København",
     categorySlug: "for-maend",
     priceFrom: lowestListPrice("kaebelinje"),
     // "kan", as on Kæbelinje (before: "Filler, der giver …"; lead "Filler giver en tydeligere …").
@@ -1944,6 +1960,7 @@ export const treatments: Treatment[] = [
   {
     slug: "hartab-for-maend",
     name: "Hårtab for mænd",
+    metaTitle: "Hårtab for mænd i København",
     categorySlug: "for-maend",
     priceFrom: lowestListPrice("prf-har"),
     mobileMenuName: "Hårtab for mænd (PRF)",
@@ -1961,6 +1978,7 @@ export const treatments: Treatment[] = [
   {
     slug: "laser-for-maend",
     name: "Laser for mænd",
+    metaTitle: "Laser hårfjerning for mænd i København",
     categorySlug: "for-maend",
     priceFrom: lowestListPrice("laser-harfjerning"),
     mobileMenuName: "Laser hårfjerning",

@@ -102,7 +102,7 @@ export const practitionerPage = {
   /** /behandlere — every practitioner as a card (same card as on /om-os). */
   index: {
     meta: {
-      title: "Vores behandlere",
+      title: "Vores behandlere i København",
       // Not in the design. One doctor ("Fagligt ansvarlig er æstetisk læge Tom Haugland",
       // https://fillox.dk/om-os/; "vores ansvarlige læge" since the owner's "Tom så tittlen som
       // ansvarlig læge", 2026-11-30) and, since the owner's titles of 2026-11-25, kosmetiske

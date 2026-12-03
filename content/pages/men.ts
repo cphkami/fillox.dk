@@ -88,7 +88,7 @@ export const menPage = {
   path: routes.men,
 
   meta: {
-    title: "Behandlinger til mænd",
+    title: "Behandlinger til mænd i København",
     description:
       "Laser hårfjerning, behandling af hårtab og kæbelinje til mænd hos Fillox. Uden dikkedarer: konsultation og kontrol er gratis, og der er vagtlæge døgnet rundt.",
   },

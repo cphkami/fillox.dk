@@ -129,9 +129,9 @@ export const fillersPage = {
   path: routes.fillers,
 
   meta: {
-    // The H1 and its second line; it names the brand, so no " · Fillox" after it (absoluteTitle).
-    title: "Filler hos Fillox – vi forbedrer, vi forandrer ikke",
-    absoluteTitle: true,
+    // Search title with the city (the owner, 2026-12-03: "skriv nye titler med København"); until
+    // then the H1 and its second line, "Filler hos Fillox – vi forbedrer, vi forandrer ikke".
+    title: "Filler i København – læber, kindben og kæbelinje",
     // ≤ 160 characters. TODO: copy review (2026-11-26, Alberte)
     description:
       "Filler hos Fillox: diskrete forbedringer, der fremhæver dine naturlige træk. Se behandlingsområderne, fra læber og kindben til kæbelinje, med priser.",

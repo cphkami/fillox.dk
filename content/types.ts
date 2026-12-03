@@ -256,8 +256,10 @@ export type Treatment = {
   /** Name in the mobile menu level 2 when it differs (design mm3), e.g. "Hårtab for mænd (PRF)". */
   mobileMenuName?: string;
   /**
-   * Search/share title (before " · Fillox") when it should say more than the page title,
-   * e.g. "Lip filler i København – pris og behandling". Keep the full title ≤ 60 characters.
+   * Search/share title (before " · Fillox") when it should say more than the page title: since
+   * 2026-12-03 every treatment has one with the city (the owner: "skriv nye titler med København"),
+   * e.g. "Filler i hagen i København". Keep the full title ≤ 60 characters; never a product name
+   * of a prescription medicine (check:market rule 19).
    */
   metaTitle?: string;
   /**

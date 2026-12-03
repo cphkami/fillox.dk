@@ -67,7 +67,9 @@ if (!doctorPhoto) throw new Error(`about: no team member "${doctorSlug}"`);
  */
 export const aboutPage = {
   meta: {
-    title: "Om os",
+    // Names the brand, so no " · Fillox" after it (absoluteTitle; the owner, 2026-12-03: titles with København).
+    title: "Om Fillox – æstetisk medicin i København",
+    absoluteTitle: true,
     // TODO: copy review (not in the source as one sentence): the hero's H1 and first paragraph,
     // joined. Keep it at 155 characters or fewer so search results don't truncate it.
     description:

@@ -225,7 +225,7 @@ export const layoutCopy = {
 
   // TODO: copy review (/booking has no design; all copy invented)
   booking: {
-    metaTitle: "Book tid",
+    metaTitle: "Book tid online – 4 klinikker i København",
     metaDescription:
       "Book din behandling hos Fillox online. Vælg klinik, behandling og tidspunkt – du starter altid med en konsultation.",
     eyebrow: "Online booking",
