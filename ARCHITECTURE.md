@@ -578,7 +578,7 @@ left in `public/images/`.
   fjernes"): `behandlerVindue` (Alberte by a window in a light top) is deleted; a black retouch of
   it was tried and dropped by the owner the same day (the hair), so it never comes back.
   `behandlingKlient` (the home hero) is retouched at the owner's request: the white coat black with
-  a FILLOX logo (`behandling-klient-3.jpg` since 2026-12-03, her face untouched; rules in `content/photos.ts`). A photo
+  a FILLOX logo (`behandling-klient-4.jpg` since 2026-12-03, her face untouched, no light rims; rules in `content/photos.ts`). A photo
   of a team member never sits right above or beside a different named practitioner, and no
   unnamed practitioner's face sits next to a named author. The syringe photos (`behandlerSproejte`
   clearly, `sproejte` likely) are from Alberte's shoot (same pose, gloves and backdrop as her

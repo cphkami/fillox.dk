@@ -96,21 +96,23 @@ export const photos = {
   /**
    * A practitioner treating a client who lies in the chair (no product shown): the home hero.
    * Retouched 2026-12-02 at the owner's request (see "Fillox clothing only" above): her coat is
-   * black and carries a FILLOX logo. Unnamed, as every photo here. Redone 2026-12-03
-   * (behandling-klient-3.jpg): the first version (-2) painted the left edge of her lips and chin
-   * black (the owner: "hendes læber flækker … du sku kun ændre farve på trøje + logo"). Now her face
-   * is outside the mask, traced on the original (nose and lips by hand, the chin edge measured per
-   * column), and every pixel inside it is the original's. A new file name each time: the image
+   * black and carries a FILLOX logo. Unnamed, as every photo here. Redone 2026-12-03: the first
+   * version (-2) painted the left edge of her lips and chin black (the owner: "hendes læber flækker
+   * … du sku kun ændre farve på trøje + logo"); -3 left a thin white rim under the chin ("lille hvid
+   * kant under hendes hage"). Now (-4) her face, the glove and the watch are outside the mask,
+   * traced on the original, and every pixel inside her face is the original's; the outermost 1-3 px
+   * of the chin, the glove's top and the watch's top, which mixed skin or metal with the WHITE coat,
+   * are rebuilt as a mix with the black coat, so no light rim is left. A new file name each time: the image
    * optimizer and browsers cache by URL. Not the ChatGPT version the owner offered the same day:
    * it redraws her face (brows, lashes, lips, skin; half the face pixels differ from the original).
    */
   behandlingKlient: {
-    src: "/images/fillox/behandling-klient-3.jpg",
+    src: "/images/fillox/behandling-klient-4.jpg",
     alt: "Behandler i sort Fillox-tøj og handsker behandler en klient, der ligger i behandlingsstolen",
     position: "45% 62%",
     width: 972,
     height: 1183,
-    share: { src: "/images/fillox/og-behandling-klient-3.jpg", width: 972, height: 510 },
+    share: { src: "/images/fillox/og-behandling-klient-4.jpg", width: 972, height: 510 },
   },
   /** An empty treatment room: white chair, plant, round mirror, rose-beige walls. */
   behandlingsrum: {

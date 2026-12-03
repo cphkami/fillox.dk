@@ -412,7 +412,7 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
     det billede på forsiden om således at det ligner at Alberte har Fillox tøj på"): kitlen er
     farvet sort med folderne bevaret, og et FILLOX-logo er tegnet som broderi på brystet (du
     flyttede det på plads i fire omgange og skrev "lad os smide det live"). Resten af billedet er
-    urørt. Filen hedder nu `behandling-klient-3.jpg` (rettet 3/12-2026, se nedenfor). Du vil kigge efter et andet topbillede
+    urørt. Filen hedder nu `behandling-klient-4.jpg` (rettet 3/12-2026, se nedenfor). Du vil kigge efter et andet topbillede
     senere; de professionelle billeder kommer i januar.
   - Før/efter fra Albertes mapper: tre læbepar på Lip filler, et ekstra hagepar på Hage og et
     kæbelinjepar på Kæbelinje og Kæbelinje for mænd. Under læbeparrene står: "Efter-billederne er
@@ -448,7 +448,8 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
     venstre kant af Albertes læber og hage ("hendes læber flækker … du sku kun ændre farve på
     trøje + logo"). Nu er hendes ansigt helt uden for det, der farves: hver pixel i ansigtet er
     originalens, og kun kitlen er sort med logo. ChatGPT-versionen, du sendte, er ikke brugt: den
-    tegner ansigtet om (bryn, vipper, læber, hud).
+    tegner ansigtet om (bryn, vipper, læber, hud). Samme dag også den tynde hvide kant under hagen
+    ("lille hvid kant under hendes hage"), handskens afskårne overkant og en grå dis over uret.
   - **Fra gennemgangen af sitet (3/12-2026):**
     - Frederiksbergs postnummer er **1862 Frederiksberg C** (stod som 1852 overalt, også på det
       gamle site). Tjek, at Google-profilen siger det samme.
