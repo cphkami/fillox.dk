@@ -47,13 +47,14 @@ export const homePage = {
     leadShort: "Trygge, professionelle behandlinger, udført af læger og sygeplejersker og tilpasset din egen anatomi.",
     primaryCta: { label: ui.bookCta, href: site.booking.href } satisfies Link,
     secondaryCta: { label: ui.seePrices, href: routes.prices } satisfies Link,
-    // The clinic's own photo (content/photos.ts → behandlingKlient), retouched 2026-12-02 at the
-    // owner's request: the practitioner's white coat is black with a FILLOX logo (Annika: "Alle
-    // billeder af Alberte i ikke-fillox tøj skal fjernes"; the owner: "lad os smide det live").
-    // The practitioner's face sits at ≈ 45% × 58%; 62% keeps it in the landscape crops below
-    // 1024px, and her hands and the client's face in the portrait column from 1024px. The owner
-    // wants to look at other hero photos later. TODO: copy review (alt text)
-    image: photos.behandlingKlient satisfies ImageRef,
+    // The group photo (content/photos.ts → team), since 2026-12-03: Alberte, forwarded by the owner,
+    // "Billedet af mig på forsiden er desværre i lidt dårlig kvalitet. Kunne vi eventuelt bruge
+    // gruppebilledet i stedet?" (it was `behandlingKlient`, her retouched treatment photo). Four
+    // practitioners, unnamed; the team section further down names everyone. Its default 15% keeps
+    // all four faces in the landscape crops below 1024px; from 1024px the portrait column shows the
+    // photo's full width (both 0.8 : 1). Also on /om-os (its hero), never twice on one page.
+    // TODO: copy review (alt text)
+    image: photos.team satisfies ImageRef,
     /**
      * One quiet line under the Trustpilot rating, read as a sentence: "10.000+ behandlinger · 4
      * klinikker · 4,7 på Trustpilot" (the owner, 2026-12-03: "kan godt lide forslag B og måske gør
@@ -110,7 +111,7 @@ export const homePage = {
      * Mood photos of the clinic, each linking to a treatment; the caption is the treatment's name.
      * Not results: no client's result and no before/after here, no year or amount in the caption.
      * The clinic's before/after pairs are on the treatment pages (content/treatments.ts →
-     * `results`: Lip filler, Hage, Kæbelinje). No rynkebehandling card: Botox is a prescription
+     * `results`; ARCHITECTURE → "Before/after"). No rynkebehandling card: Botox is a prescription
      * medicine.
      * `alt: ""`: the visible caption names the link, so the photo is decorative there (as on the
      * team cards and blog cards); its description would only lengthen the link's name.
@@ -120,33 +121,38 @@ export const homePage = {
     listLabel: "Behandlinger",
     items: [
       {
-        // Alberte with a syringe, arms crossed (content/photos.ts). The owner, 2026-11-25, on the
-        // former photo here (`sproejte`, her head at the card's top edge): "for højt oppe vs de
-        // andre … zoom den ind … ellers prøv at se om der er andet billede". This one has room above
-        // her head: zoomed 1.35 from the top centre, her eyes sit at ≈ 38% of the card, the line of
-        // the other two (≈ 39%), and the syringe stays in the lower right corner.
-        image: { ...photos.behandlerSproejte, alt: "", position: "50% 0%", zoom: 1.35 },
+        // A client in the treatment chair looking into a hand mirror right after her lip filler
+        // (content/photos.ts → klientSpejl, also the lip filler hero), since 2026-12-03: Alberte,
+        // forwarded by the owner, "vil gerne have udskiftet billedet ved lip filler med det vedhæftede
+        // billede" (it was `behandlerSproejte`, Alberte with a syringe). Not a result: no caption but
+        // the treatment's name, no before/after. Zoomed 1.35 from the top so her eyes sit near the
+        // other cards' eye line, with the mirror's rim in the top corner.
+        image: { ...photos.klientSpejl, alt: "", position: "44% 0%", zoom: 1.35 },
         caption: treatmentName("lip-filler"),
         href: treatmentHref("lip-filler"),
       },
       {
-        // A practitioner in profile, smiling at a leaflet (the jawline in view). No client, no
-        // injection, no product. Not Mike's photo any more: it became his team portrait, which the
-        // team row further down shows (the owner, 2026-11-25). 75%: her face nearer the middle of
-        // the 5 : 6 card, the leaflet still in it.
-        image: { ...photos.behandlerFolder, alt: "", position: "75% 40%" },
+        // A filler treatment in progress (content/photos.ts → behandlingLaeber, the fillers category
+        // photo and so the kæbelinje page's hero too), since 2026-12-03: Alberte, "finde et andet
+        // billede til kæbelinje" (it was `behandlerFolder`, a practitioner reading a leaflet). No
+        // photo shows a jawline treatment yet (README asks), and the whole photo shows a syringe at a
+        // client's lips, which would read as lip filler under "Kæbelinje": zoomed 1.45 from the top
+        // on the practitioner at work (her face, the FILLOX logo, a gloved hand at the bottom edge),
+        // the client and the syringe below the card's edge (1.4 left ≈ 13px of the barrel at 1440).
+        // Her eyes sit lower in the card than the other two cards' (≈ 55%): with the top at 0% the
+        // face cannot move up without zooming past the file's resolution.
+        image: { ...photos.behandlingLaeber, alt: "", position: "72% 0%", zoom: 1.45 },
         caption: treatmentName("kaebelinje"),
         href: treatmentHref("kaebelinje"),
       },
       {
-        // A woman, seen from behind, looking at her face in a hand mirror (since 2026-12-02; the
-        // window photo it showed is deleted, Annika: "Alle billeder af Alberte i ikke-fillox tøj
-        // skal fjernes"). A person on the same rose-beige wall as the two other cards, her
-        // reflected eyes near their eye line (≈ 35% of the card); the skin pages' own photo, the
-        // skincare shelves, broke the row (no person, orange boxes). Not a result (it was the lip
-        // filler hero too until 2026-12-03): no client's name, no before/after, no claim. The
-        // photo's default 75% keeps the whole mirror in the 5 : 6 card (it shows 55% of the width).
-        image: { ...photos.spejl, alt: "" },
+        // A skinbooster treatment of a client's neck (content/photos.ts → behandlingSkinboosterHals),
+        // since 2026-12-03: the owner, "vi kan bruge 1 af de billeder på forsiden på skinbooster,
+        // istedet for alberte med spejl" (Alberte's "SKINBOOST" folder; IMG_2161 of its two: the
+        // FILLOX logo and both faces in view). It was `spejl`, a woman seen from behind with a hand
+        // mirror (since 2026-12-02). Not a result: no caption but the treatment's name. Its default
+        // 50% 40% keeps the practitioner's face, her hands and the client's face in the 5 : 6 card.
+        image: { ...photos.behandlingSkinboosterHals, alt: "" },
         caption: treatmentName("skinbooster"),
         href: treatmentHref("skinbooster"),
       },

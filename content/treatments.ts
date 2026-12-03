@@ -160,9 +160,9 @@ const categoryImage = (categorySlug: string): ImageRef =>
  *   One exception, the owner's (2026-12-03, on the man's lips below): a photo with Apple's "Clean
  *   Up" marker may be used when the owner vouches for it ("du må godt bruge de billeder, de er fint
  *   og kun gemt i den app"; Clean Up erases a spot in a real photo). That word covers IMG_2118
- *   only: "Billede 28.jpg" stays out unless the owner says the same about it. An image that
- *   ChatGPT or another generator drew (C2PA "c2pa.created", trainedAlgorithmicMedia) is not a
- *   photo and stays out;
+ *   and, since 2026-12-03, "Billede 28.jpg" (Alberte uploaded it again that day for the website:
+ *   laeber-5); another Clean Up file needs the same word. An image that ChatGPT or another
+ *   generator drew (C2PA "c2pa.created", trainedAlgorithmicMedia) is not a photo and stays out;
  * - the caption is the treated area only; "Resultater varierer fra person til person" in the intro;
  * - Botox before/after may be shown on the clinic's own website, never on social media (the owner,
  *   2026-12-01: "de må gerne vises på egne hjemmesider … bare ikke på sociale medier"); og:image and
@@ -171,7 +171,7 @@ const categoryImage = (categorySlug: string): ImageRef =>
  *   texts and captions, not the intro.
  * Shown today (Drive folders "Filler - Læber", "Filler Hage", "Filler kæbe"; README lists the
  * source file of each pair and what the clinic must confirm):
- * - Lip filler: three lips pairs (`lipResults`). laeber-4 first (2026-12-03, Alberte, forwarded
+ * - Lip filler: four lips pairs (`lipResults`). laeber-4 first (2026-12-03, Alberte, forwarded
  *   by the owner: "nyt læbebillede før/efter af en mand der gerne må komme på hjemmesiden i stedet
  *   for det første før/efter billede"): a man's lips, "Filler - Læber" › IMG_2119 (før: thinner
  *   upper lip, dry, fine lines) / IMG_2118 (efter: fuller, glossy, an injection dot on the lower
@@ -185,11 +185,18 @@ const categoryImage = (categorySlug: string): ImageRef =>
  *   før (2, 168) in the scaled IMG_2119); the "efter" is crop only. Then laeber-2 and laeber-3
  *   from two unlabelled screenshots, top = before. laeber-1 ("Billede 28-kopi", labelled FØR /
  *   EFTER) went on 2026-12-03: Alberte, "det første før/efter billede, som ikke er et før/efter
- *   billede" (both halves show glossy lips right after treatment);
- * - Hage: two chin profiles (`chinResults`: hage-1, on Kæbelinje until Alberte's note of
+ *   billede" (both halves show glossy lips right after treatment). laeber-5 last (2026-12-03):
+ *   "Billede 28.jpg", labelled BEFORE / AFTER, the halves shifted by the nose and jaw (+36/+2 px),
+ *   cut above the labels;
+ * - PRF hår and Hårtab for mænd: one crown from above (`prfHairResults`, 2026-12-03: "PRF - Hår" ›
+ *   IMG_2116.jpg, unlabelled; bottom = før by the visible change, crop only);
+ * - Hage: three chin profiles (`chinResults`: hage-1, on Kæbelinje until Alberte's note of
  *   2026-11-26, "Skift det nuværende billede til et, da det[e]r før/efter billede af hage";
  *   hage-2 from "Filler Hage" › "Billede 28", unlabelled, top = before; the head is tilted back in
- *   its "før" half and level in its "efter" half);
+ *   its "før" half and level in its "efter" half; hage-3 from "Filler Hage" › IMG_7690.JPG,
+ *   2026-12-03, unlabelled, top = before, the "efter" half red from the treatment; the head turned
+ *   a little between the shots (nose and ear matched −61/+8 and 0/−14 px), so the windows are
+ *   shifted by the mean, −30/−3 px, never scaled);
  * - Kæbelinje and Kæbelinje for mænd: one jawline pair from the front (`jawResults`: kaebelinje-1
  *   from "Filler kæbe" › "Billede 11", labelled FØR / EFTER; the chin is slightly raised and the
  *   colour balance pinker in its "efter" half).
@@ -212,10 +219,14 @@ const categoryImage = (categorySlug: string): ImageRef =>
  * the single lips shot ("Kubss") and the two shots of one moment ("813C175A", not a before and an
  * after); and the files of the first review (2026-11-24: IMG_7619/7633, the men's lips
  * IMG_7904/7905, "Billede 3", IMG_5189, IMG_7689/7690), none of which is a file in the clinic's
- * three folders. Added by Alberte on 2026-12-03, not shown: PRF hair, "PRF - Hår" › IMG_2117.PNG
+ * three folders (a chin composite named IMG_7690.JPG, uploaded to "Filler Hage" on 2026-12-03,
+ * is hage-3). Added by Alberte on 2026-12-03, not shown: PRF hair, "PRF - Hår" › IMG_2117.PNG
  * (drawn by ChatGPT, gpt-image, per its C2PA data: "c2pa.created", trainedAlgorithmicMedia, so the
- * hair in it is generated, not photographed; the file names no source photos). If it was made
- * from two photos of a client, those can go on the PRF hair pages as a pair (crop only).
+ * hair in it is generated, not photographed). The same evening she uploaded IMG_2116.jpg, the
+ * screenshot of the clinic's own composite ChatGPT was given one minute before: that one is
+ * shown (`prfHairResults`, below). From "SKINBOOST" (a practitioner injecting a
+ * client's neck, not a before/after): IMG_2161 is the home Skinbooster card's photo since
+ * 2026-12-03 (content/photos.ts → behandlingSkinboosterHals); IMG_2162 is not used.
  */
 /** The intro's three sentences, the same on every page with pairs of several clients. */
 const RESULTS_INTRO =
@@ -258,13 +269,17 @@ function resultPair(
 // TODO: copy review (alt texts, captions and the intro). Caption "Hage og læber" kept from the
 // clinic's composite: Fillox to confirm whether the lips were treated too (else "Hage"). The
 // second pair (2026-12-02) is captioned "Hage": its folder is "Filler Hage" (the lips look fuller
-// in its "efter" half too: Fillox to confirm, README).
+// in its "efter" half too: Fillox to confirm, README). The third (2026-12-03, Alberte: "Jeg har
+// uploadet nye billeder på drev - … hage"; "Filler Hage" › IMG_7690.JPG) is a chin in profile whose
+// "efter" half is red from the treatment, so the intro says that some "efter" photos are taken
+// right after treatment, with the filler pages' "cirka en uge".
 const chinResults: Results = {
   resultsTitle: "Før og efter",
-  resultsIntro: RESULTS_INTRO,
+  resultsIntro: `${RESULTS_INTRO} Nogle efter-billeder er taget lige efter behandlingen, hvor huden kan være rød og hævet. Det endelige resultat ses efter cirka en uge.`,
   results: [
     resultPair("hage-1", 863, 363, "Hage og læber i profil", "Hage og læber"),
     resultPair("hage-2", 890, 374, "Hage i profil", "Hage"),
+    resultPair("hage-3", 1200, 1018, "Hage og kind i profil", "Hage"),
   ],
 };
 
@@ -280,7 +295,27 @@ const lipResults: Results = {
     resultPair("laeber-4", 1124, 554, "Læber og overskæg set forfra", "Læber"),
     resultPair("laeber-2", 548, 232, "Læber set skråt forfra", "Læber"),
     resultPair("laeber-3", 1160, 490, "Læber set forfra", "Læber"),
+    // 2026-12-03 (Alberte: "Jeg har uploadet nye billeder på drev - læber"): "Filler - Læber" ›
+    // "Billede 28.jpg", labelled BEFORE / AFTER, re-uploaded that day. It carries Apple Photos'
+    // "Clean Up" marker, as laeber-4's "efter": used on the same word of the owner (the exception in
+    // "still never" above).
+    resultPair("laeber-5", 1044, 450, "Læber og hage set skråt forfra", "Læber"),
   ],
+};
+
+// PRF hår and Hårtab for mænd (2026-12-03, Alberte: "Jeg har uploadet nye billeder på drev - … PRF
+// hår"; the owner: "de billeder er god nok … du må gerne smide dem live"): "PRF - Hår" › IMG_2116.jpg,
+// the clinic's composite as a screenshot, one minute before ChatGPT made IMG_2117.PNG from it (not
+// used: drawn by ChatGPT). No labels; the order by the visible change: the bottom half (sparse,
+// the scalp showing at the crown) is før, the top half (dense, many short new hairs at the crown)
+// efter. Fillox to confirm it in the journal (README). The hair is styled differently in the two
+// photos (curly and dry, combed and damp), which the intro does not hide.
+// TODO: copy review (alt texts, caption and the intro)
+const prfHairResults: Results = {
+  resultsTitle: "Før og efter",
+  resultsIntro:
+    "Billeder af en af vores egne klienter, vist med klientens samtykke. Billederne viser den samme person før og efter et forløb med PRF i hovedbunden; håret er sat forskelligt på de to billeder. Resultater varierer fra person til person.",
+  results: [resultPair("prf-har-1", 1206, 1053, "Hovedbund og hår set oppefra", "Hovedbund", " med PRF")],
 };
 
 // Kæbelinje and Kæbelinje for mænd (2026-12-02): one pair, a jawline from the front.
@@ -328,14 +363,18 @@ const WRINKLES = "rynkebehandling";
 
 /** Fillers: fillox.dk/fillers/* and /fillers/faq-om-fillers-behandling. */
 const fillerFaq = {
-  // Without the active substance (before: "tilsat lidocain, et bedøvelsesmiddel"): lidocaine is a
-  // prescription medicine's active substance, so the Botox rule applies (owner 2026-11-26: "ret det
-  // hele som du har skrevet til mig. alt fra punkt 1-9"; lægemiddelloven § 66,
-  // https://www.retsinformation.dk/eli/lta/2023/339). Same wording on every page. TODO: copy review
+  // "indeholder lidocain": Alberte 2026-12-03 (forwarded by the owner), "Erstat formuleringen 'er
+  // tilsat lokalbedøvende middel' med 'indeholder lidocain'". From 2026-11-26 to 2026-12-03 the
+  // site named no active substance here (the owner: "ret det hele som du har skrevet til mig. alt
+  // fra punkt 1-9"; lægemiddelloven § 66, https://www.retsinformation.dk/eli/lta/2023/339); her
+  // wording is back, as her hyaluronidase sentence on lip filler (an accepted § 66 risk, README).
+  // check:market rule 18 allows "indeholder lidocain" in the "Gør det ondt?" answer of a filler
+  // treatment or its "for mænd" variant, and in the men's page's. The same wording on every filler
+  // page with this question (lip filler and næsekorrektion have their own answers with it). TODO: copy review (2026-12-03, Alberte)
   pain: {
     question: "Gør det ondt?",
     answer:
-      "Vores fillers er tilsat et lokalbedøvende middel, der virker under behandlingen og i den første tid bagefter. Har du brug for det, kan du også få bedøvende creme før behandlingen.",
+      "Vores fillers indeholder lidocain, der virker under behandlingen og i den første tid bagefter. Har du brug for det, kan du også få bedøvende creme før behandlingen.",
   },
   /** "Hvornår kan jeg se resultatet?" with the page's own timing. */
   results: (finalResult: string): FaqItem => ({
@@ -838,7 +877,7 @@ export const treatments: Treatment[] = [
       // live site does not say who performs lip filler, so no "udføres af".
       practitionerSlug: "annika",
       practitionerQuote: "Jeg er først tilfreds, når du er glad og tilfreds.",
-      // "Før og efter": the clinic's three lips pairs (since 2026-12-02; laeber-4, a man's lips,
+      // "Før og efter": the clinic's four lips pairs (since 2026-12-02; laeber-4, a man's lips,
       // replaced laeber-1 on 2026-12-03; see "Before/after results" above and the README). The design's three pairs were one stock photo with invented captions.
       ...lipResults,
       pricesTitle: "Vælg din mængde",
@@ -857,10 +896,10 @@ export const treatments: Treatment[] = [
       faq: [
         {
           question: "Gør behandlingen ondt?",
-          // No active substance (before: "tilsat lidocain, et bedøvelsesmiddel"), as `fillerFaq.pain`
-          // (owner 2026-11-26). TODO: copy review
+          // "indeholder lidocain" (Alberte 2026-12-03), as `fillerFaq.pain`; was "er tilsat et
+          // lokalbedøvende middel" (owner 2026-11-26). TODO: copy review (2026-12-03, Alberte)
           answer:
-            "Læberne er følsomme, så de fleste mærker noget ubehag, men tåler det godt. Filleren er tilsat et lokalbedøvende middel, og du kan også få bedøvende creme før behandlingen.",
+            "Læberne er følsomme, så de fleste mærker noget ubehag, men tåler det godt. Filleren indeholder lidocain, og du kan også få bedøvende creme før behandlingen.",
         },
         // Alberte's question and interval (was "Hvor længe holder resultatet?" / "Typisk 6–9 måneder,
         // men det varierer fra person til person. Kroppen nedbryder hyaluronsyren gradvist, …").
@@ -1017,31 +1056,73 @@ export const treatments: Treatment[] = [
     metaTitle: "Tear trough – filler under øjnene i København",
     categorySlug: "fillers",
     priceFrom: lowestListPrice("tear-trough"),
-    // "kan" (before: "… der mindsker hulhed …"; lead "… der giver volumen, mindsker mørke rande og
-    // udglatter …"): owner 2026-11-26, "ret det hele som du har skrevet til mig. alt fra punkt 1-9";
-    // VEJ 9319/2013 pkt. 6.2, https://www.retsinformation.dk/eli/retsinfo/2013/9319. TODO: copy review
-    short: "Filler under øjnene, der kan mindske hulhed og mørke rande.",
+    // The /behandlinger card: her "genskaber tabt volumen under øjnene" and who performs it, as
+    // næsekorrektion's card (was "Filler under øjnene, der kan mindske hulhed og mørke rande.": her
+    // text says filler is not the answer to every dark circle). TODO: copy review (2026-12-03, Alberte)
+    short: "Filler under øjnene, der kan genskabe tabt volumen, udført af Tom, vores ansvarlige læge.",
     detail: {
-      // Also the meta description. "En af de bedste ikke-kirurgiske løsninger på trætte øjne" is left
-      // out: a superlative no source documents (no guarantees, no overstated claims). TODO: copy review
-      lead: "Filler under øjnene, der kan give volumen, mindske mørke rande og udglatte overgangen til kinden.",
-      heroImage: categoryImage("fillers"),
+      // Alberte 2026-12-03 (forwarded by the owner), "Tear trough": "Det skal fremgå, at denne
+      // behandling udelukkende udføres af Tom. Jeg vil gerne have følgende behandlingstekst", all of
+      // it verbatim. Her title is the H1 ("Tear trough – filler under øjnene", heading + accent line,
+      // as lip filler's), her subtitle the lead with the sentence about Tom after it, her first two
+      // paragraphs "Om behandlingen", her two headings its titled blocks. Was: lead "Filler under
+      // øjnene, der kan give volumen, mindske mørke rande og udglatte overgangen til kinden.", two
+      // paragraphs ("Med alderen mister ansigtet volumen …", "Vi fylder de hule områder ud …"), "Godt
+      // til" "Mørke rande under øjnene", "Hulhed under øjnene", "Et træt udtryk", "Restitution · Stort
+      // set ingen" (her last paragraph names swelling, tenderness and bruises). TODO: copy review
+      // (2026-12-03, Alberte)
+      heading: "Tear trough",
+      headingAccent: "filler under øjnene",
+      lead: "Et friskere og mere veludhvilet udtryk. Behandlingen udføres udelukkende af Tom, vores ansvarlige læge.",
+      // ≤ 160 characters: her title, her P2's "genskaber tabt volumen", her subtitle and Tom.
+      metaDescription:
+        "Tear trough hos Fillox: filler under øjnene, der genskaber tabt volumen for et friskere udtryk. Udføres udelukkende af Tom, vores ansvarlige læge.",
+      // Not the fillers category photo (a practitioner treating a client), which would sit above
+      // "Din behandler: Tom": the empty treatment room, as on næsekorrektion. TODO: copy review
+      heroImage: photos.behandlingsrum,
       facts: [
         { label: "Pris", value: from(lowestListPrice("tear-trough")) },
         { label: "Varighed", value: "ca. 20 min" },
         { label: "Holdbarhed", value: "ca. 6–12 mdr" },
-        { label: "Restitution", value: "Stort set ingen" },
+        // As næsekorrektion's (Alberte: "udelukkende udføres af Tom").
+        { label: "Udføres af", value: "Tom (læge)" },
       ],
+      // "Din behandler: Tom" (his entry, content/team.ts), since 2026-12-03.
+      practitionerSlug: "tom",
       about: [
-        "Med alderen mister ansigtet volumen, og det kan give hulhed og mørke rande mellem det nedre øjenlåg og kinden, de såkaldte trætte øjne. Det er en almindelig gene hos mange over 25 år.",
-        "Vi fylder de hule områder ud med en blød filler med hyaluronsyre, kroppens egen fugtgiver. Vi bruger meget fine nåle, placerer filleren dybt i vævet og masserer området bagefter, så den fordeles jævnt.",
+        "Området omkring øjnene har stor betydning for ansigtets samlede udtryk. Med alderen mister vi naturligt volumen, hvilket kan resultere i fordybninger og mørke skygger under øjnene. Hos nogle er disse forandringer genetisk betingede og kan få ansigtet til at fremstå mere træt, end man føler sig.",
+        "Tear trough er en specialiseret fillerbehandling, hvor vi ved hjælp af hyaluronsyre genskaber tabt volumen under øjnene og skaber en blødere overgang mellem øjenområdet og kinderne. Behandlingen kan reducere synligheden af dybe rande og skygger, der skyldes volumentab, og bidrage til et friskere og mere harmonisk udtryk.",
       ],
-      goodFor: ["Mørke rande under øjnene", "Hulhed under øjnene", "Et træt udtryk"],
+      aboutBlocks: [
+        {
+          title: "Naturlige resultater med fokus på æstetik",
+          paragraphs: [
+            "Huden under øjnene er særligt tynd og sensitiv, hvilket stiller høje krav til behandlerens anatomiske forståelse, erfaring og præcision. Behandlingen tilpasses derfor altid individuelt med respekt for dine naturlige ansigtstræk og proportioner.",
+            "Vores fokus er ikke at ændre dit udseende, men at skabe balance og diskrete forbedringer, der understøtter din naturlige skønhed.",
+          ],
+        },
+        {
+          title: "Er tear trough den rette behandling for dig?",
+          paragraphs: [
+            "Mørke rande under øjnene kan have flere årsager, herunder genetik, pigmentering, tynd hud og tab af volumen. Filler er derfor ikke nødvendigvis den rette løsning for alle.",
+            "Ved en indledende konsultation foretager vi en individuel vurdering af din anatomi, hudkvalitet og dine ønsker, så vi sammen kan finde den mest velegnede behandling til dig.",
+            "Som ved øvrige fillerbehandlinger kan der forekomme hævelse, ømhed og blå mærker samt i sjældne tilfælde alvorlige komplikationer. Du vil blive informeret om behandlingens muligheder og risici ved din konsultation.",
+          ],
+        },
+      ],
+      // From her text (her words: "fordybninger og mørke skygger under øjnene", "skygger, der
+      // skyldes volumentab", "en blødere overgang mellem øjenområdet og kinderne").
+      goodFor: [
+        "Fordybninger under øjnene",
+        "Skygger, der skyldes volumentab",
+        "En blødere overgang mellem øjenområdet og kinderne",
+      ],
       faq: [
         {
           question: "Hvorfor er placeringen så vigtig?",
+          // "Tom, vores ansvarlige læge" (was "Vores behandlere", 2026-12-03: he alone performs it).
           answer:
-            "Placeres filleren for overfladisk, kan det give problemer efter få uger: ujævnheder bliver synlige, området kan hæve, fordi lymfedrænagen blokeres, og huden kan få et hvidligt skær (Tyndall-effekt). Vores behandlere er grundigt uddannet i at placere filleren rigtigt, så risikoen for det bliver så lille som muligt.", // TODO: copy review (no guarantee: "så du undgår det")
+            "Placeres filleren for overfladisk, kan det give problemer efter få uger: ujævnheder bliver synlige, området kan hæve, fordi lymfedrænagen blokeres, og huden kan få et hvidligt skær (Tyndall-effekt). Tom, vores ansvarlige læge, er grundigt uddannet i at placere filleren rigtigt, så risikoen for det bliver så lille som muligt.", // TODO: copy review (no guarantee: "så du undgår det")
         },
         fillerFaq.results("Det bedste resultat ses efter 2–4 uger."),
         // No interval from Alberte for this area: the page's own "ca. 6–12 mdr" (facts above).
@@ -1070,8 +1151,8 @@ export const treatments: Treatment[] = [
       // 2026-11-26: "ret det hele som du har skrevet til mig. alt fra punkt 1-9"; VEJ 9319/2013
       // pkt. 6.2, https://www.retsinformation.dk/eli/retsinfo/2013/9319. TODO: copy review
       lead: "Næsekorrektion med filler, et ikke-kirurgisk næsejob, kan rette ujævnheder langs næseryggen og ændre formen på næsespidsen. Udføres af Tom, vores ansvarlige læge.",
-      // Not the fillers category photo (sproejte: a blonde practitioner from Alberte's shoot preparing
-      // a syringe), which would sit above "Din behandler: Tom", who performs the treatment: the
+      // Not the fillers category photo (behandlingLaeber, a practitioner treating a client; `sproejte`
+      // until 2026-12-03), which would sit above "Din behandler: Tom", who performs the treatment: the
       // empty treatment room, no person. TODO: copy review (image choice)
       heroImage: photos.behandlingsrum,
       facts: [
@@ -1104,10 +1185,10 @@ export const treatments: Treatment[] = [
         fillerFaq.longevity("Ved næsekorrektion holder resultatet cirka 6–12 måneder."),
         {
           question: "Gør det ondt?",
-          // No active substance (before: "tilsat lidocain, et bedøvelsesmiddel"), as `fillerFaq.pain`
-          // (owner 2026-11-26). TODO: copy review
+          // "indeholder lidocain" (Alberte 2026-12-03), as `fillerFaq.pain`; was "er tilsat et
+          // lokalbedøvende middel" (owner 2026-11-26). TODO: copy review (2026-12-03, Alberte)
           answer:
-            "Vores fillers er tilsat et lokalbedøvende middel, der virker under behandlingen og i den første tid bagefter, så de fleste oplever ikke behandlingen som særlig smertefuld.",
+            "Vores fillers indeholder lidocain, der virker under behandlingen og i den første tid bagefter, så de fleste oplever ikke behandlingen som særlig smertefuld.",
         },
         fillerFaq.sideEffects,
         fillerFaq.products,
@@ -1957,8 +2038,12 @@ export const treatments: Treatment[] = [
     short: "PRF fra dit eget blod og mesoterapi i hovedbunden, der kan styrke håret.",
     detail: {
       lead: "PRF fra dit eget blodplasma kombineret med mesoterapi i hovedbunden. En skræddersyet behandling, der skal styrke og genoplive dit hår.",
-      heroImage: categoryImage("hartab"),
+      // A PRF treatment in the scalp (content/photos.ts → behandlingPrfHar), since 2026-12-03
+      // (Alberte's photos in "PRF - Hår"); the empty treatment room before. The practitioner is seen
+      // from behind, so the photo reads as no one in particular above "Din behandler".
+      heroImage: photos.behandlingPrfHar,
       ...prfHarAbout,
+      ...prfHairResults,
     },
   },
   {
@@ -2011,6 +2096,8 @@ export const treatments: Treatment[] = [
       heading: "Hårtab for\u00a0mænd",
       heroImage: categoryImage("for-maend"),
       ...prfHarAbout,
+      // The PRF pair of PRF hår (a man's crown), as Kæbelinje for mænd shows Kæbelinje's pair.
+      ...prfHairResults,
       // Without the shared list's last point, "Både mænd og kvinder": this is the men's page.
       goodFor: ["Hårtab", "Tyndere hår", "Mere glans og styrke"],
     },

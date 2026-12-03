@@ -46,7 +46,7 @@ import { formatPrice } from "@/lib/format";
  * tøj skal fjernes"; content/photos.ts → "Fillox clothing only"): "Hævelse og blå mærker" shows the
  * waiting room (was the treatment in a white coat), "De første 24 timer …" the treatment room
  * without the laser (was the window photo), and "0,5 eller 1 ml?" the lip filler treatment (was
- * `sproejte`, now only the filler pages' hero).
+ * `sproejte`, deleted 2026-12-03: it shows Botox).
  * TODO: copy review (image choice + alt).
  */
 

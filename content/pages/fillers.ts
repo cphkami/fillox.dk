@@ -63,7 +63,10 @@ if (!overviewLabel) throw new Error("fillers page: no treatments item in mainNav
 const heroImage: ImageRef | undefined = treatmentPage.categoryImages[FILLERS];
 if (!heroImage) throw new Error(`fillers page: no category image "${FILLERS}"`);
 
-/** Alberte's nine cards: her name for the area, her text, and the treatment page it opens. */
+/**
+ * Alberte's nine cards: her name for the area, her text, and the treatment page it opens. In her
+ * order of 2026-12-03 (content/navigation.ts → treatmentCategories, the same list).
+ */
 const areaCards: { slug: string; title: string; text: string }[] = [
   {
     slug: "lip-filler",
@@ -71,19 +74,14 @@ const areaCards: { slug: string; title: string; text: string }[] = [
     text: "Lidt mere fylde, en tydeligere læbekontur eller bedre balance mellem over- og underlæben.",
   },
   {
-    slug: "kindben",
-    title: "Kindben og kinder",
-    text: "Genskab tabt fylde, eller fremhæv kindbenenes naturlige kontur med et diskret løft i kindområdet.",
-  },
-  {
-    slug: "tear-trough",
-    title: "Under øjnene (tear trough)",
-    text: "Filler kan blødgøre overgangen mellem det nedre øjenlåg og kinden, når en fordybning bidrager til skyggen under øjet.",
-  },
-  {
     slug: "hage",
     title: "Hage",
     text: "Tilfør volumen for at fremhæve hagens kontur og skabe balance mellem hage, kæbelinje og profil.",
+  },
+  {
+    slug: "kindben",
+    title: "Kindben og kinder",
+    text: "Genskab tabt fylde, eller fremhæv kindbenenes naturlige kontur med et diskret løft i kindområdet.",
   },
   {
     slug: "kaebelinje",
@@ -91,9 +89,14 @@ const areaCards: { slug: string; title: string; text: string }[] = [
     text: "Fremhæv kæbelinjen med bløde overgange eller en tydeligere kæbevinkel og en mere markeret kontur.",
   },
   {
-    slug: "naesekorrektion",
-    title: "Næsekorrektion med filler",
-    text: "Små justeringer kan i udvalgte tilfælde få næsens profil til at fremstå mere jævn.",
+    slug: "linjer-og-folder",
+    title: "Linjer og folder",
+    text: "Blødgør nasolabiale folder fra næsen til mundvigene eller marionetlinjer fra mundvigene ned mod hagen.",
+  },
+  {
+    slug: "tear-trough",
+    title: "Under øjnene (tear trough)",
+    text: "Filler kan blødgøre overgangen mellem det nedre øjenlåg og kinden, når en fordybning bidrager til skyggen under øjet.",
   },
   {
     slug: "tindinger",
@@ -101,9 +104,9 @@ const areaCards: { slug: string; title: string; text: string }[] = [
     text: "Genskab fylde ved tindingerne, og blødgør overgangen mellem pande og kindben.",
   },
   {
-    slug: "linjer-og-folder",
-    title: "Linjer og folder",
-    text: "Blødgør nasolabiale folder fra næsen til mundvigene eller marionetlinjer fra mundvigene ned mod hagen.",
+    slug: "naesekorrektion",
+    title: "Næsekorrektion med filler",
+    text: "Små justeringer kan i udvalgte tilfælde få næsens profil til at fremstå mere jævn.",
   },
   {
     slug: "ansigtskonturering",
@@ -137,7 +140,7 @@ export const fillersPage = {
       "Filler hos Fillox: diskrete forbedringer, der fremhæver dine naturlige træk. Se behandlingsområderne, fra læber og kindben til kæbelinje, med priser.",
   },
 
-  /** Share image: the hero photo (its link-preview crop, content/photos.ts → sproejte). */
+  /** Share image: the hero photo (its link-preview crop, content/photos.ts → behandlingLaeber). */
   shareImage: heroImage,
 
   /** The category's name: the breadcrumb's last crumb (this page), as on the filler pages. */
@@ -170,8 +173,10 @@ export const fillersPage = {
     {
       id: "hvad-er-filler",
       title: "Hvad er filler?",
+      // "Filler er en gel" (was "Filleren er en gel"): Alberte 2026-12-03, "Ret 'filleren' til
+      // 'filler'". TODO: copy review (2026-12-03, Alberte)
       paragraphs: [
-        "Hos Fillox bruger vi Revanesse®, en serie af ikke-permanente fillers baseret på hyaluronsyre. Filleren er en gel, der injiceres i udvalgte områder for at tilføre volumen eller fremhæve konturer.",
+        "Hos Fillox bruger vi Revanesse®, en serie af ikke-permanente fillers baseret på hyaluronsyre. Filler er en gel, der injiceres i udvalgte områder for at tilføre volumen eller fremhæve konturer.",
         "Når vi møder dig første gang, tager vi os tid til at lytte til dine ønsker og svare på dine spørgsmål. Din behandler vurderer, om filler er egnet til dig, og tilpasser teknik, placering og mængde til din anatomi og det udtryk, du ønsker.",
       ],
     },

@@ -22,7 +22,8 @@ type Layout = "side" | "stacked" | "wide";
 
 /**
  * Columns from 768px: one per pair up to the design's three, so one or two pairs still fill the
- * row (ARCHITECTURE → "Grids fill the canvas"). Static class names for Tailwind.
+ * row (ARCHITECTURE → "Grids fill the canvas"); four pairs (lip filler since 2026-12-03) as two
+ * rows of two, not three and one alone. Static class names for Tailwind.
  */
 const gridCols = ["md:grid-cols-1", "md:grid-cols-2", "md:grid-cols-3"] as const;
 
@@ -169,10 +170,10 @@ function Pair({ item, layout, cols, slotAspect }: PairProps) {
 export function ResultsSection({ results }: { results: NonNullable<TreatmentView["results"]> }) {
   const halves = results.items.flatMap((item) => [item.before, item.after]);
   const landscape = halves.every((image) => aspectOf(image) > 1);
-  const cols = Math.min(results.items.length, 3);
+  const cols = results.items.length === 4 ? 2 : Math.min(results.items.length, 3);
   const layout: Layout = !landscape ? "side" : cols === 1 ? "wide" : "stacked";
   // The common slot of landscape halves: the geometric mean of their aspects, so each photo loses
-  // a similar share at the sides or at the top and bottom (one pair today: its own aspect).
+  // a similar share at the sides or at the top and bottom.
   const slotAspect = landscape
     ? Math.round(Math.exp(halves.reduce((sum, image) => sum + Math.log(aspectOf(image)), 0) / halves.length) * 100) / 100
     : 1;

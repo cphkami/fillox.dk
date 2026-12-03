@@ -111,8 +111,10 @@ scripts/check-market.mjs       `npm run check:market` (runs as prebuild): routes
                                prescription-medicine name, no price card on wrinkle posts); no
                                hyaluronidase / lidocaine name anywhere a visitor reads (price list,
                                treatments, team, every content/pages module, post bodies; rule 18,
-                               except `HYALURONIDASE_SENTENCE` in lip filler's FAQ answer, see
-                               "Prescription medicine"); no
+                               except `HYALURONIDASE_SENTENCE` in lip filler's FAQ answer and, since
+                               2026-12-03, "indeholder lidocain" in a filler treatment's "Gør det
+                               ondt?" answer (also its "for mænd" variant's and the men's page's),
+                               see "Prescription medicine"); no
                                Botox / botulinum brand in menus, categories, price cards, a
                                treatment's slug, name, titles, headings, lead, one-liner, meta or
                                alt texts, long-form cards, or on the fillers page (rule 19, except the four menu
@@ -125,7 +127,8 @@ scripts/check-market.mjs       `npm run check:market` (runs as prebuild): routes
                                profile page → photo, share image, face row) and where practitioners
                                work (clinicSlugs: open clinics, texts agree; "Team" below); the
                                two one-page photos (rule 23: `behandlingSkinbooster` only as the
-                               skinbooster hero, whose page names Annika; `klientSpejl` only as
+                               skinbooster hero, whose page names Annika; `klientSpejl` only on its
+                               home card and as
                                the lip filler hero)
 scripts/ts-hooks.mjs           lets check-market import the site's .ts modules (no build step)
 scripts/gecko-paste.mjs        `npm run gecko:paste`: integrations/gecko/indsaet-i-gecko.html from the theme source
@@ -164,7 +167,7 @@ public/images/                 fillox/ (the clinic's mood photos), resultater/ (
 | `/` | `6a` / `mf` |
 | (header mega menu, mobile menu) | `mega-menu-v2.webp` (replaces `6menu`) / `mm1`, `mm2`, `mm3`; the mobile menu opens with every accordion closed (the owner, 2026-12-02; mm1 opened "Behandlinger") |
 | (header "Priser" dropdown) | no design: dropdown like "Find klinik", built from `content/prices.ts` (nav item kind `"prices"`); a plain link in the mobile menu |
-| `/om-os` | `6om` / `mo` for the hero and the team grid; the rest follows the owner's new "Om Fillox" text (agency, 2026-10; verbatim in `content/pages/about.ts` until 2026-11-28, when the running text of every section was shortened by 13–16% at the owner's request). On 2026-12-01 every section was cut further and "Høj kvalitet behøver ikke komme med en høj pris" dropped (840 → 517 words at 1440px); on 2026-12-02 the owner preferred whole sections gone to a little cut from each ("Fremfor fjerne lidt fra hver sektion så fjern måske en sektion") and Fillox Academy last, so every section that stays has its 2026-11-28 text back (git 4414923) and two sections are gone: the quality-and-price section and the rose band "Den rigtige behandling kræver mere end ét værktøj" (its point is the Academy section's statement and first paragraph). The quality-and-price section's one point said nowhere else (where the money goes) stays as the last sentence of the hero's second paragraph. One exception to the full text: the closing band keeps only "Vi glæder os til at vise dig, hvad vi kan." (its second half, "… hjælpe dig med at finde den rette behandling", repeated the Academy section's last sentence right above it). 539 → 668 words at 1440px (492 → 621 on a phone), the team cards untouched; see the file's header. The Academy paragraph says "rynkebehandling" for the agency's "botox" (owner's approval 2026-11-26; out 2026-12-01 to 2026-12-02); Tom's team card names fillers and nose correction. Order since 2026-12-02 (`app/om-os/page.tsx`): hero (sand panel; "Mød vores team" jumps to `#behandlere`) · the doctor (`DoctorSection`, rose panel with his portrait, a surface gap under the hero; sand until 2026-12-02, when it would have made one block with the sand hero panel) · "Samme kompetence" (`CenteredSection`) · the team (`TeamSection`, anchor `behandlere`) · Fillox Academy (`SplitSection`) · "Velkommen til Fillox" (`WelcomeBand`, rose band with "Find din klinik" + "Book en konsultation"). Two cream sections in a row: the first one's bottom padding is small (8 / 24 / 24 → 29px) and the second one's top padding is the gap; the Academy's bottom padding is the gap above the closing band. `components/about/MethodsBand.tsx` is not used any more (marked in the file; it can be deleted). The hero photo is the clinic's group photo (four practitioners, unnamed), with a desktop crop in content (`hero.imagePositionDesktop`, 50% 30% from 1024px); the doctor section shows `doctor.image` (`DoctorSection` → `OwnPhoto`): Tom's team photo unzoomed ("50% 0%"). Until 2026-12-02 that was his photo in the clinic at full height (head to hands, the plant, the panelled wall), clearly different from his team card's close-up further down; his new portrait (Alberte, 2026-12-02) is half-length on a plain backdrop, so the two crops are now close (it is the only photo of him; a second one would separate them again, README). The "Ansvarlig læge" band (`ResponsibleBand`, "Ansvarlig læge" · "Tom Haugland" since 2026-11-30; was "Fagligt ansvarlig" · "Æstetisk læge Tom Haugland"; rosa `band` since 2026-11-30, sand before) now closes `/behandlere` only |
+| `/om-os` | `6om` / `mo` for the hero and the team grid; the rest follows the owner's new "Om Fillox" text (agency, 2026-10; verbatim in `content/pages/about.ts` until 2026-11-28, when the running text of every section was shortened by 13–16% at the owner's request). On 2026-12-01 every section was cut further and "Høj kvalitet behøver ikke komme med en høj pris" dropped (840 → 517 words at 1440px); on 2026-12-02 the owner preferred whole sections gone to a little cut from each ("Fremfor fjerne lidt fra hver sektion så fjern måske en sektion") and Fillox Academy last, so every section that stays has its 2026-11-28 text back (git 4414923) and two sections are gone: the quality-and-price section and the rose band "Den rigtige behandling kræver mere end ét værktøj" (its point is the Academy section's statement and first paragraph). The quality-and-price section's one point said nowhere else (where the money goes) stays as the last sentence of the hero's second paragraph. One exception to the full text: the closing band keeps only "Vi glæder os til at vise dig, hvad vi kan." (its second half, "… hjælpe dig med at finde den rette behandling", repeated the Academy section's last sentence right above it). 539 → 668 words at 1440px (492 → 621 on a phone), the team cards untouched; see the file's header. On 2026-12-03 "Samme kompetence" lost its last sentence, "Det er ambitionen bag Fillox Academy og måden, vi bygger klinikker på." (the owner: "står helt forkert sted … giver ingen mening"): the section ends on its pull statement (`CenteredSection`), 12 words fewer. The Academy paragraph says "rynkebehandling" for the agency's "botox" (owner's approval 2026-11-26; out 2026-12-01 to 2026-12-02); Tom's team card names fillers and nose correction. Order since 2026-12-02 (`app/om-os/page.tsx`): hero (sand panel; "Mød vores team" jumps to `#behandlere`) · the doctor (`DoctorSection`, rose panel with his portrait, a surface gap under the hero; sand until 2026-12-02, when it would have made one block with the sand hero panel) · "Samme kompetence" (`CenteredSection`) · the team (`TeamSection`, anchor `behandlere`) · Fillox Academy (`SplitSection`) · "Velkommen til Fillox" (`WelcomeBand`, rose band with "Find din klinik" + "Book en konsultation"). Two cream sections in a row: the first one's bottom padding is small (8 / 24 / 24 → 29px) and the second one's top padding is the gap; the Academy's bottom padding is the gap above the closing band. `components/about/MethodsBand.tsx` is not used any more (marked in the file; it can be deleted). The hero photo is the clinic's group photo (four practitioners, unnamed), with a desktop crop in content (`hero.imagePositionDesktop`, 50% 30% from 1024px); the doctor section shows `doctor.image` (`DoctorSection` → `OwnPhoto`): Tom's team photo unzoomed ("50% 0%"). Until 2026-12-02 that was his photo in the clinic at full height (head to hands, the plant, the panelled wall), clearly different from his team card's close-up further down; his new portrait (Alberte, 2026-12-02) is half-length on a plain backdrop, so the two crops are now close (it is the only photo of him; a second one would separate them again, README). The "Ansvarlig læge" band (`ResponsibleBand`, "Ansvarlig læge" · "Tom Haugland" since 2026-11-30; was "Fagligt ansvarlig" · "Æstetisk læge Tom Haugland"; rosa `band` since 2026-11-30, sand before) now closes `/behandlere` only |
 | `/behandlere/[slug]` | `6alb` / `ma` (Alberte is the example). Anette's palette: the name (H1) takes `text-emphasis` (plum); the closing "Book tid hos …" band (the design's powder) is the Lys Rosa `band`, like the other pages' closing bands |
 | `/priser` | `6b` / `mp` (mobile unfolded at the owner's request: open cards with the label under the title, no chip current at rest; the mobile menu is unchanged). At 1024–1215px (two narrow columns) every card header is stacked like on mobile, so the header rules of two cards side by side stay level ("Laserpakker, overkrop" and its label fit one row from 1190px, from 1207px with a classic scrollbar). Laser has three cards: single areas, "Laserpakker, overkrop" (`laser-overkrop`, chip "Laser overkrop": the live "Mænd" list, for everyone since 2026-11-26) and "Laserpakker"; each area combination has one price, and no card or row ties a price to gender (owner 2026-11-26; ligestillingsloven § 2). The package rows link to laser hårfjerning |
 | `/behandlinger` | overview built from existing components (no dedicated design). A category with a page of its own either keeps its section, with a link to the page beside "Se priser" (`content/pages/treatments.ts` → `treatmentsOverview.categoryPageLinks`: Fillers, "Læs om fillers"; its jump chip stays an in-page jump), or gets a teaser and a chip that opens the page (For mænd, below) |
@@ -240,7 +243,8 @@ Botox (botulinumtoksin) is a prescription medicine and must not be advertised to
   "Hvorfor vælger nogle at få opløst læbefiller?" ("… kan hyaluronidase bruges til at nedbryde
   filleren …", also in the FAQPage JSON-LD). check:market allows exactly these: rule 19's
   `BOTOX_MENU_LABELS` (the four menu fields, found by the category slug) and rule 18's
-  `HYALURONIDASE_SENTENCE` (that answer of the lip filler treatment only, her sentence verbatim).
+  `HYALURONIDASE_SENTENCE` (that answer of the lip filler treatment only, her sentence verbatim);
+  rule 18's `LIDOCAINE_PHRASE` is in the next bullet.
   Rules 18 and 19 check a treatment that another module embeds (the fillers page's cards) once,
   as the treatment. Rule 19 does not read the
   hub's sections or FAQ, so neither her "Hvad er Botox?" nor the agency's four places are checked
@@ -248,10 +252,17 @@ Botox (botulinumtoksin) is a prescription medicine and must not be advertised to
   markedsføring" → "Kendt § 66-risiko, som du har accepteret".
 - **Other prescription medicines** (owner 2026-11-26, the same rule): hyaluronidase, which
   dissolves filler (brand Hyalase), and the local anaesthetic in fillers (lidocaine) are not
-  named, except Alberte's lip filler FAQ sentence above. The price row is "Opløsning af filler"
+  named, except Alberte's lip filler FAQ sentence above and, since 2026-12-03, her "indeholder
+  lidocain" in the filler pages' "Gør det ondt?" answers (`fillerFaq.pain`, lip filler's and
+  næsekorrektion's own, kæbelinje for mænd's, which shares the filler FAQ) and in the men's page
+  FAQ's "Gør det ondt?" (content/pages/men.ts); check:market rule 18 (`LIDOCAINE_PHRASE`) allows
+  it in the pain answer of a filler treatment or its "for mænd" variant (`priceAliases`) and of
+  the men's page only ("Erstat formuleringen 'er tilsat lokalbedøvende middel' med 'indeholder
+  lidocain'"; an accepted § 66 risk as the hyaluronidase sentence; the posts still say "tilsat et
+  lokalbedøvende middel"). The price row is "Opløsning af filler"
   (looked up by that label in `content/treatments.ts`, `content/blog.ts` and
   `content/pages/treatments.ts` → `prices.groups`), the texts say "kan
-  opløses igen" and "tilsat et lokalbedøvende middel". check:market rule 14 rejects these names in
+  opløses igen" and, in the posts, "tilsat et lokalbedøvende middel". check:market rule 14 rejects these names in
   what a published post shows, and rule 18 in every price row, every treatment text (FAQs
   included), the team's texts, every export of `content/pages/*.ts` and every published post's
   body.
@@ -372,14 +383,20 @@ portrait (Team → Portraits); her "Zoom ud på Annikas portræt" is on hold (th
   "Signatur ansigtsbehandling" exists too; `treatmentPage.brandNames` keeps the capital in "Læs mere
   om Fillox Signatur"). Their `short` is her card text; everything else is the template's fallback
   (except `linjer-og-folder`'s hero photo, `behandlingsrum3` since 2026-12-01; tindinger and
-  ansigtskonturering keep the fillers category's syringe photo) with `sharedFillerFaq` as their FAQ (`fillerFaqFallback`: the shared FAQ and the Revanesse®
+  ansigtskonturering keep the fillers category's photo, `behandlingLaeber` since 2026-12-03). Their
+  fallback "Om behandlingen", and hage's, is Alberte's filler text of 2026-12-03 ("Filler – naturlig
+  balance og harmoni", an h3 block with three paragraphs, `treatmentPage.fallbackAbout.categoryBlocks.fillers`,
+  in place of the category sentence and the shared paragraph; `treatmentView` uses a category's
+  blocks when it has them), with `sharedFillerFaq` as their FAQ (`fillerFaqFallback`: the shared FAQ and the Revanesse®
   question). It is shown, but `detail.faqShared` keeps it out of the FAQPage JSON-LD, which would be
   the same on all four pages. `detail.lead` is optional: without it the hero shows `short`, and
   `treatmentPage.metaDescription` drops "Konsultation og kontrol er altid gratis." when the text
   would pass 160 characters. Prices come from the price-list rows tagged with their slugs
   (Tindinger 2.499; Marionetlinjer and Nasolabiale folder 1.699; Ansigtskonturering · 4 ml 3.999
   kr). The category lists all nine in her order (`content/navigation.ts` → `treatmentCategories`,
-  the mobile menu); the mega menu column keeps four (Lip filler, Kindben, Kæbelinje, Tear trough).
+  the mobile menu), in Alberte's order since 2026-12-03 (lip filler, hage, kindben, kæbelinje,
+  linjer og folder, tear trough, tindinger, næsekorrektion, Fillox Signatur); the mega menu column
+  keeps the first four (Lip filler, Hage, Kindben, Kæbelinje).
   Legacy URLs for fillers, marionet- / nasolabiale linjer and ansigtskonturering land on these pages
   (`content/redirects.ts`); "Hævelse og blå mærker" is tagged with the three new pages.
 - **Filler FAQ** (`content/treatments.ts` → `fillerFaq`): `products` is her "Hvad er Revanesse®, og
@@ -547,13 +564,17 @@ left in `public/images/`.
 - **Mood photos** — `public/images/fillox/`, registered in `content/photos.ts` (file, intrinsic
   `width` / `height`, a default Danish `alt`, a default crop `position` on the face or subject). A
   placement spreads an entry and overrides `position` (or `alt: ""` where the photo is decorative):
-  `{ ...photos.sproejte, position: "55% 12%" }`. Placements: home hero, home treatment cards,
+  `{ ...photos.spejl, position: "60% 45%" }`. Placements: home hero (the group photo `team`
+  since 2026-12-03, Alberte: "Kunne vi eventuelt bruge gruppebilledet i stedet?"; her retouched
+  `behandlingKlient` before), home treatment cards,
   home testimonial (`ventevaerelse`, decorative), /behandlinger hero, `categoryImages` /
-  `defaultImage` (the fillers category's `sproejte` is also the /behandlinger/fillers hero and share
-  image) and the lip filler (`klientSpejl`: a woman with a hand mirror right after her treatment,
+  `defaultImage` (the fillers category's `behandlingLaeber`, a filler treatment, since 2026-12-03, is
+  also the /behandlinger/fillers hero and share image; `sproejte` before, deleted: Alberte holds
+  Botox in it) and the lip filler (`klientSpejl`: a woman with a hand mirror right after her treatment,
   the owner's choice on 2026-12-03; `spejl` before), skinbooster (`behandlingSkinbooster`: a
-  treatment in progress, same day; the other skin pages keep `hudplejeHylder`), næsekorrektion
-  (`behandlingsrum`), linjer og folder (`behandlingsrum3`), Signatur ansigtsbehandling
+  treatment in progress, same day; the other skin pages keep `hudplejeHylder`), PRF hår
+  (`behandlingPrfHar`: a PRF injection in the scalp, 2026-12-03), næsekorrektion and tear trough
+  (`behandlingsrum`: both name Tom), linjer og folder (`behandlingsrum3`), Signatur ansigtsbehandling
   (`hudplejeHylder`), "andre
   behandlingsmuligheder" (`behandlingsrum2`) and laser for mænd (`behandlingsrumLaser`, the laser
   category's photo) heroes
@@ -583,13 +604,13 @@ left in `public/images/`.
   `og-` crops) are deleted. Fillox clothing only (Annika, 2026-12-02: "Alle billeder af Alberte i ikke-fillox tøj skal
   fjernes"): `behandlerVindue` (Alberte by a window in a light top) is deleted; a black retouch of
   it was tried and dropped by the owner the same day (the hair), so it never comes back.
-  `behandlingKlient` (the home hero) is retouched at the owner's request: the white coat black with
+  `behandlingKlient` (the home hero until 2026-12-03, placed nowhere since) is retouched at the owner's request: the white coat black with
   a FILLOX logo (`behandling-klient-4.jpg` since 2026-12-03, her face untouched, no light rims; rules in `content/photos.ts`). A photo
   of a team member never sits right above or beside a different named practitioner, and no
-  unnamed practitioner's face sits next to a named author. The syringe photos (`behandlerSproejte`
-  clearly, `sproejte` likely) are from Alberte's shoot (same pose, gloves and backdrop as her
-  portrait; owner asked): so the lip filler page ("Din behandler: Annika") and næsekorrektion
-  ("Din behandler: Tom") have heroes with no team member in them. Nobody else is identified: the other
+  unnamed practitioner's face sits next to a named author. The syringe photo `behandlerSproejte`
+  is from Alberte's shoot (same pose, gloves and backdrop as her portrait): so the lip filler page
+  ("Din behandler: Annika"), næsekorrektion and tear trough ("Din behandler: Tom") have heroes with
+  no team member in them, and skinbooster's hero shows Annika, its "Din behandler". Nobody else is identified: the other
   mood photos, the group photo and every client stay unnamed (alt texts, captions, file names).
 - **Prescription medicine** — the rynkebehandling pages, the rynkebehandling blog posts and
   /ny-hos-fillox (it leads to them) use photos without product, syringe, needle or vial and with no
@@ -597,15 +618,18 @@ left in `public/images/`.
   2026-11-25, no product shown, the leaflet's print unreadable; `behandlerBlyant`, with the client
   at the video frame's left edge cut out of both its files, and `behandlingsrum2`: checked
   2026-12-01), never captioned as a result (before/after pairs are
-  allowed since 2026-12-01, see "Before/after"); the syringe photos (`sproejte`,
-  `behandlerSproejte`, `behandlingLaeber`) are for filler pages and posts,
-  `behandlingSkinbooster` (a needle in the skin by a client's eye) for the skinbooster page only
-  and `klientSpejl` (a client right after lip filler) for the lip filler page only, and
+  allowed since 2026-12-01, see "Before/after"); the syringe photos (`behandlerSproejte`,
+  `behandlingLaeber`) are for filler pages and posts (and the home Kæbelinje card, `behandlingLaeber`),
+  `behandlingSkinbooster` (a needle in the skin by a client's eye) for the skinbooster page only,
+  `behandlingPrfHar` (a needle in a client's scalp) for the PRF hair page only
+  and `klientSpejl` (a client right after lip filler) for the lip filler page and its home card only, and
   `behandlingsrum3` (boxes on a shelf),
   `behandlingsrumLaser` (a device), `hudplejeHylder` and `ventevaerelse` (products) stay off these
   pages.
   Judge the image itself, not its description: Drive 382DC544, first described as a
-  consultation, is an injection at the client's brow (a typical Botox site) and is used nowhere.
+  consultation, is an injection at the client's brow (a typical Botox site) and is used nowhere;
+  `sproejte`, the fillers category photo until 2026-12-03, shows Botox (Alberte: "jeg på det
+  nuværende billede står med Botox og ikke filler") and is deleted.
   Not used either: both Academy training photos (the "croma" filler brand on the safety glasses,
   next to the face), the practitioner with a Profhilo box (device advertising with a health
   professional's endorsement), the single "after" shots of clients (they read as results; the one
@@ -616,8 +640,13 @@ left in `public/images/`.
 - **Home treatment cards** ("Vi forbedrer, vi forandrer ikke", Alberte 2026-11-26; the design's "Vi
   fremkalder, vi forandrer ikke"; `content/pages/home.ts` → `results`):
   mood photos captioned with the treatment's name (from `content/treatments.ts`) and linking to it —
-  Lip filler (`sproejte`), Kæbelinje (`behandlerFolder`, 75% 40%), Skinbooster (`spejl`). Not results:
-  no client, no year, no amount, no rynkebehandling. `alt: ""` on all three, as on the team and blog
+  Lip filler (`klientSpejl`, zoom 1.35, since 2026-12-03: Alberte's "det vedhæftede billede"),
+  Kæbelinje (`behandlingLaeber`, 72% 0%, zoom 1.45 on the practitioner, the client's lips out of the card,
+  since 2026-12-03: "finde et andet billede til kæbelinje"; no photo shows a jawline treatment yet),
+  Skinbooster (`behandlingSkinboosterHals`, a skinbooster treatment of a client's neck, since
+  2026-12-03, the owner: "i stedet for alberte med spejl"; `spejl` before). The three eye lines are
+  not level since then (the Kæbelinje practitioner's ≈ 55%, as low as the crop allows). Not results:
+  no caption but the treatment, no year, no amount, no rynkebehandling. `alt: ""` on all three, as on the team and blog
   cards: the caption names the link. `components/home/Results.tsx` → `photoSizes` asks for the
   card width, or card height × aspect for a photo wider than the 5 : 6 card, × the 3% hover zoom.
   Layout: a 230px scroll row below 768px, three equal 5 : 6 columns across the sand panel at
@@ -626,7 +655,7 @@ left in `public/images/`.
 - **Resolution** — the files are 781–1548px wide (`klientSpejl`, the lip filler hero, 1920px). Every slot gets at least its CSS width at 1x
   (`sizes` measured at 390 / 768 / 1024 / 1280 / 1440 / 1600), except the blog article header
   (1440 × 620 on the 1600 canvas): only `spejl` (1548px) fills it; the others are drawn up to
-  1.84× there (`sproejte`, 782px; `behandlerFolder`, 854px, 1.69×). None is sharp at 2x in the
+  1.69× there (`behandlerFolder`, 854px). None is sharp at 2x in the
   widest slots: larger originals of the same photos need no code change (README asks for them).
 - **`sizes` that follow the photo** — portrait photos replaced landscape stock in several slots, so
   these now compute `sizes` from the image's aspect and the slot's measured height: `TreatmentHero`
@@ -640,8 +669,11 @@ left in `public/images/`.
 `content/treatments.ts` → "Before/after results" (the rules, and the source file of every pair);
 files in `public/images/resultater/<pair>-foer.jpg` / `-efter.jpg`. Shown since 2026-12-02 (the
 clinic: real pairs are shown even when pose or light differs slightly): Lip filler (`lipResults`,
-three pairs, with a note that the "efter" photos are taken right after treatment), Hage
-(`chinResults`, two), Kæbelinje and Kæbelinje for mænd (`jawResults`, one), Rynkebehandling
+four pairs since 2026-12-03, with a note that the "efter" photos are taken right after
+treatment), Hage (`chinResults`, three since 2026-12-03, with a note that some "efter" photos are
+taken right after treatment), Kæbelinje and Kæbelinje for mænd (`jawResults`, one), PRF hår and
+Hårtab for mænd (`prfHairResults`, one: the clinic's crown composite IMG_2116, bottom = before, the
+owner confirmed the order on 2026-12-03), Rynkebehandling
 (`wrinkleResults`: bekymringsrynken and panden of one client, cut from the camera files of
 2025-05-07 and 2025-05-26; the intro says which movement each pair shows) and Skinbooster
 (`sunekosResults`: the eye area after Sunekos, cut from the clinic's composite without its logo
@@ -660,8 +692,9 @@ real photos of that client are the Rynkebehandling pairs), the gummy smile compo
 looks generated from its "før"), the ChatGPT-made Sunekos file and the ChatGPT-made PRF hair
 composite (IMG_2117). One exception, the owner's word of 2026-12-03: the man's lips on Lip filler
 (laeber-4), whose "efter" screenshot IMG_2118 carries Apple Photos' "Clean Up" marker ("du må
-godt bruge de billeder, de er fint og kun gemt i den app"). It covers that file only; "Billede
-28" (also marked) stays out. The gummy smile screenshots
+godt bruge de billeder, de er fint og kun gemt i den app"). It covers that file and, since
+2026-12-03, "Billede 28.jpg" (laeber-5, uploaded again by Alberte for the website); another
+marked file needs the same word. The gummy smile screenshots
 IMG_8600 / IMG_8601 wait for the clinic's word on their order; README → "Rettet 2/12-2026".
 
 `components/treatment/ResultsSection` picks a layout from the halves' aspect (`width` / `height`):
@@ -669,10 +702,11 @@ IMG_8600 / IMG_8601 wait for the clinic's word on their order; README → "Rette
 | Layout | When | Card |
 |---|---|---|
 | `side` | any half is portrait | the design: before and after side by side in a 300 → 400 → 520px tall box |
-| `stacked` | all halves landscape, 2–3 pairs | before over after, each half in a slot of the section's common aspect (the geometric mean of all halves' aspects), so every card has the same shape |
-| `wide` | all halves landscape, 1 pair (Kæbelinje, Skinbooster) | before and after side by side across the row from 768px, in the same common-aspect slots |
+| `stacked` | all halves landscape, 2–4 pairs (4 as two rows of two, lip filler since 2026-12-03) | before over after, each half in a slot of the section's common aspect (the geometric mean of all halves' aspects), so every card has the same shape |
+| `wide` | all halves landscape, 1 pair (Kæbelinje, Skinbooster, PRF hår) | before and after side by side across the row from 768px, in the same common-aspect slots |
 
-Columns from 768px = the number of pairs, up to 3, so one or two pairs fill the row. Below 768px the
+Columns from 768px = the number of pairs, up to 3, except four pairs, which take two columns
+(2 × 2, lip filler); so one, two or four pairs fill their rows. Below 768px the
 design's white 300px cards in a scroll row (stacked halves 280px wide). `sizes`: `sideSizes` (box
 height × aspect, or half a column) and `landscapeSizes` (the column, or half of it, × the photo's
 aspect over the slot's when it is wider), from the measured column widths (content width − gaps).
@@ -1050,8 +1084,8 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
 - **Offers** (`profile.offers`, "Det tilbyder … dig") — what each practitioner is documented to
   perform (sources in the team.ts header): Tom his specialty on /om-os (with `offers.note`, the doctor's
   specialist surcharge, under the cards at every width (his booking band no longer repeats it,
-  2026-11-28); `DOCTOR_SURCHARGE` leaves out næsekorrektion, whose price-list row is
-  already the price with him, owner 2026-11-26); Annika and Mike what
+  2026-11-28); `DOCTOR_SURCHARGE` leaves out næsekorrektion and, since 2026-12-03, tear
+  trough, whose price-list rows are already the price with him, owner 2026-11-26 and 2026-12-03); Annika and Mike what
   their reviews name; Alberte her profile's skin treatments (laser, microneedling, skinbooster,
   ansigtsbehandling, PRF hud; kept on the owner's answer, 2026-11-25: "ved ikke tjek hvad vi har
   skrevet tidligere, nok det hele"), then lip filler and "Fillers i ansigtet" from her own
@@ -1067,7 +1101,8 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   offers it (`components/treatment/treatmentView.ts` → `findPractitioner`). Lip filler names
   Annika on the page (owner, 2026-11-25: "ok"), so Alberte's lip filler card does not take it
   over; skinbooster names Annika since 2026-12-03 (its hero photo shows her, the owner: "Det
-  Annika som behandler på det billede"); næsekorrektion names Tom; the other skin pages (and
+  Annika som behandler på det billede"); næsekorrektion and, since 2026-12-03, tear trough name
+  Tom (Alberte: "Det skal fremgå, at denne behandling udelukkende udføres af Tom"); the other skin pages (and
   laser for mænd) show Alberte; the
   rynkebehandling hub is a long-form page (no practitioner), so the wrinkle cards pick nobody;
   "Fillers i ansigtet" and Tom's chin and contouring cards are unlinked, so kindben,
@@ -1186,9 +1221,12 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   1024 × 536 from the full file) for the profile's og:image.
   Framed from a face table in `content/team.ts` (`faces`: nose line, eye and mouth lines measured
   per file on a 1% grid; `framedPortrait(member, slot)`), so every face in a grid sits on one
-  line and at one size (one exception: `faces.annika.keep = 0.7` caps her zoom so the FILLOX logo
-  on her chest stays in the card, the owner 2026-12-02; her face is a little smaller and her eye
-  line a little higher than the others'): `teamSlots.portrait` (4:5) for the /om-os and /behandlere cards from
+  line and at one size, eye-to-mouth 12.5% of the slot's height in the 4:5 and 33:34 slots and
+  11.1% in the 190:268 row, which keeps the 4:5 face width (12.5% is Annika's size, the common one
+  since 2026-12-03, Alberte: "portrætterne … mere ensartede … i forhold til beskæring, placering og
+  størrelse"; 10.9% before; `faces.annika.keep = 0.7` caps her zoom so the FILLOX logo on her chest
+  stays in the card, the owner 2026-12-02, which is why the square slot uses the portrait slot's
+  height-relative numbers too): `teamSlots.portrait` (4:5) for the /om-os and /behandlere cards from
   768px and the home scroll row, `teamSlots.square` (33:34, mo's cards) for the home grid and the
   cards below 768px, `teamSlots.row` (190:268) for the profile's "Mød resten af teamet" row
   (`TeamRow`). The exported `team[].image` and `crops.about` are the 4:5 card crop (avatars, the
@@ -1210,8 +1248,9 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   crop is left. On an axis a photo fills exactly in its slot, `faceCrop` puts the photo's top (not
   its middle) at the top, so a frame of another shape that draws the same crop (the profile hero
   below 640px gets wider than tall) never cuts the head. Annika's photo is cut
-  just above her hair, so the zoom rule draws her ≈ 15% larger to reach the common eye line, which
-  cuts off her FILLOX logo in the 33:34 cards and the landscape "Din behandler" crop. Alberte's "Zoom ud på Annikas portræt, så
+  just above her hair, so the zoom rule drew her ≈ 15% larger to reach the common eye line until
+  2026-12-03 (her size is everyone's since); `keep: 0.7` keeps her FILLOX logo in the 4:5 and
+  33:34 cards, and it is cut only in the landscape "Din behandler" crop at 640–767px. Alberte's "Zoom ud på Annikas portræt, så
   Fillox-logoet bliver synligt" (2026-12-02) is on hold (the owner: "lad det være for nu"): the
   file has no room above her head, and the photo, its face row and every crop stay as they were,
   except the landscape "Din behandler" frame at 640–767px, which since 2026-12-02 zooms it to the

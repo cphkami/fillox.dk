@@ -1,4 +1,4 @@
-import type { FaqItem, ImageRef, Link } from "../types";
+import type { AboutBlock, FaqItem, ImageRef, Link } from "../types";
 import { site } from "@/config/site";
 import { creditWarning } from "../prices";
 import { routes } from "../routes";
@@ -301,18 +301,17 @@ export const treatmentPage = {
    * "Om behandlingen" band for treatments without `detail.about`. The first paragraph is
    * `categoryText` for its category (for a variant in `priceAliases`: the category of the
    * treatment it is a variant of), after the treatment's one-liner when the hero does not show
-   * that already (a page with a `detail.lead`); `paragraphs` follow.
+   * that already (a page with a `detail.lead`); `paragraphs` follow. A category with
+   * `categoryBlocks` (fillers, since 2026-12-03) shows those titled blocks instead of the one-liner
+   * and its `categoryText`.
    */
   // TODO: copy review
   fallbackAbout: {
-    // Owner 2026-11-26 ("ret det hele som du har skrevet til mig. alt fra punkt 1-9"): fillers without
-    // the active substance (before: "tilsat lidocain, et bedøvelsesmiddel"; lægemiddelloven § 66,
-    // https://www.retsinformation.dk/eli/lta/2023/339); laser without a promise (before: "… og giver
-    // en varig reduktion af hårvæksten"; VEJ 9319/2013 pkt. 6.2,
-    // https://www.retsinformation.dk/eli/retsinfo/2013/9319). TODO: copy review
+    // Owner 2026-11-26 ("ret det hele som du har skrevet til mig. alt fra punkt 1-9"): laser without
+    // a promise (before: "… og giver en varig reduktion af hårvæksten"; VEJ 9319/2013 pkt. 6.2,
+    // https://www.retsinformation.dk/eli/retsinfo/2013/9319). Fillers have a titled text of their own
+    // since 2026-12-03 (`categoryBlocks` below). TODO: copy review
     categoryText: {
-      fillers:
-        "Filleren er lavet af hyaluronsyre, et stof, der findes naturligt i huden, og er tilsat et lokalbedøvende middel. Resultatet ses med det samme, og det endelige resultat ses, når hævelsen har lagt sig. Filleren kan opløses igen, hvis der er behov for det.",
       hudforbedring:
         "Mange får det bedste resultat med et forløb over flere behandlinger, og din behandler anbefaler, hvad der passer til netop din hud.",
       "laser-harfjerning":
@@ -322,13 +321,40 @@ export const treatmentPage = {
       "for-maend":
         "Mænds hud, muskulatur og ansigtsform er anderledes end kvinders, så vi doserer og planlægger behandlingen efter det. Målet er et naturligt resultat, der passer til dit udtryk.",
     } as Record<string, string>,
+    /**
+     * A category whose band is a titled text of its own, in place of `categoryText` and
+     * `paragraphs`: fillers (Alberte 2026-12-03, forwarded by the owner, "Jeg vil gerne have en lidt
+     * kortere tekst om filler, gerne i stil med nedenstående", her heading and three paragraphs
+     * verbatim). It replaced "Filleren er lavet af hyaluronsyre, et stof, der findes naturligt i
+     * huden, og er tilsat et lokalbedøvende middel. Resultatet ses med det samme, …" and the
+     * consultation sentence below (her "Ret 'filleren' til 'filler'" and "indeholder lidocain" were
+     * about that text; the anaesthetic is in the filler FAQ's "Gør det ondt?"). The filler pages
+     * without an "Om behandlingen" of their own show it: hage, linjer og folder, tindinger, Fillox
+     * Signatur. TODO: copy review (2026-12-03, Alberte)
+     */
+    categoryBlocks: {
+      fillers: [
+        {
+          title: "Filler – naturlig balance og harmoni",
+          paragraphs: [
+            "Filler er en gel baseret på hyaluronsyre – et stof, der findes naturligt i kroppen, og som binder fugt og bidrager til hudens fylde.",
+            "Med filler kan vi genskabe tabt volumen, definere ansigtets konturer og blødgøre linjer. Behandlingen tilpasses individuelt med respekt for din anatomi og dine naturlige ansigtstræk.",
+            "Målet er et harmonisk og naturligt resultat, der fremhæver din egen skønhed.",
+          ],
+        },
+      ],
+    } as Record<string, AboutBlock[]>,
     // 2026-11-28 content check: shortened (was 258 characters). The free consultation and the free
     // check about 14 days after stand in the list beside it, the fact tiles, the price rows and the FAQ.
     paragraphs: [
       "Ved konsultationen vurderer din behandler dine ønsker og lægger en plan sammen med dig. Er du i tvivl om noget efter behandlingen, kan du kontakte vores vagtlæge døgnet rundt.",
     ],
     listLabel: "Sådan foregår det",
-    items: ["Gratis konsultation", "En plan tilpasset dig", "Behandling i en af vores klinikker", "Gratis kontrol bagefter"],
+    // The last item: Alberte 2026-12-03 (forwarded by the owner), "Jeg vil dog gerne have, at
+    // formuleringen 'gratis kontrol' ændres til: 'Der tilbydes altid kontrol efter behandlingen.'"
+    // (without the full stop, as every list on the site). Was "Gratis kontrol bagefter". On every
+    // page with this band, not only the filler pages. TODO: copy review (2026-12-03, Alberte)
+    items: ["Gratis konsultation", "En plan tilpasset dig", "Behandling i en af vores klinikker", "Der tilbydes altid kontrol efter behandlingen"],
   },
 
   /**
@@ -339,10 +365,15 @@ export const treatmentPage = {
    */
   // TODO: copy review (image choice + alt texts)
   categoryImages: {
-    // A syringe is fine on filler pages (not on the rynkebehandling pages). 5%: the whole head with
-    // air above it (the default 25% cut the crown at 390, 768 and from 1280px), the syringe and the
-    // upper glove still in the crop at every width (checked at 390, 768, 1024, 1440 and 1600).
-    fillers: { ...photos.sproejte, position: "55% 5%" },
+    // A filler treatment in progress (content/photos.ts → behandlingLaeber), since 2026-12-03: the
+    // photo before, `sproejte` (Alberte preparing a syringe), shows Botox, not filler (Alberte:
+    // "Billedet under kindben skal udskiftes, da jeg på det nuværende billede står med Botox og ikke
+    // filler"), so it left every filler page and the fillers page. A syringe and a treatment: filler
+    // pages only, never the rynkebehandling pages. No practitioner is named on these pages (kindben,
+    // kæbelinje, hage, tindinger, Fillox Signatur; tear trough and næsekorrektion, which name Tom,
+    // have the empty room). The photo's default 55% 50% keeps the practitioner's face and the
+    // syringe at the client's lips in every slot.
+    fillers: photos.behandlingLaeber,
     // Botox is a prescription medicine: only photos without product, syringe or treatment
     // (content/photos.ts → rules). The hub shows the practitioner with a marking pencil and a hand
     // mirror (since 2026-12-01; the leaflet photo before): its "Læs mere" cards show the room, the

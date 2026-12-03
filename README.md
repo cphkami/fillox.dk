@@ -425,8 +425,9 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
     på brystet"), men du droppede det igen samme aften ("ser ikke godt ud pga. håret"). Det har
     aldrig været live og er stadig slettet; siderne viser de billeder, de fik tidligere på dagen.
   - **Annika på forsiden:** hendes billede er zoomet lidt ud på teamkortene, så FILLOX-logoet på
-    brystet kan ses ("prøv at zoom ud af annikas billede"). Hendes ansigt er derfor en smule
-    mindre end de andres (`content/team.ts` → `faces.annika.keep`).
+    brystet kan ses ("prøv at zoom ud af annikas billede"). Hendes ansigt var derfor en smule
+    mindre end de andres (`content/team.ts` → `faces.annika.keep`); siden 3/12-2026 er alle
+    ansigter lige store, så store som hendes (se "Albertes gennemgang").
   - **Før/efter på Rynkebehandling** ("det her også før efter til botox … lad os smide det på"):
     to par af samme klient, skåret af kamerabillederne i "Før/efter - Hjemmeside › BOTOX":
     bekymringsrynken (IMG_0003 fra 7/5-2025 og IMG_3206 fra 26/5-2025) og panden (IMG_0004 og
@@ -502,9 +503,9 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       Det var taget med frontkameraet og derfor spejlvendt (FILLOX-logoet stod bagvendt), så det
       er vendt rigtigt. Ellers er billedet urørt.
     - **Ikke brugt:** PRF hår (IMG_2117). Filen er tegnet af ChatGPT (ikke bare gemt dér):
-      ChatGPT laver et nyt billede, som da det tegnede Albertes ansigt om på forsidebilledet. Har
-      Alberte de to fotos, hun gav ChatGPT, så send dem; de kan sættes sammen (kun beskåret) på
-      PRF hår og Hårtab for mænd.
+      ChatGPT laver et nyt billede, som da det tegnede Albertes ansigt om på forsidebilledet.
+      Samme aften lagde Alberte skærmbilledet af jeres egen collage op (IMG_2116, taget et minut
+      før ChatGPT-versionen); det bruges nu (se "Albertes gennemgang" nedenfor).
   - **Nye billeder øverst på Skinbooster og Lip filler** (du, 3/12-2026: "billeder vi kan bruge
     på de sider fremfor billeder af Alberte kun … Velkommen til optimere billedet lidt"):
     - **Skinbooster** viser nu behandlingsbilledet (behandleren i sorte handsker med sprøjten ved
@@ -519,8 +520,59 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       Billedet er kun beskåret: fillermærket på spejlets bagside, laseren i hjørnet og en
       tatovering på underarmen er skåret fra. Læber og hud er, som kameraet tog dem.
     - Begge er også sidernes delingsbilleder (`og-*.jpg`). `npm run check:market` (regel 23)
-      fejler, hvis et af de to billeder sættes på en anden side.
+      fejler, hvis et af de to billeder sættes på en anden side (håndspejlsbilledet må siden
+      3/12-2026 også stå på forsidens lip filler-kort).
     - [ ] Bekræft, at de to klienters samtykke dækker hjemmesiden (deres ansigter ses).
+  - **Albertes gennemgang (3/12-2026, sendt videre af dig)**:
+    - **Forsiden**: gruppebilledet står øverst i stedet for billedet af Alberte ("i lidt dårlig
+      kvalitet"). Under "Vi forbedrer, vi forandrer ikke" viser lip filler-kortet kvinden med
+      håndspejlet (det billede, du sendte i dag; jeg går ud fra, at det er "det vedhæftede
+      billede"), kæbelinje-kortet viser en behandler ved arbejdet (et udsnit af
+      lip filler-behandlingsbilledet, hvor læberne og sprøjten ikke ses), og skinbooster-kortet viser
+      skinbooster-behandlingen på halsen (IMG_2161) i stedet for kvinden med spejlet (du: "vi kan
+      bruge 1 af de billeder på forsiden på skinbooster"). Du har set kortene ("resten også ok").
+      Vi har intet billede af en kæbelinjebehandling: send gerne et.
+    - **Klinikkerne to gange nederst på forsiden**: er med vilje (du: "det fint"), uændret.
+    - **Teamportrætterne** (forsiden, Om os, `/behandlere`, "Mød resten af teamet"): alle ansigter
+      er nu lige store, så store som Annikas, og står på samme linje; Mike er centreret. Tom,
+      Alberte, Mike, Simone og Frederikke er derfor zoomet lidt ind på de høje kort (Om os og
+      `/behandlere` fra 768 px) og lidt ud på de næsten kvadratiske kort (forsiden fra 768 px, Om
+      os og `/behandlere` på mobilen), hvor de før var større end Annika.
+    - **Simones og Frederikkes profiltekster** står på deres profilsider (se punktet nedenfor).
+    - **Filler-siderne**: "Om behandlingen" på Hage, Linjer og folder, Tindinger og Fillox
+      Signatur er nu Albertes tekst "Filler – naturlig balance og harmoni", ordret. Under "Sådan
+      foregår det" står "Der tilbydes altid kontrol efter behandlingen" i stedet for "Gratis
+      kontrol bagefter" (på alle sider med det afsnit). "Gør det ondt?" siger nu "Vores fillers
+      indeholder lidocain …" på filler-siderne og på siden for mænd. Navnet blev fjernet 26/11 af
+      hensyn til reglerne om receptpligtig medicin; nu står det efter Albertes ønske, ligesom hendes
+      hyaluronidase-sætning (se "Kendt § 66-risiko"). Artiklerne siger stadig "lokalbedøvende
+      middel". På fillersiden står "Filler er en gel …" (før "Filleren er en gel …").
+      - [ ] Prislisten ("Konsultation og kontrol er altid gratis"), kortet "Gratis kontrol" hos
+            behandlerne og artiklerne siger stadig gratis kontrol. Er kontrollen stadig gratis,
+            eller skal de også ændres?
+    - **Kindben**: billedet, hvor Alberte står med Botox, er fjernet fra alle filler-sider og fra
+      fillersiden; de viser nu lip filler-behandlingsbilledet (tear trough og næsekorrektion, som
+      Tom udfører, viser behandlingsrummet).
+    - **Tear trough**: Albertes tekst, ordret: titlen er overskriften, undertitlen indleder introen
+      (med sætningen om Tom), og hendes syv afsnit og to underoverskrifter står under "Om
+      behandlingen". "Udføres af: Tom (læge)", "Din behandler: Tom" og "v. Tom (læge)" ved prisen
+      på /priser; tear trough står også på Toms profil, og hans tekst siger "Næsekorrektion og tear
+      trough udføres af ham". Tilføjet af os (markeret til gennemsyn): kortteksten på
+      /behandlinger, søgeteksten, de tre punkter under "Godt til" og Tom i FAQ'en om placeringen.
+      - [x] Prisen: 1.999 kr er Toms pris, ligesom næsekorrektion (du: "bare skriv den pris du
+            siger, så kigger vi på det"); noten under Toms kort siger det.
+    - **Rækkefølgen under filler** er nu Albertes: lip filler, hage, kindben, kæbelinje, linjer og
+      folder, tear trough, tindinger, næsekorrektion, Fillox Signatur (oversigten, menuerne og
+      fillersiden; mega-menuen viser de første fire). Prislisten på /priser er uændret.
+    - **Nye billeder fra Drive**: hagen (IMG_7690) er det tredje par på Hage; læberne ("Billede
+      28", med samme "Ryd op"-mærke som mandens efter-billede) det fjerde par på Lip filler; PRF hår
+      (IMG_2116) er et par på PRF hår og Hårtab for mænd; PRF-behandlingsbilledet (IMG_2160) står
+      øverst på PRF hår. Alle er kun beskåret. Lip filler har nu fire par, vist som to rækker af to
+      fra tablet og op.
+      - [x] Rækkefølgen på PRF-parret: det nederste billede i collagen er før (du: "korrekt").
+      - [x] Skinbooster: IMG_2161 står på forsidens skinbooster-kort; IMG_2162 er ikke brugt.
+      - [ ] Bekræft, at samtykket dækker hjemmesiden for klienterne på de nye billeder (PRF-
+            behandlingen, skinbooster-behandlingen og de tre nye før/efter-par).
   - **Profilsider til Simone og Frederikke** (du, 3/12-2026: "De begge udfører filler/skinbooster,
     botox, laser (når det kommer) og microneedling …"): `/behandlere/simone` og
     `/behandlere/frederikke` findes nu, bygget som Annikas og Mikes: portræt, intro (deres egen
@@ -587,9 +639,8 @@ nyt er markeret `// TODO: copy review (2026-12-02, Alberte)`. Ingen priser er æ
   det er zoomet ca. 1,3× ind til samme ansigtsstørrelse som de andres (se "Toms portræt"; på
   retina-skærme er det dér lidt blødere end før, til der kommer en større original). Skal hendes
   udsnit dér være helt som før, bliver Toms ansigt igen ca. 1,3 gange hendes; sig til. Fotoet er beskåret helt tæt over hendes hår, så det kan ikke zoomes ud uden
-  at redigere billedet, og logoet skæres stadig af på de næsten kvadratiske kort (forsiden fra
-  768 px, Om os og `/behandlere` på mobilen) og under "Din behandler" ved 640–767 px; på de høje
-  kort og øverst på hendes profil ses det. Kommer der en original med mere luft over hovedet (fx
+  at redigere billedet, og logoet skæres kun af under "Din behandler" ved 640–767 px; på alle
+  teamkort og øverst på hendes profil ses det. Kommer der en original med mere luft over hovedet (fx
   fra fotograferingen i januar), kan logoet komme med overalt.
 - **Frederikkes tekst** (du, 2/12-2026, "Tekst til Frederikke (hjemmeside)"): hendes kort på Om os
   og `/behandlere` har nu en tekst som Albertes, Annikas og Mikes:
@@ -1443,8 +1494,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         "Botox" som menupunkt, skrev afsnittet "Hvad er Botox" og nævner hyaluronidase i en
         filler-FAQ. Du fik at vide, at lægemiddellovens § 66 også gælder klinikkens egen
         hjemmeside, og svarede "gør hvad hun skriver og det samme gælder botox". Produktnavnet
-        (Botox), det aktive stof (botulinumtoksin) og hyaluronidase står nu disse steder på sitet, og
-        kun dem (de fire første er Albertes, markeret `// TODO: copy review (2026-11-27, Alberte)`):
+        (Botox), det aktive stof (botulinumtoksin), hyaluronidase og, siden 3/12-2026, lidocain står
+        nu disse steder på sitet, og kun dem (de fire første er Albertes, markeret `// TODO: copy
+        review (2026-11-27, Alberte)`; lidocain er også hendes, se nederst):
     - **Menuerne**: mega-menuens kolonne for de to rynkesider hedder "Botox" med linket "Alle
       botoxbehandlinger" (før "Rynkebehandling"); mobilmenuens kategori og dens overskrift hedder
       "Botox" med "Se alle botoxbehandlinger" (`content/navigation.ts`, `content/layout.ts`).
@@ -1475,8 +1527,14 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       (synlig overskrift og i FAQPage) og svaret "Botox er et handelsnavn for et lægemiddel med
       botulinumtoksin …", FAQ-svaret "Ved kosmetisk behandling med botulinumtoksin …" og afsnittet
       "Hvis der er tale om en behandling med botulinumtoksin …" under konsultationen.
+    - **"Gør det ondt?" på filler-siderne** (3/12-2026, Alberte: "Erstat formuleringen 'er tilsat
+      lokalbedøvende middel' med 'indeholder lidocain'"): "Vores fillers indeholder lidocain …" på
+      kindben, kæbelinje, kæbelinje for mænd, tear trough og næsekorrektion, "Filleren indeholder
+      lidocain …" på lip filler og "vores fillers indeholder lidocain" på siden for mænd (også i
+      FAQPage). Artiklerne siger stadig "tilsat et lokalbedøvende middel".
     - `npm run check:market` tillader præcis Albertes steder (regel 19: de fire menutekster; regel
-      18: den ene sætning, kun i lip filler-svaret) og afviser fortsat navnene i alt andet, reglerne tjekker (se listen under
+      18: hyaluronidase-sætningen, kun i lip filler-svaret, og "indeholder lidocain" i
+      filler-behandlingernes og herresidens "Gør det ondt?"-svar) og afviser fortsat navnene i alt andet, reglerne tjekker (se listen under
       "Lokal udvikling"). Behandlingssidernes brødtekst og FAQ'er tjekkes kun for hyaluronidase og
       lidocain, ikke for Botox, så bureauets steder ovenfor fanges ikke. Ellers står navnene kun i
       gamle adresser, der viderestilles (fx `/ovrige-botox-behandlinger`), og i kommentarer i
@@ -1681,7 +1739,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         /priser: "Udføres af Dr. Tom"), så prisen er allerede prisen hos ham. Under hans priskort (alle
         bredder) og i hans booking-bånd står derfor nu "Prisen på næsekorrektion gælder behandling
         hos læge. Ved de andre behandlinger har behandling hos læge et specialist-tillæg efter aftale."
-        (før "Behandling hos læge har et specialist-tillæg efter aftale."). `/priser` (rækken
+        (før "Behandling hos læge har et specialist-tillæg efter aftale."). Siden 3/12-2026 står
+        tear trough med: "Prisen på næsekorrektion og tear trough gælder behandling hos læge. …". `/priser` (rækken
         "Specialist-tillæg (behandling v. læge) · valgfrit · efter aftale") og næsekorrektionssiden er
         uændrede. Mente du, at sætningen skulle stå helt som før, er det kun `DOCTOR_SURCHARGE` i
         `content/team.ts`, der skal tilbage.
@@ -1796,9 +1855,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       luft over, på linje med de andre). Med seks behandlere står de igen i to hele rækker af 3, som
       du bad om 3/10-2026 (forsiden fra 768 px, Om os og `/behandlere` fra 1024 px; 2 + 2 + 2 på Om
       os og `/behandlere` fra 560 til 1023 px).
-  - [ ] Annikas foto er beskåret helt tæt over håret, så hendes ansigt står lidt større og tættere
-        på kanten end de andres på behandlerkortene, under "Din behandler" på lip filler-siden og
-        øverst på hendes profil. Har I en version med mere luft over hovedet? (Alberte bad 2/12-2026
+  - [ ] Annikas foto er beskåret helt tæt over håret, så det bestemmer, hvor store alle ansigter
+        på teamkortene kan være (siden 3/12-2026 står alle i hendes størrelse), og øverst på hendes
+        profil står hun tættere på kanten end de andre. Har I en version med mere luft over hovedet? (Alberte bad 2/12-2026
         om at zoome ud, så Fillox-logoet ses; sat i bero, du: "lad det være for nu".)
   - [ ] Større originaler: de fire portrætter er 976–1290 px brede. Toms nye portræt (2/12-2026)
         er 1024 px bredt: skarpt på kortene, men forstørret ca. 1,5× øverst på hans profil på
@@ -1872,10 +1931,12 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     toppen dér viste spejlbilledet fra 25/11-2026 og viser siden 3/12-2026 kvinden med
     håndspejlet. Næsekorrektion viser behandlingsrummet i
     stedet for billedet af en behandler, der gør en sprøjte klar, over "Din behandler: Dr. Tom".
-    Sprøjtebillederne står stadig uden navn øverst på kindben, kæbelinje, hage og tear trough,
-    og siden 26/11-2026 også på fillersiden, tindinger og Fillox Signatur (ingen navngiven
-    behandler dér; Linjer og folder viser et behandlingsrum siden 1/12-2026), på forsidens lip
-    filler-kort og i to artikler. Billedet, hvor hun gør sprøjten klar, er Alberte (du, 25/11-2026: "den billede af alberte lip filler").
+    Siden 3/12-2026 står lip filler-behandlingsbilledet (ingen navngiven behandler) øverst på
+    fillersiden, kindben, kæbelinje, hage, tindinger og Fillox Signatur og på forsidens
+    kæbelinje-kort; tear trough og næsekorrektion viser behandlingsrummet (Tom udfører dem), Linjer
+    og folder et andet behandlingsrum. Billedet, hvor Alberte gør sprøjten klar (du, 25/11-2026:
+    "den billede af alberte lip filler"), er slettet: sprøjten er Botox (Alberte, 3/12-2026).
+    Billedet med armene over kors står kun i én artikel.
     Er det også Alberte på billedet med armene over kors? (Hun er kosmetisk sygeplejerske og giver injektioner:
     skinbooster, PRF hud, lip filler, fillers og rynkebehandling står på hendes profil, se
     "Alberte" nedenfor.)
@@ -1891,8 +1952,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       `/behandlinger/skinbooster`: vinduesbilledet øverst, hendes portræt under "Din behandler" og
       artikelkortet under "Læs mere om skinbooster". Må en genkendelig behandler stå øverst på
       artiklen (juristen)? Har I ellers et foto uden en genkendelig person, fx en
-      skinbooster-behandling uden synligt produkt? Alle fjorten stemningsbilleder er i brug
-      (de seks fra "KLINIKKEN" og "BOTOX" siden 1/12-2026).
+      skinbooster-behandling uden synligt produkt? Alle stemningsbilleder undtagen det
+      retoucherede behandlingsbillede (forsidens topbillede til 3/12-2026) er i brug.
   - **Før/efter på Hage** (`/behandlinger/hage`, "Før og efter"; til 26/11-2026 på Kæbelinje, men
     Alberte skrev "før/efter billede af hage", så parret er flyttet, og Kæbelinje har intet
     før/efter, til der kommer et kæbelinje-par): ét profilpar af hage og
@@ -1907,8 +1968,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     hjemmesiden og ikke kun magasinet; og hvilken behandling det var (vi skriver "filler" og "Hage
     og læber", fordi det er det, billederne viser; hage-siden er afklaret, billedteksten er åben,
     se "Albertes rettelser 26.–27/11-2026"). Fjern billedet, hvis samtykket trækkes tilbage.
-  - **Holdt tilbage** (filerne er klar, men opfylder ikke betingelserne endnu): læbeparrene fra
-    "Billede 28" og "Lip Enhancement Comparison" (efter-billedet har et blankt lag på læberne, som
+  - **Holdt tilbage** (filerne er klar, men opfylder ikke betingelserne endnu): læbeparret fra
+    "Lip Enhancement Comparison" (efter-billedet har et blankt lag på læberne, som
     før-billedet ikke har: en forskel i det behandlede område, og et tegn på, at det er taget lige
     efter behandlingen, hvor læberne typisk stadig er hævede — lip filler-siden siger selv, at det
     endelige resultat ses efter cirka en uge); IMG_7619/7633 (et stiksted på læben, og lyset er
@@ -1916,10 +1977,16 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     "Billede 2" kalder 7904 "før", men bekræft rækkefølgen i journalen); "Billede 3" (rækkefølgen kan
     ikke ses sikkert); IMG_5189 (hagen i profil: hovedet er bøjet bagover på før-billedet og
     lige på efter-billedet, så hage og læber ses fra en anden vinkel; baggrund, lys og skarphed
-    er også forskellige); IMG_7689/7690 (rødme lige efter behandlingen); Sunekos-øjnene "Billede 11"
+    er også forskellige); IMG_7689/7690 fra første gennemgang (rødme lige efter behandlingen);
+    Sunekos-øjnene "Billede 11"
     (efter-billedet er lysere og jævnere belyst, hvilket i sig selv mindsker mørke rande, og
     vipperne er sminket forskelligt). Har I opfølgningsbilleder i journalen med samme udsnit og lys
     (dem, BEK 834 § 37 kræver), kan de komme på lip filler-, skinbooster- og Sunekos-siderne.
+  - **Vist trods samme slags forbehold (3/12-2026, Alberte lagde dem op):** læbeparret "Billede
+    28" (fjerde par på Lip filler; efter-billedet er taget lige efter behandlingen og har "Ryd
+    op"-mærket, du: "du må godt bruge de billeder") og hagen i "Filler Hage" › IMG_7690.JPG
+    (tredje par på Hage; introen siger, at nogle efter-billeder er taget lige efter behandlingen,
+    hvor huden kan være rød og hævet).
     "Billede 4" er ikke et før/efter (begge halvdele er samme øjeblik). Botox-før/efter må vises
     på jeres egen hjemmeside siden 1/12-2026 (se næste punkt).
   - **Gennemgået 1/12-2026** (mapperne "KLINIKKEN", "BOTOX", "Filler - Læber", "Filler Hage" og
@@ -1944,8 +2011,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     fillox.no er før/efter-billeder forbudt: kopiér ikke afsnittet dertil.
   - [ ] **Større originaler**: filerne i Drive er 782–1548 px brede (telefon-eksporter).
     Bloggens artikeltop er 1440 px bred på store skærme, så kun spejlbilledet er skarpt dér; de
-    andre forstørres op til 1,84 gange og ses lidt slørede (mest "0,5 eller 1 ml?", sprøjtebilledet
-    på 782 px, og "Lip filler for første gang", folderbilledet på 854 px). Send gerne de fulde
+    andre forstørres op til 1,69 gange og ses lidt slørede (mest "Lip filler for første gang",
+    folderbilledet på 854 px). Send gerne de fulde
     originaler fra kameraet/telefonen: de kan lægges ind uden kodeændringer.
 - [x] **Farveprøver i Drive/Website** (ikke aktuelt: sitet bruger Anettes farver fra 10/10-2026, ikke plum #6B3840) (7 PNG'er lagt op 2/11-2026: 6B3840, 5C3F38, 6A2630,
       6E4038, 74483C, 7A4B51, 57353A): ikke brugt. Skal en af dem erstatte plum (#6B3840) på
@@ -2384,9 +2451,10 @@ fakta ændret):
       MacBook, fordi filerne er små (782–1135 px brede). Der skal originalfiler til: liggende
       topbilleder mindst 2880 px brede, stående mindst 1600 px.
 - [ ] **Samme billede flere steder:** tre af klinikkortene på /klinikker viser samme billede
-      (Frederiksberg har sit eget siden 1/12-2026), og syv fillersider åbner med samme
-      sprøjtebillede (fillersiden, kindben, kæbelinje, hage, tear trough, tindinger og Fillox
-      Signatur; Linjer og folder viser et behandlingsrum siden 1/12-2026). Ét billede pr.
+      (Frederiksberg har sit eget siden 1/12-2026), og seks fillersider åbner med samme
+      behandlingsbillede (fillersiden, kindben, kæbelinje, hage, tindinger og Fillox Signatur; det
+      står også på forsidens kæbelinje-kort; tear trough og næsekorrektion viser behandlingsrummet,
+      Linjer og folder et andet behandlingsrum). Ét billede pr.
       klinik (liggende, mindst 1600 px) og gerne flere behandlingsbilleder.
 - [ ] **Faktabokse på fem sider** (Hage, Tindinger, Linjer og folder, Fillox Signatur, PolyPhil
       Hair) viser "Konsultation: Gratis · Vagtlæge: 24/7 · Finansiering: Via Sundhed+", hvor de andre viser

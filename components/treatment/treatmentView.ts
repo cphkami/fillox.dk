@@ -434,6 +434,11 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
   const categoryText =
     (alias && copy.fallbackAbout.categoryText[alias.categorySlug]) ??
     copy.fallbackAbout.categoryText[treatment.categorySlug];
+  /* A category with a titled text of its own (fillers) shows it in place of that sentence and
+     the shared paragraph. */
+  const categoryBlocks =
+    (alias && copy.fallbackAbout.categoryBlocks[alias.categorySlug]) ??
+    copy.fallbackAbout.categoryBlocks[treatment.categorySlug];
   const sameName = (a: string, b: string) => a.toLocaleLowerCase(site.locale) === b.toLocaleLowerCase(site.locale);
   const crumb = parent
     ? { name: parent.detail?.title ?? parent.name, href: treatmentHref(parent.slug) }
@@ -483,14 +488,21 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
           }
         : longform
           ? undefined
-          : {
-              paragraphs: [
-                categoryText ? (d?.lead ? `${treatment.short} ${categoryText}` : categoryText) : treatment.short,
-                ...copy.fallbackAbout.paragraphs,
-              ],
-              listLabel: copy.fallbackAbout.listLabel,
-              items: copy.fallbackAbout.items,
-            },
+          : categoryBlocks?.length
+            ? {
+                paragraphs: [],
+                blocks: categoryBlocks,
+                listLabel: copy.fallbackAbout.listLabel,
+                items: copy.fallbackAbout.items,
+              }
+            : {
+                paragraphs: [
+                  categoryText ? (d?.lead ? `${treatment.short} ${categoryText}` : categoryText) : treatment.short,
+                  ...copy.fallbackAbout.paragraphs,
+                ],
+                listLabel: copy.fallbackAbout.listLabel,
+                items: copy.fallbackAbout.items,
+              },
     practitioner,
     results: d?.results?.length
       ? { title: d.resultsTitle ?? copy.results.title(title), intro: d.resultsIntro, items: d.results }

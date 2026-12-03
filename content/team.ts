@@ -80,7 +80,8 @@ import { formatList } from "@/lib/format";
  *   a treatment nobody offers shows no practitioner block). So only treatments whose page already
  *   has its practitioner (lip filler → Annika, set on the page itself (content/treatments.ts →
  *   practitionerSlug; the owner, 2026-11-25: "ok"), so Alberte's lip filler offer, the first in
- *   team order, does not take it over; næsekorrektion → Tom; skinbooster → Annika, set on the
+ *   team order, does not take it over; næsekorrektion and tear
+ *   trough → Tom (tear trough set on the page since 2026-12-03); skinbooster → Annika, set on the
  *   page since 2026-12-03 (its hero photo shows her); Alberte's other skin offers → Alberte, who
  *   comes first; the rynkebehandling hub is a long-form page and shows no
  *   practitioner, content/types.ts, so the nurses' wrinkle offers pick nobody) carry one; Tom's
@@ -366,7 +367,8 @@ const followUpOffer: TeamOffer = {
  * bestemt[e]" ones (the owner, 2026-12-03), and which ones is not known. The description is the
  * fillers page's own phrase ("diskrete forbedringer, der fremhæver dine naturlige træk",
  * content/pages/fillers.ts), the price the price list's lowest filler price (næsekorrektion, the
- * doctor's, left out): 999 kr is lip filler 0,3 ml, as "Fillers fra 999 kr" elsewhere on the site.
+ * doctor's, and tear trough, also Tom's, left out): 999 kr is lip filler 0,3 ml, as "Fillers fra
+ * 999 kr" elsewhere on the site.
  * If lip filler turns out to be one of the exceptions, the card's price must follow (README; the
  * same goes for the skinbooster card's 1.499 kr, Ejal40, and the wrinkle card's 799 kr). No
  * `treatmentSlug`: see "Offers" above.
@@ -374,7 +376,8 @@ const followUpOffer: TeamOffer = {
 const fillersInGeneral: TeamOffer = {
   name: "Fillers",
   description: "Diskrete forbedringer, der fremhæver dine naturlige træk.",
-  price: fromPrice("lip-filler", "kindben", "kaebelinje", "hage", "linjer-og-folder", "tear-trough", "tindinger", "ansigtskonturering"),
+  // Not tear trough and næsekorrektion: Tom's alone (otherwise the price list's lowest filler price).
+  price: fromPrice("lip-filler", "kindben", "kaebelinje", "hage", "linjer-og-folder", "tindinger", "ansigtskonturering"),
 };
 
 /**
@@ -414,8 +417,9 @@ const seeTreatments = { label: "Se behandlinger", href: "#behandlinger" };
 /**
  * `keep`: the share of the photo's height, from its top, that a face-sized slot must always show
  * (Annika: 0.7, so the FILLOX logo on her chest stays in the card; the owner, 2026-12-02: "prøv at
- * zoom ud af annikas billede på forsiden lidt for at se om logo bliver synlig"). It caps the zoom,
- * so her face is drawn a little smaller and her eye line sits a little higher than the others'.
+ * zoom ud af annikas billede på forsiden lidt for at se om logo bliver synlig"). It caps the zoom;
+ * since 2026-12-03 her capped size is every face's size (teamSlots), and her eye line sits ≈ 1
+ * point higher than the others' (27% of the slot's height vs 28%).
  */
 type Face = { x: number; eyes: number; mouth: number; keep?: number };
 
@@ -440,21 +444,30 @@ const reshape = (slot: Required<FaceSlot>, aspect: number): Required<FaceSlot> =
  * Team-card slots. Every card in a grid uses one of them for every member, so faces sit on one
  * line and at one size.
  * - `portrait` (4:5): the /om-os and /behandlere cards from 768px and the home scroll row below
- *   768px. Eye-to-mouth 10.9% of the height: the face size of a half-length 4:5 portrait drawn at
- *   zoom 1 (the smallest face the slot has held); the photos are zoomed to that size.
+ *   768px. Eye-to-mouth 12.5% of the height, the photos zoomed to that size: Annika's face size,
+ *   since 2026-12-03 everyone's (Alberte, forwarded by the owner: "Jeg vil gerne have, at
+ *   portrætterne fremstår mere ensartede, både i forhold til beskæring, placering og størrelse …
+ *   Toms billede skal zoomes lidt ind … Mit billede … minimalt … Mikes billede skal zoomes lidt ind
+ *   og centreres bedre … Simones og Frederikkes billeder skal zoomes ind"; she asked nothing of
+ *   Annika's). Until then 10.9%, the face of a half-length portrait at zoom 1, and Annika's photo,
+ *   cut just above her hair, was drawn ≈ 15% larger than the others to reach the eye line.
  * - `square` (33:34, the mo cards' 330 × 340): the home grid from 768px (a shorter section, see
- *   components/home/Team.tsx) and the /om-os and /behandlere cards below 768px. Same headroom and
- *   face width as `portrait`.
+ *   components/home/Team.tsx) and the /om-os and /behandlere cards below 768px. The same eye line
+ *   and face size as `portrait`, relative to the slot's height (since 2026-12-03, see below).
  * - `row` (190:268): the profile page's "Mød resten af teamet" row from 768px
  *   (components/practitioner/TeamRow.tsx). Same headroom and face width as `portrait`.
  * The components draw the slots with `aspect-[4/5]` / `aspect-[33/34]` / `aspect-[190/268]`; keep
  * them in step. A member without a photo gets the placeholder in the same slots
  * (components/practitioner/PortraitPlaceholder), so nothing moves when the photo arrives.
  */
-const PORTRAIT_SLOT: Required<FaceSlot> = { aspect: 4 / 5, eyes: 0.28, face: 0.109 };
+const PORTRAIT_SLOT: Required<FaceSlot> = { aspect: 4 / 5, eyes: 0.28, face: 0.125 };
 export const teamSlots = {
   portrait: PORTRAIT_SLOT,
-  square: reshape(PORTRAIT_SLOT, 33 / 34),
+  // The portrait slot's numbers relative to the slot's HEIGHT (eye line 28%, face 12.5%), not
+  // reshaped by width, since 2026-12-03: reshaped from the new 12.5%, the square would ask for a
+  // 15.2% face that Annika's `keep` cap (≈ 12.5%) cannot reach (her face 18% smaller than the five
+  // others' in the home grid; with the 10.9% portrait face until then, ≈ 6% smaller). Height-relative, all six are 12.5% on one line (Mike and Annika with ≈ 2% headroom).
+  square: { ...PORTRAIT_SLOT, aspect: 33 / 34 },
   row: reshape(PORTRAIT_SLOT, 190 / 268),
 } as const;
 
@@ -485,7 +498,7 @@ export function drawnWidthScale(image: ImageRef, aspect: number): number {
  *
  * In a slot with a face size, the zoom also grows (a little past that size) when the photo's
  * edge keeps the eye line more than 1% off `slot.eyes` at p = 0 or 1: Annika's photo is cut just
- * above her hair, so her eyes sit high in it, and her portrait is drawn ≈ 15% larger than the
+ * above her hair, so her eyes sit high in it, and her portrait was drawn ≈ 15% larger than the
  * others to bring them down to the common eye line.
  */
 function faceCrop(image: ImageRef & { width: number; height: number }, face: Face, slot: FaceSlot): ImageRef {
@@ -526,16 +539,18 @@ function faceCrop(image: ImageRef & { width: number; height: number }, face: Fac
 /**
  * The price list's "Specialist-tillæg (behandling v. læge) · valgfrit · efter aftale"
  * (content/prices.ts → konsultation), said where Tom's "fra" prices are shown: under his
- * offers (every width). Not for næsekorrektion: its price-list row is
- * already the price with him ("Næsekorrektion · op til 1 ml, v. Tom (læge) · 3.999 kr";
+ * offers (every width). Not for næsekorrektion and (since 2026-12-03) tear
+ * trough: their price-list rows are already the price with him ("Næsekorrektion · op til 1 ml, v. Tom (læge) · 3.999 kr";
  * live fillox.dk/priser: "Næsekorrektion — Udføres af Dr. Tom"). The owner (2026-11-26), asked whether
  * the surcharge also applies to næsekorrektion: "lad 9 bliv som det er medmindre det står i
  * priserne". Before: "Behandling hos læge har et specialist-tillæg efter aftale." (read as if it
  * applied to all three of his offers). "hos læge", not his name (until 2026-11-28 the booking
  * band said it too, right after its "Du møder …" sentence). TODO: copy review
  */
+// Tear trough since 2026-12-03: its price is his (the owner: "bare skriv den pris du siger, så
+// kigger vi på det").
 const DOCTOR_SURCHARGE =
-  "Prisen på næsekorrektion gælder behandling hos læge. Ved de andre behandlinger har behandling hos læge et specialist-tillæg efter aftale.";
+  "Prisen på næsekorrektion og tear trough gælder behandling hos læge. Ved de andre behandlinger har behandling hos læge et specialist-tillæg efter aftale.";
 
 const members: TeamRosterMember[] = [
   {
@@ -581,7 +596,9 @@ const members: TeamRosterMember[] = [
     // same six facts, "Fillox" once in place of three times; previous wording in git at b29c5df.
     // The other members' bio and bioShort are under 200 characters and unchanged.
     // TODO: copy review (2026-11-28, shortened)
-    bio: "Tom er uddannet læge i Oslo, grundlægger af Fillox, daglig leder i kæden og ansvarlig læge. Hans specialområde er ansigtskonturering samt næse- og hagekorrektioner med hyaluronsyrefillers. Næsekorrektioner udføres af ham.",
+    // "Næsekorrektion og tear trough udføres af ham." since 2026-12-03 (Alberte: tear trough
+    // "udelukkende udføres af Tom"); was "Næsekorrektioner udføres af ham."
+    bio: "Tom er uddannet læge i Oslo, grundlægger af Fillox, daglig leder i kæden og ansvarlig læge. Hans specialområde er ansigtskonturering samt næse- og hagekorrektioner med hyaluronsyrefillers. Næsekorrektion og tear trough udføres af ham.",
     // Below 768px. Shortened 2026-11-28 with the bio: it was four lines at 390px (the other cards
     // have two) with "hagekorrektioner." alone on the last; the specialty reads as his profile's
     // fact card did until 2026-11-30 ("Ansigtskonturering, næse & hage"). Previous wording in git at b29c5df.
@@ -635,8 +652,8 @@ const members: TeamRosterMember[] = [
         ],
       },
       // His specialty on /om-os. Prices are "fra": a doctor's treatment has the price list's
-      // specialist-tillæg on top ("efter aftale"), except næsekorrektion, whose price is already his
-      // (DOCTOR_SURCHARGE), said under the cards (`note`, every width). Hage and the contouring
+      // specialist-tillæg on top ("efter aftale"), except næsekorrektion and tear trough,
+      // whose prices are already his (DOCTOR_SURCHARGE), said under the cards (`note`, every width). Hage and the contouring
       // areas are unlinked (see "Offers" in the header).
       offers: {
         ...offersCopy("Tom"),
@@ -645,6 +662,14 @@ const members: TeamRosterMember[] = [
           treatmentOffer("naesekorrektion", {
             description: "Ujævnheder på næseryggen og formen på næsespidsen, rettet med filler uden kirurgi.",
             price: fromPrice("naesekorrektion"),
+          }),
+          // His alone since 2026-12-03 (Alberte: "Det skal fremgå, at denne behandling udelukkende
+          // udføres af Tom"); the page names him (content/treatments.ts → practitionerSlug). Its
+          // price is his, as næsekorrektion's (the owner, 2026-12-03: "bare skriv den pris du siger";
+          // the note under the cards, DOCTOR_SURCHARGE). TODO: copy review (2026-12-03, Alberte)
+          treatmentOffer("tear-trough", {
+            description: "Filler under øjnene, der kan genskabe tabt volumen og give en blødere overgang til kinderne.",
+            price: fromPrice("tear-trough"),
           }),
           {
             name: "Hagekorrektion",
@@ -673,7 +698,7 @@ const members: TeamRosterMember[] = [
           { period: "Ledelse", text: "Grundlægger af Fillox og daglig leder i Fillox-kæden." },
           // "Ansvar" at every width since 2026-11-30 (was "Fagligt ansvar" from 768px, with his old
           // title "Fagligt ansvarlig læge").
-          { period: "Ansvar", text: "Ansvarlig læge i Fillox. Næsekorrektioner udføres af Tom." },
+          { period: "Ansvar", text: "Ansvarlig læge i Fillox. Næsekorrektion og tear trough udføres af Tom." },
           {
             period: "Undervisning",
             text: "Står for den interne undervisning i Fillox og underviser også internationalt. Har blandt andet uddannet Annika som kosmetisk sygeplejerske.",
@@ -1217,7 +1242,10 @@ const faces: Record<string, Face> = {
   tom: { x: 0.5, eyes: 0.268, mouth: 0.377 },
   alberte: { x: 0.475, eyes: 0.233, mouth: 0.325 },
   annika: { x: 0.535, eyes: 0.19, mouth: 0.278, keep: 0.7 },
-  mike: { x: 0.48, eyes: 0.24, mouth: 0.33 },
+  // x 0.5 since 2026-12-03 (Alberte: "Mikes billede skal … centreres bedre"; it was 0.48, the
+  // middle of his turned face): his arms and shoulders reach further to the right than to the left,
+  // so 0.5 centres head and body together in the card.
+  mike: { x: 0.5, eyes: 0.24, mouth: 0.33 },
   // 2026-12-02, on frederikke-2026.jpg (1313 × 1914): pupils at rows 722 / 668 (her head is tilted;
   // midpoint 695), the line between the lips at 827 below the middle of her mouth, the middle of
   // the face at column 528.

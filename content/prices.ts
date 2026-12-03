@@ -170,7 +170,9 @@ export const priceCards: PriceCard[] = [
       { label: "Pre-jowls", note: "op til 1 ml", ...kr(1699) },
       { label: "Kæbelinje", note: "op til 1 ml", ...kr(1699, "kaebelinje") },
       { label: "Kindben", note: "op til 1 ml", ...kr(1699, "kindben") },
-      { label: "Tear trough", note: "op til 1 ml", ...kr(1999, "tear-trough") },
+      // "v. Tom (læge)" since 2026-12-03 (Alberte: "Det skal fremgå, at denne behandling udelukkende
+      // udføres af Tom"), as næsekorrektion's note. The amount is unchanged.
+      { label: "Tear trough", note: "op til 1 ml, v. Tom\u00a0(læge)", ...kr(1999, "tear-trough") },
       { label: "Tindinger", note: "op til 1 ml", ...kr(2499, "tindinger") },
       // "v. Tom (læge)", was "v. Dr. Tom" (the owner, 2026-11-30: "drop dr. tom"); "v." like the
       // other notes ("v. kosmetisk sygeplejerske"). "Tom (læge)" never breaks inside: below 360px

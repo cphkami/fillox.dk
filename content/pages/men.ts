@@ -273,7 +273,10 @@ export const menPage = {
       {
         question: "Gør det ondt?",
         answer:
-          "Det er forskelligt fra person til person, men vi gør det så behageligt som muligt. Laseren har indbygget køling, vores fillers er tilsat et lokalbedøvende middel, og ved rynkebehandling bruger vi en meget tynd nål.",
+          // "vores fillers indeholder lidocain" (Alberte 2026-12-03, as on the filler pages; was "er
+          // tilsat et lokalbedøvende middel"). check:market rule 18 allows it in this answer.
+          // TODO: copy review (2026-12-03, Alberte)
+          "Det er forskelligt fra person til person, men vi gør det så behageligt som muligt. Laseren har indbygget køling, vores fillers indeholder lidocain, og ved rynkebehandling bruger vi en meget tynd nål.",
       },
       {
         question: "Hvor mange laserbehandlinger skal jeg have?",

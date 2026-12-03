@@ -85,10 +85,13 @@
  *     included), of the team (content/team.ts: cards, bios, offers) and of every page's copy
  *     (each export of content/pages/*.ts), and every text of a published post, its body included.
  *     A treatment another module embeds (the fillers page's cards) is checked once, as itself.
- *     One exception (`HYALURONIDASE_SENTENCE`): Alberte's last sentence of the lip filler FAQ "Hvorfor
- *     vælger nogle at få opløst læbefiller?", which names hyaluronidase, in that answer of the lip
- *     filler treatment only (the owner: "gør hvad hun skriver og det samme gælder botox", an
- *     accepted § 66 risk, README).
+ *     Two exceptions, both Alberte's wording and an accepted § 66 risk (README): her last sentence of
+ *     the lip filler FAQ "Hvorfor vælger nogle at få opløst læbefiller?", which names hyaluronidase,
+ *     in that answer of the lip filler treatment only (`HYALURONIDASE_SENTENCE`; the owner: "gør hvad
+ *     hun skriver og det samme gælder botox"), and, since 2026-12-03, "indeholder lidocain" in a
+ *     treatment's FAQ answer to "Gør det ondt?" / "Gør behandlingen ondt?" (`LIDOCAINE_PHRASE`; her
+ *     "Erstat formuleringen 'er tilsat lokalbedøvende middel' med 'indeholder lidocain'"): a filler
+ *     treatment's answer (or the same answer on another treatment) and the men's page FAQ's.
  *     Botox is not checked here: the rynkebehandling hub keeps the agency's FAQ "Hvad er forskellen
  *     på Botox og filler?" (an open legal question, README).
  * 19. Botox (or another botulinum toxin brand) is named in no menu or category (content/navigation.ts,
@@ -133,8 +136,9 @@
  * 23. two photos belong to one page each (content/photos.ts): `behandlingSkinbooster` (a needle in
  *     the skin by a client's eye, which reads as Botox anywhere else; it shows Annika, so its page
  *     names her as "Din behandler") is the skinbooster page's hero and nothing else, and
- *     `klientSpejl` (a client right after lip filler) the lip filler page's hero and nothing else:
- *     no other treatment, category image, post or page copy uses either.
+ *     `klientSpejl` (a client right after lip filler) the lip filler page's hero and, since
+ *     2026-12-03, the home page's "Lip filler" card (Alberte), nothing else: no other treatment,
+ *     category image, post or page copy uses either.
  *
  * Notes (never fail the build): clinics without a Gecko calendar id (7), Trustpilot numbers
  * in config/site.ts last checked more than 60 days ago (11), a form that is still at Netlify
@@ -1338,12 +1342,38 @@ const { securityHeaders, cspDirectives, cspHeaderName } = await importTs("config
   const lipFaq = treatments.find((t) => t.slug === "lip-filler")?.detail?.faq ?? [];
   const dissolveAnswer = lipFaq.find((item) => item.question === "Hvorfor vælger nogle at få opløst læbefiller?")?.answer;
   const LIP_FILLER_SOURCE = 'content/treatments.ts "lip-filler"';
+  // The other: "indeholder lidocain" (Alberte 2026-12-03, forwarded by the owner: "Erstat
+  // formuleringen 'er tilsat lokalbedøvende middel' med 'indeholder lidocain'"), as the hyaluronidase
+  // sentence an accepted § 66 risk: only in a treatment's FAQ answer to the pain question ("Gør det
+  // ondt?", "Gør behandlingen ondt?"), only in that phrase, and no other name of the rule in it.
+  const LIDOCAINE_PHRASE = /indeholder lidocain(?![a-zæøå])/i;
+  const PAIN_QUESTION = /^Gør (det|behandlingen) ondt\?$/;
+  // Filler treatments (category fillers) and their "for mænd" variants (content/pages/treatments.ts
+  // → priceAliases: kæbelinje for mænd shares the filler FAQ). Not another treatment, even with a
+  // filler answer copied word for word.
+  const { treatmentPage } = await importSite("content/pages/treatments.ts");
+  const fillerSlugs = new Set(treatments.filter((t) => t.categorySlug === "fillers").map((t) => t.slug));
+  const isFillerTreatment = (slug) => fillerSlugs.has(slug) || fillerSlugs.has(treatmentPage.priceAliases[slug]);
+  const { menPage } = await importSite("content/pages/men.ts");
+  const painAnswer = (where, path, text) => {
+    const slug = /^content\/treatments\.ts "([^"]+)"$/.exec(where)?.[1];
+    const index = /^detail\.faq\.(\d+)\.answer$/.exec(path)?.[1];
+    const item = slug && index !== undefined ? treatments.find((t) => t.slug === slug)?.detail?.faq?.[Number(index)] : undefined;
+    if (item) return item.answer === text && PAIN_QUESTION.test(item.question) && isFillerTreatment(slug);
+    // The /behandlinger/for-maend FAQ's "Gør det ondt?" (its fillers clause).
+    const menIndex = where === "content/pages/men.ts menPage" ? /^faq\.items\.(\d+)\.answer$/.exec(path)?.[1] : undefined;
+    const menItem = menIndex !== undefined ? menPage.faq?.items?.[Number(menIndex)] : undefined;
+    return Boolean(menItem && menItem.answer === text && PAIN_QUESTION.test(menItem.question));
+  };
   const allowedPrescriptionText = (where, path, text) =>
-    where === LIP_FILLER_SOURCE &&
-    text === dissolveAnswer &&
-    /^detail\.faq\.\d+\.answer$/.test(path) &&
-    text.endsWith(HYALURONIDASE_SENTENCE) &&
-    !OTHER_PRESCRIPTION_NAME.test(text.slice(0, -HYALURONIDASE_SENTENCE.length));
+    (where === LIP_FILLER_SOURCE &&
+      text === dissolveAnswer &&
+      /^detail\.faq\.\d+\.answer$/.test(path) &&
+      text.endsWith(HYALURONIDASE_SENTENCE) &&
+      !OTHER_PRESCRIPTION_NAME.test(text.slice(0, -HYALURONIDASE_SENTENCE.length))) ||
+    (painAnswer(where, path, text) &&
+      LIDOCAINE_PHRASE.test(text) &&
+      !OTHER_PRESCRIPTION_NAME.test(text.replace(new RegExp(LIDOCAINE_PHRASE.source, "gi"), "")));
   for (const [where, value] of sources) {
     for (const [path, text] of textsOf(value)) {
       const name = OTHER_PRESCRIPTION_NAME.exec(text)?.[0];
@@ -1479,17 +1509,31 @@ const { securityHeaders, cspDirectives, cspHeaderName } = await importTs("config
   }
 }
 
-// 23. One page each for the skinbooster treatment photo and the lip filler client photo.
+// 23. One page each for the skinbooster treatment photo and the lip filler client photo (the client
+// photo also on exactly one home results card, linking to /lip-filler, never the home hero).
 {
   const onePage = [
     { key: "behandlingSkinbooster", file: "behandling-skinbooster.jpg", slug: "skinbooster", practitioner: "annika" },
-    { key: "klientSpejl", file: "klient-spejl.jpg", slug: "lip-filler" },
+    {
+      key: "klientSpejl",
+      file: "klient-spejl.jpg",
+      slug: "lip-filler",
+      // The home "Lip filler" card (Alberte 2026-12-03), which links to the same page.
+      alsoNote: "one home results card linking to /lip-filler, not the hero",
+      alsoIn: {
+        "content/pages/home.ts": () => {
+          const hits = homePage.results.items.filter((item) => item.image.src.endsWith("/klient-spejl.jpg"));
+          return hits.length === 1 && hits[0].href.endsWith("/lip-filler") && !homePage.hero.image.src.endsWith("/klient-spejl.jpg");
+        },
+      },
+    },
   ];
   const contentSources = readdirSync(join(root, "content"), { recursive: true })
     .map((file) => String(file).split(sep).join("/"))
     .filter((file) => file.endsWith(".ts") && file !== "photos.ts")
     .map((file) => [`content/${file}`, readFileSync(join(root, "content", file), "utf8")]);
-  for (const { key, file, slug, practitioner } of onePage) {
+  const { homePage } = await importSite("content/pages/home.ts");
+  for (const { key, file, slug, practitioner, alsoIn = {}, alsoNote } of onePage) {
     const owner = treatments.find((treatment) => treatment.slug === slug);
     if (!owner?.detail?.heroImage?.src?.endsWith(`/${file}`)) {
       errors.push(`content/treatments.ts "${slug}": heroImage is not photos.${key} (rule 23; update the rule if the photo is retired)`);
@@ -1504,8 +1548,10 @@ const { securityHeaders, cspDirectives, cspHeaderName } = await importTs("config
       const code = text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
       return [...code.matchAll(new RegExp(`photos\\.${key}\\b|${file.replace(".", "\\.")}`, "g"))].map(() => path);
     });
-    if (uses.length !== 1 || uses[0] !== "content/treatments.ts") {
-      errors.push(`photos.${key} is used ${uses.length} times in content/ (${[...new Set(uses)].join(", ") || "nowhere"}): only as the ${slug} page's heroImage (rule 23)`);
+    const elsewhere = uses.filter((path) => path !== "content/treatments.ts");
+    const allowedElsewhere = elsewhere.every((path, i) => elsewhere.indexOf(path) === i && alsoIn[path]?.());
+    if (uses.filter((path) => path === "content/treatments.ts").length !== 1 || !allowedElsewhere) {
+      errors.push(`photos.${key} is used ${uses.length} times in content/ (${[...new Set(uses)].join(", ") || "nowhere"}): only as the ${slug} page's heroImage${Object.keys(alsoIn).length ? ` and in ${Object.keys(alsoIn).join(", ")} (${alsoNote})` : ""} (rule 23)`);
     }
     if (practitioner && owner?.detail?.practitionerSlug !== practitioner) {
       errors.push(`content/treatments.ts "${slug}": photos.${key} shows ${practitioner}, so practitionerSlug must be "${practitioner}" (rule 23)`);

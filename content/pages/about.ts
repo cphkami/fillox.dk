@@ -48,7 +48,8 @@ if (!doctorPhoto) throw new Error(`about: no team member "${doctorSlug}"`);
  * welcome band keeps only its first half, because with the Academy section right above it its
  * second half repeated the Academy section's last sentence (`welcome.text`). Words as rendered:
  * 539 → 668 at 1440px, 492 → 621 on a phone (with the team cards, which are the same; 840 / 799
- * before 2026-12-01).
+ * before 2026-12-01). On 2026-12-03 the "Samme kompetence" section's last sentence went (the
+ * owner: it stood in the wrong place; see `consistency.statement`): 12 words fewer.
  * The fields:
  * - `title` = the source's headings; `statement` = the sentences the source sets in bold (shown as
  *   pull statements); `lead` = the hero's opening paragraph and the doctor section's opening
@@ -198,19 +199,14 @@ export const aboutPage = {
       // TODO: copy review (2026-11-28, shortened)
       "Vores behandlere lærer af hinanden, deler erfaringer og udvikler sig fagligt i et større fællesskab.",
     ],
-    /** The clinic's promise, in the source's words (unchanged). */
+    /**
+     * The clinic's promise, in the source's words (unchanged). The section's last line since
+     * 2026-12-03: the source's sentence after it, "Det er ambitionen bag Fillox Academy og måden,
+     * vi bygger klinikker på.", went (the owner: "står helt forkert sted på om os siden, giver
+     * ingen mening"; the Academy section comes two sections later). Wording in git at 3cc29cb.
+     */
     statement:
       "Du skal kunne forvente den samme høje faglige standard, uanset hvilken Fillox-klinik du besøger.",
-    /**
-     * The paragraph after the bold sentence (CenteredSection always renders it). Without the
-     * source's "vores" ("… vi bygger vores klinikker på") it is one line from 768px; with it,
-     * "klinikker på." sat alone on a second. Since 2026-12-02 the Academy section comes further
-     * down (last before the closing band), so the page names "Fillox Academy" here first; with
-     * "og måden, vi bygger klinikker på" the sentence is about the whole chain, not only the
-     * programme the reader meets later. (2026-12-01 to 2026-12-02 it ended after "Fillox Academy".)
-     */
-    // TODO: copy review (2026-11-28, shortened)
-    closing: "Det er ambitionen bag Fillox Academy og måden, vi bygger klinikker på.",
   },
 
   /** "Mød menneskene bag Fillox": the team section's heading and intro, above the grid. */

@@ -45,17 +45,19 @@ export const treatmentCategories: TreatmentCategory[] = [
     // The nine areas of the fillers page, in its order (content/pages/fillers.ts → areas). Alberte
     // 2026-11-26 (forwarded by the owner): "Gør de manglende områder synlige i oversigten … så
     // oversigten fortsat har ni kort": tindinger, linjer og folder (marionet + nasolabial) and Fillox
-    // Signatur (ansigtskonturering) are new pages. Was: lip filler, kindben, kæbelinje, hage, tear
-    // trough, næsekorrektion.
+    // Signatur (ansigtskonturering) are new pages. Order: Alberte 2026-12-03 (forwarded by the owner,
+    // "Rækkefølgen af behandlinger under filler": lip filler, hage, kindben, kæbelinje, linjer og
+    // folder, tear trough, tindinger, næsekorrektion, FILLOX Signatur). Was: lip filler, kindben, tear
+    // trough, hage, kæbelinje, næsekorrektion, tindinger, linjer og folder, Fillox Signatur.
     treatments: [
       "lip-filler",
-      "kindben",
-      "tear-trough",
       "hage",
+      "kindben",
       "kaebelinje",
-      "naesekorrektion",
-      "tindinger",
       "linjer-og-folder",
+      "tear-trough",
+      "tindinger",
+      "naesekorrektion",
       "ansigtskonturering",
     ],
   },
@@ -134,7 +136,9 @@ export const megaMenu: MegaMenuContent = {
   columns: [
     {
       eyebrow: "Fillers",
-      treatmentSlugs: ["lip-filler", "kindben", "kaebelinje", "tear-trough"],
+      // The first four of Alberte's order (2026-12-03, treatmentCategories above); was lip filler,
+      // kindben, kæbelinje, tear trough.
+      treatmentSlugs: ["lip-filler", "hage", "kindben", "kaebelinje"],
       allLink: { label: "Alle fillers", href: categoryHref("fillers") },
     },
     {
