@@ -80,8 +80,8 @@ function heroSizes(image: ImageRef, longform: boolean): string {
 
 /**
  * Treatment hero (6c/6bx top, mb top).
- * Desktop ≥1024: sand panel, text left (breadcrumb, H1, lead, 4 fact cards, the credit warning
- * when they show "Finansiering: Via Sundhed+" (`hero.factsNote`), CTAs) and photo right;
+ * Desktop ≥1024: sand panel, text left (breadcrumb, H1, lead, 4 fact cards, CTAs) and photo
+ * right (until 2026-12-03 a credit warning could follow the facts, `hero.factsNote`);
  * from 1280 the panel follows the wide canvas (50/50 split, padding and min-height grow).
  * 768–1023: same panel, photo below the text. Mobile: no panel; the photo sits between
  * lead and fact cards (the text column dissolves with `display: contents`).
@@ -180,13 +180,7 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
           ) : null}
 
           {hero.facts.length ? (
-            <dl
-              className={cn(
-                "order-5 grid grid-cols-2 gap-2 md:gap-2.5",
-                // With the credit warning under it, the gap before the CTAs moves below the warning.
-                !hero.factsNote && "md:mb-[30px] xl:mb-fluid-30",
-              )}
-            >
+            <dl className="order-5 grid grid-cols-2 gap-2 md:mb-[30px] md:gap-2.5 xl:mb-fluid-30">
               {hero.facts.map((fact) => (
                 // Below 768px a free-standing white card (18px, as the profiles' fact rows); from
                 // 768px a nested shape inside the sand panel (16px). Below 340px the side padding
@@ -197,7 +191,7 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
                 >
                   {/* The fact box's one look (ARCHITECTURE → "Like for like"; the profiles' fact cards
                       too): the label is the eyebrow at every width (12px, the design's 11 raised to
-                      the minimum; tracking 1px below 375px so "KONSULTATION" fits a 320px screen's
+                      the minimum; tracking 1px below 375px so "BEHANDLINGER" fits a 320px screen's
                       tile), the value Figtree 600 espresso, 15px on phones and `text-lead` in these
                       small tiles from 768px (6c). Until 2026-12-01 the phone label was muted 400 and
                       the value Poppins from 768px. */}
@@ -210,18 +204,6 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
                 </div>
               ))}
             </dl>
-          ) : null}
-
-          {hero.factsNote ? (
-            // The credit warning under "Finansiering: Via Sundhed+" (owner 2026-12-01; the EU consumer
-            // credit directive asks for a clear and prominent one): semibold, on the grid's left
-            // edge, 10px under it below 768px (the column's 16px gap, pulled up) and 12px from 768.
-            // `text-heading` at every width, as the H1 and the fact values above it (Figtree 600
-            // espresso, like this line) and the same warning in the /priser box, so the sentence
-            // reads alike everywhere.
-            <p className="order-5 -mt-1.5 text-small leading-[1.5] font-semibold text-pretty text-heading md:mt-3 md:mb-[30px] xl:mt-fluid-12 xl:mb-fluid-30">
-              {hero.factsNote}
-            </p>
           ) : null}
 
           {hero.jump ? (

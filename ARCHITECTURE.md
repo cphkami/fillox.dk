@@ -129,7 +129,10 @@ scripts/check-market.mjs       `npm run check:market` (runs as prebuild): routes
                                two one-page photos (rule 23: `behandlingSkinbooster` only as the
                                skinbooster hero, whose page names Annika; `klientSpejl` only on its
                                home card and as
-                               the lip filler hero)
+                               the lip filler hero); four own hero facts on every
+                               template treatment page, the first two labelled as on
+                               the others (rule 24); no legacy redirect shadows a
+                               page (rule 25)
 scripts/ts-hooks.mjs           lets check-market import the site's .ts modules (no build step)
 scripts/gecko-paste.mjs        `npm run gecko:paste`: integrations/gecko/indsaet-i-gecko.html from the theme source
 scripts/make-icons.py          rebuilds app/favicon.ico, icon.png, apple-icon.png from the logo
@@ -181,6 +184,7 @@ public/images/                 fillox/ (the clinic's mood photos), resultater/ (
 | `/kontakt` | `6ko` / `mc`. The form links to the privacy policy's "14. Kontaktformular" (`/privatlivspolitik#kontaktformular`, `content/pages/legal.ts` → `privacyContactFormAnchor`) with a `text-fine` line above the button at every width (copy `content/pages/contact.ts` → `form.privacy`; link in the text pages' style, one unbroken line, an invisible 15px hit area above and below). mc's consent checkbox was removed (owner 2026-11-26: "ja fjern krydset"; the policy does not rest on consent) |
 | `/blog`, `/blog/[slug]` | `6blog`, `6art` / `mbl`, `mar` (see "Blog"). A post without its written article (`content/blog.ts` → `hasArticleBody`) gets an excerpt page (noindex, not in the sitemap) and shows no reading time anywhere: article header, blog cards, "Læs også" and the treatment pages' article cards (`components/blog/postView.ts` → `readingTime`, `shortReadingTime`) |
 | `/booking` | no design: intro band (eyebrow, H1, then the intro, the 18-year line (`content/layout.ts` → `booking.ageNote`, BEK 834/2014 § 3; also an FAQ on `/ny-hos-fillox`) and the laser line, all three in the intro's style: 16px, `text-lead` from 768px, one gap between them; from 1280px the band splits as `/priser`'s hero: eyebrow + H1 left, the three paragraphs right, bottom-aligned) + the booking provider's embed (`components/booking/BookingEmbed.tsx`, see "Booking providers") + the help block ("Brug for hjælp til at booke?" + phone / e-mail pills; a compact sand band after the card at every width, pills on the right from 768px; hidden while the card shows `BookingUnavailable`, which offers the same phone and e-mail). Owner, 2026-12-01: "Man skal scrolle for at se booking sektionen fordi der så meget tekst på toppen. Kan vi måske rykke det med brug for hjælp til booking til efter booking frame" (before, the help block sat under the intro, beside it from 1280px, and the two notes were `text-small`) |
+| `/finansiering` | no design: text page "Finansiering med Sundhed+" (`content/pages/financing.ts`, 2026-12-03; see "Credit warning"); `TextPageContent` got `hero.note` and `aside.note` for the credit warning |
 | `/handelsbetingelser`, `/privatlivspolitik`, `/ledige-stillinger`, `/content-creator` | simple text pages in the same style. The legal texts (`content/pages/legal.ts`) come from the live fillox.dk but are no longer verbatim (owner 2026-11-26): the terms are corrected (language; business terms unchanged). Withdrawal: gift cards and subscriptions bought online, by phone or otherwise outside the clinics get the statutory 14 days (forbrugeraftaleloven §§ 18–20, 22, 25: no reason needed, the used part is paid for, the rest refunded within 14 days); clinic purchases keep the live 14-day promise as Fillox's own term ("medmindre du har taget gavekortet i brug"). The privacy policy's section 1 gives `site.contact.email` (kontakt@fillox.dk, was info@fillox.dk) and /content-creator sends other collaborations there too (was Annika's address), so the site gives one address (Alberte, 2026-11-26: "Under content creator og kontakt oplysninger skal henvendelse sendes til kontakt@fillox.dk"). The privacy policy has the new sections 12 (newsletter; its purpose is the signup text, see "Footer newsletter"), 13 (cookies, `content/consent.ts`) and 14 (contact form: answering on art. 6(1)(f); health information in the message on art. 9(2)(h) / databeskyttelsesloven § 7, stk. 3, which holds only while practitioners alone read the submissions, README → "Hvem læser beskederne?"; the form has no consent checkbox). The "Databehandler" item of 12 and of 14 follows that form's provider (`formProcessorTexts` in `content/pages/legal.ts`; see "Forms providers"). The message field has a hint, "Du behøver ikke at skrive detaljer om dit helbred – giv os dit nummer, så ringer vi …" (`form.fields.message.hint`, owner 2026-11-26: a reassurance, never a ban) |
 
 ## The owner's agency texts (2026-10)
@@ -381,8 +385,10 @@ portrait (Team → Portraits); her "Zoom ud på Annikas portræt" is on hold (th
   `headingAccent`, with `metaTitleAbsolute`, so the <title> names the brand once, without " · Fillox";
   and `mobileMenuName` "Fillox Signatur (ansigtskonturering)", because the facial
   "Signatur ansigtsbehandling" exists too; `treatmentPage.brandNames` keeps the capital in "Læs mere
-  om Fillox Signatur"). Their `short` is her card text; everything else is the template's fallback
-  (except `linjer-og-folder`'s hero photo, `behandlingsrum3` since 2026-12-01; tindinger and
+  om Fillox Signatur"). Their `short` is her card text; everything else is the template's fallback,
+  except the hero facts (`fillerFacts`, since 2026-12-03: the live pages' figures for linjer og
+  folder and Fillox Signatur, a proposal for tindinger; check:market rule 24) and
+  `linjer-og-folder`'s hero photo (`behandlingsrum3` since 2026-12-01; tindinger and
   ansigtskonturering keep the fillers category's photo, the empty room `behandlingsrum` since the
   evening of 2026-12-03; `behandlingLaeber` for a few hours before). Their
   fallback "Om behandlingen", and hage's, is Alberte's filler text of 2026-12-03 ("Filler – naturlig
@@ -436,8 +442,9 @@ portrait (Team → Portraits); her "Zoom ud på Annikas portræt" is on hold (th
   paragraphs (`kaebelinjeAboutMen` leaves out the feminine sentence); the lead (also the meta
   description), `goodFor` and the one-liners were rebuilt from her text, so no "slankere", "hoved og
   hals" or slack-skin claim is left. No before/after: the chin pair moved to Hage.
-- **Hage** — a `detail` with only `chinResults` and `sharedFillerFaq`; hero, facts, text and
-  prices stay the template's fallbacks.
+- **Hage** — a `detail` with `chinResults`, `sharedFillerFaq` and, since 2026-12-03, its own hero
+  facts (`fillerFacts`, a proposal for Fillox to confirm); hero, text and prices stay the
+  template's fallbacks.
 - **Skinbooster** — H1 "Skinbooster hos Fillox" (`heading`), her intro as the lead (own meta
   description), blocks "Hvad er en skinbooster, og hvordan adskiller Profhilo sig?" (2026-12-02),
   "Hvad er forskellen på skinbooster og filler?", "Hvilke behandlinger tilbyder vi hos Fillox?"
@@ -517,14 +524,23 @@ warning that borrowing money costs money. The owner (2026-12-01) gave the text: 
 omtanke – det koster penge." (Forbrugerombudsmanden's guidance of November 2026, box 4.2, lists
 this wording as accepted). It is **one constant**, `content/prices.ts` → `creditWarning` (the
 owner's words; no-break spaces before the dash and in "koster penge"), and every mention of
-instalments or financing shows it, in four places:
+instalments or financing shows it, in these places:
 
 | Place | Copy | Look |
 |---|---|---|
 | /priser financing box (`FinancingBox`) | `pricesPage.financing.warning` | its own paragraph between the text and the button at every width: the text's size (`text-body`), semibold, the surface's heading colour (`text-heading` on the mobile sand card, `text-on-band` on the band from 768px) |
 | /priser trust band (`TrustBand` `note`, desktop only) | `pricesPage.trustNote` | a second line, centred under the whole row of points (one of them is "Finansiering mulig"): `text-small` semibold, `text-on-band` |
 | Header "Priser" dropdown side card (`PricesDropdown`) | `menuData.ts` → `prices.financing.warning` | under the teaser (title "Sundhed+", `pricesPage.financing.title`, and text `pricesPage.financing.textShort`; a no-break space keeps "din ansøgning." together; the category column sets the panel's 449px height), before "Læs om finansiering →": 14px semibold ink (the dropdowns do not scale) |
-| Treatment hero facts with "Finansiering: Via Sundhed+" | `treatmentPage.financingFactNote` → `hero.factsNote` | under the fact grid, on its left edge: `text-small` semibold `text-heading` (as the H1 and the fact values above it); set whenever the facts include `treatmentPage.financingFact` |
+| Footer financing strip, every page (`Footer`, since 2026-12-03) | `layoutCopy.footer.financing.warning` | beside the outline button "Finansiering med Sundhed+" (→ /finansiering) from 1024px, under it below, centred above the footer links: `text-small` semibold `text-on-footer` |
+| /finansiering (`content/pages/financing.ts`, a text page, since 2026-12-03) | `financingPage.hero.note`, `aside.note`, the end of `meta.description` | under the hero's intro (semibold `text-heading` at the intro's size and measure: 16px, `text-lead` from 768px, 52ch) and in the side card under its text "Sundhed+ vurderer din ansøgning.", next to "Ansøg hos Sundhed+" (`text-body` semibold `text-heading`); a search result shows the meta description without the page, so it ends with the warning (`textShort` + the warning, 128 characters) |
+
+Until 2026-12-03 the treatment hero also showed it under the facts of five pages (hage, tindinger,
+linjer og folder, Fillox Signatur, PolyPhil Hair), whose template facts ended in "Finansiering: Via
+Sundhed+". The owner: "Advarsel! Lån med omtanke – det koster penge på Hage mm giver ikke mening …
+det vigtigt at den constency er der". Those pages now have their own facts like every other page
+(price, duration, longevity, or PolyPhil Hair's number of treatments as on the laser pages, and
+recovery; check:market rule 24), and no treatment page mentions
+financing (`fallbackFacts`, `financingFact` and `hero.factsNote` are gone).
 
 No FAQ question about instalments: the treatment pages' shared FAQ (`faq.fallback`, also in the
 filler pages' `fillerFaqFallback`) asked "Kan jeg dele betalingen op?" until 2026-12-01, and a
@@ -551,8 +567,23 @@ closed accordion question advertises credit while the warning sits in its hidden
   out a credit limit: "ja glem kredit grænse og det fint med fjerne gratis at blive medlem osv",
   README). The one-line point "Finansiering mulig" (trust band,
   dropdown) does not name the lender; on /priser and in the dropdown the financing copy beside it
-  does. The hero fact names it in its value, "Finansiering: Via Sundhed+" (was "Mulig" until
-  2026-12-01); it promises no credit, so it carries no approval wording.
+  does. (The treatment hero's fact "Finansiering: Via Sundhed+", "Mulig" until 2026-12-01, is
+  gone since 2026-12-03.)
+- /finansiering (the owner, 2026-12-03: "lave en hele side med det") follows the same rules and is
+  short: eyebrow "Betaling", H1 "Finansiering med Sundhed+", Alberte's `pricesPage.financing.text`
+  as the intro, the warning; "Hvad er en Sundhed+ Kredit?" with two sentences from the live
+  fillox.dk/finansiering (it works like an overdraft facility; Fillox works with Sundhed+, which
+  grants the credit) and "Har du spørgsmål om betalingen, så spørg i klinikken eller kontakt os.";
+  the side card "Ansøg om en Sundhed+ Kredit" with "Sundhed+ vurderer din ansøgning.", the warning
+  and "Ansøg hos Sundhed+" (the live page's application link, partner code S13336) + "Book tid".
+  Left out of the live page: "Det koster ikke noget at blive medlem …", "Få råd til …",
+  "fleksibel", "op til 72 måneder" (no figures), "rådighedsbeløb" and "kun betaler for den del af
+  kreditten, de tager i brug" (a cost claim Fillox cannot vouch for). No steps for how payment
+  works at the clinic (no source; the public booking offers no financing). Linked from the footer
+  strip, and as "Læs om finansiering →" (`pricesPage.financing.more`, one label) from the /priser
+  box and the dropdown teaser (which linked to /priser#finansiering until then). The legacy
+  /finansiering redirect to /priser#finansiering is gone: the address is the page (check:market
+  rule 25 fails when a redirect shadows a page).
 - No cost figures (rates, ÅOP, monthly amounts) are shown anywhere; adding any needs the lender's
   standard information and a legal check first.
 
@@ -1383,9 +1414,11 @@ same files next/font ships), loaded from `fillox.dk` with `fillox-dk.netlify.app
 source so the theme works before and after the domain move; `netlify.toml` sends
 `Access-Control-Allow-Origin` for Gecko's origin on `/fonts/*`.
 
-The footer shows the bordeaux logo (`site.brand.logoDark`, as the header). Its only button is the
-newsletter's "Tilmeld" (owner, round 4: two CTAs in the footer made no sense); booking is the
-third contact card ("Book online / Find en tid →", `content/layout.ts` → `footer.bookingCard`,
+The footer shows the bordeaux logo (`site.brand.logoDark`, as the header). Its only filled button is
+the newsletter's "Tilmeld" (owner, round 4: two CTAs in the footer made no sense); since 2026-12-03
+an outline button "Finansiering med Sundhed+" (→ /finansiering, with the credit warning beside it;
+see "Credit warning") stands above the footer links (the owner: "lave en knap i bunden hvor der står
+det med sundhed+"). Booking is the third contact card ("Book online / Find en tid →", `content/layout.ts` → `footer.bookingCard`,
 links to `/booking`) next to phone and e-mail. The sticky header keeps "Book tid".
 
 **Footer newsletter and Trustpilot strip** (owner, 2026-10; copy in `content/layout.ts` →

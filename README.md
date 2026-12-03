@@ -94,7 +94,12 @@ npm run build            # kører check:market først (prebuild)
   behandlingssiderne) nævner en anden klinik (også med små bogstaver, med eller uden mellemrum som
   "City 2", eller som "Frb" eller "Taastrup"), eller profilen ikke har kortet "Arbejder i";
 - der står æ, ø eller å i en streng i `app/`, `components/` eller `lib/` (tekst hører til i
-  `content/`; udviklerværktøjet i `components/dev/` er undtaget).
+  `content/`; udviklerværktøjet i `components/dev/` er undtaget);
+- skinbooster-behandlingsbilledet står andre steder end øverst på Skinbooster, eller billedet af
+  kvinden med håndspejlet andre steder end øverst på Lip filler og på ét forsidekort (regel 23);
+- en behandlingsside (ikke de lange sider) ikke har sine egne fire faktakort, eller de to første
+  ikke hedder det samme som på de andre sider ("Pris", "Varighed") (regel 24);
+- en gammel adresse i `content/redirects.ts` sender videre fra en side, der findes (regel 25).
 
 Klinikker uden Gecko-kalender-id vises som en note (ikke en fejl), og det samme gør
 Trustpilot-tallene i `config/site.ts`, når `trustpilot.checked` er mere end 60 dage gammel, og
@@ -523,6 +528,37 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       fejler, hvis et af de to billeder sættes på en anden side (håndspejlsbilledet må siden
       3/12-2026 også stå på forsidens lip filler-kort).
     - [ ] Bekræft, at de to klienters samtykke dækker hjemmesiden (deres ansigter ses).
+  - **Sundhed+-side og ens faktakort (3/12-2026)** (du: "Advarsel! Lån med omtanke – det koster
+    penge på Hage mm giver ikke mening … det vigtigt at den constency er der.. så synes jeg vi skal
+    lave en knap i bunden hvor der står det med sundhed+.. altså i foter. og lave en hele side med
+    det."):
+    - **Faktakortene**: Hage, Tindinger, Linjer og folder, Fillox Signatur og PolyPhil Hair viste
+      "Konsultation · Vagtlæge · Finansiering: Via Sundhed+" med advarslen under. Nu viser de som
+      alle andre sider pris, varighed, holdbarhed (PolyPhil Hair: antal behandlinger, som laser) og
+      restitution, og ingen behandlingsside nævner finansiering. `npm run check:market` (regel 24)
+      fejler, hvis en side mangler sine fire kort.
+      - Linjer og folder: ca. 20 min · ca. 4–6 mdr · stort set ingen (fra de gamle sider om
+        nasolabiale linjer og marionetlinjer på fillox.dk).
+      - Fillox Signatur: ca. 50 min · ca. 6–12 mdr · 3–5 dage (fra den gamle side om
+        ansigtskonturering: "Hævelse er almindelig i ca. 3-5 dage").
+      - [ ] **Forslag, bekræft:** Hage og Tindinger: ca. 30 min · ca. 9–12 mdr · stort set ingen
+            (tiden som kæbelinje; Alberte: "I områder som kindben og kæbelinje holder det ofte
+            9–12 måneder"). PolyPhil Hair: 30–40 min · 4 behandlinger · stort set ingen (de 4 fra
+            prislisten; tiden og restitutionen er PRF hårs, men PRF tager også blod, så PolyPhil er
+            måske kortere: hvad er PolyPhils egen tid?).
+    - **Footeren**: en knap "Finansiering med Sundhed+" med advarslen ved siden af (under den på
+      mobilen), over footerens links, på alle sider.
+    - **Ny side `/finansiering`** ("Finansiering med Sundhed+"), kort: Albertes Sundhed+-tekst,
+      advarslen, "Hvad er en Sundhed+ Kredit?" (den fungerer som en kassekredit, og det er
+      Sundhed+, der yder kreditten) og "Har du spørgsmål om betalingen, så spørg i klinikken eller
+      kontakt os." Ved siden af et kort med "Sundhed+ vurderer din ansøgning.", advarslen og
+      knapperne "Ansøg hos Sundhed+" (det gamle fillox.dk's link med jeres partnerkode) og "Book
+      tid". Bygger på den gamle fillox.dk/finansiering, uden "Det koster ikke noget …", "Få råd til
+      …", "op til 72 måneder" (ingen tal, som aftalt 2/12), "rådighedsbeløb" og "kun betaler for
+      den del af kreditten, de tager i brug" (en påstand om prisen, som I ikke kan stå inde for).
+      Den gamle adresse fillox.dk/finansiering er siden igen (den sendte videre til `/priser`
+      indtil nu). Sundhed+-boksen på `/priser` og kortet i "Priser"-menuen har begge linket "Læs
+      om finansiering →" til siden.
   - **Albertes gennemgang (3/12-2026, sendt videre af dig)**:
     - **Forsiden**: gruppebilledet står øverst i stedet for billedet af Alberte ("i lidt dårlig
       kvalitet"). Under "Vi forbedrer, vi forandrer ikke" viser lip filler-kortet kvinden med
@@ -1295,6 +1331,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         `content/pages/treatments.ts`; se "Blog" nedenfor)
   - [ ] `content/consent.ts`: cookiebanneret og afsnittet "13. Cookies" i privatlivspolitikken
         (nye tekster, se "Cookiebanner og måling" nedenfor)
+  - [ ] `content/pages/financing.ts` (`/finansiering`, 3/12-2026), `content/layout.ts` →
+        `footer.financing` (footerens knap) og `content/prices.ts` → `financing.more` ("Læs om
+        finansiering"): hele siden og de to tekster (ikke i designet)
   - [ ] `content/pages/jobs.ts` og `content/pages/creator.ts`: hele siderne (ikke i designet)
   - [ ] `content/pages/legal.ts`: meta-beskrivelser og "Juridisk"-eyebrow, og siden 26/11-2026 hele
         `/handelsbetingelser`, afsnit 14 i privatlivspolitikken og de nye sætninger i afsnit 12
@@ -2280,9 +2319,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       finansiering (1/12-2026, se "Rettet 1/12-2026"; `content/prices.ts` → `financing`). ÅOP
       (markedsføringsloven § 11 a): afklaret 1/12-2026, du skrev, at det "ikke er over de 25%".
       Åbent: långiverens juridiske navn (selskabet bag Sundhed+ Kredit), hvis det skal stå i
-      stedet for eller ud over "Sundhed+". (Faktakortet på Hage, Tindinger, Linjer og folder,
-      Fillox Signatur og PolyPhil Hair hedder siden 1/12-2026 "Finansiering: Via Sundhed+", så
-      långiveren også er nævnt dér.) Siden 2/12-2026 hedder boksen "Sundhed+" med Albertes tekst
+      stedet for eller ud over "Sundhed+". (Faktakortet "Finansiering: Via Sundhed+" på fem
+      behandlingssider fandtes 1/12–3/12-2026; nu nævner ingen behandlingsside finansiering, og
+      siden `/finansiering` fortæller om Sundhed+.) Siden 2/12-2026 hedder boksen "Sundhed+" med Albertes tekst
       (se "Rettet 2/12-2026 (Albertes rettelser)"). Afgjort 2/12-2026 (du: "ja glem kredit grænse
       og det fint med fjerne gratis at blive medlem osv"): sitet nævner ingen kreditgrænse, og
       hendes "Det er gratis at blive medlem af Sundhed+ og at ansøge om kredit." er ude for godt.
@@ -2464,9 +2503,9 @@ fakta ændret):
       Linjer og folder et andet behandlingsrum). Ét billede pr.
       klinik (liggende, mindst 1600 px) og gerne flere behandlingsbilleder.
 - [ ] **Faktabokse på fem sider** (Hage, Tindinger, Linjer og folder, Fillox Signatur, PolyPhil
-      Hair) viser "Konsultation: Gratis · Vagtlæge: 24/7 · Finansiering: Via Sundhed+", hvor de andre viser
-      varighed, holdbarhed og restitution. Tallene mangler (står også under Albertes rettelser).
-      Under kortene står kreditadvarslen (1/12-2026).
+      Hair): siden 3/12-2026 viser de pris, varighed, holdbarhed (PolyPhil: antal behandlinger) og
+      restitution som alle andre sider (se "Sundhed+-side og ens faktakort"). Bekræft de foreslåede
+      tal for Hage, Tindinger og PolyPhil Hair.
 - [ ] **Udsagn, der modsiger hinanden:** (1) priskortet "Konsultation & kontrol" hedder "Altid
       gratis", men har rækken "Specialist-tillæg … Efter aftale"; (2) båndet på /priser siger "Kun
       læger og sygeplejersker" over en liste med laser og hudbehandlinger; (3) kortet "Vagtlæge 24/7"
@@ -2631,11 +2670,14 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
       igen?" (ja, og prisen pr. område) og hendes "Hvorfor vælger nogle at få opløst læbefiller?".
       Skal prisen ind i hendes svar, så der kun er ét spørgsmål?
 - [ ] **Holdbarhed** for hage, tindinger, linjer og folder og Fillox Signatur (de har intet "Hvor
-      længe holder filler?" i dag). Tear trough og næsekorrektion: er ca. 6–12 måneder rigtigt? Deres
+      længe holder filler?" i dag; faktakortene viser siden 3/12-2026 holdbarhed: Linjer og folder
+      og Fillox Signatur fra det gamle site, Hage og Tindinger et forslag, se "Sundhed+-side og ens
+      faktakort"). Tear trough og næsekorrektion: er ca. 6–12 måneder rigtigt? Deres
       FAQ-svar er vores ("Under øjnene holder resultatet cirka 6–12 måneder.", "Ved næsekorrektion
       holder resultatet cirka 6–12 måneder.", fra sidernes fakta).
-- [ ] **De tre nye sider** har kun hendes korttekst og sidens fælles fillertekst og -FAQ:
-      behandlingstid, hvem der udfører behandlingen, og egne spørgsmål mangler.
+- [ ] **De tre nye sider** har hendes korttekst, sidens fælles fillertekst og -FAQ og (siden
+      3/12-2026) faktakort med behandlingstid (Linjer og folder og Fillox Signatur fra det gamle
+      site, Tindinger et forslag): hvem der udfører behandlingen, og egne spørgsmål mangler.
 - [ ] **To "Signatur"-behandlinger**: "Fillox Signatur" (ansigtskonturering) og "Signatur
       ansigtsbehandling" (Dr. Dennis Gross; på `/priser` "Signatur · Dr. Dennis Gross"). Siden hedder
       derfor "Fillox Signatur – ansigtskonturering". Skal en af dem omdøbes?
@@ -2808,7 +2850,12 @@ og sitemap bygges af. Ændr begge — `check:market` fejler, hvis de ikke passer
 | `app/booking` | beslutning: behold `/booking`, eller `/book-time` som på den nuværende fillox.no |
 
 Resten (`behandlinger`, `behandlere`, `klinikker`, `kontakt`, `priser`, `blog`,
-`ledige-stillinger`, `content-creator`) er de samme ord på norsk. Sidetitler, H1'er og
+`ledige-stillinger`, `content-creator`) er de samme ord på norsk. `app/finansiering` (samme ord
+på norsk) handler om Sundhed+, en dansk långiver: skriv
+`content/pages/financing.ts` om til fillox.no's finansiering (eller fjern siden, ruten og
+footerens knap, `content/layout.ts` → `footer.financing`, og linket `content/prices.ts` →
+`financing.more`, som `/priser`-boksen og "Priser"-menuen bruger), og tjek advarslen efter norske
+regler. Sidetitler, H1'er og
 sektion-id'er kommer fra `content/`. `app/behandlinger/for-maend` og `app/behandlinger/fillers`
 (`routes.men`, `routes.fillers`) er faste mapper inde i behandlingerne: omdøb `for-maend` (fx
 `for-menn`), og oversæt fillersidens tekst i `content/pages/fillers.ts` (Albertes danske tekster).

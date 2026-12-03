@@ -10,6 +10,7 @@ import { layoutCopy } from "@/content/layout";
 import { footerNav, legalNav } from "@/content/navigation";
 import { routes } from "@/content/routes";
 import { ui } from "@/content/ui";
+import { buttonClasses } from "@/components/ui";
 import { containerClasses } from "@/components/ui/Container";
 import { FooterNewsletter } from "./FooterNewsletter";
 import { FooterTrust } from "./FooterTrust";
@@ -88,10 +89,11 @@ function ContactCardLink({ card }: { card: ContactCard }) {
  * like the page, opened by a hairline and set on the content gutter like the header, so its text
  * lines up with every section's; the beige is in its cards (`footer-card` = sand). Tokens in
  * app/globals.css (`--color-footer*`), espresso text, the dark logo and the accent button: newsletter signup (owner, 2026-10; `FooterNewsletter`, whose
- * "Tilmeld" is the footer's only button); contact band with three equal cards: phone, e-mail and
+ * "Tilmeld" is the footer's only filled button); contact band with three equal cards: phone, e-mail and
  * online booking ("Book online · Find en tid →", owner 2026-10: two buttons in the footer made no
  * sense, the header keeps its sticky "Book tid"); logo + tagline; one column per clinic; footer
- * links; copyright + legal links + the "Cookieindstillinger" button (reopens the cookie banner,
+ * links, with the financing strip above them (an outline button to /finansiering and the credit
+ * warning, 2026-12-03); copyright + legal links + the "Cookieindstillinger" button (reopens the cookie banner,
  * components/consent); the Trustpilot strip (owner, 2026-10; `FooterTrust`). Spans the
  * fluid site canvas with the content gutter (like the header), its fr-based grids spread with the
  * width.
@@ -184,6 +186,19 @@ export function Footer() {
             align center"; it was links left, legal right). 28px between the rows keeps their 44px hit
             areas from overlapping. */}
         <div className="flex flex-col gap-[22px] lg:items-center lg:gap-y-7 lg:pt-7">
+          {/* Financing (the owner, 2026-12-03): a button to /finansiering with the credit warning
+              beside it from 1024px (centred, as the rows under it) and under it below, on a hairline
+              like every footer section on a phone. The outline pill keeps the newsletter's "Tilmeld"
+              the only filled button. Not prefetched, as the footer links. */}
+          <div className="flex flex-col items-start gap-3 border-t border-footer-line pt-[22px] lg:flex-row lg:items-center lg:justify-center lg:gap-5 lg:border-0 lg:pt-0">
+            {/* NavLink: aria-current="page" on /finansiering, as the footer's other links. */}
+            <NavLink href={routes.financing} prefetch={false} className={buttonClasses({ variant: "outline", size: "xs" })}>
+              {layoutCopy.footer.financing.label}
+            </NavLink>
+            <p className="text-small leading-[1.6] font-semibold text-pretty text-on-footer">
+              {layoutCopy.footer.financing.warning}
+            </p>
+          </div>
           {/* Below lg the links are 44px rows (touch targets) with no gap; the padding above and the
               negative margin below keep the first and last line where the design has them. From lg
               (one row) an invisible after: box enlarges each link's hit area to 44px high and 8px wider on each side. */}

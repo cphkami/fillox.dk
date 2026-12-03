@@ -1,4 +1,4 @@
-import { ButtonLink, Eyebrow, Photo, ResponsiveText, containerClasses } from "@/components/ui";
+import { ArrowLink, ButtonLink, Eyebrow, Photo, ResponsiveText, containerClasses } from "@/components/ui";
 import type { ImageRef, Link } from "@/content/types";
 import { cn } from "@/lib/cn";
 
@@ -13,6 +13,8 @@ type FinancingBoxProps = {
   /** Credit warning under the text, at every width (content/prices.ts → creditWarning). */
   warning: string;
   cta: Link;
+  /** Arrow link to the page about the financing (/finansiering, 2026-12-03). */
+  more: Link;
   image: ImageRef;
 };
 
@@ -22,6 +24,8 @@ type FinancingBoxProps = {
  * Tablet (768–1023px): the photo sits under the text in a landscape crop, because a
  * half-width column would be portrait and cut the wide wall logo.
  * Mobile (mp): sand card with heading, short text and a full-width accent button.
+ * The arrow link to /finansiering (`more`, 2026-12-03): beside the button from 768px, under it on
+ * the mobile card.
  * Type: the H2 is the heading face (`text-heading` on sand, `text-on-band` on the band), the text
  * Figtree (`text-muted` / `text-band-body`); the button is the primary (accent) pill everywhere.
  * The H2 is balanced (`text-balance`): the lender's name since 2026-12-02 ("Sundhed+", one
@@ -47,7 +51,7 @@ type FinancingBoxProps = {
  * slot's width: sharp at 1x, soft on a 2× screen from ~1024px; a larger original would fix that
  * without any code change.
  */
-export function FinancingBox({ id, eyebrow, title, text, textShort, warning, cta, image }: FinancingBoxProps) {
+export function FinancingBox({ id, eyebrow, title, text, textShort, warning, cta, more, image }: FinancingBoxProps) {
   const titleId = `${id}-title`;
   return (
     <section id={id} aria-labelledby={titleId} className={cn(containerClasses("surface"), "pt-6 md:pt-0")}>
@@ -71,9 +75,19 @@ export function FinancingBox({ id, eyebrow, title, text, textShort, warning, cta
           <ButtonLink href={cta.href} size="lg" fullWidth className="md:hidden">
             {cta.label}
           </ButtonLink>
-          <ButtonLink href={cta.href} size="mdTight" className="self-start max-md:hidden">
-            {cta.label}
-          </ButtonLink>
+          {/* From 768px the arrow link sits beside the button (centred on it); below, under the
+              full-width button, in the sand card's accent. */}
+          <div className="flex items-center gap-6 max-md:hidden">
+            <ButtonLink href={cta.href} size="mdTight">
+              {cta.label}
+            </ButtonLink>
+            <ArrowLink href={more.href} tone="band">
+              {more.label}
+            </ArrowLink>
+          </div>
+          <ArrowLink href={more.href} className="self-start md:hidden">
+            {more.label}
+          </ArrowLink>
         </div>
         <Photo
           image={image}

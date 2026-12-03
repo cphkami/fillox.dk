@@ -6,7 +6,7 @@
 import { site } from "@/config/site";
 import { routes } from "./routes";
 import { photos } from "./photos";
-import { laserOnlineBookingNote } from "./prices";
+import { creditWarning, laserOnlineBookingNote } from "./prices";
 
 export const layoutCopy = {
   meta: {
@@ -54,11 +54,6 @@ export const layoutCopy = {
       [routes.clinics]: [routes.clinics],
       [routes.about]: [routes.about, routes.practitioners, routes.contact, routes.jobs],
     } as Record<string, string[]>,
-    /** Desktop "Priser" dropdown (categories, trust points and financing copy come from content/prices.ts). */
-    pricesMenu: {
-      // TODO: copy review (not in the design)
-      financingCta: "Læs om finansiering",
-    },
   },
 
   mobileMenu: {
@@ -90,13 +85,26 @@ export const layoutCopy = {
      * The third contact card next to "Ring til os" / "Skriv til os" (content/ui.ts → callUs,
      * writeUs), linking to the booking page (config/site.ts → booking.href). Owner, 2026-10: the
      * footer had two buttons ("Tilmeld" and "Book tid"); booking is now one of three equal ways
-     * to reach Fillox, so the newsletter's "Tilmeld" is the footer's only button. The arrow is
-     * added by the component.
+     * to reach Fillox, so the newsletter's "Tilmeld" is the footer's only filled button (the
+     * financing strip's button, 2026-12-03, is an outline pill). The arrow is added by the
+     * component.
      */
     // TODO: copy review (owner's request, not in the design)
     bookingCard: {
       label: "Book online",
       value: "Find en tid",
+    },
+
+    /**
+     * Financing strip above the footer links, on every page (the owner, 2026-12-03: "lave en knap i
+     * bunden hvor der står det med sundhed+.. altså i foter"): a button to /finansiering
+     * (routes.financing; the page's H1) and, beside it, the credit warning: every mention of
+     * financing carries it (content/prices.ts → creditWarning).
+     */
+    // TODO: copy review (2026-12-03)
+    financing: {
+      label: "Finansiering med Sundhed+",
+      warning: creditWarning,
     },
 
     /**

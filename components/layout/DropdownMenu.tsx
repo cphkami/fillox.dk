@@ -115,7 +115,7 @@ export function LinksDropdown({
 /**
  * Desktop "Priser" dropdown: the price categories (eyebrow, title, lowest price) linking to
  * their card on the prices page, "Se alle priser →", and a sand side card (the mega menu's
- * promo-card style) with the trust points and a financing teaser linking to the financing box.
+ * promo-card style) with the trust points and a financing teaser linking to /finansiering.
  * The teaser ends with the credit warning (owner 2026-12-01, content/prices.ts → creditWarning):
  * a paragraph of its own before the link, 14px semibold ink (the dropdowns' fixed sizes), so it
  * reads as part of the offer, not as fine print. The teaser (since 2026-12-02 the title "Sundhed+"

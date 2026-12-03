@@ -12,7 +12,7 @@ type TextPageProps = {
 };
 
 /**
- * Simple text page (terms, privacy, jobs, content creator): sand hero, a readable
+ * Simple text page (terms, privacy, jobs, content creator, financing): sand hero, a readable
  * text column (max 720px; prose max 52ch ≈ 74 characters, see TextBlocks) and a sticky CTA
  * card on the right from 1024px.
  * Below 1024px the CTA card follows the text. The text lines up with the hero text

@@ -1,6 +1,5 @@
 import type { AboutBlock, FaqItem, ImageRef, Link } from "../types";
 import { site } from "@/config/site";
-import { creditWarning } from "../prices";
 import { routes } from "../routes";
 import { ui } from "../ui";
 import { blogPage } from "./blog";
@@ -22,15 +21,6 @@ const withName = (prefix: string) => (name: string) => `${prefix} ${name}`;
 
 /** A group of rows in a treatment's price list (treatmentPage.prices.groups). */
 export type PriceGroupCopy = { title: string; note?: string; labels: string[] };
-
-/**
- * The hero's financing fact (`fallbackFacts`). Wherever a hero's facts include it, the credit
- * warning `financingFactNote` is shown under them (components/treatment/treatmentView.ts).
- * The value names the lender, as the /priser box and the "Priser" dropdown do (Forbrugerombuds-
- * mandens vejledning 4.7; it was "Mulig" until 2026-12-01). It promises no credit, so it needs no
- * approval wording of its own. TODO: copy review (2026-12-01)
- */
-const financingFact = { label: "Finansiering", value: "Via Sundhed+" };
 
 export const treatmentPage = {
   /**
@@ -237,7 +227,8 @@ export const treatmentPage = {
      * on call 24/7 (fillox.dk front page). No question about instalments (2026-12-01; the owner
      * agreed): a closed accordion question advertises credit while the credit warning it needs
      * (content/prices.ts → creditWarning) is hidden in the closed answer. Financing is on /priser
-     * (`pricesPage.financing`) and in the hero's facts, both with the warning shown.
+     * (`pricesPage.financing`), on /finansiering and in the footer strip, each with the warning
+     * shown (the hero's financing fact is gone since 2026-12-03).
      */
     fallback: [
       {
@@ -277,25 +268,6 @@ export const treatmentPage = {
     const full = `${priced} Konsultation og kontrol er altid gratis.`;
     return full.length <= 160 ? full : priced;
   },
-
-  /**
-   * Fact cards for treatments without `detail.facts`. `price` is "fra 999 kr".
-   * Values are the design's trust chips (6b), also stated on the live fillox.dk: gratis
-   * konsultation, vagtlæge 24/7, finansiering.
-   */
-  fallbackFacts: (price?: string) => [
-    ...(price ? [{ label: "Pris", value: price }] : []),
-    { label: "Konsultation", value: "Gratis" },
-    { label: "Vagtlæge", value: "24/7" },
-    financingFact,
-  ],
-
-  financingFact,
-  /**
-   * Line under the hero's fact cards whenever they include `financingFact` ("Finansiering:
-   * Mulig"): the credit warning (owner 2026-12-01, `creditWarning` in content/prices.ts).
-   */
-  financingFactNote: creditWarning,
 
   /**
    * "Om behandlingen" band for treatments without `detail.about`. The first paragraph is

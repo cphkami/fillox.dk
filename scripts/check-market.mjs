@@ -139,6 +139,15 @@
  *     `klientSpejl` (a client right after lip filler) the lip filler page's hero and, since
  *     2026-12-03, the home page's "Lip filler" card (Alberte), nothing else: no other treatment,
  *     category image, post or page copy uses either.
+ * 24. every treatment page that is not long-form has its own four hero facts (`detail.facts`),
+ *     the first two labelled as on every other page (price, duration): the owner, 2026-12-03, "det
+ *     vigtigt at den constency er der" (five pages showed the template's "Konsultation · Vagtlæge ·
+ *     Finansiering" instead, with the credit warning under it; that fallback is gone); a
+ *     long-form page sets none (it would not be shown).
+ * 25. no legacy redirect (content/redirects.ts) shadows a page: next.config.ts → redirects() runs
+ *     before the file system, so a redirect from a route, a treatment, a practitioner or a post
+ *     would make the page unreachable (/finansiering redirected to /priser until it became a page,
+ *     2026-12-03).
  *
  * Notes (never fail the build): clinics without a Gecko calendar id (7), Trustpilot numbers
  * in config/site.ts last checked more than 60 days ago (11), a form that is still at Netlify
@@ -1555,6 +1564,45 @@ const { securityHeaders, cspDirectives, cspHeaderName } = await importTs("config
     }
     if (practitioner && owner?.detail?.practitionerSlug !== practitioner) {
       errors.push(`content/treatments.ts "${slug}": photos.${key} shows ${practitioner}, so practitionerSlug must be "${practitioner}" (rule 23)`);
+    }
+  }
+}
+
+// 24. Every template treatment page has its own four hero facts, the first two labelled alike.
+{
+  for (const treatment of treatments) {
+    if (treatment.detail?.sections?.length && treatment.detail.facts?.length) {
+      errors.push(`content/treatments.ts "${treatment.slug}": hero facts on a long-form page are not shown (rule 24)`);
+    }
+  }
+  const template = treatments.filter((treatment) => !treatment.detail?.sections?.length);
+  const reference = template.find((treatment) => treatment.detail?.facts?.length === 4)?.detail.facts;
+  for (const treatment of template) {
+    const facts = treatment.detail?.facts ?? [];
+    if (facts.length !== 4) {
+      errors.push(`content/treatments.ts "${treatment.slug}": ${facts.length} hero facts; every treatment page has its own four (rule 24)`);
+    } else if (reference && [0, 1].some((i) => facts[i].label !== reference[i].label)) {
+      errors.push(
+        `content/treatments.ts "${treatment.slug}": hero facts start "${facts[0].label}, ${facts[1].label}", ` +
+          `the other pages "${reference[0].label}, ${reference[1].label}" (rule 24)`,
+      );
+    }
+  }
+}
+
+// 25. No redirect shadows a page (next.config.ts → redirects() runs before the file system).
+{
+  const pages = new Set([
+    ...routePaths,
+    ...treatments.map((treatment) => `${routes.treatments}/${treatment.slug}`),
+    ...team.map((member) => `${routes.practitioners}/${member.slug}`),
+    ...blog.allPosts.map((post) => `${routes.blog}/${post.slug}`),
+  ]);
+  for (const { source, destination } of legacyRedirects) {
+    const escaped = source.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
+    const pattern = new RegExp(`^${escaped.replace(/:[A-Za-z_]\w*\*/g, ".*").replace(/:[A-Za-z_]\w*/g, "[^/]+")}/?$`);
+    for (const page of pages) {
+      if (pattern.test(page)) errors.push(`redirect ${source} → ${destination} shadows the page ${page}: remove the redirect (rule 25)`);
     }
   }
 }

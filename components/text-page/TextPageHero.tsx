@@ -57,6 +57,19 @@ export function TextPageHero({ hero, titleId }: TextPageHeroProps) {
               {hero.intro}
             </p>
           ) : null}
+          {/* A line set apart (the credit warning on /finansiering): the intro's size and measure,
+              semibold in the heading colour, so it never reads as fine print or smaller than the
+              text it follows (as in the /priser box). */}
+          {hero.note ? (
+            <p
+              className={cn(
+                "mt-3 text-[16px] leading-[1.6] font-semibold text-pretty text-heading md:mt-4 md:max-w-[52ch] md:text-lead",
+                !image && "md:mx-auto",
+              )}
+            >
+              {hero.note}
+            </p>
+          ) : null}
         </div>
         {image ? (
           <Photo

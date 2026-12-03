@@ -305,7 +305,11 @@ export type Treatment = {
     intro?: string[];
     /** Hero photo; defaults to the category's (content/pages/treatments.ts → categoryImages). */
     heroImage?: ImageRef;
-    /** Pris, Varighed, Holdbarhed, Udføres af. Omitted: the shared fallback facts (none on a long-form page). */
+    /**
+     * Four hero facts, the first two "Pris" and "Varighed" (then e.g. Holdbarhed / Behandlinger and
+     * Restitution / Udføres af). Required on every template page (check:market rule 24; no fallback
+     * since 2026-12-03); a long-form page has none.
+     */
     facts?: { label: string; value: string }[];
     /**
      * Hero button. Template pages default to "Book tid" (booking); a long-form page shows one only
@@ -754,8 +758,22 @@ export type TextBlock =
 /** Copy for a text page: hero, body blocks and an optional CTA card beside the text. */
 export type TextPageContent = {
   meta: { title: string; description: string };
-  hero: { eyebrow?: string; title: string; intro?: string; image?: ImageRef };
+  hero: {
+    eyebrow?: string;
+    title: string;
+    intro?: string;
+    /** A line set apart under the intro (semibold, heading colour): the credit warning on /finansiering. */
+    note?: string;
+    image?: ImageRef;
+  };
   body: TextBlock[];
   /** CTA card (desktop: sticky beside the text; mobile: after it). The first action is the primary button. */
-  aside?: { eyebrow?: string; title: string; text?: string; actions: Link[] };
+  aside?: {
+    eyebrow?: string;
+    title: string;
+    text?: string;
+    /** A semibold line under the text (the credit warning next to /finansiering's application button). */
+    note?: string;
+    actions: Link[];
+  };
 };

@@ -41,6 +41,12 @@ export const routes = {
   newHere: "/ny-hos-fillox",
   practitioners: "/behandlere",
   prices: "/priser",
+  /**
+   * "Finansiering med Sundhed+" (content/pages/financing.ts; the owner, 2026-12-03: "lave en hele
+   * side med det"), linked from the footer, the /priser box and the "Priser" dropdown. The legacy
+   * fillox.dk address: it redirected to the /priser box until that day.
+   */
+  financing: "/finansiering",
   clinics: "/klinikker",
   about,
   /** Team section on the about page. */

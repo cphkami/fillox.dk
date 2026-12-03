@@ -78,7 +78,8 @@ import { site } from "@/config/site";
  * hub and in README → "Rettet 2/12-2026 (Albertes rettelser)").
  *
  * Without a live page (minimal content, generic fallbacks): hage, polyphil-hair, and the three new
- * filler pages (their one-liner is Alberte's card text). Copy marked
+ * filler pages (their one-liner is Alberte's card text). Since 2026-12-03 each has its own hero
+ * facts (`fillerFacts`; PolyPhil Hair's in its entry), partly proposals for Fillox to confirm. Copy marked
  * `// TODO: copy review` is not from the design, the live site or the owner's documents and needs
  * a review by Fillox before launch.
  */
@@ -429,6 +430,32 @@ const fillerFaq = {
 /** Alberte's intervals (see `fillerFaq.longevity`). */
 const LIPS_LAST = "I læberne holder resultatet typisk 6–9 måneder.";
 const CHEEKS_JAW_LAST = "I områder som kindben og kæbelinje holder det ofte 9–12 måneder.";
+
+/**
+ * Hero facts of the filler pages that had none until 2026-12-03 (hage, tindinger, linjer og folder,
+ * Fillox Signatur), so every treatment page shows price, duration, longevity and recovery (the
+ * owner: "måske tid det tager osv ligesom med lip filler osv? det vigtigt at den constency er
+ * der"; their fallback facts ended in "Finansiering: Via Sundhed+" and the credit warning, which
+ * "giver ikke mening" there). Labels as on kindben and kæbelinje. Sources, per page:
+ * - linjer og folder: the live fillox.dk/fillers/nasolabiale-linjer and /marionettelinjer
+ *   (fetched 2026-12-03): "behandlingstid Ca. 20 minutter", "Restitutionstid Ingen reel
+ *   restitutionstid", "Varighed Cirka 4-6 måneder" (both pages alike);
+ * - Fillox Signatur: the live fillox.dk/fillers/ansigtskonturering (the 4 ml package): "Ca. 50
+ *   minutter", "Hævelse er almindelig i ca. 3-5 dage" ("3–5 dage": a range without "ca.", as the
+ *   other recovery values), "Cirka 6-12 måneder";
+ * - hage and tindinger: no live page and no interval from Alberte. PROPOSALS, to be confirmed by
+ *   Fillox (README): kæbelinje's duration ("ca. 30 min", from the live kæbelinje page) and
+ *   Alberte's interval for "områder som kindben og kæbelinje" (9–12 months), both deep, structural
+ *   areas like these.
+ * "Ingen reel restitutionstid" is "Stort set ingen" here, as on kindben and kæbelinje, whose live
+ * pages said the same. TODO: copy review (2026-12-03)
+ */
+const fillerFacts = (slug: string, duration: string, longevity: string, recovery: string) => [
+  { label: "Pris", value: from(lowestListPrice(slug)) },
+  { label: "Varighed", value: duration },
+  { label: "Holdbarhed", value: longevity },
+  { label: "Restitution", value: recovery },
+];
 
 /**
  * FAQ of the filler pages without one of their own (hage, tindinger, linjer-og-folder,
@@ -1043,10 +1070,12 @@ export const treatments: Treatment[] = [
     short: "Filler, der kan give hagen mere form og balance i profilen.", // TODO: copy review (no live page)
     // The before/after pairs (the first from Kæbelinje, Alberte 2026-11-26: "før/efter billede af
     // hage"; the second from "Filler Hage", 2026-12-02) and
-    // the filler FAQ's Revanesse® question (`fillerFaqFallback`); hero, facts, "Om behandlingen" and
+    // the filler FAQ's Revanesse® question (`fillerFaqFallback`); hero, "Om behandlingen" and
     // prices stay the template's fallbacks (no `lead`: the one-liner, and the shared meta description
-    // with the price). TODO: copy review (2026-11-26, Alberte)
+    // with the price). Facts since 2026-12-03 (`fillerFacts`: a proposal, no source for hage).
+    // TODO: copy review (2026-11-26, Alberte)
     detail: {
+      facts: fillerFacts("hage", "ca. 30 min", "ca. 9–12 mdr", "Stort set ingen"),
       ...chinResults,
       ...sharedFillerFaq,
     },
@@ -1206,10 +1235,12 @@ export const treatments: Treatment[] = [
    * Each `short` is her card text, verbatim: the hero lead and the fillers page's card
    * (content/pages/fillers.ts; until 2026-11-28 also the first sentence of "Om behandlingen", right
    * under the hero that had just said it). Everything else is the template's
-   * fallback for fillers (facts, "Om behandlingen", closing band; content/pages/treatments.ts), and
-   * the FAQ is the shared one plus the Revanesse® question (`fillerFaqFallback`): no behandlingstid,
-   * holdbarhed or "Hvor længe holder filler?" of their own until Fillox documents them (README; Alberte
-   * gave intervals only for lips, kindben and kæbelinje). Prices:
+   * fallback for fillers ("Om behandlingen", closing band; content/pages/treatments.ts), except the
+   * hero facts (`fillerFacts`, since 2026-12-03: the live pages' figures for linjer og folder and
+   * Fillox Signatur, a proposal for tindinger), and the FAQ is the shared one plus the Revanesse®
+   * question (`fillerFaqFallback`): no "Hvor længe holder filler?" of their own until Fillox
+   * documents the intervals (README; Alberte gave intervals only for lips, kindben and kæbelinje).
+   * Prices:
    * the price-list rows tagged with the slug (content/prices.ts), never typed here.
    * TODO: copy review (2026-11-26, Alberte)
    */
@@ -1220,7 +1251,11 @@ export const treatments: Treatment[] = [
     categorySlug: "fillers",
     priceFrom: lowestListPrice("tindinger"),
     short: "Genskab fylde ved tindingerne, og blødgør overgangen mellem pande og kindben.",
-    detail: sharedFillerFaq,
+    detail: {
+      // A proposal (`fillerFacts`: no source for tindinger). TODO: copy review (2026-12-03)
+      facts: fillerFacts("tindinger", "ca. 30 min", "ca. 9–12 mdr", "Stort set ingen"),
+      ...sharedFillerFaq,
+    },
   },
   {
     // Marionetlinjer and nasolabiale folder (the price list's "Marionetlinjer" and "Nasolabiale
@@ -1237,6 +1272,8 @@ export const treatments: Treatment[] = [
       // pages show the clinic's other empty room since 2026-12-03 (categoryImages). TODO: copy
       // review (image choice)
       heroImage: photos.behandlingsrum3,
+      // The live nasolabiale-linjer and marionettelinjer pages (`fillerFacts`).
+      facts: fillerFacts("linjer-og-folder", "ca. 20 min", "ca. 4–6 mdr", "Stort set ingen"),
       ...sharedFillerFaq,
     },
   },
@@ -1257,6 +1294,8 @@ export const treatments: Treatment[] = [
       "Ansigtskonturering med en individuel plan, hvor vi ser på flere områder i sammenhæng og diskret genskaber volumen og fremhæver konturer.",
     detail: {
       headingAccent: "ansigtskonturering",
+      // The live ansigtskonturering page (`fillerFacts`): its swelling "i ca. 3-5 dage".
+      facts: fillerFacts("ansigtskonturering", "ca. 50 min", "ca. 6–12 mdr", "3–5 dage"),
       ...sharedFillerFaq,
     },
   },
@@ -2058,6 +2097,21 @@ export const treatments: Treatment[] = [
     categorySlug: "hartab",
     priceFrom: lowestListPrice("polyphil-hair"),
     short: "Behandlingskur med polynukleotider til hovedbunden ved tyndt hår.", // TODO: copy review (no live page)
+    detail: {
+      // Since 2026-12-03 its own facts, as every treatment page (the fallback ended in "Finansiering:
+      // Via Sundhed+" and the credit warning; the owner: "giver ikke mening"). A course, so the laser
+      // pages' "Behandlinger" in place of longevity: the price list's package, "PolyPhil Hair · 4
+      // behandlinger" (content/prices.ts). Duration and recovery are PROPOSALS, PRF hår's (the other
+      // injection treatment of the scalp: "30–40 min", "Stort set ingen"; PRF also draws blood, so
+      // PolyPhil may be shorter), for Fillox to replace with PolyPhil's own (README).
+      // TODO: copy review (2026-12-03)
+      facts: [
+        { label: "Pris", value: from(lowestListPrice("polyphil-hair")) },
+        { label: "Varighed", value: "30–40 min" },
+        { label: "Behandlinger", value: "4" },
+        { label: "Restitution", value: "Stort set ingen" },
+      ],
+    },
   },
   // For mænd: the live site has no pages of their own; facts from the treatment they are a variant of.
   // (The men's wrinkle treatment is the rynkebehandling hub: content/navigation.ts, content/pages/men.ts.)

@@ -25,6 +25,10 @@ export function TextPageAside({ aside, titleId, className }: TextPageAsideProps)
       </h2>
       {/* Balanced: in the narrow side column `text-pretty` still left "behandlere." alone. */}
       {aside.text ? <p className="mt-2 text-body leading-[1.65] text-balance text-muted md:leading-[1.75]">{aside.text}</p> : null}
+      {/* The credit warning next to /finansiering's application button: semibold, heading colour. */}
+      {aside.note ? (
+        <p className="mt-2 text-body leading-[1.65] font-semibold text-balance text-heading md:leading-[1.75]">{aside.note}</p>
+      ) : null}
       <div className="mt-5 flex flex-col gap-2.5 md:mt-6 md:flex-row md:flex-wrap lg:flex-col">
         {aside.actions.map((action, i) => (
           <ButtonLink

@@ -1,6 +1,7 @@
 import type { ImageRef, Link, PriceValue } from "./types";
 import { site } from "@/config/site";
 import { photos } from "./photos";
+import { routes } from "./routes";
 
 /**
  * Priser page (design 6b desktop, mp mobile).
@@ -66,12 +67,16 @@ export const withLaserBookingNote = (text: string) => [text, laserOnlineBookingN
  * dash with a no-break space before it, so the dash never starts a line, and one in "koster
  * penge", so "penge." never sits alone on a line.
  *
- * The four places (ARCHITECTURE.md → "Credit warning"): the /priser financing box
+ * The places (ARCHITECTURE.md → "Credit warning"): the /priser financing box
  * (`pricesPage.financing.warning`) and trust band (`pricesPage.trustNote`, a line under the
  * points, one of them "Finansiering mulig"), the desktop "Priser" dropdown's financing teaser
- * (components/layout/menuData.ts), and on the treatment pages under the hero's facts when they
- * show "Finansiering: Via Sundhed+" (content/pages/treatments.ts). Any new mention of instalments or
- * financing takes this line too, and copy that explains the financing names the lender and the
+ * (components/layout/menuData.ts), the footer's financing strip on every page (content/layout.ts →
+ * footer.financing, 2026-12-03) and /finansiering (content/pages/financing.ts: under the intro, in
+ * the side card and in the meta description). Until 2026-12-03 also under the hero facts of five
+ * treatment pages that showed "Finansiering: Via Sundhed+"; the owner: "Advarsel! Lån med omtanke –
+ * det koster penge på Hage mm giver ikke mening", so no treatment page mentions financing any more
+ * (their facts are duration, longevity or the number of treatments, and recovery, as on the others). Any new mention of
+ * instalments or financing takes this line too, and copy that explains the financing names the lender and the
  * credit approval (see `pricesPage.financing`). No cost figures are shown anywhere.
  */
 export const creditWarning = "Advarsel! Lån med omtanke – det koster penge.";
@@ -427,7 +432,7 @@ export const pricesPage = {
    */
   rowLinkContext: (cardTitle: string) => ` (${cardTitle.toLocaleLowerCase(site.locale)})`,
   financing: {
-    /** Anchor id (legacy /finansiering redirects to /priser#finansiering). */
+    /** Anchor id (legacy /finansiering redirected to /priser#finansiering until it became a page, 2026-12-03). */
     id: "finansiering",
     eyebrow: "Finansiering",
     /*
@@ -462,6 +467,13 @@ export const pricesPage = {
     /** Under the text at every width, also in the "Priser" dropdown's teaser (see `creditWarning`). */
     warning: creditWarning,
     cta: { label: "Book tid", href: site.booking.href } satisfies Link,
+    /**
+     * The page about Sundhed+ (routes.financing, 2026-12-03): an arrow link beside the button, and
+     * the "Priser" dropdown teaser's link (one wording for both, the dropdown's "Læs om
+     * finansiering" since 2026-11; it fits the dropdown's 188px column).
+     */
+    // TODO: copy review (2026-12-03)
+    more: { label: "Læs om finansiering", href: routes.financing } satisfies Link,
     // A practitioner reading a leaflet (content/photos.ts; hidden below 768px).
     // TODO: copy review (image choice + alt text)
     image: photos.behandlerFolder satisfies ImageRef,

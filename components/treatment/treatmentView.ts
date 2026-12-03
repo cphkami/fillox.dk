@@ -77,11 +77,6 @@ export type TreatmentView = {
     intro?: string[];
     image: ImageRef;
     facts: Fact[];
-    /**
-     * Line under the facts: the credit warning, set only when the facts include the financing fact
-     * (copy.financingFact, "Finansiering: Via Sundhed+"; owner 2026-12-01, content/prices.ts → creditWarning).
-     */
-    factsNote?: string;
     /** Always on template pages ("Book tid"); on a long-form page only when the content sets one. */
     primaryCta?: Link;
     secondaryCta?: Link;
@@ -422,9 +417,13 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
       }
     : undefined;
 
-  /* Hero facts; any that name financing ("Finansiering: Via Sundhed+") carry the credit warning. */
-  const facts = d?.facts?.length ? d.facts : longform ? [] : copy.fallbackFacts(priceFromText);
-  const mentionsFinancing = facts.some((f) => f.label === copy.financingFact.label);
+  /*
+   * Hero facts: the page's own four (check:market rule 24: every template page has them, the first
+   * two labelled alike); none on a long-form page. Until 2026-12-03 a page without facts showed the
+   * fallback "Konsultation · Vagtlæge · Finansiering: Via Sundhed+" with the credit warning under it
+   * (the owner: "giver ikke mening" on a treatment page).
+   */
+  const facts = longform ? [] : (d?.facts ?? []);
 
   const faqIsOwn = Boolean(d?.faq?.length) && !d?.faqShared;
   const faq = d?.faq?.length ? d.faq : longform ? undefined : copy.faq.fallback;
@@ -471,7 +470,6 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
       intro: d?.intro,
       image: d?.heroImage ?? copy.categoryImages[treatment.categorySlug] ?? copy.defaultImage,
       facts,
-      factsNote: mentionsFinancing ? copy.financingFactNote : undefined,
       primaryCta: d?.primaryCta ?? (longform ? undefined : { label: ui.bookCta, href: bookHref }),
       secondaryCta: d?.secondaryCta ?? (longform ? undefined : copy.hero.secondaryCta),
       jump: d?.jumpLabel && jumpLinks.length ? { label: d.jumpLabel, links: jumpLinks } : undefined,

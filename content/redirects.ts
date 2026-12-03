@@ -6,7 +6,8 @@
  * Source list: https://fillox.dk/wp-sitemap.xml (pages + users sitemaps, fetched
  * 2026-09-30) plus links found in the live menus and a few known old slugs.
  * Paths that exist unchanged in the new site are NOT redirected:
- * /, /priser, /booking, /om-os, /kontakt, /handelsbetingelser, /privatlivspolitik.
+ * /, /priser, /booking, /om-os, /kontakt, /handelsbetingelser, /privatlivspolitik and /finansiering
+ * (a page again since 2026-12-03). check:market rule 25 fails when a redirect would shadow a page.
  *
  * Trailing slashes: sources are written without one. next.config.ts registers
  * each rule both with and without the trailing slash (and turns off Next's own
@@ -83,7 +84,6 @@ export const legacyRedirects: LegacyRedirect[] = [
   /* --------------------------------------------------------------- Øvrige */
   { source: "/tradloft", destination: "/behandlinger", note: "Trådløft (ikke i nyt udbud)" },
   { source: "/medlem", destination: "/priser", note: "Medlemskab (ikke i nyt site)" },
-  { source: "/finansiering", destination: "/priser#finansiering", note: "Finansiering → finansieringsboksen på Priser" },
   { source: "/om-os/kontrol-eftertjek", destination: "/priser#konsultation", note: "Kontrol – eftertjek → kortet Konsultation & kontrol" },
   { source: "/om-oss", destination: "/om-os", note: "Norsk stavemåde" },
   { source: "/author/:slug", destination: "/blog", note: "WordPress forfatterarkiver" },
