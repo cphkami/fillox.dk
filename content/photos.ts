@@ -2,9 +2,11 @@ import type { ImageRef } from "./types";
 
 /**
  * The clinic's own photos (Google Drive › Fillox.dk › "Profesionelle billeder"; since 2026-12-01
- * also the "KLINIKKEN" folder and `behandlerBlyant` from the "BOTOX" folder), used as mood images
- * in place of stock photos. The owner approved this on 2026-11-24: the people shown gave consent,
- * and the clinic may use all its content on its own website.
+ * also the "KLINIKKEN" folder and `behandlerBlyant` from the "BOTOX" folder; since 2026-12-03 two
+ * treatment photos the owner sent in the chat, `behandlingSkinbooster` and `klientSpejl`), used as
+ * mood images in place of stock photos. The owner approved this on 2026-11-24: the people shown
+ * gave consent, and the clinic may use all its content on its own website (README asks the same
+ * for the two clients in the photos of 2026-12-03).
  *
  * Every entry is one file in public/images/fillox/ with its intrinsic size, a default alt text and
  * a default crop (`position`, the face or subject). A placement spreads the entry and changes
@@ -48,7 +50,9 @@ import type { ImageRef } from "./types";
  *   owner: "de må gerne vises på egne hjemmesider … bare ikke på sociale medier"). `sproejte` and
  *   `behandlerSproejte` show a syringe: fillers and skin pages only. `behandlingLaeber` shows a
  *   lip filler treatment in progress (a syringe at a client's lips): filler pages and filler posts
- *   only. Not on the Botox pages or
+ *   only. `behandlingSkinbooster` shows a needle in a client's skin by the eye: the skinbooster
+ *   page only. `klientSpejl` shows a client right after lip filler: the lip filler page only. Not
+ *   on the Botox pages or
  *   /ny-hos-fillox either: `behandlingsrum3` (boxes on a shelf), `behandlingsrumLaser` (a device),
  *   `hudplejeHylder` and `ventevaerelse` (products in frame). Check the image itself, not a
  *   description of it, before a photo goes on a Botox page.
@@ -62,12 +66,13 @@ import type { ImageRef } from "./types";
  *   Botox site: it reads as a Botox treatment wherever it is shown); both Academy training photos
  *   (the safety glasses carry the "croma" filler brand, next to the face: no crop removes it); the
  *   photo with a Profhilo box (device advertising with a practitioner's endorsement); the single
- *   "after" shots of clients right after treatment (they read as results, and one shows a filler
- *   brand on a mirror); a team member's portrait (IMG_2005: a new photo is coming) and a photo
+ *   "after" shots of clients right after treatment (they read as results; the one with a filler
+ *   brand on a mirror is `klientSpejl` since 2026-12-03, at the owner's request, cut below the
+ *   brand); a team member's portrait (IMG_2005: a new photo is coming) and a photo
  *   whose person is not named yet (D49354D3). IMG_1780, held back with it until 2026-12-02, is
  *   `behandlingLaeber` now, unnamed. The before/after pairs are in content/treatments.ts.
- * - Files are 781–1548px wide: none is wide enough for a full-bleed slot (see `sizes` notes in
- *   the components and the README).
+ * - Files are 781–1548px wide (`klientSpejl` 1920px): none is wide enough for a full-bleed slot
+ *   at 2x (see `sizes` notes in the components and the README).
  */
 type Photo = Required<Pick<ImageRef, "src" | "alt" | "position" | "width" | "height">> &
   Pick<ImageRef, "share">;
@@ -92,6 +97,62 @@ export const photos = {
     width: 1091,
     height: 1180,
     share: { src: "/images/fillox/og-behandling-laeber.jpg", width: 1091, height: 573 },
+  },
+  /**
+   * A skinbooster treatment in progress, seen from above the client's head: a practitioner in
+   * black Fillox clothes and black gloves holds a syringe with its needle in the skin beside the
+   * eye of a client who lies with her eyes closed (the owner, 2026-12-03, sent in the chat:
+   * "Skinbooster … billeder vi kan bruge på de sider fremfor billeder af Alberte kun … Velkommen
+   * til optimere billedet lidt"). What treatment it is, is the owner's word: an injection by the
+   * eye and brow is also a typical Botox site (the reason Drive 382DC544 is not used), so this
+   * photo is on the skinbooster page ONLY, never a rynkebehandling page, a post or the home page
+   * (check:market rule 23). Crop only: the whole 1512 × 2016 frame, Display P3 → sRGB, metadata
+   * stripped, mozjpeg q90; no retouching (the syringe is a plain 1 ml one with no product name; the
+   * Fillox emblem shows on her sleeve; a faint pink spot on the swab and the puncture dot by the
+   * needle are the camera's). The practitioner is Annika (the owner, 2026-12-03: "Det Annika som
+   * behandler på det billede"), unnamed here as every photo: the skinbooster page names her as
+   * "Din behandler" since the same day (content/treatments.ts), so the photo never sits above a
+   * different named practitioner. Her profile shows from 1024px; at 346–1023px it is out of frame,
+   * and below 346px a strip of her chin shows at the top edge. The client's face shows (README: her
+   * consent must cover the website). Subjects: the needle ≈ 73% × 63%, the client's eye and brow
+   * ≈ 76% × 80%, the practitioner's face ≈ 60% × 13%. 60% 79%: the 768–1023px strip shows both
+   * gloves, the syringe and the client's eye; the portrait slot from 1024px the practitioner's
+   * face down to the client's brow. The alt text names no clothing: the share crop and the strips
+   * below 1024px show only her gloves.
+   */
+  behandlingSkinbooster: {
+    src: "/images/fillox/behandling-skinbooster.jpg",
+    alt: "Behandler med sorte handsker giver en klient, der ligger ned, en skinbooster-behandling",
+    position: "60% 79%",
+    width: 1512,
+    height: 2016,
+    share: { src: "/images/fillox/og-behandling-skinbooster.jpg", width: 1200, height: 630 },
+  },
+  /**
+   * A woman lying in the treatment chair in a black top, looking up into a white hand mirror she
+   * holds: taken right after a lip filler treatment (the owner, 2026-12-03, sent in the chat with
+   * the skinbooster photo above: "Og lip filler"). The lip filler hero, at the owner's request;
+   * until then the single "after" shots were held back because they read as results. It is never
+   * captioned as a result and never part of a before/after pair, and the page's "Før og efter"
+   * intro says what an "efter" taken right after treatment shows. The lip filler page ONLY
+   * (check:market rule 23). Crop only (x 12–1932, y 816–2480 of the upright 1932 × 2576 frame, on
+   * the upload's 16px JPEG block grid; Display P3 → sRGB, metadata stripped, mozjpeg q90; no
+   * retouching, no colour or exposure change, so her lips and skin are the camera's). Cut away on
+   * purpose, and never to be shown: the filler brand printed on the back of the mirror (its last
+   * grey trace at y ≈ 806 of the frame), the laser device in the top right corner (down to y ≈ 557)
+   * and a tattoo on her forearm (first ink at y ≈ 2491). Nobody in it is named or guessed. Subjects:
+   * her face ≈ 31–60% × 11–38% (hairline ≈ 9%, lips ≈ 55% × 31%), the mirror's rim across the top
+   * right, her hand at the right edge. 47% 12%: the wide strips at 600–1023px keep her hairline
+   * and chin (at 30% the top edge cut her forehead at 600–767 and 835–1023px); below 390px and
+   * from 1024px the slot shows the photo's full height, so the value changes nothing there.
+   */
+  klientSpejl: {
+    src: "/images/fillox/klient-spejl.jpg",
+    alt: "Kvinde ligger i behandlingsstolen og ser sig selv i et hvidt håndspejl",
+    position: "47% 12%",
+    width: 1920,
+    height: 1664,
+    share: { src: "/images/fillox/og-klient-spejl.jpg", width: 1200, height: 630 },
   },
   /**
    * A practitioner treating a client who lies in the chair (no product shown): the home hero.
@@ -181,7 +242,8 @@ export const photos = {
   /**
    * Lit skincare shelves at Fillox Frederiksberg (no person; the brands on the boxes are not
    * readable). Products in frame: not on the Botox pages or /ny-hos-fillox. The hero of every
-   * skin page (Signatur ansigtsbehandling since 2026-12-01, the others since 2026-12-02).
+   * skin page (Signatur ansigtsbehandling since 2026-12-01, the others since 2026-12-02) except
+   * Skinbooster (`behandlingSkinbooster` since 2026-12-03).
    */
   hudplejeHylder: {
     src: "/images/fillox/hudpleje-hylder.jpg",
@@ -193,8 +255,9 @@ export const photos = {
     share: { src: "/images/fillox/og-hudpleje-hylder.jpg", width: 1072, height: 563 },
   },
   /**
-   * A woman, seen from behind, looking at herself in a white hand mirror. The lip filler hero, the
-   * home "Skinbooster" card (since 2026-12-02), /content-creator and a rynkebehandling post.
+   * A woman, seen from behind, looking at herself in a white hand mirror. The home "Skinbooster"
+   * card (since 2026-12-02), /content-creator and a rynkebehandling post; the lip filler hero until
+   * 2026-12-03 (`klientSpejl` now).
    */
   spejl: {
     src: "/images/fillox/spejl.jpg",

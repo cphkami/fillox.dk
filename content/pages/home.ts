@@ -143,8 +143,8 @@ export const homePage = {
         // window photo it showed is deleted, Annika: "Alle billeder af Alberte i ikke-fillox tøj
         // skal fjernes"). A person on the same rose-beige wall as the two other cards, her
         // reflected eyes near their eye line (≈ 35% of the card); the skin pages' own photo, the
-        // skincare shelves, broke the row (no person, orange boxes). Not a result, as on the lip
-        // filler page, where it is the hero: no client's name, no before/after, no claim. The
+        // skincare shelves, broke the row (no person, orange boxes). Not a result (it was the lip
+        // filler hero too until 2026-12-03): no client's name, no before/after, no claim. The
         // photo's default 75% keeps the whole mirror in the 5 : 6 card (it shows 55% of the width).
         image: { ...photos.spejl, alt: "" },
         caption: treatmentName("skinbooster"),

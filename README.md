@@ -505,6 +505,22 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       ChatGPT laver et nyt billede, som da det tegnede Albertes ansigt om på forsidebilledet. Har
       Alberte de to fotos, hun gav ChatGPT, så send dem; de kan sættes sammen (kun beskåret) på
       PRF hår og Hårtab for mænd.
+  - **Nye billeder øverst på Skinbooster og Lip filler** (du, 3/12-2026: "billeder vi kan bruge
+    på de sider fremfor billeder af Alberte kun … Velkommen til optimere billedet lidt"):
+    - **Skinbooster** viser nu behandlingsbilledet (behandleren i sorte handsker med sprøjten ved
+      klientens øje) i stedet for hylderne med hudpleje. Hele billedet er brugt, intet er
+      redigeret. Det står kun på Skinbooster-siden: en indsprøjtning ved øjet kan også læses som
+      Botox, så det bruges ikke på rynkesiderne, i artikler eller på forsiden.
+    - **"Din behandler" på Skinbooster er nu Annika** (før Alberte): behandleren på billedet er
+      Annika (du: "Det Annika som behandler på det billede"), og et billede af én behandler står
+      ikke over en anden behandlers navn. Annika har skinbooster på sin profil. De andre hudsider
+      viser stadig Alberte.
+    - **Lip filler** viser nu kvinden med håndspejlet i stedet for spejlbilledet set bagfra.
+      Billedet er kun beskåret: fillermærket på spejlets bagside, laseren i hjørnet og en
+      tatovering på underarmen er skåret fra. Læber og hud er, som kameraet tog dem.
+    - Begge er også sidernes delingsbilleder (`og-*.jpg`). `npm run check:market` (regel 23)
+      fejler, hvis et af de to billeder sættes på en anden side.
+    - [ ] Bekræft, at de to klienters samtykke dækker hjemmesiden (deres ansigter ses).
   - **Simones tekst** (du, 3/12-2026, "Simones tekst"): hendes kort på Om os og `/behandlere` har
     nu en tekst som de andres. Kortteksten er hendes første afsnit, ordret ("Med en
     sundhedsfaglig baggrund fra primærsektoren og ortopædkirurgien kombinerer Simone …"). På
@@ -1797,9 +1813,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     produkt, sprøjte og behandling (vinduesbilledet, spejlet, behandlingsrummet og
     folderbilledet; siden 1/12-2026 behandleren med den hvide blyant øverst på rynkesiden og
     behandlingsrummet uden laseren øverst på andre behandlingsmuligheder). Ikke brugt: billedet med Profhilo-æsken (reklame for
-    medicinsk udstyr med en behandlers anbefaling, BEK 715/2022 § 6), de tre enkeltbilleder af
-    kunder lige efter en læbebehandling (de læses som resultater, og et af dem viser et fillermærke
-    på spejlet), begge kursusbilleder (fillermærket "croma" på sikkerhedsbrillerne) og billedet
+    medicinsk udstyr med en behandlers anbefaling, BEK 715/2022 § 6), de enkeltbilleder af
+    kunder lige efter en læbebehandling (de læses som resultater; det med fillermærket på spejlet
+    står siden 3/12-2026 øverst på Lip filler efter dit ønske, beskåret under mærket), begge
+    kursusbilleder (fillermærket "croma" på sikkerhedsbrillerne) og billedet
     382DC544 (en behandler giver en kunde en indsprøjtning ved øjenbrynet — det læses som en
     Botox-behandling, uanset hvor det står; det stod først på rynkesiden som "konsultation" og er
     fjernet 25/11-2026). Alt-tekster er markeret `TODO: copy review`.
@@ -1819,7 +1836,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     ikke med, 25/11-2026; de fire forbliver unavngivne). Sprøjtebilledet
     med armene over kors ligner tydeligt Albertes portræt (samme fotografering, positur, handsker
     og baggrund), så det står ikke længere øverst på lip filler-siden over "Din behandler: Annika":
-    toppen dér viser nu spejlbilledet (25/11-2026). Næsekorrektion viser behandlingsrummet i
+    toppen dér viste spejlbilledet fra 25/11-2026 og viser siden 3/12-2026 kvinden med
+    håndspejlet. Næsekorrektion viser behandlingsrummet i
     stedet for billedet af en behandler, der gør en sprøjte klar, over "Din behandler: Dr. Tom".
     Sprøjtebillederne står stadig uden navn øverst på kindben, kæbelinje, hage og tear trough,
     og siden 26/11-2026 også på fillersiden, tindinger og Fillox Signatur (ingen navngiven

@@ -51,12 +51,12 @@ const MOBILE_SLOT_H = 300;
 /**
  * Photo `sizes`. The slot is ≈ 488–768px wide from 1024px (50/50 split of the panel; 768px on the
  * 1600px canvas) and as tall as the text, so a photo whose aspect is wider than the slot's is
- * cropped from the sides and painted slot-height × aspect wide (spejl.jpg, 1.52, in a 1003px-tall
- * slot: ≈ 1525px), wider than the slot. Its size is that painted width, so it stays sharp on 1x
+ * cropped from the sides and painted slot-height × aspect wide (klient-spejl.jpg, 1.15, in a
+ * 920px-tall slot: ≈ 1062px), wider than the slot. Its size is that painted width, so it stays sharp on 1x
  * screens; a narrow portrait photo keeps the slot width (50vw). The `image.zoom` scale is included.
  * 768–1023: the photo spans the panel (420px tall, wide enough for photos up to ≈ 1.7 : 1).
- * Below 768 the 300px-tall slot paints a landscape photo 300px × aspect wide (1548 × 1016 →
- * 458px) until the viewport is wide enough for the slot to be wider than that.
+ * Below 768 the 300px-tall slot paints a landscape photo 300px × aspect wide (1920 × 1664 →
+ * 347px) until the viewport is wide enough for the slot to be wider than that.
  */
 function heroSizes(image: ImageRef, longform: boolean): string {
   const zoom = Math.max(1, image.zoom ?? 1);

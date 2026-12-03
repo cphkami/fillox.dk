@@ -130,6 +130,11 @@
  *     fillox-booking-theme.css (comments stripped, ASCII only, no @import, no "&"), and the
  *     two font files the theme loads exist in public/fonts with a CORS header for Gecko's origin
  *     in netlify.toml (the theme's @font-face fails without it and falls back to Arial).
+ * 23. two photos belong to one page each (content/photos.ts): `behandlingSkinbooster` (a needle in
+ *     the skin by a client's eye, which reads as Botox anywhere else; it shows Annika, so its page
+ *     names her as "Din behandler") is the skinbooster page's hero and nothing else, and
+ *     `klientSpejl` (a client right after lip filler) the lip filler page's hero and nothing else:
+ *     no other treatment, category image, post or page copy uses either.
  *
  * Notes (never fail the build): clinics without a Gecko calendar id (7), Trustpilot numbers
  * in config/site.ts last checked more than 60 days ago (11), a form that is still at Netlify
@@ -1470,6 +1475,40 @@ const { securityHeaders, cspDirectives, cspHeaderName } = await importTs("config
     const allow = block && /Access-Control-Allow-Origin = "([^"]*)"/.exec(block[1]);
     if (!allow || allow[1] !== geckoOrigin) {
       errors.push(`netlify.toml: [[headers]] for = "/fonts/*" needs Access-Control-Allow-Origin = "${geckoOrigin}" (the Gecko theme's fonts)`);
+    }
+  }
+}
+
+// 23. One page each for the skinbooster treatment photo and the lip filler client photo.
+{
+  const onePage = [
+    { key: "behandlingSkinbooster", file: "behandling-skinbooster.jpg", slug: "skinbooster", practitioner: "annika" },
+    { key: "klientSpejl", file: "klient-spejl.jpg", slug: "lip-filler" },
+  ];
+  const contentSources = readdirSync(join(root, "content"), { recursive: true })
+    .map((file) => String(file).split(sep).join("/"))
+    .filter((file) => file.endsWith(".ts") && file !== "photos.ts")
+    .map((file) => [`content/${file}`, readFileSync(join(root, "content", file), "utf8")]);
+  for (const { key, file, slug, practitioner } of onePage) {
+    const owner = treatments.find((treatment) => treatment.slug === slug);
+    if (!owner?.detail?.heroImage?.src?.endsWith(`/${file}`)) {
+      errors.push(`content/treatments.ts "${slug}": heroImage is not photos.${key} (rule 23; update the rule if the photo is retired)`);
+    }
+    for (const treatment of treatments) {
+      if (treatment.slug !== slug && treatment.detail?.heroImage?.src?.endsWith(`/${file}`)) {
+        errors.push(`content/treatments.ts "${treatment.slug}": photos.${key} belongs to the ${slug} page only (rule 23)`);
+      }
+    }
+    // Source text without comments: a placement anywhere else (a post, a category image, a card).
+    const uses = contentSources.flatMap(([path, text]) => {
+      const code = text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+      return [...code.matchAll(new RegExp(`photos\\.${key}\\b|${file.replace(".", "\\.")}`, "g"))].map(() => path);
+    });
+    if (uses.length !== 1 || uses[0] !== "content/treatments.ts") {
+      errors.push(`photos.${key} is used ${uses.length} times in content/ (${[...new Set(uses)].join(", ") || "nowhere"}): only as the ${slug} page's heroImage (rule 23)`);
+    }
+    if (practitioner && owner?.detail?.practitionerSlug !== practitioner) {
+      errors.push(`content/treatments.ts "${slug}": photos.${key} shows ${practitioner}, so practitionerSlug must be "${practitioner}" (rule 23)`);
     }
   }
 }

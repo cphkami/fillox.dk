@@ -353,7 +353,8 @@ export const treatmentPage = {
     // sliver of it at the bottom edge at 768px). Checked at 320–430, 768–1023 and 1024–1600.
     rynkebehandling: { ...photos.behandlerBlyant, position: "90% 26%" },
     // The lit skincare shelves at Fillox Frederiksberg, no person (the Signatur ansigtsbehandling
-    // hero since 2026-12-01, every skin page's since 2026-12-02): the window photo these pages
+    // hero since 2026-12-01, every skin page's since 2026-12-02, except Skinbooster, which has its
+    // own treatment photo since 2026-12-03, content/treatments.ts): the window photo these pages
     // showed is deleted (Annika, fagligt ansvarlig: "Alle billeder af Alberte i ikke-fillox tøj
     // skal fjernes"). Products in frame, brands unreadable: fine on the skin pages, never on the
     // rynkebehandling pages.

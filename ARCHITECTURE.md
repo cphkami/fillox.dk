@@ -123,7 +123,10 @@ scripts/check-market.mjs       `npm run check:market` (runs as prebuild): routes
                                headers (netlify.toml = config/securityHeaders.ts, the CSP allows the
                                booking provider + GTM + the form providers in use); the team (no photo → no profile page; a
                                profile page → photo, share image, face row) and where practitioners
-                               work (clinicSlugs: open clinics, texts agree; "Team" below)
+                               work (clinicSlugs: open clinics, texts agree; "Team" below); the
+                               two one-page photos (rule 23: `behandlingSkinbooster` only as the
+                               skinbooster hero, whose page names Annika; `klientSpejl` only as
+                               the lip filler hero)
 scripts/ts-hooks.mjs           lets check-market import the site's .ts modules (no build step)
 scripts/gecko-paste.mjs        `npm run gecko:paste`: integrations/gecko/indsaet-i-gecko.html from the theme source
 scripts/make-icons.py          rebuilds app/favicon.ico, icon.png, apple-icon.png from the logo
@@ -547,8 +550,11 @@ left in `public/images/`.
   `{ ...photos.sproejte, position: "55% 12%" }`. Placements: home hero, home treatment cards,
   home testimonial (`ventevaerelse`, decorative), /behandlinger hero, `categoryImages` /
   `defaultImage` (the fillers category's `sproejte` is also the /behandlinger/fillers hero and share
-  image) and the lip filler (`spejl`), næsekorrektion (`behandlingsrum`), linjer og folder
-  (`behandlingsrum3`), Signatur ansigtsbehandling (`hudplejeHylder`), "andre
+  image) and the lip filler (`klientSpejl`: a woman with a hand mirror right after her treatment,
+  the owner's choice on 2026-12-03; `spejl` before), skinbooster (`behandlingSkinbooster`: a
+  treatment in progress, same day; the other skin pages keep `hudplejeHylder`), næsekorrektion
+  (`behandlingsrum`), linjer og folder (`behandlingsrum3`), Signatur ansigtsbehandling
+  (`hudplejeHylder`), "andre
   behandlingsmuligheder" (`behandlingsrum2`) and laser for mænd (`behandlingsrumLaser`, the laser
   category's photo) heroes
   (`content/pages/treatments.ts`, `content/treatments.ts`), the /om-os hero (the group photo; the
@@ -592,16 +598,20 @@ left in `public/images/`.
   at the video frame's left edge cut out of both its files, and `behandlingsrum2`: checked
   2026-12-01), never captioned as a result (before/after pairs are
   allowed since 2026-12-01, see "Before/after"); the syringe photos (`sproejte`,
-  `behandlerSproejte`) are for filler pages and posts, and `behandlingsrum3` (boxes on a shelf),
+  `behandlerSproejte`, `behandlingLaeber`) are for filler pages and posts,
+  `behandlingSkinbooster` (a needle in the skin by a client's eye) for the skinbooster page only
+  and `klientSpejl` (a client right after lip filler) for the lip filler page only, and
+  `behandlingsrum3` (boxes on a shelf),
   `behandlingsrumLaser` (a device), `hudplejeHylder` and `ventevaerelse` (products) stay off these
   pages.
   Judge the image itself, not its description: Drive 382DC544, first described as a
   consultation, is an injection at the client's brow (a typical Botox site) and is used nowhere.
   Not used either: both Academy training photos (the "croma" filler brand on the safety glasses,
   next to the face), the practitioner with a Profhilo box (device advertising with a health
-  professional's endorsement), the single "after" shots of clients (they read as results; one
-  shows a filler brand), a team member's portrait (IMG_2005: a new one is coming) and two portraits
-  whose people are not named yet (IMG_1780, D49354D3). README → "Før lancering" → "Fotos fra
+  professional's endorsement), the single "after" shots of clients (they read as results; the one
+  with a filler brand on the mirror is `klientSpejl`, cut below the brand, since the owner chose
+  it for the lip filler hero on 2026-12-03), a team member's portrait (IMG_2005: a new one is coming) and a portrait
+  whose person is not named yet (D49354D3; IMG_1780 is `behandlingLaeber` since 2026-12-02). README → "Før lancering" → "Fotos fra
   Drive" has the reasons and the owner's checks.
 - **Home treatment cards** ("Vi forbedrer, vi forandrer ikke", Alberte 2026-11-26; the design's "Vi
   fremkalder, vi forandrer ikke"; `content/pages/home.ts` → `results`):
@@ -613,7 +623,7 @@ left in `public/images/`.
   Layout: a 230px scroll row below 768px, three equal 5 : 6 columns across the sand panel at
   768–1023px (since 2026-11-30; the scroll row cut the third photo at 768–800px), the design's
   centred row from 1024px.
-- **Resolution** — the files are 781–1548px wide. Every slot gets at least its CSS width at 1x
+- **Resolution** — the files are 781–1548px wide (`klientSpejl`, the lip filler hero, 1920px). Every slot gets at least its CSS width at 1x
   (`sizes` measured at 390 / 768 / 1024 / 1280 / 1440 / 1600), except the blog article header
   (1440 × 620 on the 1600 canvas): only `spejl` (1548px) fills it; the others are drawn up to
   1.84× there (`sproejte`, 782px; `behandlerFolder`, 854px, 1.69×). None is sharp at 2x in the
@@ -1055,7 +1065,9 @@ Every customer quote on the site is a real Trustpilot review, quoted verbatim, a
   its own (`detail.practitionerSlug`, `practitionerBySlug`): the first member in team order who
   offers it (`components/treatment/treatmentView.ts` → `findPractitioner`). Lip filler names
   Annika on the page (owner, 2026-11-25: "ok"), so Alberte's lip filler card does not take it
-  over; næsekorrektion names Tom; the skin pages (and laser for mænd) show Alberte; the
+  over; skinbooster names Annika since 2026-12-03 (its hero photo shows her, the owner: "Det
+  Annika som behandler på det billede"); næsekorrektion names Tom; the other skin pages (and
+  laser for mænd) show Alberte; the
   rynkebehandling hub is a long-form page (no practitioner), so the wrinkle cards pick nobody;
   "Fillers i ansigtet" and Tom's chin and contouring cards are unlinked, so kindben,
   kæbelinje, hage and the three filler pages of 2026-11-26 (tindinger, linjer-og-folder,
@@ -1903,7 +1915,7 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
   **1536px** wide. Example: half of a surface band → `"(min-width: 1600px) 768px,
   (min-width: 1024px) 50vw, 100vw"`; a 3-column content grid with 24px gaps →
   `(1440 − 48) / 3 = 464px` → `"(min-width: 1600px) 464px, (min-width: 1024px) 30vw, …"`.
-  Source files are limited (the clinic's photos are 782–1548px wide, see "Photos"): don't upscale
+  Source files are limited (the clinic's photos are 781–1548px wide, one 1920px, see "Photos"): don't upscale
   files. A photo whose aspect is wider than its cover slot is drawn at slot height × aspect: ask for
   that width (the "Photos" section lists the components that compute it).
   A photo hidden below a breakpoint (`max-lg:hidden`) ends its `sizes` with `1px`, so phones

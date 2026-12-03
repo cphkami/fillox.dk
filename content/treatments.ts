@@ -154,7 +154,9 @@ const categoryImage = (categorySlug: string): ImageRef =>
  *   Enhancement" is ChatGPT-made per its C2PA data; the Botox frown-lines "efter" is an edited copy of its "før", BOTOX › "Billede 11";
  *   the gummy smile "efter" looks generated from its "før"; the lips pair laeber › "Billede
  *   28.jpg" carries the marker of Apple's generative "Clean Up" edit), a single "after" shot
- *   without its "before", amounts (ml), time claims ("efter 2 uger"), "uden filter", "samme lys".
+ *   without its "before" in this section (outside it, one such shot is the lip filler page's hero
+ *   since 2026-12-03, at the owner's request: content/photos.ts → klientSpejl, uncaptioned),
+ *   amounts (ml), time claims ("efter 2 uger"), "uden filter", "samme lys".
  *   One exception, the owner's (2026-12-03, on the man's lips below): a photo with Apple's "Clean
  *   Up" marker may be used when the owner vouches for it ("du må godt bruge de billeder, de er fint
  *   og kun gemt i den app"; Clean Up erases a spot in a real photo). That word covers IMG_2118
@@ -782,13 +784,15 @@ export const treatments: Treatment[] = [
       // Alberte)
       metaDescription:
         "Lip filler hos Fillox: diskrete forbedringer – lidt mere fylde, en tydeligere læbekontur eller bedre balance mellem over- og underlæben.",
-      // The clinic's own photo (content/photos.ts) with no team member in it: the syringe photo it
-      // showed (behandlerSproejte) looks like Alberte's portrait (same shoot, pose, gloves and
-      // backdrop; the owner is asked, README) and sat one band above "Din behandler: Annika"
-      // (changed 2026-11-25). Not a client: the single "after" shots of lips were taken right after
-      // treatment and read as results. Also the page's share image.
+      // A woman looking into a hand mirror right after her lip filler treatment (content/photos.ts
+      // → klientSpejl), the owner's choice on 2026-12-03 ("Og lip filler … billeder vi kan bruge på
+      // de sider fremfor billeder af Alberte kun"). No team member in it, so nothing reads as "Din
+      // behandler: Annika" further down. Until then the mirror photo seen from behind (`spejl`): the
+      // single "after" shots were held back because they read as results; this one has no caption,
+      // and the page's "Før og efter" intro says what an "efter" taken right after treatment shows.
+      // Also the page's share image.
       // TODO: copy review (image choice + alt text)
-      heroImage: photos.spejl,
+      heroImage: photos.klientSpejl,
       // Varighed (the treatment time) and "Udføres af": Alberte 2026-11-26 ("Vis 30 minutter som
       // behandlingstid og kosmetisk sygeplejerske under Behandlingen udføres af"); the labels stay the
       // site's ("Varighed", "Udføres af"; "BEHANDLINGSTID" does not fit a tile at 320px). Was "ca. 20
@@ -1497,7 +1501,18 @@ export const treatments: Treatment[] = [
       // TODO: copy review (2026-11-26, Alberte)
       metaDescription:
         "Skinbooster hos Fillox: Ejal40, Sunekos og polynukleotider, når du ønsker mere fugt, en glattere hudstruktur eller mindre synlige fine linjer.",
-      heroImage: categoryImage("hudforbedring"),
+      // A skinbooster treatment in progress (content/photos.ts → behandlingSkinbooster), the
+      // owner's choice on 2026-12-03 ("Skinbooster … billeder vi kan bruge på de sider"); the skin
+      // pages' shelves photo until then. This page only (check:market rule 23). Also the page's
+      // share image. TODO: copy review (image choice + alt text)
+      heroImage: photos.behandlingSkinbooster,
+      // The practitioner in that photo is Annika (the owner, 2026-12-03: "Det Annika som behandler
+      // på det billede"), so she is "Din behandler" here: a team member's photo never sits above a
+      // different named practitioner (content/photos.ts → "People"). She offers skinbooster
+      // (content/team.ts; her reviews name skinbooster and Sunekos). Until then Alberte, the first
+      // member in team order who offers it; heading, text and "Book hos Annika" come from her team
+      // entry, with no quote, as on the other skin pages.
+      practitionerSlug: "annika",
       // Ejal40: ca. 20 min, omtrent 12 mdr, 12–24 timer; Sunekos: ca. 30 min, cirka 6 mdr, ingen.
       facts: [
         { label: "Pris", value: from(lowestListPrice("skinbooster")) },
@@ -1879,7 +1894,8 @@ export const treatments: Treatment[] = [
       // TODO: copy review
       lead: "Klinisk ansigtsbehandling med Dr. Dennis Gross: peeling, gel-maske og LED-lys for glød, bedre hudstruktur og fugt.",
       // The skincare shelves at Fillox Frederiksberg (since 2026-12-01; the hudforbedring window
-      // photo before). Since 2026-12-02 the photo of every skin page (the window photo is deleted,
+      // photo before). Since 2026-12-02 the photo of every skin page but Skinbooster, which has its
+      // own since 2026-12-03 (the window photo is deleted,
       // content/pages/treatments.ts → categoryImages.hudforbedring). No person: "Din behandler:
       // Alberte" below. TODO: copy review (image choice)
       heroImage: categoryImage("hudforbedring"),
