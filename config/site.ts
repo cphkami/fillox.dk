@@ -80,18 +80,19 @@ export const site: SiteConfig = {
    * Where the two forms send their submissions (config/types.ts → FormsConfig; lib/forms.ts does
    * the sending; ARCHITECTURE.md → "Forms providers").
    *
-   * CONTACT: Formspree for now, Formward later. The owner, 2026-11-27, sent
+   * CONTACT: Netlify Forms since 2026-12-04, with every message e-mailed on to kontakt@fillox.dk
+   * (a form notification in Netlify, set for the "kontakt" form only; README → "Kontaktformularen
+   * via Netlify"). The owner: "Kan ikke lide handelsbetingelser med formspree. Vi må drop det og
+   * kontakte formular må sende besked videre på mail til Fillox på kontakt@fillox.dk". Netlify
+   * already hosts the site and the newsletter signups, so no other company is named in the privacy
+   * policy for it. Without JavaScript the form posts to public/__forms.html and lands on
+   * /kontakt/tak (public/__kontakt-sendt.html). History, 2026-11-27 to 2026-12-04: the owner sent
    * "https://formspree.io/f/mbgoerad — Fillox kontaktformular". Told that Formspree, Inc. is a US
    * company that stores on Amazon Web Services in the USA, they chose "Formspree alligevel" and
    * added: "det bare lige nu så vi kan starte, senere rykker vi til det svenske" (= Formward).
-   * The endpoint is public by design (no key). Nothing was ever posted to it from this repo: the
-   * owner sends the one test message themselves, from the preview (README → "Formularerne væk
-   * fra Netlify" has their steps in the Formspree dashboard, and what is still open: no data
-   * processing agreement is published). The form is sent with fetch only; without JavaScript it
-   * shows the phone number and the e-mail address instead (config/formProviders.ts → formspree).
-   * `npm run check:market` prints a note about Formspree on every build and never fails for it:
-   * the owner chose it knowingly. Moving to Formward = this ONE line (+ what check:market then
-   * names):
+   * Nothing was ever posted to that endpoint from this repo. The owner can delete the form in the
+   * Formspree dashboard (README). Another provider later = this ONE line (+ what check:market then
+   * names), e.g.:
    *   contact: { provider: "formward", endpoint: "https://forms.formward.eu/f/<form id>" },
    *
    * NEWSLETTER: still at Netlify Forms, which stores every signup at Netlify, Inc. in the USA.
@@ -122,7 +123,7 @@ export const site: SiteConfig = {
    * from the preview settles it.
    */
   forms: {
-    contact: { provider: "formspree", endpoint: "https://formspree.io/f/mbgoerad" },
+    contact: { provider: "netlify" },
     newsletter: { provider: "netlify" },
   },
 

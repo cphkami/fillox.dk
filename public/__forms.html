@@ -4,9 +4,9 @@
      moves to another provider, delete its <form> here, or Netlify keeps accepting and storing
      what is posted to it (npm run check:market fails until it is gone).
      Keep field names in sync with the forms that submit to it.
-     Not here since 2026-11-27: "kontakt" (the contact form is at Formspree). Were it ever to
-     return to Netlify Forms, its fields are name, email, phone, clinic, message (lib/forms.ts →
-     FormFields), with the same hidden form-name input and bot-field honeypot as below. -->
+     "kontakt" is back since 2026-12-04 (at Formspree from 2026-11-27 until then); Netlify e-mails
+     each of its submissions to kontakt@fillox.dk (a form notification set in Netlify for this form
+     only). Its fields: name, email, phone, clinic, message (lib/forms.ts → FormFields). -->
 <html>
   <body>
     <form name="nyhedsbrev" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -14,6 +14,15 @@
       <input name="bot-field" />
       <input name="email" />
       <input name="source" />
+    </form>
+    <form name="kontakt" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="kontakt" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="email" />
+      <input name="phone" />
+      <input name="clinic" />
+      <textarea name="message"></textarea>
     </form>
   </body>
 </html>

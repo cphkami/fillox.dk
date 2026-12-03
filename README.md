@@ -15,8 +15,8 @@ står i `ARCHITECTURE.md`.
 - **Tailwind CSS v4** — design-tokens i `app/globals.css`
 - **Netlify** — hosting (`netlify.toml`, Next.js-runtime)
 - **Formularer** — kontaktformular og nyhedsbrev sendes til den udbyder, der står i
-  `config/site.ts` → `forms` (ingen backend). I dag: kontaktformularen hos Formspree
-  (midlertidigt), nyhedsbrevet hos Netlify Forms (se "Formularerne væk fra Netlify")
+  `config/site.ts` → `forms` (ingen backend). I dag: begge hos Netlify Forms, og hver besked fra
+  kontaktformularen sendes videre på mail til kontakt@fillox.dk (se "Kontaktformularen via Netlify")
 - **Gecko Booking** — online booking på `/booking` (TIMMA understøttes til fillox.no)
 - **Cookiebanner + Google Tag Manager** — statistik og marketing indlæses først efter samtykke
   (se "Cookiebanner og måling")
@@ -178,9 +178,9 @@ tilføjet 30/11-2026 efter lanceringstjekket):
    production-build, hvis en formular lå hos Netlify Forms. Det gør det ikke mere (du, 27/11-2026:
    "glem alt det med data mm og bare sat formspree op"): buildet skriver kun en note. Nyhedsbrevet
    går altså live hos Netlify Forms (tilmeldinger gemmes hos Netlify, Inc. i USA, som afsnit 12 i
-   privatlivspolitikken siger), og kontaktformularen hos Formspree (se "Før lancering" →
-   "Formularerne væk fra Netlify"). Send testbeskeden til Formspree fra preview'et **før trin 2**
-   (bagefter kan preview'et sende videre til fillox.dk).
+   privatlivspolitikken siger), og det samme gør kontaktformularen, der sender hver besked videre
+   på mail til kontakt@fillox.dk (se "Kontaktformularen via Netlify"). Send én testbesked fra
+   preview'et **før trin 2** (bagefter kan preview'et sende videre til fillox.dk).
 2. Netlify → **Domain management**: tilføj `fillox.dk` (vælg external DNS), og sæt **`fillox.dk`
    (apex) som primært domæne**; `www.fillox.dk` er et alias, der viderestiller dertil. Bliver www
    primært (Netlify kan foreslå det), er `URL` `https://www.fillox.dk`: sitet bliver aldrig
@@ -206,19 +206,20 @@ tilføjet 30/11-2026 efter lanceringstjekket):
      `max-image-preview:large` (intet `noindex`);
    - `curl -sI https://www.fillox.dk/` giver 301 til `https://fillox.dk/`;
    - en testmail udefra til kontakt@fillox.dk kommer frem, og én testbesked fra
-     `https://fillox.dk/kontakt` når Formspree og mailboksen.
+     `https://fillox.dk/kontakt` når kontakt@fillox.dk.
 
 ## Formularer
 
 **Hvor formularerne sender hen, står ét sted: `config/site.ts` → `forms`** (én linje pr. formular).
-I dag (27/11-2026): **kontaktformularen sender til Formspree** (dit valg, midlertidigt: "det bare
-lige nu så vi kan starte, senere rykker vi til det svenske"), **nyhedsbrevet stadig til Netlify
-Forms**. Se "Før lancering" → "Formularerne væk fra Netlify" for det, du skal gøre hos Formspree,
-og for mulighederne bagefter.
+I dag (4/12-2026): **begge formularer sender til Netlify Forms**, og **hver besked fra
+kontaktformularen sendes videre på mail til kontakt@fillox.dk** (du: "Vi må drop det og kontakte
+formular må sende besked videre på mail til Fillox på kontakt@fillox.dk"; fra 27/11 til 4/12-2026
+sendte den til Formspree). Se "Kontaktformularen via Netlify" og "Før lancering" → "Formularerne
+væk fra Netlify" for mulighederne bagefter.
 
 | Formular | Navn (`content/forms.ts`) | Hvor | Udbyder i dag | Kan skiftes til |
 |---|---|---|---|---|
-| Kontakt | `kontakt` | `/kontakt` | Formspree (`https://formspree.io/f/mbgoerad`) | Formward |
+| Kontakt | `kontakt` | `/kontakt` | Netlify Forms, sendes videre på mail til kontakt@fillox.dk | Formward |
 | Nyhedsbrev | `nyhedsbrev` | footeren på alle sider + `/blog` | Netlify Forms | Klaviyo, Formward eller Formspree |
 
 | Udbyder | Linje i `config/site.ts` → `forms` | Med JavaScript | Uden JavaScript |
@@ -261,7 +262,9 @@ og for mulighederne bagefter.
 - Notifikationer (e-mail ved ny besked) sættes op hos udbyderen (Netlify: **Forms → Form
   notifications**; Formspree: formularens **Workflow** → Email; Formward: formularens
   **Notifications**), kun til en mailboks, som kun
-  behandlerne læser (se "Hvem læser beskederne?").
+  behandlerne læser (se "Hvem læser beskederne?"). I dag: Netlify mailer hver besked fra
+  formularen "kontakt" til kontakt@fillox.dk (sat op 4/12-2026; nyhedsbrevets tilmeldinger sendes
+  ikke på mail).
 
 ## Cookiebanner og måling
 
@@ -331,8 +334,8 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       peger på Netlify. → "Domæneskiftet", trin 0.
 - [ ] **Google Search Console** (ejeren): opret en domæne-ejendom for fillox.dk og bekræft den med
       Googles TXT-post hos Nordicway. → "Domæneskiftet", trin 0.
-- [ ] **Formspree** (ejeren): slå reCAPTCHA fra, vælg mailboksen, og send én testbesked fra
-      `fillox-dk.netlify.app/kontakt`. → "Formspree til kontaktformularen".
+- [ ] **Kontaktformularen** (ejeren): send én testbesked fra `fillox-dk.netlify.app/kontakt`, og
+      se, at den kommer til kontakt@fillox.dk. → "Kontaktformularen via Netlify".
 - [ ] **Gecko: hvilken klinik** (ejeren/klinikken + os): Gecko vælger altid City2 på forhånd, også
       efter "Book i Fillox Østerbro". Spørg Gecko, hvordan et link vælger et behandlingssted, og
       send os svaret eller kalender-id'erne. Indtil da skriver `/booking`, hvilken klinik man skal
@@ -528,6 +531,20 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       fejler, hvis et af de to billeder sættes på en anden side (håndspejlsbilledet må siden
       3/12-2026 også stå på forsidens lip filler-kort).
     - [ ] Bekræft, at de to klienters samtykke dækker hjemmesiden (deres ansigter ses).
+  - **Kontaktformularen via Netlify (4/12-2026)** (du: "Kan ikke lide handelsbetingelser med
+    formspree. Vi må drop det og kontakte formular må sende besked videre på mail til Fillox på
+    kontakt@fillox.dk"):
+    - Formularen på `/kontakt` sender ikke længere til Formspree, men til Netlify Forms, som
+      allerede hoster sitet og nyhedsbrevets tilmeldinger. Netlify sender hver besked videre på mail
+      til **kontakt@fillox.dk** (en notifikation i Netlify, kun for formularen "kontakt"; mailen
+      kommer fra Netlify). Formularen virker nu også uden JavaScript.
+    - Privatlivspolitikkens afsnit 14 nævner ikke længere Formspree: der står nu, at det, man
+      sender, modtages og opbevares hos Netlify, som sender det videre til os på kontakt@fillox.dk.
+    - [ ] Send én testbesked fra `https://fillox-dk.netlify.app/kontakt` og se, at den kommer til
+          kontakt@fillox.dk (vi sender ikke selv beskeder gennem jeres formular).
+    - [ ] Netlify gemmer også beskederne under **Forms → kontakt**. Afsnit 14 lover, at vi sletter
+          en henvendelse, når den er besvaret, så slet besvarede beskeder dér med jævne mellemrum.
+    - Formspree-formularen bruges ikke mere; du kan slette den i Formsprees kontrolpanel.
   - **Sundhed+-side og ens faktakort (3/12-2026)** (du: "Advarsel! Lån med omtanke – det koster
     penge på Hage mm giver ikke mening … det vigtigt at den constency er der.. så synes jeg vi skal
     lave en knap i bunden hvor der står det med sundhed+.. altså i foter. og lave en hele side med
@@ -1093,7 +1110,7 @@ nyt er markeret `// TODO: copy review (2026-12-02, Alberte)`. Ingen priser er æ
 Albertes rettelser fra 26.–27/11-2026 (det, der er gjort, og hendes åbne spørgsmål) står samlet
 sidst i listen under "Albertes rettelser 26.–27/11-2026".
 
-- [x] **Formularerne væk fra Netlify (du, 27/11-2026).** *Stopper ikke lanceringen (afgjort 27/11-2026, se nedenfor); før lanceringen mangler kun Formspree-trinene. Flytningen til EU står under "Efter lancering".* Du
+- [x] **Formularerne væk fra Netlify (du, 27/11-2026).** *Stopper ikke lanceringen (afgjort 27/11-2026, se nedenfor). Siden 4/12-2026 er kontaktformularen tilbage hos Netlify Forms og sendes på mail til kontakt@fillox.dk (se "Kontaktformularen via Netlify"); Formspree-trinene nedenfor gælder ikke længere. Flytningen til EU står under "Efter lancering".* Du
       skrev om privatlivspolitikkens "tilmeldinger modtages og opbevares hos vores hostingudbyder,
       Netlify": "nej vi kommer ikke til at opbevare data hos netlify. det finder vi en løsning på..
       vi skal intet have i USA" og "måske bruger vi https://formward.eu hvis vi skal være helt
@@ -1102,12 +1119,14 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       "det bare lige nu så vi kan starte, senere rykker vi til det svenske") og skrev: "glem alt
       det med data mm og bare sat formspree op. det jo lige til..?". **Derfor stopper
       formularerne ikke længere lanceringen**: buildet skriver kun en note om dem.
-  - **Sådan er det i dag**: kontaktformularen sender til Formspree (nedenfor). Nyhedsbrevet
+  - **Sådan er det i dag (4/12-2026)**: kontaktformularen sender til Netlify Forms, som mailer hver
+    besked til kontakt@fillox.dk (fra 27/11 til 4/12 sendte den til Formspree). Nyhedsbrevet
     sender stadig til Netlify Forms, som gemmer tilmeldingerne hos Netlify, Inc. i USA, også når
     sitet er live; afsnit 12 i privatlivspolitikken siger det. Vil du have nyhedsbrevet væk fra
     Netlify, så vælg en af mulighederne B, C eller en Formspree-formular mere (send os dens
     adresse).
-  - [ ] **Formspree til kontaktformularen (gør dette, før sitet går live).** Sitet sender
+  - [x] **Formspree til kontaktformularen** (*ikke længere aktuelt: 4/12-2026 flyttet til Netlify
+        Forms; du kan slette formularen i Formsprees kontrolpanel*). Sitet sendte
         navn, e-mail, telefon, klinik og besked direkte til `https://formspree.io/f/mbgoerad`.
         **Vi har aldrig sendt noget til din formular**; den første besked sender du selv (trin 3).
         I Formsprees kontrolpanel:

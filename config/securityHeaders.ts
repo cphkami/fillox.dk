@@ -48,9 +48,9 @@
  *   in netlify.toml) AND a line in the cookie list (content/consent.ts) with a new consentVersion.
  * - Forms (config/site.ts → forms; lib/forms.ts sends; config/formProviders.ts has the hosts):
  *   exactly what the providers in use need, and nothing for the others.
- *   · Netlify Forms (the newsletter today): nothing. The fetch goes to /__forms.html and the
+ *   · Netlify Forms (both forms today): nothing. The fetch goes to /__forms.html and the
  *     plain POST without JavaScript to a static file, both 'self'.
- *   · Formspree (the contact form today; the owner's temporary choice, 2026-11-27):
+ *   · Formspree (the contact form from 2026-11-27 to 2026-12-04, the owner's temporary choice):
  *     "https://formspree.io" in connect-src only. The form is sent with fetch and never as a
  *     plain POST (that would end on Formspree's own page, with Google's tag and a cookie), so
  *     formspree.io is NOT in form-action.
@@ -109,8 +109,8 @@ export const cspDirectives: Record<string, string[]> = {
     "https://pagead2.googlesyndication.com",
     "https://connect.facebook.net",
     "https://www.facebook.com",
-    // Form providers in use (see "Forms" above): the contact form at Formspree, sent with fetch.
-    "https://formspree.io",
+    // Form providers in use (see "Forms" above): none outside 'self' since 2026-12-04 (both forms
+    // at Netlify Forms; the contact form was at Formspree, "https://formspree.io", until then).
   ],
   "frame-src": [
     "https://*.geckobooking.dk", // the Gecko calendar

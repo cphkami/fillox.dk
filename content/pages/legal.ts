@@ -159,10 +159,13 @@ const formProcessorTexts = {
     },
   } satisfies Record<FormsConfig["newsletter"]["provider"], ProcessorItem>,
   contact: {
-    // Unchanged 2026-11-27 (written 2026-11-26; sources in the comment above "14. Kontaktformular").
+    // Written 2026-11-26 (sources in the comment above "14. Kontaktformular"); SHOWN AGAIN since
+    // 2026-12-04, when the contact form moved back to Netlify Forms (owner: drop Formspree; "sende
+    // besked videre på mail til Fillox på kontakt@fillox.dk"), with the forwarding to the clinic's
+    // e-mail added. TODO: copy review (2026-12-04)
     netlify: {
       label: "Databehandler: ",
-      text: `det, du sender via formularen, modtages og opbevares hos vores hostingudbyder, Netlify, Inc. (Netlify Forms), som kun behandler oplysningerne efter vores instruks. Netlify, Inc. ligger i USA. Overførslen dertil sker på grundlag af EU-U.S. Data Privacy Framework, som Netlify, Inc. er certificeret under, og ${dpfDecision}.`,
+      text: `det, du sender via formularen, modtages og opbevares hos vores hostingudbyder, Netlify, Inc. (Netlify Forms), som sender det videre til os på ${site.contact.email} og kun behandler oplysningerne efter vores instruks. Netlify, Inc. ligger i USA. Overførslen dertil sker på grundlag af EU-U.S. Data Privacy Framework, som Netlify, Inc. er certificeret under, og ${dpfDecision}.`,
     },
     // TODO: copy review (2026-11-27): new text, shown when config/site.ts → forms.contact is "formward".
     formward: {
