@@ -133,8 +133,7 @@ const categoryImage = (categorySlug: string): ImageRef =>
  * only, both halves the same pixel size, no other edit (no resizing, retouching, exposure or
  * colour change; the clinic's logo, frame, labels and divider are left out). hage-1 uses the same
  * window on both halves; in the pairs of 2026-12-02 the window is shifted a few pixels between the
- * halves (never scaled) so the treated area sits at the same place in both, and laeber-1's "efter"
- * half, upside-down in the composite, is turned 180° (lossless).
+ * halves (never scaled) so the treated area sits at the same place in both.
  *
  * Rules (a legal check of 2026-11-24, README → "Før lancering"; lov om markedsføring af
  * sundhedsydelser § 2, VEJ 9319/2013 pkt. 6.2 and 12, BEK 834/2014 § 37), relaxed on 2026-12-02
@@ -163,8 +162,10 @@ const categoryImage = (categorySlug: string): ImageRef =>
  *   texts and captions, not the intro.
  * Shown today (Drive folders "Filler - Læber", "Filler Hage", "Filler kæbe"; README lists the
  * source file of each pair and what the clinic must confirm):
- * - Lip filler: three lips pairs (`lipResults`: laeber-1 from "Billede 28-kopi", labelled FØR /
- *   EFTER; laeber-2 and laeber-3 from two unlabelled screenshots, top = before);
+ * - Lip filler: two lips pairs (`lipResults`: laeber-2 and laeber-3 from two unlabelled
+ *   screenshots, top = before). laeber-1 ("Billede 28-kopi", labelled FØR / EFTER) went on
+ *   2026-12-03: Alberte, forwarded by the owner, "det første før/efter billede, som ikke er et
+ *   før/efter billede" (both halves show glossy lips right after treatment);
  * - Hage: two chin profiles (`chinResults`: hage-1, on Kæbelinje until Alberte's note of
  *   2026-11-26, "Skift det nuværende billede til et, da det[e]r før/efter billede af hage";
  *   hage-2 from "Filler Hage" › "Billede 28", unlabelled, top = before; the head is tilted back in
@@ -191,7 +192,11 @@ const categoryImage = (categorySlug: string): ImageRef =>
  * the single lips shot ("Kubss") and the two shots of one moment ("813C175A", not a before and an
  * after); and the files of the first review (2026-11-24: IMG_7619/7633, the men's lips
  * IMG_7904/7905, "Billede 3", IMG_5189, IMG_7689/7690), none of which is a file in the clinic's
- * three folders.
+ * three folders. Added by Alberte on 2026-12-03, not shown: a man's lips, "Filler - Læber" ›
+ * IMG_2119 / IMG_2118 (screenshots; IMG_2118, the fuller and glossier "efter", carries Apple
+ * Photos' "Clean Up" marker, IPTC DigitalSourceType compositeWithTrainedAlgorithmicMedia: an
+ * AI-edited after, so the pair waits for the camera originals; it is meant to replace laeber-1),
+ * and PRF hair, "PRF - Hår" › IMG_2117.PNG (made with ChatGPT, gpt-image, per its C2PA data).
  */
 /** The intro's three sentences, the same on every page with pairs of several clients. */
 const RESULTS_INTRO =
@@ -246,14 +251,13 @@ const chinResults: Results = {
 
 // Lip filler (2026-12-02). The "efter" photos are taken right after treatment (glossy, swollen
 // lips), so the intro says so, with the page's own "cirka en uge" (FAQ "Hvornår kan jeg se
-// resultatet?" on the filler pages, the lip filler articles in content/blog.ts). The three alt
-// texts differ by the angle, so a screen reader tells the pairs apart.
+// resultatet?" on the filler pages, the lip filler articles in content/blog.ts). The alt texts
+// differ by the angle, so a screen reader tells the pairs apart.
 // TODO: copy review (alt texts, captions and the intro)
 const lipResults: Results = {
   resultsTitle: "Før og efter",
   resultsIntro: `${RESULTS_INTRO} Efter-billederne er taget lige efter behandlingen, hvor læberne kan være hævede. Det endelige resultat ses efter cirka en uge.`,
   results: [
-    resultPair("laeber-1", 1056, 446, "Læber set skråt fra siden", "Læber"),
     resultPair("laeber-2", 548, 232, "Læber set skråt forfra", "Læber"),
     resultPair("laeber-3", 1160, 490, "Læber set forfra", "Læber"),
   ],

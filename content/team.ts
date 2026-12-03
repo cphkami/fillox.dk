@@ -25,9 +25,9 @@ import { formatList } from "@/lib/format";
  *   2026-12-02 (her bio and quote on the cards, the whole text in `profileText`), and that is all
  *   their entries say: no surname, education, treatments or reviews, and no bio or quote for
  *   Simone — do NOT invent any. They are card-only members (content/types.ts →
- *   TeamCardOnlyMember): a card in the three team grids with the placeholder in the photo's
- *   slot, no profile page, no link to one. See "A new member" at the end of this comment for what
- *   to add when photos and texts arrive.
+ *   TeamCardOnlyMember): a card in the three team grids (their portraits since 2026-12-02 and
+ *   2026-12-03; the placeholder fills the photo's slot until one arrives), no profile page, no
+ *   link to one. See "A new member" at the end of this comment for what to add when texts arrive.
  * - Titles ("tom er self læge mm men de andre skriver vi bare kosmetiske sygeplejerske"): Tom
  *   is the doctor, and more than that ("tror også hans titel er lidt mere end bare læge":
  *   ansvarlig læge, grundlægger, daglig leder; sources at his entry); everyone else is
@@ -943,16 +943,17 @@ const members: TeamRosterMember[] = [
     },
   },
   // New practitioners (the owner, 2026-11-25). Card-only members (content/types.ts →
-  // TeamCardOnlyMember): only the first name, the title, the clinics, the work e-mail and
-  // Frederikke's text (2026-12-02) are known, and their photos have not arrived, so the team grids
-  // draw the placeholder (chosen by the missing `image`). NOTHING else may be written about them
+  // TeamCardOnlyMember): only the first name, the title, the clinics, the work e-mail,
+  // Frederikke's text (2026-12-02) and their portraits (Frederikke 2026-12-02, Simone 2026-12-03)
+  // are known; a member without `image` would get the placeholder in the team grids (chosen by
+  // the missing `image`). NOTHING else may be written about them
   // until the owner supplies it: no surname, education, treatments, experience or reviews, and no
   // bio or quote for Simone. Their cards show the name, the title, the clinics line every card has
   // (cardClinics) and the e-mail (contactLinks), and Frederikke's cards her bio and quote. The
   // card sentence "Du møder Simone i Fillox City2 og Fillox Amager Centret." (`bio`) went when
   // every card got the clinics line (Alberte, 2026-11-26): it only repeated it.
-  // TODO (owner): their photos and treatments, and a few lines about Simone ("A new member" in the
-  // header has the three steps).
+  // TODO (owner): their treatments, and a few lines about Simone ("A new member" in the header has
+  // the three steps).
   {
     slug: "simone",
     name: "Simone",
@@ -961,6 +962,20 @@ const members: TeamRosterMember[] = [
     // Alberte 2026-11-26: "Simone: mail: simone@fillox.dk & instagram: Fillox.simone (kommer snart)".
     email: "simone@fillox.dk",
     // TODO: Instagram "https://www.instagram.com/fillox.simone/" once the account is live ("kommer snart").
+    // Her portrait (Alberte, 2026-12-03, forwarded by the owner: "Jeg har lagt billede op af
+    // Simone"; Drive "Medarbejder - portræt billede" › IMG_4344.jpg, the one file added that day,
+    // iPhone front camera, 2316 × 3088, Display P3). The front camera saved it mirrored (the
+    // FILLOX logo on her top read backwards), so it is flipped back; otherwise the whole frame,
+    // scaled to 1500 × 2000, P3 → sRGB, metadata stripped, mozjpeg q82. The file carries Apple
+    // Photos' "Clean Up" marker (done on the phone before upload): fine for a staff portrait, never
+    // for a client's before/after (content/treatments.ts → "still never").
+    image: {
+      src: "/images/team/simone-2026.jpg",
+      alt: "Simone, kosmetisk sygeplejerske hos Fillox",
+      width: 1500,
+      height: 2000,
+      position: "51% 30%",
+    },
   } satisfies TeamCardOnlyMember,
   {
     slug: "frederikke",
@@ -1027,6 +1042,10 @@ const faces: Record<string, Face> = {
   // midpoint 695), the line between the lips at 827 below the middle of her mouth, the middle of
   // the face at column 528.
   frederikke: { x: 0.402, eyes: 0.363, mouth: 0.432 },
+  // 2026-12-03, on simone-2026.jpg (1500 × 2000): pupils at rows 794 / 787 (midpoint 790), the
+  // line between the lips at 945, the middle of the face at column 772 (nose line 775, middle of
+  // the head 770).
+  simone: { x: 0.515, eyes: 0.395, mouth: 0.473 },
 };
 
 /** True when `slug` has a row in the face table (npm run check:market, rule 16). */

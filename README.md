@@ -487,6 +487,18 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
   - Ikke brugt: gummy smile-skærmbillederne IMG_8600/8601 (forskellig afstand og lys, og man kan
     ikke se på filerne, hvilket der er før og efter). Sig til, så kommer de på "Andre
     behandlingsmuligheder".
+  - **Fra Alberte (3/12-2026)** ("nyt læbebillede før/efter af en mand … i stedet for det første
+    før/efter billede, som ikke er et før/efter billede"; "billede op af Simone"; "billede op af
+    PRF hår"):
+    - Det første læbepar på Lip filler ("Billede 28-kopi") er fjernet. Siden viser nu to læbepar.
+    - Simones portræt (IMG_4344) står på hendes kort på forsiden, på Om os og på `/behandlere`.
+      Det var taget med frontkameraet og derfor spejlvendt (FILLOX-logoet stod bagvendt), så det
+      er vendt rigtigt. Ellers er billedet urørt.
+    - **Ikke brugt endnu:** mandens læbepar (IMG_2118/2119). Efter-billedet IMG_2118 er redigeret
+      med Apples "Ryd op" (AI) ifølge filen, og redigerede før/efter-billeder bruges ikke. Send
+      de originale fotos fra telefonens kamerarulle, så kommer parret på i stedet for det fjernede.
+    - **Ikke brugt:** PRF hår (IMG_2117) er lavet med ChatGPT ifølge filen. Send de to originale
+      fotos, og skriv, hvilket der er før.
 
 Fra Albertes mail "Hjemmeside" (2/12-2026, sendt videre af dig; "gør hvad hun skriver"). Hendes
 tekster står, som hun skrev dem; kun stavefejl og grammatik er rettet (listet nedenfor), og alt
@@ -1677,9 +1689,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       behandlinger, og om Simone heller ingen tekst eller citat), og de har ingen profilside endnu:
       `/behandlere/simone` og `/behandlere/frederikke` giver 404, intet linker dertil, og deres
       kort er ikke links.
-  - [ ] Send deres **fotos** (portræt, gerne som de andres: lys væg, sort Fillox-uniform). Du
-        sender dem senere (25/11-2026: "sender senere"). 2/12-2026 skrev du, at der også ligger
-        portrætter af de nye medarbejdere i Drive: skriv, hvilken fil der er hvem.
+  - [x] Deres **fotos**: Frederikkes kom 2/12-2026 og Simones 3/12-2026 (Alberte: "Jeg har lagt
+        billede op af Simone"). Begge står på kortene i stedet for pladsholderen.
   - [ ] **Et par linjer om hver** og **hvilke behandlinger de udfører** (kommer også senere). Så
         får de en profilside som de andre og kan stå som "Din behandler" på behandlingssiderne.
         Frederikkes tekst kom 2/12-2026: hendes kort viser den nu, og hele teksten venter i
