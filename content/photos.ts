@@ -32,7 +32,8 @@ import type { ImageRef } from "./types";
  *   på forsiden om således at det ligner at Alberte har Fillox tøj på"; then "lad os smide det
  *   live"): the white coat is recoloured to black with its folds kept, and a FILLOX logo is drawn
  *   on the chest panel as embroidery, clear of the lapel seam and the sleeve (the owner moved it
- *   there in four rounds). Nothing else in the photo is changed. The original, in white, is in git
+ *   there in four rounds). Nothing else in the photo is changed: her face, hair and the client are
+ *   the original's pixels (fixed 2026-12-03, see the entry). The original, in white, is in git
  *   before 2026-12-02 and must not come back. The owner wants to look for another hero photo later
  *   (professional photos are due in January). Every practitioner in a photo here wears black, and
  *   the Fillox logo shows in all but `sproejte` (her arm and hair cover the chest; see its note).
@@ -95,17 +96,21 @@ export const photos = {
   /**
    * A practitioner treating a client who lies in the chair (no product shown): the home hero.
    * Retouched 2026-12-02 at the owner's request (see "Fillox clothing only" above): her coat is
-   * black and carries a FILLOX logo. Unnamed, as every photo here. A new file name
-   * (behandling-klient-2.jpg): the image optimizer and browsers cache by URL, and the old name
-   * kept serving the white coat.
+   * black and carries a FILLOX logo. Unnamed, as every photo here. Redone 2026-12-03
+   * (behandling-klient-3.jpg): the first version (-2) painted the left edge of her lips and chin
+   * black (the owner: "hendes læber flækker … du sku kun ændre farve på trøje + logo"). Now her face
+   * is outside the mask, traced on the original (nose and lips by hand, the chin edge measured per
+   * column), and every pixel inside it is the original's. A new file name each time: the image
+   * optimizer and browsers cache by URL. Not the ChatGPT version the owner offered the same day:
+   * it redraws her face (brows, lashes, lips, skin; half the face pixels differ from the original).
    */
   behandlingKlient: {
-    src: "/images/fillox/behandling-klient-2.jpg",
+    src: "/images/fillox/behandling-klient-3.jpg",
     alt: "Behandler i sort Fillox-tøj og handsker behandler en klient, der ligger i behandlingsstolen",
     position: "45% 62%",
     width: 972,
     height: 1183,
-    share: { src: "/images/fillox/og-behandling-klient-2.jpg", width: 972, height: 510 },
+    share: { src: "/images/fillox/og-behandling-klient-3.jpg", width: 972, height: 510 },
   },
   /** An empty treatment room: white chair, plant, round mirror, rose-beige walls. */
   behandlingsrum: {
