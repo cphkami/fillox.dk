@@ -543,12 +543,14 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       3/12-2026 også stå på forsidens lip filler-kort).
     - [ ] Bekræft, at de to klienters samtykke dækker hjemmesiden (deres ansigter ses).
   - **Gecko: ny kunde i en løkke (4/12-2026)** (du: "når jeg skal bestille så kan jeg ikke oprette
-    en ny bruger? den kør lidt i en loop"): bookingen på `/booking` ligger i en ramme fra Geckos
-    eget domæne (som på det gamle WordPress-site), og Safari (og Chrome, hvis tredjeparts-cookies er
-    slået fra) blokerer den cookie, Gecko bruger til login dér. Under kalenderen står nu "Kan du
-    ikke logge ind eller oprette dig som ny kunde? Åbn bookingen i et nyt vindue": linket åbner
-    Geckos egen side, hvor login og oprettelse virker. Gecko-temaet er sat ind (du, 4/12-2026).
-    - [ ] Spørg gerne Gecko, om de har en løsning til Safari i deres indlejrede kalender.
+    en ny bruger? den kør lidt i en loop", og så: du var allerede oprettet, og "Glemt kode" virkede;
+    "hvis det en kunde som ikke har prøvet det før så ligner det at den bare kær i loop"): Gecko
+    afviser en e-mail eller et telefonnummer, den allerede har, uden at sige det. Over kalenderen på
+    `/booking` står nu: "Har du booket hos os før? Så har du allerede en profil: vælg “Log ind” og
+    “Glemt kode?”, hvis du ikke kan huske din kode." (Gecko ruller op til den linje ved hvert trin.)
+    Gecko-temaet er sat ind (du, 4/12-2026).
+    - [ ] Bed gerne Gecko om at vise en besked, når en ny kunde allerede findes (fx "Du er allerede
+          oprettet. Brug Glemt kode."), eller læg selv en linje ind på log ind-siden i Gecko-admin.
   - **Forsidens skinbooster-kort og PRF-billederne (4/12-2026)** (du: "Kan du af billedet med
     annika på forsiden - Skinbooster vælge det andet måske? Det fremstår meget mørkt på
     hjemmesiden" og "Kan man eventuelt fjerne/slører baggrundene på PRF hår før/efter billederne"):

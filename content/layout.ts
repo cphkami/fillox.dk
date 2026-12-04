@@ -281,14 +281,13 @@ export const layoutCopy = {
     // TODO: copy review (not in the design)
     iframeTitle: "Online booking hos Fillox",
     /**
-     * Under the Gecko calendar (2026-12-04): Gecko's own page in a new window, for visitors whose
-     * browser blocks the login inside the embedded calendar (Safari: signing up looped).
+     * Above the Gecko calendar (2026-12-04; the owner: a returning customer who tries "Ny kunde?"
+     * seems stuck in a loop, because Gecko refuses an e-mail or phone number it already has and
+     * says nothing about it). Gecko scrolls its frame to the top when a new step loads, so the line
+     * sits right above the login form. "Log ind" and "Glemt kode?" are Gecko's own labels.
      */
     // TODO: copy review (not in the design)
-    geckoDirect: {
-      text: "Kan du ikke logge ind eller oprette dig som ny kunde?",
-      link: "Åbn bookingen i et nyt vindue",
-    },
+    returningCustomer: "Har du booket hos os før? Så har du allerede en profil: vælg “Log ind” og “Glemt kode?”, hvis du ikke kan huske din kode.",
     /**
      * In the booking card until the calendar has loaded (2026-12-03): the card was a blank white
      * box for a second or more on a phone (components/booking/GeckoEmbed.tsx).

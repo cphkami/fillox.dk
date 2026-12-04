@@ -25,12 +25,6 @@ export type BookingConfig =
       geckoHost: string;
       /** Gecko "icCode" of the booking calendar. */
       geckoIcCode: string;
-      /**
-       * The `id` Gecko's iframe.js loads (`https://<host>/site/index.php?id=<id>&icCode=<icCode>`):
-       * the direct link under the calendar opens that page in a new window, where logging in and
-       * signing up work in every browser (lib/booking.ts → geckoDirectUrl).
-       */
-      geckoBookingId: string;
     }
   | {
       provider: "timma";
