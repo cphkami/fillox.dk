@@ -1,7 +1,17 @@
 import { site } from "@/config/site";
 
-/** `https://fillox.dk/` → `https://fillox.dk`. */
-const origin = (url: string | undefined) => (url ?? "").trim().replace(/\/+$/, "");
+/**
+ * `https://fillox.dk/` → `fillox.dk`. The scheme is ignored: Netlify's `URL` is `http://fillox.dk`
+ * until the domain's certificate exists (the project said so right after the domain was set,
+ * 2026-12-04), and the go-live build runs before that.
+ */
+const host = (url: string | undefined) => {
+  try {
+    return new URL((url ?? "").trim()).host.toLowerCase();
+  } catch {
+    return "";
+  }
+};
 
 /**
  * Whether search engines may index this build.
@@ -19,5 +29,5 @@ const origin = (url: string | undefined) => (url ?? "").trim().replace(/\/+$/, "
  * Outside Netlify (local `npm run build`, `next start`) nothing changes: indexable.
  */
 export const isIndexable: boolean = process.env.NETLIFY
-  ? process.env.CONTEXT === "production" && origin(process.env.URL) === origin(site.url)
+  ? process.env.CONTEXT === "production" && host(process.env.URL) !== "" && host(process.env.URL) === host(site.url)
   : true;
