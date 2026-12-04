@@ -226,8 +226,8 @@ const categoryImage = (categorySlug: string): ImageRef =>
  * hair in it is generated, not photographed). The same evening she uploaded IMG_2116.jpg, the
  * screenshot of the clinic's own composite ChatGPT was given one minute before: that one is
  * shown (`prfHairResults`, below). From "SKINBOOST" (a practitioner injecting a
- * client's neck, not a before/after): IMG_2161 is the home Skinbooster card's photo since
- * 2026-12-03 (content/photos.ts → behandlingSkinboosterHals); IMG_2162 is not used.
+ * client's neck, not a before/after): IMG_2162 is the home Skinbooster card's photo since
+ * 2026-12-04 (content/photos.ts → behandlingSkinboosterSide; IMG_2161 from 2026-12-03 to 2026-12-04).
  */
 /** The intro's three sentences, the same on every page with pairs of several clients. */
 const RESULTS_INTRO =
@@ -311,12 +311,21 @@ const lipResults: Results = {
 // the scalp showing at the crown) is før, the top half (dense, many short new hairs at the crown)
 // efter. Fillox to confirm it in the journal (README). The hair is styled differently in the two
 // photos (curly and dry, combed and damp), which the intro does not hide.
+// Background blurred since 2026-12-04 (the owner: "Kan man eventuelt fjerne/slører baggrundene på
+// PRF hår før/efter billederne"; files prf-har-1b-*, the crop-only prf-har-1-* are in git before
+// that day): the same crops of IMG_2116, but the room behind the head (a plant and a wall in the før
+// half, cabinets and a chair in the efter half) is blurred. The subject (head, hair, shoulders) keeps
+// its original pixels: Apple Vision's subject mask (macOS, on this machine), every pixel the mask
+// covers at ≥ 24/255 grown by 4px is untouched, a 10px feather outside it, then a 28px Gaussian blur
+// of the background alone (normalised, so no hair colour bleeds into it). Checked: no pixel inside
+// the mask changed before the JPEG; the hair differs from the crop-only files by encoding only
+// (mean 0.1/255). Recipe: scratchpad prfblur/tools (mask.swift, blur.py, encode.mjs, q82 as before).
 // TODO: copy review (alt texts, caption and the intro)
 const prfHairResults: Results = {
   resultsTitle: "Før og efter",
   resultsIntro:
     "Billeder af en af vores egne klienter, vist med klientens samtykke. Billederne viser den samme person før og efter et forløb med PRF i hovedbunden; håret er sat forskelligt på de to billeder. Resultater varierer fra person til person.",
-  results: [resultPair("prf-har-1", 1206, 1053, "Hovedbund og hår set oppefra", "Hovedbund", " med PRF")],
+  results: [resultPair("prf-har-1b", 1206, 1053, "Hovedbund og hår set oppefra", "Hovedbund", " med PRF")],
 };
 
 // Kæbelinje and Kæbelinje for mænd (2026-12-02): one pair, a jawline from the front.

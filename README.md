@@ -534,6 +534,16 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       fejler, hvis et af de to billeder sættes på en anden side (håndspejlsbilledet må siden
       3/12-2026 også stå på forsidens lip filler-kort).
     - [ ] Bekræft, at de to klienters samtykke dækker hjemmesiden (deres ansigter ses).
+  - **Forsidens skinbooster-kort og PRF-billederne (4/12-2026)** (du: "Kan du af billedet med
+    annika på forsiden - Skinbooster vælge det andet måske? Det fremstår meget mørkt på
+    hjemmesiden" og "Kan man eventuelt fjerne/slører baggrundene på PRF hår før/efter billederne"):
+    - Skinbooster-kortet på forsiden viser nu det andet billede, behandlingen set fra siden
+      (IMG_2162, det du sendte; kun beskåret). Ansigterne er større og lysere; persiennerne bag gør
+      billedet lidt mørkere i alt, så sig til, hvis det stadig virker for mørkt.
+    - PRF hår og Hårtab for mænd: baggrunden bag hovedet på før/efter-billederne er sløret (planten
+      og væggen på før-billedet, skabene og stolen på efter-billedet). Hoved, hår, hovedbund og
+      skuldre er præcis de samme pixels som før (Apples egen motivgenkendelse på Mac'en fandt
+      motivet; kun det uden om er sløret), så resultatet er ikke ændret.
   - **Gennemgang af hele sitet (4/12-2026)** (du: "Tjek siden for andre ting som kan optimeres,
     justeres mm."). Seks uafhængige tjek (udseende, tekst, SEO, hastighed, tilgængelighed og
     besøgendes vej). Rettet:
@@ -693,7 +703,8 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       øverst på PRF hår. Alle er kun beskåret. Lip filler har nu fire par, vist som to rækker af to
       fra tablet og op.
       - [x] Rækkefølgen på PRF-parret: det nederste billede i collagen er før (du: "korrekt").
-      - [x] Skinbooster: IMG_2161 står på forsidens skinbooster-kort; IMG_2162 er ikke brugt.
+      - [x] Skinbooster: IMG_2161 stod på forsidens skinbooster-kort til 4/12-2026; siden da IMG_2162
+            (se "Forsidens skinbooster-kort og PRF-billederne").
       - [ ] Bekræft, at samtykket dækker hjemmesiden for klienterne på de nye billeder (PRF-
             behandlingen, skinbooster-behandlingen og de tre nye før/efter-par).
   - **Profilsider til Simone og Frederikke** (du, 3/12-2026: "De begge udfører filler/skinbooster,

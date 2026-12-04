@@ -146,13 +146,14 @@ export const homePage = {
         href: treatmentHref("kaebelinje"),
       },
       {
-        // A skinbooster treatment of a client's neck (content/photos.ts → behandlingSkinboosterHals),
-        // since 2026-12-03: the owner, "vi kan bruge 1 af de billeder på forsiden på skinbooster,
-        // istedet for alberte med spejl" (Alberte's "SKINBOOST" folder; IMG_2161 of its two: the
-        // FILLOX logo and both faces in view). It was `spejl`, a woman seen from behind with a hand
-        // mirror (since 2026-12-02). Not a result: no caption but the treatment's name. Its default
-        // 50% 40% keeps the practitioner's face, her hands and the client's face in the 5 : 6 card.
-        image: { ...photos.behandlingSkinboosterHals, alt: "" },
+        // A skinbooster treatment of a client's neck, from the side (content/photos.ts →
+        // behandlingSkinboosterSide, Alberte's "SKINBOOST" › IMG_2162), since 2026-12-04: the owner
+        // found the front view (IMG_2161, 2026-12-03) "meget mørkt" and chose "det andet". Before
+        // that `spejl`, a woman seen from behind with a hand mirror (2026-12-02 to 2026-12-03; the
+        // owner: "vi kan bruge 1 af de billeder på forsiden på skinbooster, istedet for alberte med
+        // spejl"). Not a result: no caption but the treatment's name. Its default 85% 50% keeps both
+        // faces and the hands at the neck in the 5 : 6 card.
+        image: { ...photos.behandlingSkinboosterSide, alt: "" },
         caption: treatmentName("skinbooster"),
         href: treatmentHref("skinbooster"),
       },

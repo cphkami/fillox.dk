@@ -676,8 +676,9 @@ left in `public/images/`.
   Lip filler (`klientSpejl`, zoom 1.35, since 2026-12-03: Alberte's "det vedhæftede billede"),
   Kæbelinje (`behandlingLaeber`, 72% 0%, zoom 1.45 on the practitioner, the client's lips out of the card,
   since 2026-12-03: "finde et andet billede til kæbelinje"; no photo shows a jawline treatment yet),
-  Skinbooster (`behandlingSkinboosterHals`, a skinbooster treatment of a client's neck, since
-  2026-12-03, the owner: "i stedet for alberte med spejl"; `spejl` before). The three eye lines are
+  Skinbooster (`behandlingSkinboosterSide`, a skinbooster treatment of a client's neck seen from the
+  side, since 2026-12-04: the owner found the front view of 2026-12-03 "meget mørkt"; `spejl` before
+  that, the owner: "i stedet for alberte med spejl"). The three eye lines are
   not level since then (the Kæbelinje practitioner's ≈ 55%, as low as the crop allows). Not results:
   no caption but the treatment, no year, no amount, no rynkebehandling. `alt: ""` on all three, as on the team and blog
   cards: the caption names the link. `components/home/Results.tsx` → `photoSizes` asks for the
@@ -706,7 +707,8 @@ four pairs since 2026-12-03, with a note that the "efter" photos are taken right
 treatment), Hage (`chinResults`, three since 2026-12-03, with a note that some "efter" photos are
 taken right after treatment), Kæbelinje and Kæbelinje for mænd (`jawResults`, one), PRF hår and
 Hårtab for mænd (`prfHairResults`, one: the clinic's crown composite IMG_2116, bottom = before, the
-owner confirmed the order on 2026-12-03), Rynkebehandling
+owner confirmed the order on 2026-12-03; since 2026-12-04 at the owner's request with the room behind
+the head blurred and the head, hair and shoulders untouched, files `prf-har-1b-*`), Rynkebehandling
 (`wrinkleResults`: bekymringsrynken and panden of one client, cut from the camera files of
 2025-05-07 and 2025-05-26; the intro says which movement each pair shows) and Skinbooster
 (`sunekosResults`: the eye area after Sunekos, cut from the clinic's composite without its logo

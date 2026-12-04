@@ -55,7 +55,7 @@ import type { ImageRef } from "./types";
  *   lip filler treatment in progress (a syringe at a client's lips): filler pages, filler posts and
  *   the home "Kæbelinje" card only (the fillers category photo for a few hours on 2026-12-03, until
  *   the owner asked for photos without Alberte on the filler pages: `behandlingsrum` since). `behandlingPrfHar`
- *   shows a PRF injection in a client's scalp: the PRF hair page only. `behandlingSkinboosterHals`
+ *   shows a PRF injection in a client's scalp: the PRF hair page only. `behandlingSkinboosterSide`
  *   shows a skinbooster treatment of a client's neck: the home "Skinbooster" card (skin pages too,
  *   if asked). `behandlingSkinbooster`
  *   shows a needle in a client's skin by the eye: the skinbooster page only. `klientSpejl` shows a
@@ -145,23 +145,27 @@ export const photos = {
     share: { src: "/images/fillox/og-behandling-skinbooster.jpg", width: 1200, height: 630 },
   },
   /**
-   * A skinbooster treatment of a client's neck: a practitioner in a black FILLOX jacket and black
-   * gloves treats the neck of a client who lies in the chair (Drive "SKINBOOST" › IMG_2161.jpg,
-   * Alberte 2026-12-03; a frame of a video, 1206 × 1532, soft at 2x). Crop only: the whole frame,
-   * Display P3 → sRGB, metadata stripped, mozjpeg q90. The home "Skinbooster" card since the same
-   * day (the owner: "vi kan bruge 1 af de billeder på forsiden på skinbooster, istedet for alberte
-   * med spejl"); a needle and a treatment: never a rynkebehandling page or /ny-hos-fillox. Nobody in
-   * it is named or guessed. The client's face shows, with small marks from the treatment (README:
-   * her consent must cover the website). Subjects: the practitioner's face ≈ 62% × 42%, the
-   * client's face ≈ 25% × 55%, the hands at the neck ≈ 35% × 66%. The other photo of that folder,
-   * IMG_2162 (the same treatment from the side), is not used.
+   * A skinbooster treatment of a client's neck, seen from the side: a practitioner in black with
+   * black gloves and a watch treats the neck of a client who lies in the chair, brown blinds behind
+   * (Drive "SKINBOOST" › IMG_2162.jpg, Alberte 2026-12-03; a frame of a video, 1206 × 1383). The
+   * home "Skinbooster" card since 2026-12-04 (the owner, sending this photo: "Kan du af billedet med
+   * annika på forsiden - Skinbooster vælge det andet måske? Det fremstår meget mørkt på
+   * hjemmesiden"; IMG_2161, the same treatment from the front, was the card from 2026-12-03 and is
+   * deleted). The owner names the practitioner as Annika; unnamed here, as every photo, and the card
+   * sits beside no named practitioner. Crop only: the whole frame, Display P3 → sRGB, metadata
+   * stripped, mozjpeg q90 (alb4/scripts/make-hals.mjs); no colour or exposure change. A needle and a
+   * treatment: never a rynkebehandling page or /ny-hos-fillox. The client's face shows (README: her
+   * consent must cover the website). Subjects: the client's face ≈ 45% × 57%, the hands and the
+   * needle at the neck ≈ 55% × 75%, the practitioner's face ≈ 75% × 40% (in profile). 85% 50%: the
+   * 5 : 6 card cuts the frame's sides (≈ 4%) mostly from the blinds on the left, so the
+   * practitioner's face stays whole at the right edge.
    */
-  behandlingSkinboosterHals: {
-    src: "/images/fillox/behandling-skinbooster-hals.jpg",
-    alt: "Behandler i sort Fillox-jakke og sorte handsker giver en klient en skinbooster-behandling på halsen",
-    position: "50% 40%",
+  behandlingSkinboosterSide: {
+    src: "/images/fillox/behandling-skinbooster-side.jpg",
+    alt: "Behandler med sorte handsker giver en klient en skinbooster-behandling på halsen",
+    position: "85% 50%",
     width: 1206,
-    height: 1532,
+    height: 1383,
   },
   /**
    * A PRF hair treatment in progress: a practitioner with long blond hair, seen from behind, injects
@@ -319,7 +323,7 @@ export const photos = {
   /**
    * A woman, seen from behind, looking at herself in a white hand mirror. /content-creator and a
    * rynkebehandling post; the lip filler hero until 2026-12-03 (`klientSpejl` now) and the home
-   * "Skinbooster" card from 2026-12-02 to 2026-12-03 (`behandlingSkinboosterHals` now).
+   * "Skinbooster" card from 2026-12-02 to 2026-12-03 (`behandlingSkinboosterSide` now).
    */
   spejl: {
     src: "/images/fillox/spejl.jpg",
