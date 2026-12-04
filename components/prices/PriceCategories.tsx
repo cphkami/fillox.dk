@@ -190,6 +190,8 @@ export function PriceCategories({ categories, chipsLabel }: PriceCategoriesProps
                             // Hover: accent and underlined, as the other links in a list.
                             <Link
                               href={row.href}
+                              // Not prefetched: 20 rows prefetched ~200 KB of treatment pages per visit (2026-12-04).
+                              prefetch={false}
                               className={cn(
                                 "decoration-rule-strong decoration-1 underline-offset-[3px] transition-colors hover:text-accent hover:underline pointer-coarse:after:absolute pointer-coarse:after:inset-0",
                                 multi,

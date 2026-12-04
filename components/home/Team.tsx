@@ -58,7 +58,7 @@ function Portrait({ member }: { member: { slug: string; image: ImageRef; crops?:
  * - Mobile (mf, < 768px): the design's horizontal scroll row on the page background, 150px cards,
  *   link under the row. Kept rather than a 2-column grid: six cards in three rows would add
  *   ≈ 550px to an already long front page, while the row shows two and a half portraits (so it
- *   reads as scrollable) and "Mød hele teamet" leads to the full grid on /om-os.
+ *   reads as scrollable) and "Mød hele teamet" leads to the full grid on /behandlere.
  * - From 768px: a 3-column grid (cards are only a portrait, name and role, so three fit at 768px
  *   too); six members are two full rows (a short last row would be centred,
  *   components/practitioner/teamGrid.ts: 6 tracks, each card spans 2). From 1024px (6a) it sits in

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink, Container, Eyebrow } from "@/components/ui";
+import { ArrowLink, ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { site } from "@/config/site";
 import { layoutCopy } from "@/content/layout";
 import { ui } from "@/content/ui";
@@ -38,6 +38,17 @@ export default function NotFound() {
             {copy.homeCta}
           </ButtonLink>
         </div>
+        {/* The menu's main pages, so an old or mistyped link has a way on (2026-12-04). */}
+        <nav aria-label={copy.linksLabel} className="mt-8 md:mt-10">
+          {/* 2 × 2 on phones, 24px apart: the links' 12px hit areas touch but never overlap. */}
+          <ul className="grid grid-cols-2 justify-items-center gap-x-4 gap-y-6 md:flex md:flex-wrap md:justify-center md:gap-x-7 md:gap-y-1">
+            {copy.links.map((link) => (
+              <li key={link.href}>
+                <ArrowLink href={link.href}>{link.label}</ArrowLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </Container>
   );

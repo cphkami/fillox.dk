@@ -16,7 +16,7 @@ import { formatList } from "@/lib/format";
  * Who is on the team (the owner, 2026-11-25):
  * - Maria and Kubra have left Fillox ("Maria er ikke længere i Fillox … hun er ude", "Kubra er
  *   også ude"): their entries, photos and profiles are gone, /behandlere/maria and
- *   /behandlere/kubra redirect to the team section (content/redirects.ts), and the reviews that
+ *   /behandlere/kubra redirect to /behandlere (content/redirects.ts), and the reviews that
  *   named Maria are left out (content/reviews.ts; no review named Kubra).
  * - Simone and Frederikke are new ("vi har fået nye profiler, Simone & Frederikke & Tommy-
  *   afventer deres billeder. men så ved du at der skal være placeholders"; "Tommy = Tom", who is
@@ -42,7 +42,8 @@ import { formatList } from "@/lib/format";
  *   Frederiksberg for Frederikke): `worksAt` below → `clinicSlugs`. It is the ONLY source of where
  *   someone works: every text that names a practitioner's clinic is built from it, never written
  *   by hand (clinicNames, full names: the booking band; clinicShortList, short names as in the
- *   design: the "Arbejder i" fact and the clinics line on every team card, `cardClinics`). Tom
+ *   design: the clinics fact, "Klinik" / "Klinikker", and the clinics line on every team card,
+ *   `cardClinics`). Tom
  *   works in every clinic ("Tom er på alle klinikker"): the texts say "alle vores klinikker" /
  *   "Alle klinikker" for him.
  * - Work contact (Alberte 2026-11-26: "Under vores proffer (behandlere) skriv gerne vores arbs.
@@ -192,7 +193,7 @@ const everyClinic = { sentence: "alle vores klinikker", fact: "Alle klinikker" }
  * Where a practitioner works, as a sentence's text, from `clinicSlugs`: "Fillox Østerbro og Fillox
  * City2" (the clinics' full names in the given order, joined the Danish way; "alle vores klinikker"
  * for someone in every open clinic). Every sentence that
- * states a practitioner's clinic goes through it (the booking band); the "Arbejder i" fact and the
+ * states a practitioner's clinic goes through it (the booking band); the clinics fact and the
  * cards' clinics line use clinicShortList. Throws on an empty list or an unknown clinic.
  */
 export function clinicNames(clinicSlugs: readonly string[]): string {
@@ -203,7 +204,7 @@ export function clinicNames(clinicSlugs: readonly string[]): string {
 }
 
 /**
- * The "Arbejder i" fact's value, from `clinicSlugs`: the clinics' short names joined with "&", as
+ * The clinics fact's value ("Klinik" / "Klinikker"), from `clinicSlugs`: the clinics' short names joined with "&", as
  * in the design (6alb / ma: "City2 & Amager") and the other fact values ("Dine ønsker & behov"),
  * e.g. "Frederiksberg & Amager Centret" ("Alle klinikker" for someone in every open clinic). A name never breaks inside (no-break spaces), so a value
  * on two lines breaks between clinics. Throws on an empty list or an unknown clinic.
@@ -216,21 +217,25 @@ export function clinicShortList(clinicSlugs: readonly string[]): string {
   return names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}`;
 }
 
-/** Label of where a practitioner works: the profile's fact card, and the cards' clinics line (visually hidden there). */
-const worksInLabel = "Arbejder i";
+/**
+ * Label of where a practitioner works: the profile's fact card, and the cards' clinics line
+ * (visually hidden there). "Klinik" for one clinic, "Klinikker" for several (2026-12-04; the
+ * design's "Arbejder i" needs "på" before Frederiksberg and Østerbro but "i" before City2).
+ */
+const worksInLabel = (clinicSlugs: readonly string[]) => (clinicSlugs.length === 1 ? "Klinik" : "Klinikker");
 
-/** The profile's "Arbejder i" fact card (6alb's first fact), e.g. "Frederiksberg & Amager Centret". */
-const worksInFact = (clinicSlugs: readonly string[]) => ({ label: worksInLabel, value: clinicShortList(clinicSlugs) });
+/** The profile's clinics fact card (6alb's first fact), e.g. "Klinikker · Frederiksberg & Amager Centret". */
+const worksInFact = (clinicSlugs: readonly string[]) => ({ label: worksInLabel(clinicSlugs), value: clinicShortList(clinicSlugs) });
 
 /**
- * The clinics line of a team card (home, /om-os, /behandlere), from `clinicSlugs`: `label` "Arbejder
- * i" (read by screen readers only: the line sits under the title) and `value`, the "Arbejder i"
- * fact's text ("Frederiksberg & Amager Centret", "Alle klinikker"). Undefined for a member whose
+ * The clinics line of a team card (home, /om-os, /behandlere), from `clinicSlugs`: `label` "Klinik"
+ * / "Klinikker" (worksInLabel; read by screen readers only: the line sits under the title) and
+ * `value`, the clinics fact's text ("Frederiksberg & Amager Centret", "Alle klinikker"). Undefined for a member whose
  * clinics are not known (clinicsUnknown). Alberte 2026-11-26 (forwarded by the owner): "Vis også,
  * hvilke afdelinger hver behandler er tilknyttet."
  */
 export function cardClinics(member: Pick<TeamRosterMember, "clinicSlugs">): { label: string; value: string } | undefined {
-  return member.clinicSlugs?.length ? { label: worksInLabel, value: clinicShortList(member.clinicSlugs) } : undefined;
+  return member.clinicSlugs?.length ? { label: worksInLabel(member.clinicSlugs), value: clinicShortList(member.clinicSlugs) } : undefined;
 }
 
 /** "@fillox.alberte" from "https://www.instagram.com/fillox.alberte/". */
@@ -348,11 +353,11 @@ const facialFillers: TeamOffer = {
  */
 const wrinkleOffer: TeamOffer = treatmentOffer("rynkebehandling");
 
-/** "Gratis konsultation" card (price list: "Fillers konsultation, 30 min, v. kosmetisk sygeplejerske"). */
+/** "Gratis konsultation" card (price list: "Fillerkonsultation, 30 min, v. kosmetisk sygeplejerske"). */
 const consultationOffer = (name: string): TeamOffer => ({
   name: "Gratis konsultation",
   description: `Usikker på, hvad du har brug for? ${name} hjælper dig med en plan.`,
-  price: consultationPrice("Fillers konsultation"),
+  price: consultationPrice("Fillerkonsultation"),
 });
 
 /** "Gratis kontrol" card (price list: "Kontrol efter behandling, valgfri, ca. 14 dage efter"). */
@@ -614,7 +619,7 @@ const members: TeamRosterMember[] = [
         "Tom er uddannet læge i Oslo, grundlægger og daglig leder af Fillox. Specialområde: ansigtskonturering samt næse- og hagekorrektioner.",
       primaryCta: { label: "Book tid hos Tom", href: bookWith("tom") },
       secondaryCta: seeTreatments,
-      // "Arbejder i" first, as on the other profiles; "Uddannet: Læge i Oslo" gave it its place
+      // The clinics fact first, as on the other profiles; "Uddannet: Læge i Oslo" gave it its place
       // (the intro and "Uddannelse & ansvar" still say it). "Fokus: Ansigtskonturering" was
       // "Specialområde: Ansigtskonturering, næse & hage" until 2026-11-30: two lines on phones and up
       // to 1430px, where every other fact takes one; næse and hage stay in the intro and his offer

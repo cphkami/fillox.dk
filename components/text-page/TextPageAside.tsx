@@ -1,4 +1,5 @@
 import { ButtonLink, Eyebrow } from "@/components/ui";
+import { ui } from "@/content/ui";
 import type { TextPageContent } from "@/content/types";
 import { cn } from "@/lib/cn";
 
@@ -40,8 +41,11 @@ export function TextPageAside({ aside, titleId, className }: TextPageAsideProps)
             // The primary button gets a transparent 1px border so it is exactly as tall as the
             // outline buttons (1px accent border) on the same padding.
             className={cn("max-md:w-full lg:w-full", i === 0 && "border border-transparent")}
+            // Another site (Sundhed+'s application) opens in a new tab, as the Trustpilot links.
+            {...(action.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
           >
             {action.label}
+            {action.href.startsWith("http") ? <span className="sr-only">{` (${ui.opensInNewTab})`}</span> : null}
           </ButtonLink>
         ))}
       </div>

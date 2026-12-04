@@ -199,7 +199,7 @@ export const blogArticle = {
     // TODO: copy review (one line in the author box, desktop only; not in the design)
     bio: "Vi skriver om behandlinger, forløb og efterpleje, så du ved, hvad du kan forvente.",
     // TODO: copy review
-    link: { label: "Mød vores behandlere", href: routes.aboutTeam } satisfies Link,
+    link: { label: "Mød vores behandlere", href: routes.practitioners } satisfies Link,
   },
 
   related: {

@@ -209,7 +209,8 @@ export function Footer() {
                   <NavLink
                     href={l.href}
                     prefetch={false}
-                    className="hover:text-footer-accent hover:underline hover:decoration-1 hover:underline-offset-[3px] max-lg:inline-flex max-lg:min-h-11 max-lg:items-center lg:relative lg:after:absolute lg:after:-inset-x-2 lg:after:inset-y-[calc(50%-22px)]"
+                    // Below lg the whole grid cell is the link (44px high), not only the word.
+                    className="hover:text-footer-accent hover:underline hover:decoration-1 hover:underline-offset-[3px] max-lg:flex max-lg:min-h-11 max-lg:items-center lg:relative lg:after:absolute lg:after:-inset-x-2 lg:after:inset-y-[calc(50%-22px)]"
                   >
                     {l.label}
                   </NavLink>

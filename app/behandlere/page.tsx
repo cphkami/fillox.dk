@@ -27,7 +27,7 @@ export const metadata: Metadata = pageMetadata(copy.meta, PATH);
  * Team order, so Tom (ansvarlig læge) comes first. Gaps as on /om-os
  * (components/about/TeamSection): 16px between the white mobile cards; from 768px 28px between
  * columns and 48px between rows; from 1280px 32px and 56px; from 1536px 40px between columns.
- * Closes with the "Ansvarlig læge" band from /om-os (desktop only, as there).
+ * Closes with the "Ansvarlig læge" band at every width (on phones since 2026-12-04).
  */
 export default function PractitionersIndexPage() {
   return (

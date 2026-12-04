@@ -45,8 +45,9 @@ export type PriceCard = {
  * 2026-11-30: "Vær opmærksom på, at der først åbnes for online booking af laser hårfjerning den 1.
  * Jan 2027."), shortened. Under the laser card on /priser, in the price card of the two laser pages
  * (content/treatments.ts → pricesIntro), in the laser packages on /behandlinger/for-maend
- * (content/pages/men.ts → laserPackages.intro) and under the /booking intro (content/layout.ts →
- * booking.laserNote). On 2027-01-01 set it to `undefined`: every place then drops it (README →
+ * (content/pages/men.ts → laserPackages.intro), under the /booking intro (content/layout.ts →
+ * booking.laserNote) and under the hero buttons of the two laser pages (content/treatments.ts →
+ * detail.heroNote, since 2026-12-04). On 2027-01-01 set it to `undefined`: every place then drops it (README →
  * "Efter lancering"). The date never breaks inside (no-break spaces; at 390px "1." ended a line).
  */
 export const laserOnlineBookingNote: string | undefined = "Online booking af laser hårfjerning åbner 1.\u00a0januar\u00a02027.";
@@ -389,7 +390,8 @@ export const priceCards: PriceCard[] = [
     eyebrow: "ALTID GRATIS",
     chipLabel: "Konsultation",
     rows: [
-      { label: "Fillers konsultation", note: "30 min, v. kosmetisk sygeplejerske", price: FREE },
+      // "Fillerkonsultation", one word (2026-12-04; the design's "Fillers konsultation").
+      { label: "Fillerkonsultation", note: "30 min, v. kosmetisk sygeplejerske", price: FREE },
       {
         label: "Specialist-tillæg (behandling v.\u00a0læge)",
         note: "valgfrit",

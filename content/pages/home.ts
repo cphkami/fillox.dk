@@ -161,7 +161,7 @@ export const homePage = {
 
   team: {
     title: "Mød dem, der behandler dig",
-    link: { label: "Mød hele teamet", href: routes.aboutTeam } satisfies Link,
+    link: { label: "Mød hele teamet", href: routes.practitioners } satisfies Link,
     // TODO: copy review (accessible name of the mobile scroll row, not in the design)
     listLabel: "Vores behandlere",
   },

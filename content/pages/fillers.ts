@@ -198,6 +198,15 @@ export const fillersPage = {
     text: treatmentPage.booking.fallbackText,
     cta: { label: "Book en konsultation", href: site.booking.href } satisfies Link,
   },
+
+  /**
+   * Fixed book bar below 768px (components/treatment/MobileBookBar), as on the rynkebehandling hub,
+   * every treatment page and /ny-hos-fillox (2026-12-04): the category's name + the band's button.
+   */
+  bookBar: {
+    name: category.name,
+    cta: { label: "Book en konsultation", href: site.booking.href } satisfies Link,
+  },
 };
 
 export type FillersPage = typeof fillersPage;

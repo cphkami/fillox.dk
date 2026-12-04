@@ -16,7 +16,8 @@ export const mainNav: NavItem[] = [
       { label: "Om Fillox", href: routes.about },
       // The guide for first-time visitors (content/pages/new-here.ts); its H1 is the label.
       { label: "Ny hos Fillox?", href: routes.newHere },
-      { label: "Vores behandlere", href: routes.aboutTeam },
+      // The team page, whose H1 says the same (2026-12-04; /om-os#behandlere until then).
+      { label: "Vores behandlere", href: routes.practitioners },
       { label: "Ledige stillinger", href: routes.jobs },
       { label: "Kontakt", href: routes.contact },
     ],

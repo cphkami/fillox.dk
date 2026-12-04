@@ -21,7 +21,7 @@ export default function ClinicsPage() {
       <section aria-labelledby="klinikker-title" className={cn(containerClasses("none"), "md:px-surface")}>
         <div className="flex flex-col gap-4 px-5 py-6 md:block md:rounded-[24px] md:bg-sand md:px-14 md:py-20 md:text-center xl:py-fluid-80">
           {/* From 1280px the eyebrow → H1 → intro gaps grow with the H1 (as the /kontakt hero). */}
-          <Eyebrow className="mb-[18px] max-md:hidden xl:mb-fluid-18">{hero.eyebrow}</Eyebrow>
+          <Eyebrow className="md:mb-[18px] xl:mb-fluid-18">{hero.eyebrow}</Eyebrow>
           <h1
             id="klinikker-title"
             className="font-heading text-[min(36px,9.25vw)] leading-[1.08] tracking-display text-balance text-heading md:mb-5 md:text-[52px] md:leading-[1.04] md:tracking-hero lg:text-h1 lg:leading-[1.02] xl:mb-fluid-20"

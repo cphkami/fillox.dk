@@ -37,10 +37,10 @@ export function Header() {
             width={site.brand.logoWidth}
             height={site.brand.logoHeight}
             sizes={logoSizes(22, 30, 32)}
-            // Eager + low priority, not `preload`: the logo is never the LCP. React emits a preload link for
-            // every eager <img> unless its fetchPriority is "low", and that link would compete with the hero's.
+            // Eager, default priority (2026-12-04): with fetchPriority "low" the 7.5 KB logo waited behind
+            // ~190 KB of async JS and appeared ~1.2 s after the hero on a slow phone; the hero's LCP
+            // did not change without it (measured on the production build).
             loading="eager"
-            fetchPriority="low"
             // 22px mobile · 30px desktop · 30 → 32px from 1280 (the link is 44px high for touch).
             className="h-[22px] w-auto lg:h-[30px] xl:h-[clamp(30px,calc(22px+0.625vw),32px)]"
           />

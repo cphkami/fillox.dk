@@ -140,7 +140,9 @@ function BlogBrowserView({ hero, filters, featured, entries, active, onSelect, f
     if (!row || !chip || row.scrollWidth <= row.clientWidth) return;
     const left = chip.offsetLeft; // the row is the chips' offsetParent (position: relative)
     if (left < row.scrollLeft || left + chip.offsetWidth > row.scrollLeft + row.clientWidth) {
-      row.scrollTo({ left: Math.max(0, left - 20), behavior: "smooth" });
+      // No animation with prefers-reduced-motion, as ScrollRow and PriceCategories.
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      row.scrollTo({ left: Math.max(0, left - 20), behavior: reduce ? "auto" : "smooth" });
     }
   }, [active]);
 

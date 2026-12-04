@@ -12,6 +12,12 @@ type MobileBookBarProps = {
   cta: Link;
   /** id of the closing booking band: the bar hides once that band scrolls into view. */
   hideAtId: string;
+  /**
+   * Hidden while the hero's buttons (`[data-hero-cta]`) are on screen, so the same button is never
+   * shown twice at once (the hubs, whose hero has two buttons: 2026-12-04; on fillers the bar hid
+   * "Se behandlingsområder" completely at 390 × 844).
+   */
+  waitForHeroCta?: boolean;
 };
 
 /**
@@ -19,17 +25,22 @@ type MobileBookBarProps = {
  * the page down and slides away when the closing booking band (and the footer after it)
  * is reached, so it never covers the footer.
  */
-export function MobileBookBar({ name, price, cta, hideAtId }: MobileBookBarProps) {
+export function MobileBookBar({ name, price, cta, hideAtId, waitForHeroCta }: MobileBookBarProps) {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     const target = document.getElementById(hideAtId);
     if (!target) return;
+    const heroCta = waitForHeroCta ? document.querySelector("[data-hero-cta]") : null;
     let frame = 0;
-    // Hidden once the band's top edge has entered the viewport (also after jumping past it).
+    // Hidden once the band's top edge has entered the viewport (also after jumping past it), and,
+    // with `waitForHeroCta`, while any part of the hero's buttons is on screen.
     const update = () => {
       frame = 0;
-      setHidden(target.getBoundingClientRect().top < window.innerHeight);
+      const atBand = target.getBoundingClientRect().top < window.innerHeight;
+      const hero = heroCta?.getBoundingClientRect();
+      const heroOnScreen = Boolean(hero && hero.top < window.innerHeight && hero.bottom > 0);
+      setHidden(atBand || heroOnScreen);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -42,7 +53,7 @@ export function MobileBookBar({ name, price, cta, hideAtId }: MobileBookBarProps
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [hideAtId]);
+  }, [hideAtId, waitForHeroCta]);
 
   return (
     <div

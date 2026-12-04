@@ -3,6 +3,7 @@ import { site } from "@/config/site";
 import type { FormsConfig } from "@/config/types";
 import { privacyCookieBlocks } from "../consent";
 import { privacyNewsletterAnchor, routes } from "../routes";
+import { ui } from "../ui";
 
 /**
  * Id of the contact-form section of the privacy policy ("14. Kontaktformular" below), linked from the
@@ -247,7 +248,8 @@ const legalAside: TextPageContent["aside"] = {
   title: "Book din konsultation",
   text: "Hos Fillox vil du altid møde meget dedikerede og dygtige behandlere.",
   actions: [
-    { label: "Online booking", href: site.booking.href },
+    // "Book tid", as every other link to the booking page (2026-12-04; the live page's "Online booking").
+    { label: ui.bookCta, href: site.booking.href },
     { label: "Kontakt os", href: routes.contact },
   ] satisfies Link[],
 };

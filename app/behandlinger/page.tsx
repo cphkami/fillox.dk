@@ -3,13 +3,11 @@ import { MenTeaser } from "@/components/men/MenTeaser";
 import { BookingBand } from "@/components/treatment/BookingBand";
 import { TreatmentCard, treatmentCardView } from "@/components/treatment/TreatmentCard";
 import { ArrowLink, ButtonLink, Container, Photo, ScrollRow } from "@/components/ui";
-import { site } from "@/config/site";
 import { categoryPages, treatmentCategories } from "@/content/navigation";
 import { menCategorySlug, menPage } from "@/content/pages/men";
 import { treatmentPage, treatmentsOverview as copy } from "@/content/pages/treatments";
 import { priceCards } from "@/content/prices";
 import { routes } from "@/content/routes";
-import { ui } from "@/content/ui";
 import { cn } from "@/lib/cn";
 import { treatmentsInCategory } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -173,7 +171,7 @@ export default function TreatmentsOverviewPage() {
         </div>
       </Container>
 
-      <BookingBand id="book" title={copy.cta.title} text={copy.cta.text} cta={{ label: ui.bookCta, href: site.booking.href }} />
+      <BookingBand id="book" title={copy.cta.title} text={copy.cta.text} cta={copy.cta.button} more={copy.cta.guide} />
     </>
   );
 }

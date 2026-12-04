@@ -13,7 +13,7 @@ import { routes } from "./routes";
 import { blogPage } from "./pages/blog";
 import { treatmentPage } from "./pages/treatments";
 import { photos } from "./photos";
-import { priceCards, withLaserBookingNote } from "./prices";
+import { laserOnlineBookingNote, priceCards, withLaserBookingNote } from "./prices";
 import { formatPrice } from "@/lib/format";
 import { site } from "@/config/site";
 
@@ -809,7 +809,7 @@ const wrinkleAreaCards: TreatmentSectionCard[] = [
   {
     id: "andre-linjer-og-rynker",
     title: "Andre linjer og rynker",
-    text: "Linjer omkring munden, nedadvendte mundvige og forandringer i hudens struktur kan have andre årsager og kræve en anden tilgang.",
+    text: "Linjer omkring munden, nedadgående mundvige og forandringer i hudens struktur kan have andre årsager og kræve en anden tilgang.",
     href: treatmentHref(OTHER_OPTIONS),
   },
   ...otherAreaSections.flatMap((section) => section.items ?? []).map(otherAreaCard),
@@ -866,7 +866,7 @@ export const treatments: Treatment[] = [
       // 6–9 måneder, as her FAQ answer. TODO: copy review (2026-11-26, Alberte)
       facts: [
         { label: "Pris", value: from(lowestListPrice("lip-filler")) },
-        { label: "Varighed", value: "30 min" },
+        { label: "Varighed", value: "ca. 30 min" },
         { label: "Holdbarhed", value: "ca. 6–9 mdr" },
         { label: "Udføres af", value: "Kosmetisk sygeplejerske" },
       ],
@@ -999,7 +999,7 @@ export const treatments: Treatment[] = [
       facts: [
         { label: "Pris", value: from(lowestListPrice("kindben")) },
         // "Behandlingstid · 35 minutter" (Alberte); the site's label, as on lip filler.
-        { label: "Varighed", value: "35 min" },
+        { label: "Varighed", value: "ca. 35 min" },
         // Her FAQ interval for kindben and kæbelinje (was "ca. 6–12 mdr", the live page).
         { label: "Holdbarhed", value: "ca. 9–12 mdr" },
         { label: "Restitution", value: "Stort set ingen" },
@@ -1183,6 +1183,9 @@ export const treatments: Treatment[] = [
       // 2026-11-26: "ret det hele som du har skrevet til mig. alt fra punkt 1-9"; VEJ 9319/2013
       // pkt. 6.2, https://www.retsinformation.dk/eli/retsinfo/2013/9319. TODO: copy review
       lead: "Næsekorrektion med filler, et ikke-kirurgisk næsejob, kan rette ujævnheder langs næseryggen og ændre formen på næsespidsen. Udføres af Tom, vores ansvarlige læge.",
+      // ≤ 160 characters (the lead, 162, lost "… læge." in search results): "forme" for "ændre formen på".
+      metaDescription:
+        "Næsekorrektion med filler, et ikke-kirurgisk næsejob, kan rette ujævnheder langs næseryggen og forme næsespidsen. Udføres af Tom, vores ansvarlige læge.",
       // The empty treatment room, no person: never a photo of a practitioner, which would sit above
       // "Din behandler: Tom", who performs the treatment (the fillers category photo is the same room
       // since 2026-12-03; set here so a later category photo of a practitioner never lands on this
@@ -1639,11 +1642,13 @@ export const treatments: Treatment[] = [
       // entry, with no quote, as on the other skin pages.
       practitionerSlug: "annika",
       // Ejal40: ca. 20 min, omtrent 12 mdr, 12–24 timer; Sunekos: ca. 30 min, cirka 6 mdr, ingen.
+      // Restitution "Op til 3 dage" since 2026-12-04: the page's FAQ (and two posts) say "Efter
+      // Sunekos omkring øjnene kan der være hævelse i 24–72 timer"; "Op til 24 timer" contradicted it.
       facts: [
         { label: "Pris", value: from(lowestListPrice("skinbooster")) },
         { label: "Varighed", value: "20–30 min" },
         { label: "Holdbarhed", value: "ca. 6–12 mdr" },
-        { label: "Restitution", value: "Op til 24 timer" },
+        { label: "Restitution", value: "Op til 3 dage" },
       ],
       // Alberte 2026-11-26 (forwarded by the owner): "Hvad er forskellen på skinbooster og filler?" and
       // "Hvilken behandling passer til din hud?", verbatim except one sentence (below). Alberte
@@ -1940,7 +1945,7 @@ export const treatments: Treatment[] = [
           ],
         },
       ],
-      goodFor: ["Aknear og ujævn hudstruktur", "Fine linjer", "Synlige, forstørrede porer", "Bedre hudstruktur", "Hydrering"],
+      goodFor: ["Akne-ar og ujævn hudstruktur", "Fine linjer", "Synlige, forstørrede porer", "Bedre hudstruktur", "Hydrering"],
       faq: [
         {
           question: "Første gang med microneedling?",
@@ -2067,6 +2072,9 @@ export const treatments: Treatment[] = [
       ...laserAbout,
       // The fallback intro + the owner's laser booking line (content/prices.ts, until 2027-01-01).
       pricesIntro: withLaserBookingNote(treatmentPage.prices.fallbackIntro),
+      // The same line under the hero's buttons (2026-12-04): every "Book" on the page leads to the
+      // calendar, which has no laser until then. Gone with the constant on 2027-01-01.
+      heroNote: laserOnlineBookingNote,
     },
   },
   // Hårtab & hovedbund
@@ -2184,8 +2192,10 @@ export const treatments: Treatment[] = [
       pricesTitle: priceCards.find((c) => c.id === LASER_BODY_CARD)?.title,
       // + the owner's laser booking line (content/prices.ts, until 2027-01-01).
       pricesIntro: withLaserBookingNote(
-        `Faste priser på kombinerede områder, de samme for alle. Enkelte områder koster ${from(lowestListPrice("laser-harfjerning"))} og står på prislisten.`,
+        `Faste priser på kombinerede områder, de samme for alle. Enkeltområder koster ${from(lowestListPrice("laser-harfjerning"))} og står på prislisten.`,
       ),
+      // Under the hero's buttons too, as on laser hårfjerning (until 2027-01-01).
+      heroNote: laserOnlineBookingNote,
       // Cheapest first, as the same list on /behandlinger/for-maend (cardRows returns a new array).
       prices: cardRows(LASER_BODY_CARD).sort((a, b) => (a.amount ?? 0) - (b.amount ?? 0)),
     },

@@ -82,7 +82,7 @@ export function MenHero({ copy }: { copy: Pick<MenPage, "hero" | "breadcrumb" | 
             >
               {hero.lead}
             </p>
-            <div className="mt-7 flex flex-col gap-4 md:mt-9 md:flex-row md:flex-wrap md:items-center md:gap-x-7 md:gap-y-5 xl:mt-fluid-32">
+            <div data-hero-cta="" className="mt-7 flex flex-col gap-4 md:mt-9 md:flex-row md:flex-wrap md:items-center md:gap-x-7 md:gap-y-5 xl:mt-fluid-32">
               <Link
                 href={hero.primaryCta.href}
                 className={kremButton({ size: "md", mobileSize: "lg", fullWidth: "mobile" })}

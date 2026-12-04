@@ -227,8 +227,16 @@ export const layoutCopy = {
     metaTitle: "Siden blev ikke fundet",
     eyebrow: "Fejl 404",
     title: "Siden findes ikke",
-    text: "Vi kan ikke finde den side, du leder efter. Gå til forsiden, eller book en tid direkte.",
+    text: "Vi kan ikke finde den side, du leder efter. Prøv en af siderne herunder, eller book en tid.",
     homeCta: "Til forsiden",
+    /** Ways on under the buttons (2026-12-04; the menu's own labels). TODO: copy review */
+    linksLabel: "Andre sider",
+    links: [
+      { label: "Behandlinger", href: routes.treatments },
+      { label: "Priser", href: routes.prices },
+      { label: "Find klinik", href: routes.clinics },
+      { label: "Kontakt", href: routes.contact },
+    ],
   },
 
   // TODO: copy review (/booking has no design; all copy invented)

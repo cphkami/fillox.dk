@@ -116,7 +116,8 @@ export const menPage = {
     // The owner's own line (2026-10-03), approved for the hero.
     leadHook: ["Ingen har nogensinde savnet en behåret ryg.", "Laseren når hele vejen rundt."] as string[],
     lead: "Først en konsultation, så en plan. Vi behandler kun, når det giver mening for dig.",
-    primaryCta: { label: "Book gratis konsultation", href: site.booking.href } satisfies Link,
+    // "Book en konsultation", as every other page (2026-12-04; was "Book gratis konsultation").
+    primaryCta: { label: "Book en konsultation", href: site.booking.href } satisfies Link,
     secondaryCta: { label: "Se behandlingerne", href: "#behandlinger" } satisfies Link,
     /** Label of the fact row under the H1 and buttons. */
     factsLabel: "Det kan du regne med",
@@ -250,7 +251,7 @@ export const menPage = {
       slug: string;
       position: string;
     }[],
-    teamLink: { label: "Mød hele teamet", href: routes.aboutTeam } satisfies Link,
+    teamLink: { label: "Mød hele teamet", href: routes.practitioners } satisfies Link,
   },
 
   /**
@@ -306,9 +307,18 @@ export const menPage = {
     id: "book",
     title: "Det starter med en snak",
     text: "Første konsultation er altid gratis. Du får en ærlig vurdering og bestemmer selv, om du vil gå videre.",
-    primaryCta: { label: "Book gratis konsultation", href: site.booking.href } satisfies Link,
+    primaryCta: { label: "Book en konsultation", href: site.booking.href } satisfies Link,
     /** Before the phone number: "Eller ring på 35 10 00 50". */
     phonePrefix: "Eller ring på",
+  },
+
+  /**
+   * Fixed book bar below 768px (components/treatment/MobileBookBar), as on every treatment page and
+   * the two hubs (2026-12-04): the page's name + its own button; it hides at the closing band.
+   */
+  bookBar: {
+    name: "For mænd",
+    cta: { label: "Book en konsultation", href: site.booking.href } satisfies Link,
   },
 
   /**

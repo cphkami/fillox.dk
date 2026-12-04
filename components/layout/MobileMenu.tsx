@@ -333,7 +333,8 @@ export function MobileMenu({ items, categories, clinics, navLabel, homeLabel }: 
                                   href={c.href}
                                   onClick={onNavigate}
                                   aria-current={ariaCurrent(c.href)}
-                                  className="block text-[16px] font-semibold text-ink"
+                                  // An invisible hit area 10px above and below (45px), as the footer's clinic names.
+                                  className="relative block text-[16px] font-semibold text-ink after:absolute after:inset-x-0 after:-inset-y-2.5"
                                 >
                                   {c.name}
                                 </Link>
@@ -365,7 +366,10 @@ export function MobileMenu({ items, categories, clinics, navLabel, homeLabel }: 
 
                       {item.kind === "menu" ? (
                         <ul id={panelId} hidden={!isOpen} className="border-b border-line pt-1.5 pb-2.5 pl-1">
-                          {item.items.map((sub) => (
+                          {/* A sub-item that is also a top-level row (Kontakt) is not repeated. */}
+                          {item.items
+                            .filter((sub) => !items.some((top) => top.kind === "link" && top.href === sub.href))
+                            .map((sub) => (
                             <li key={sub.href}>
                               <Link
                                 href={sub.href}

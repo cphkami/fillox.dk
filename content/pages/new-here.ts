@@ -149,7 +149,7 @@ export const newHerePage = {
         // Signatur ansigtsbehandling: peeling, maske og LED (the hudpleje / peeling treatment);
         // Skinbooster: an injection treatment for "fugt, glød".
         treatments: ["signatur-ansigtsbehandling", "microneedling", "skinbooster"],
-        more: categoryLink("Udforsk behandlinger for hudkvalitet og glød", "hudforbedring"),
+        more: categoryLink("Se alle hudbehandlinger", "hudforbedring"),
       },
       {
         id: "linjer-rynker",
@@ -182,7 +182,7 @@ export const newHerePage = {
         // "Tynd og løs hud", also on the body). Open question whether microneedling stays here
         // (README → "Rettet 2/12-2026").
         treatments: ["profhilo", "skinbooster", "microneedling"],
-        more: categoryLink("Udforsk behandlinger for spændstighed og fasthed", "hudforbedring"),
+        more: categoryLink("Se alle hudbehandlinger", "hudforbedring"),
       },
       {
         id: "hudtone",
@@ -199,7 +199,7 @@ export const newHerePage = {
         ],
         // Peeling is part of Signatur ansigtsbehandling; PRF hud: pores, acne scars, pigmentation.
         treatments: ["signatur-ansigtsbehandling", "microneedling", "prf-hud"],
-        more: categoryLink("Udforsk behandlinger for jævnere hudtone og struktur", "hudforbedring"),
+        more: categoryLink("Se alle hudbehandlinger", "hudforbedring"),
       },
       {
         id: "volumen",
@@ -220,7 +220,7 @@ export const newHerePage = {
         ],
         treatments: ["laser-harfjerning", "laser-for-maend"],
         // The category has one page: link it, not a section with a single card.
-        more: treatmentLink("Læs om hårfjerning med laser", "laser-harfjerning"),
+        more: treatmentLink("Læs om laser hårfjerning", "laser-harfjerning"),
       },
     ] satisfies NewHereNeed[],
     /** The seventh need: no treatments, a consultation (a rose band card after the six). */
@@ -362,7 +362,9 @@ export const newHerePage = {
       {
         question: "Hvad koster det at komme i gang?",
         answer:
-          "Du finder priserne på konsultationer og behandlinger i vores prisliste. Før en eventuel behandling får du at vide, hvad den vil koste, og om vi anbefaler ét besøg eller et behandlingsforløb.",
+          // "Første konsultation er gratis", as the treatment pages, /priser and the mega menu say
+          // (2026-12-04; the page never said so, and "priserne på konsultationer" suggested a price).
+          "Første konsultation er gratis. Priserne på behandlingerne står i vores prisliste, og før en eventuel behandling får du at vide, hvad den vil koste, og om vi anbefaler ét besøg eller et behandlingsforløb.",
       },
       {
         question: "Jeg ønsker et naturligt resultat. Hvordan tager I hensyn til det?",

@@ -72,7 +72,7 @@ export const treatmentPage = {
 
   practitioner: {
     eyebrow: "Din behandler",
-    teamLink: { label: "Mød hele teamet", href: routes.aboutTeam } satisfies Link,
+    teamLink: { label: "Mød hele teamet", href: routes.practitioners } satisfies Link,
     /** Mobile CTA when `detail.mobile.practitionerCta` is missing, e.g. "Book hos Alberte". */
     bookWith: withName("Book hos"),
     /** Wraps the practitioner quote, e.g. “Jeg er først tilfreds …”. */
@@ -151,12 +151,17 @@ export const treatmentPage = {
     noteCoveredBy: (text: string) => /\bkontrol\b/i.test(text),
     /**
      * Rows from the /priser "Konsultation & kontrol" card shown under the fallback price list
-     * (full width, after both columns of a long list), by category slug (`default` for the rest).
+     * (full width, after both columns of a long list), by treatment slug, then category slug
+     * (`default` for the rest).
      * Labels must match content/prices.ts.
      */
     extraRowsCardId: "konsultation",
     extraRows: {
-      fillers: ["Fillers konsultation", "Kontrol efter behandling"],
+      fillers: ["Fillerkonsultation", "Kontrol efter behandling"],
+      // Treatments only Tom performs: not the nurse's consultation row (2026-12-04, until the clinic
+      // says who holds their consultation; README). Looked up by slug before the category.
+      "tear-trough": ["Kontrol efter behandling"],
+      naesekorrektion: ["Kontrol efter behandling"],
       default: ["Kontrol efter behandling"],
     } as Record<string, string[]>,
     /**
@@ -475,9 +480,15 @@ export const treatmentsOverview = {
   categoryPageLinks: {
     fillers: "Læs om fillers",
   } as Record<string, string>,
-  /** Closing band. */
+  /**
+   * Closing band. The button says what the line says ("Book en konsultation", the site's label;
+   * "Book tid" until 2026-12-04), and the guide for first-time visitors is linked under it (no page
+   * content linked it until then). TODO: copy review (2026-12-04, the link label)
+   */
   cta: {
     title: "Usikker på, hvad du skal vælge?",
     text: "Book en gratis konsultation.",
+    button: { label: "Book en konsultation", href: site.booking.href } satisfies Link,
+    guide: { label: "Læs guiden: Ny hos Fillox?", href: routes.newHere } satisfies Link,
   },
 };

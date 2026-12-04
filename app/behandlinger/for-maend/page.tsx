@@ -6,6 +6,7 @@ import { MenHero } from "@/components/men/MenHero";
 import { MenJsonLd } from "@/components/men/MenJsonLd";
 import { MenProcess } from "@/components/men/MenProcess";
 import { MenTreatments } from "@/components/men/MenTreatments";
+import { MobileBookBar } from "@/components/treatment/MobileBookBar";
 import { menCarePeople, menPriceRows, menTreatmentRows } from "@/components/men/menView";
 import { menPage as copy } from "@/content/pages/men";
 import { pageMetadata } from "@/lib/metadata";
@@ -41,6 +42,7 @@ export default function MenPage() {
       <MenCare copy={copy.care} people={menCarePeople(copy.care.people)} />
       <MenFaq copy={copy.faq} />
       <MenCta copy={copy.cta} />
+      <MobileBookBar name={copy.bookBar.name} cta={copy.bookBar.cta} hideAtId={copy.cta.id} waitForHeroCta />
     </>
   );
 }

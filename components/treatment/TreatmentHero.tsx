@@ -227,7 +227,7 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
           ) : null}
 
           {hero.primaryCta || hero.secondaryCta ? (
-            <div className="order-6 flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-center md:gap-[18px]">
+            <div data-hero-cta="" className="order-6 flex flex-col gap-2.5 md:flex-row md:flex-wrap md:items-center md:gap-[18px]">
               {hero.primaryCta ? (
                 <ButtonLink href={hero.primaryCta.href} size="md" mobileSize="lg" fullWidth="mobile">
                   {hero.primaryCta.label}
@@ -243,6 +243,10 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
                 </Link>
               ) : null}
             </div>
+          ) : null}
+          {/* A line under the buttons (the laser pages until online laser booking opens). */}
+          {hero.note ? (
+            <p className="order-6 text-small leading-[1.6] font-semibold text-pretty text-heading md:mt-4">{hero.note}</p>
           ) : null}
         </div>
 

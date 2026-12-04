@@ -98,7 +98,8 @@ const links = {
   prices: { label: "Se priser på fillers", href: `${routes.prices}#fillers` },
   skinPrices: { label: "Se priser på hudforbedring", href: `${routes.prices}#hudforbedring` },
   contact: { label: "Kontakt os", href: routes.contact },
-  consultation: { label: "Book en gratis konsultation", href: site.booking.href },
+  // "Book en konsultation", the site's one label for this link (2026-12-04; was "Book en gratis konsultation").
+  consultation: { label: "Book en konsultation", href: site.booking.href },
   // Rynkebehandling posts: the hub's own CTA ("Book en konsultation"), with no price word.
   wrinkles: treatmentLink("Læs om rynkebehandling", "rynkebehandling"),
   otherOptions: treatmentLink("Læs om andre behandlingsmuligheder", "andre-behandlingsmuligheder"),
@@ -143,7 +144,7 @@ export const allPosts: BlogPost[] = [
         type: "paragraph",
         text: "Vi starter altid med en konsultation. Din behandler ser på dine læber, taler med dig om dine ønsker og lægger en plan sammen med dig. Hvad der er smukke læber, er personligt og afhænger blandt andet af alder og smag, så det vigtigste er, at planen passer til dig og din anatomi.",
       },
-      // source: content/prices.ts → konsultation ("Fillers konsultation", "30 min, v. kosmetisk
+      // source: content/prices.ts → konsultation ("Fillerkonsultation", "30 min, v. kosmetisk
       // sygeplejerske", gratis); content/treatments.ts → lip-filler bookingText ("Eller book en gratis
       // konsultation, hvis du er i tvivl"); content/navigation.ts ("Helt uforpligtende")
       // TODO: copy review ("Konsultationen er gratis" first, so a newcomer reads the consultation above
@@ -872,7 +873,7 @@ export const allPosts: BlogPost[] = [
           "Vandrette linjer i panden, som ofte opstår, når vi løfter øjenbrynene.",
           "Bekymringsrynken, de lodrette linjer mellem øjenbrynene, som blandt andet opstår, når vi koncentrerer os.",
           "Smilerynker omkring øjnene, også kaldet kragetæer, som typisk viser sig, når vi smiler.",
-          "Linjer omkring munden og nedadvendte mundvige, som kan have andre årsager og kræve en anden tilgang.",
+          "Linjer omkring munden og nedadgående mundvige, som kan have andre årsager og kræve en anden tilgang.",
         ],
       },
       { type: "h2", id: "aarsagen-afgoer-behandlingen", text: "Årsagen afgør behandlingen" },

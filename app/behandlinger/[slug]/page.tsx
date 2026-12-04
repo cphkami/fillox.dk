@@ -84,6 +84,8 @@ export default async function TreatmentPage({ params }: Props) {
         price={view.priceFromText}
         cta={view.bookBarCta}
         hideAtId={BOOKING_BAND_ID}
+        // The long-form hubs (rynkebehandling): not while the hero's two buttons are on screen.
+        waitForHeroCta={Boolean(view.sections?.length)}
       />
     </>
   );

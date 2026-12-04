@@ -78,7 +78,8 @@ export function TreatmentCard({ card, priceLine = true }: { card: TreatmentCardV
           padding at 1024px, which reads better than a lone "r" on its own line. */}
       <h3 className="font-heading text-[18px] leading-[1.35] text-balance text-heading max-md:wrap-anywhere md:text-h4 md:leading-[1.3] md:tracking-display">
         {card.href ? (
-          <Link href={card.href} className="after:absolute after:inset-0 after:content-['']">
+          // Not prefetched: a grid of cards prefetched ~180 KB of pages per visit (2026-12-04).
+          <Link href={card.href} prefetch={false} className="after:absolute after:inset-0 after:content-['']">
             {card.title}
           </Link>
         ) : (

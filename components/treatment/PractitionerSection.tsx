@@ -110,6 +110,10 @@ export function PractitionerSection({ practitioner: p }: { practitioner: NonNull
         <ButtonLink href={p.mobileCta.href} size="lg" fullWidth className="md:hidden">
           {p.mobileCta.label}
         </ButtonLink>
+        {/* Phones: the profile link under the button (since 2026-12-04; desktop shows it above). */}
+        <ArrowLink href={p.link.href} className="mt-1 self-start md:hidden">
+          {p.link.label}
+        </ArrowLink>
       </div>
     </Container>
   );

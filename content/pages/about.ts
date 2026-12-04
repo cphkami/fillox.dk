@@ -6,7 +6,7 @@ import { photos } from "../photos";
 
 /**
  * Anchor id of the team section on /om-os (content/routes.ts): the hero's "Mød vores team" link
- * is derived from it; other pages link to `routes.aboutTeam`.
+ * is derived from it; other pages link to /behandlere (routes.practitioners) since 2026-12-04.
  */
 export { aboutTeamAnchor };
 
@@ -172,12 +172,12 @@ export const aboutPage = {
         { text: "Tom Haugland", strong: true, href: teamMemberHref(doctorSlug) },
         " er grundlægger af Fillox og har en central rolle i den faglige udvikling af behandlere og klinikker.",
       ],
-      // "tæt med" and "underviser internt" (the source: "tæt sammen med vores behandlere, står for
+      // "samarbejder tæt med" (2026-12-04; "arbejder tæt med" until then, an anglicism) and "underviser internt" (the source: "tæt sammen med vores behandlere, står for
       // intern undervisning"): the same things he does, in fewer words. The list is the source's
       // with "udvikling af behandlingsmetoder" first: as the last item it left the long word
       // "behandlingsmetoder." alone on the last line at 768 and 1024px.
       // TODO: copy review (2026-11-28, shortened)
-      "Han arbejder tæt med behandlerne, underviser internt og bidrager med udvikling af behandlingsmetoder, medicinsk sparring og vurderinger.",
+      "Han samarbejder tæt med behandlerne, underviser internt og bidrager med udvikling af behandlingsmetoder, medicinsk sparring og vurderinger.",
       // Two of the source's paragraphs in one.
       // TODO: copy review (2026-11-28, shortened)
       "Tom har stor erfaring med medicinsk æstetik, både som behandler og international underviser. Det giver medarbejderne adgang til medicinsk ekspertise i det daglige\u00A0– ikke kun på eksterne kurser.",
@@ -211,7 +211,7 @@ export const aboutPage = {
 
   /** "Mød menneskene bag Fillox": the team section's heading and intro, above the grid. */
   team: {
-    /** Anchor id of the team section (nav "Vores behandlere" → /om-os#behandlere). */
+    /** Anchor id of the team section (the hero's jump link; the nav's "Vores behandlere" goes to /behandlere since 2026-12-04). */
     id: aboutTeamAnchor,
     title: "Mød menneskene bag Fillox",
     paragraphs: [

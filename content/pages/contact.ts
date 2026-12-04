@@ -130,10 +130,10 @@ export const contactPage = {
     },
     {
       id: "on-call",
+      // The same at every width, as the two cards above it (2026-12-04; on phones the label and
+      // value were swapped, "Vagtlæge 24/7" / "Efter din behandling").
       label: "Efter en behandling",
-      labelShort: "Vagtlæge 24/7",
       value: "Vagtlæge 24/7",
-      valueShort: "Efter din behandling",
       // fillox.dk/kontakt: "AKUT ASSISTANCE 24/7, Telefon: 35 10 00 50" and a "Ring AKUT
       // TELEFON" button to the same number, so the card (an arrow on mobile, mc) calls it.
       note: `Akuttelefon ${site.contact.phone}`,
@@ -146,9 +146,10 @@ export const contactPage = {
     title: "Send en besked",
     fields: {
       name: { label: "Navn", placeholder: "Dit navn", placeholderShort: "Dit fulde navn" },
-      phone: { label: "Telefon", placeholder: "+45" },
+      // "(valgfrit)": the optional fields say so (WCAG 3.3.2; 2026-12-04).
+      phone: { label: "Telefon (valgfrit)", placeholder: "+45" },
       email: { label: "E-mail", placeholder: "din@email.dk" },
-      clinic: { label: "Klinik", placeholder: "Vælg klinik" },
+      clinic: { label: "Klinik (valgfrit)", placeholder: "Vælg klinik" },
       message: {
         label: "Besked",
         placeholder: "Hvad kan vi hjælpe med?",

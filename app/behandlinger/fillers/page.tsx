@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BookingBand } from "@/components/treatment/BookingBand";
+import { MobileBookBar } from "@/components/treatment/MobileBookBar";
 import { LongformSections } from "@/components/treatment/LongformSections";
 import { treatmentCardView } from "@/components/treatment/TreatmentCard";
 import { TreatmentCardsSection } from "@/components/treatment/TreatmentCardsSection";
@@ -61,6 +62,7 @@ export default function FillersPage() {
         cards={copy.areas.cards.map((card) => treatmentCardView(card.treatment, card))}
       />
       <BookingBand id={copy.cta.id} title={copy.cta.title} text={copy.cta.text} cta={copy.cta.cta} />
+      <MobileBookBar name={copy.bookBar.name} cta={copy.bookBar.cta} hideAtId={copy.cta.id} waitForHeroCta />
     </>
   );
 }

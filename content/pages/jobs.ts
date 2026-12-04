@@ -51,7 +51,7 @@ export const jobsPage: TextPageContent = {
     text: "Send dit CV og et par ord om dig selv – så vender vi tilbage.",
     actions: [
       { label: "Send ansøgning", href: applicationMail },
-      { label: "Mød teamet", href: routes.aboutTeam },
+      { label: "Mød teamet", href: routes.practitioners },
     ],
   },
 };

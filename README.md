@@ -92,7 +92,8 @@ npm run build            # kører check:market først (prebuild)
   klinik, der ikke findes eller ikke er åben, en behandler ingen klinik har (undtagen dem i
   `clinicsUnknown`, i dag ingen), en tekst om behandleren (kort, profil, "Din behandler" på
   behandlingssiderne) nævner en anden klinik (også med små bogstaver, med eller uden mellemrum som
-  "City 2", eller som "Frb" eller "Taastrup"), eller profilen ikke har kortet "Arbejder i";
+  "City 2", eller som "Frb" eller "Taastrup"), eller profilen ikke har kortet med klinikkerne
+  ("Klinik" / "Klinikker", "Arbejder i" indtil 4/12-2026);
 - der står æ, ø eller å i en streng i `app/`, `components/` eller `lib/` (tekst hører til i
   `content/`; udviklerværktøjet i `components/dev/` er undtaget);
 - skinbooster-behandlingsbilledet står andre steder end øverst på Skinbooster, eller billedet af
@@ -334,8 +335,9 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       peger på Netlify. → "Domæneskiftet", trin 0.
 - [ ] **Google Search Console** (ejeren): opret en domæne-ejendom for fillox.dk og bekræft den med
       Googles TXT-post hos Nordicway. → "Domæneskiftet", trin 0.
-- [ ] **Kontaktformularen** (ejeren): send én testbesked fra `fillox-dk.netlify.app/kontakt`, og
-      se, at den kommer til kontakt@fillox.dk. → "Kontaktformularen via Netlify".
+- [ ] **Kontaktformularen** (ejeren): klik på bekræftelseslinket, Netlify har sendt til
+      kontakt@fillox.dk, og send så én testbesked fra `fillox-dk.netlify.app/kontakt`. →
+      "Kontaktformularen via Netlify".
 - [ ] **Gecko: hvilken klinik** (ejeren/klinikken + os): Gecko vælger altid City2 på forhånd, også
       efter "Book i Fillox Østerbro". Spørg Gecko, hvordan et link vælger et behandlingssted, og
       send os svaret eller kalender-id'erne. Indtil da skriver `/booking`, hvilken klinik man skal
@@ -380,7 +382,8 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
   1/1-2027. Det står nu også på det nye site, kort: "Online booking af laser hårfjerning åbner 1.
   januar 2027." under laserkortet på `/priser`, i priskortet på Laser hårfjerning og Laser for mænd,
   i laserpakkerne på `/behandlinger/for-maend` og under introen på `/booking` (`content/prices.ts` →
-  `laserOnlineBookingNote`; fjernes 1/1-2027).
+  `laserOnlineBookingNote`; fjernes 1/1-2027). Siden 4/12-2026 står den også lige under knapperne
+  øverst på Laser hårfjerning og Laser for mænd.
 - **Klinik i Gecko**: efter "Book i Fillox Østerbro" (og de andre klinikker) og "Book tid hos …"
   skriver `/booking` over kalenderen, hvilken klinik man skal vælge, fx "Vælg Fillox Østerbro under
   “Dit behandlingssted” i kalenderen." (se "Booking via Gecko").
@@ -531,6 +534,61 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       fejler, hvis et af de to billeder sættes på en anden side (håndspejlsbilledet må siden
       3/12-2026 også stå på forsidens lip filler-kort).
     - [ ] Bekræft, at de to klienters samtykke dækker hjemmesiden (deres ansigter ses).
+  - **Gennemgang af hele sitet (4/12-2026)** (du: "Tjek siden for andre ting som kan optimeres,
+    justeres mm."). Seks uafhængige tjek (udseende, tekst, SEO, hastighed, tilgængelighed og
+    besøgendes vej). Rettet:
+    - **Samme knaptekst overalt:** "Book en konsultation" også på For mænd og i artiklerne (før
+      "Book gratis konsultation" / "Book en gratis konsultation"); "Book tid" i kortet på de
+      juridiske sider (før "Online booking"); bundboksen på `/behandlinger` siger "Book en
+      konsultation" (som linjen over den) og linker til guiden "Ny hos Fillox?".
+    - **"Vores behandlere"** i menuen, "Mød hele teamet" og "Mød vores behandlere" går til siden
+      `/behandlere` (før midt på Om os). "Din behandler" på behandlingssiderne linker til
+      behandlerens egen profil ("Se hvad Annika tilbyder"), også på mobilen.
+    - **Ens bundbokse:** samme luft mellem tekst og knap som på Om os og Ny hos Fillox; Om os'
+      bundboks har "Book en konsultation" først; `/behandlere` har nu også sin bundboks med "Book en
+      konsultation" på mobilen. Den faste booking-bjælke nederst på mobilen er nu også på
+      fillersiden og For mænd.
+    - **Tekst:** "Fillerkonsultation" (før "Fillers konsultation"), "Enkeltområder",
+      "nedadgående mundvige" alle steder, "arbejder tæt sammen med", "Akne-ar" på begge sider,
+      "ca. 30 min" / "ca. 35 min" på lip filler og kindben (som de andre). Behandlerprofilernes
+      kort hedder "Klinik" / "Klinikker" (før "Arbejder i", der giver forkert forholdsord ved
+      Frederiksberg og Østerbro). Kontaktkortet "Efter en behandling · Vagtlæge 24/7" er det samme
+      på mobil og computer. Kontaktformularen viser "Telefon (valgfrit)" og "Klinik (valgfrit)".
+    - **Ny hos Fillox?:** FAQ'en om pris siger nu "Første konsultation er gratis." (siden sagde det
+      ingen steder); de tre "Udforsk behandlinger for …"-links, der alle gik til samme sted, hedder
+      "Se alle hudbehandlinger".
+    - **Skinbooster:** restitution "Op til 3 dage" (før "Op til 24 timer", mens FAQ'en på samme
+      side siger hævelse i 24–72 timer efter Sunekos).
+    - **Laser:** "Online booking af laser hårfjerning åbner 1. januar 2027." står nu lige under
+      knapperne øverst på de to lasersider.
+    - **Tear trough og næsekorrektion:** prislisten på siden viser ikke længere "Fillerkonsultation
+      … v. kosmetisk sygeplejerske", da Tom udfører behandlingen (se spørgsmålet nedenfor).
+    - **404-siden** har links til Behandlinger, Priser, Find klinik og Kontakt.
+    - **Teknik:** logoet i toppen kommer frem sammen med resten på en langsom telefon (før ca. 1,2
+      sekunder senere); prislisten og behandlingskortene henter ikke længere ca. 200 KB andre sider
+      på forhånd; større trykflader i mobilmenuens klinikliste og footerens links; søgeteksten for
+      Næsekorrektion er kortet til 152 tegn; "Ansøg hos Sundhed+" åbner i en ny fane; filterknapperne
+      i bloggen ruller uden animation, når "reducer bevægelse" er slået til; den lille overskrift
+      "FIND KLINIK" / "KONTAKT" over H1 står også på mobilen. Bookingbjælken på fillersiden, For
+      mænd og Rynkebehandling venter, til knapperne øverst er rullet ud af syne (den dækkede ellers
+      "Se behandlingsområder").
+    - Ikke ændret med vilje: et delingsudsnit af venteværelsesbilledet (det ville skære blomsterne
+      fra, som billedteksten nævner), én fælles afstand fra H1 til intro på alle sider (designet har
+      forskellige), Kæbelinjes intro (bygget på Albertes tekst) og et link til "Ny hos Fillox?" i
+      menuens "I tvivl om, hvad du skal vælge?" (panelets højde er fast).
+    - [ ] **Dit valg:** Laser før 1/1-2027: alle "Book"-knapper på lasersiderne går til kalenderen,
+          hvor laser ikke kan bookes endnu. Skal de i stedet pege på telefonen (35 10 00 50) eller
+          en gratis konsultation?
+    - [ ] **Dit valg:** Hvem holder konsultationen før tear trough og næsekorrektion (Tom eller en
+          sygeplejerske, og er den gratis)? Indtil da står der ingen konsultationslinje i deres
+          prisliste.
+    - [ ] **Dit valg:** Behandlingssidernes anden knap øverst, "Gratis konsultation", går til samme
+          kalender som "Book tid". Skal den hellere være "Se priser" (som på forsiden)?
+    - [ ] **Dit valg:** Seks fillersider har kun området som overskrift ("Kindben", "Hage" …).
+          Skal de hedde fx "Kindben – filler i kindbenene", som Tear trough og Fillox Signatur?
+    - [ ] **Dit valg:** "Ny hos Fillox?" er den længste side på mobilen (ca. dobbelt så meget tekst
+          som Om os). Skal den kortes ned (fx kun første afsnit i hvert kort på mobilen, og ét
+          afsnit om konsultationen i stedet for to)?
   - **Kontaktformularen via Netlify (4/12-2026)** (du: "Kan ikke lide handelsbetingelser med
     formspree. Vi må drop det og kontakte formular må sende besked videre på mail til Fillox på
     kontakt@fillox.dk"):
@@ -540,8 +598,13 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       kommer fra Netlify). Formularen virker nu også uden JavaScript.
     - Privatlivspolitikkens afsnit 14 nævner ikke længere Formspree: der står nu, at det, man
       sender, modtages og opbevares hos Netlify, som sender det videre til os på kontakt@fillox.dk.
-    - [ ] Send én testbesked fra `https://fillox-dk.netlify.app/kontakt` og se, at den kommer til
-          kontakt@fillox.dk (vi sender ikke selv beskeder gennem jeres formular).
+    - [ ] **Bekræft adressen først:** Netlify har 4/12-2026 sendt en mail til kontakt@fillox.dk
+          med et link, der bekræfter, at adressen må få beskederne. Indtil nogen har klikket på
+          det, sender Netlify ingen beskeder videre (de ligger stadig under **Forms → kontakt**).
+          Find mailen (kig også i spam), og klik på linket.
+    - [ ] Send derefter én testbesked fra `https://fillox-dk.netlify.app/kontakt` og se, at den
+          kommer til kontakt@fillox.dk med emnet "Ny besked fra kontaktformularen på fillox.dk"
+          (vi sender ikke selv beskeder gennem jeres formular).
     - [ ] Netlify gemmer også beskederne under **Forms → kontakt**. Afsnit 14 lover, at vi sletter
           en henvendelse, når den er besvaret, så slet besvarede beskeder dér med jævne mellemrum.
     - Formspree-formularen bruges ikke mere; du kan slette den i Formsprees kontrolpanel.
@@ -921,10 +984,10 @@ nyt er markeret `// TODO: copy review (2026-12-02, Alberte)`. Ingen priser er æ
     have en tekst hver, så de ligner de andre kort? Indtil da står de aldrig i række med et kort
     med "Læs mere": på tablet (768–1023 px, to kolonner) står "Smilerynker omkring øjnene" alene i
     fuld bredde, fra 1024 px fylder de tre den første række.
-  - **Mobil:** den faste "Book en konsultation"-bjælke nederst dækker ved første visning på en
-    almindelig iPhone (390 × 844) den nederste halvdel af knappen "Se behandlingsområder"; den
-    kommer frem, så snart man ruller. Bjælken opfører sig sådan på alle behandlingssider
-    (designet); fillersiden har ingen bjælke.
+  - **Mobil:** den faste "Book en konsultation"-bjælke nederst dækkede ved første visning på en
+    almindelig iPhone (390 × 844) den nederste halvdel af knappen "Se behandlingsområder". Siden
+    4/12-2026 venter den på Rynkebehandling, fillersiden og For mænd (som også har fået den), til
+    knapperne øverst er rullet ud af syne; på behandlingssiderne står den fra start (designet).
 - **Billeder i Drive** (Alberte: "Der er lagt billeder op på drev i mapper, som henviser direkte
   til filler: læber, filler: kindben, botox m.m"): mapperne "Filler - Læber", "Filler Hage",
   "Filler kæbe" og "BOTOX" (lagt op 30/11) er gennemgået 1/12-2026. Hvad der står på sitet, og
@@ -1822,7 +1885,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       Mike = frb og Amager / Annika = Østerbro og city2 / Alberte = FRB"; Albertes tabel 26/11-2026
       siger det samme, men giver Frederikke også Frederiksberg): det står ét sted,
       `clinicSlugs` i `content/team.ts`, og alle tekster om, hvor en behandler arbejder, bygges
-      derfra: kortet "Arbejder i" øverst på sygeplejerskernes profiler (med klinikkernes
+      derfra: kortet med klinikkerne ("Klinik" / "Klinikker", "Arbejder i" indtil 4/12-2026) øverst
+      på sygeplejerskernes profiler (med klinikkernes
       korte navne som i designet, fx "Frederiksberg & Amager Centret"), linjen med klinikkerne under
       titlen på alle behandlerkort (forsiden, Om os og `/behandlere`, siden 26/11-2026: "Vis også,
       hvilke afdelinger hver behandler er tilknyttet") og booking-båndet nederst på profilerne (med
@@ -1834,8 +1898,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       "Prioritet: Kundetilfredshed" (står også under "Sådan arbejder jeg") og Mike "Udvikling:
       Løbende uddannelse" (står i introen lige over). `/klinikker` siger stadig ikke "Samme
       behandlere" (`content/pages/clinics.ts`), da behandlerne arbejder på bestemte klinikker.
-  - [x] **Dr. Tom**: arbejder på alle klinikker (du, 25/11-2026). Hans profil har nu "Arbejder i:
-        Alle klinikker", og bookingbåndet siger "Du møder Dr. Tom i alle vores klinikker." Åbner en
+  - [x] **Dr. Tom**: arbejder på alle klinikker (du, 25/11-2026). Hans profil har nu "Klinikker:
+        Alle klinikker" ("Arbejder i" indtil 4/12-2026), og bookingbåndet siger "Du møder Dr. Tom i alle vores klinikker." Åbner en
         ny klinik, kommer han automatisk med.
   - [x] En anmeldelse om Alberte (Jessica, Trustpilot 28/7-2025) siger "Fik lavet læber hos
         Alberte i Amager Centret", men hun arbejder på Frederiksberg i dag. Du svarede 25/11-2026
@@ -1845,7 +1909,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         anmeldelser begge steder).
 - [x] **Kubra er stoppet** (du, 25/11-2026: "Kubra er også ude"): hun er fjernet overalt
       (behandlerlisten, forsiden, Om os, `/behandlere`, profilen og hendes foto), og
-      `/behandlere/kubra` sender videre (308) til Om os → behandlerne. Ingen anmeldelse nævnte hende,
+      `/behandlere/kubra` sender videre (308) til `/behandlere` (Om os → behandlerne indtil 4/12-2026). Ingen anmeldelse nævnte hende,
       og ingen behandlingsside viste hende som "Din behandler" (Alberte står før hende på de sider,
       de begge tilbød), så de er uændrede. Hendes udkast til tekster skal derfor ikke godkendes.
 - [ ] **Nye behandlere: Simone og Frederikke** (du, 25/11-2026: "vi har fået nye profiler, Simone &
@@ -1890,7 +1954,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
        eller højde (`eyes`, `mouth`): pupiller i række 268 af 1118 → `eyes: 0.24`. Se de tre
        teamgitre ved 390 og 1440 px: øjnene skal stå på linje med de andres. Kortene viser så
        fotoet i stedet for pladsholderen (stadig uden link).
-    3. Når teksterne kommer: tilføj `profile` (intro, fakta med "Arbejder i", behandlinger,
+    3. Når teksterne kommer: tilføj `profile` (intro, fakta med klinikkerne, behandlinger,
        booking-bånd), `link`, `bookingHref`, `bio` og `image.share` (`og-<fil>.jpg`, et bredt udsnit
        til delinger), som hos de andre. Så får hun en profilside og en plads i sitemap'et, og
        kortene bliver links. `npm run check:market` fejler, hvis et trin er halvt gjort. Kommer
@@ -1899,7 +1963,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
        kommentar ved posten, og fjern feltet (gjort for Simone og Frederikke 3/12-2026).
 - [x] **Maria er stoppet** (gjort: `/behandlere/maria` sender videre; kun underpunkterne er åbne) (du, 25/11-2026: "Maria er ikke længere i Fillox … hun er ude"): hun er
       fjernet overalt (behandlerlisten, forsiden, Om os, `/behandlere`, profilen og hendes foto), og
-      `/behandlere/maria` sender videre (308) til Om os → behandlerne. De fem anmeldelser, der
+      `/behandlere/maria` sender videre (308) til `/behandlere` (Om os → behandlerne indtil 4/12-2026). De fem anmeldelser, der
       nævner hende, er taget ud (31 tilbage); kunden "Maria" i en anmeldelse om Mike er en anden og
       står der stadig.
   - [x] Lip filler-siden viser **Annika** som "Din behandler" (hun tilbyder lip filler, og flere
@@ -2323,7 +2387,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       gør ikke. Skal betingelserne også stå dér (og på `/handelsbetingelser`)? (Om en "justering"
       ved opfølgningen er gratis: se "Albertes rettelser 26.–27/11-2026".)
 - [ ] **"Første konsultation er altid gratis"** står på alle behandlingssider, også laser, hud og
-      hår, og `/priser` siger "Konsultation og kontrol er altid gratis". Live /priser nævner kun
+      hår, og `/priser` siger "Konsultation og kontrol er altid gratis" (siden 4/12-2026 også FAQ'en
+      om pris på "Ny hos Fillox?" og bundboksen på `/behandlinger`). Live /priser nævner kun
       "Fillers konsultation" og "Lægekonsultation" som gratis og har "Sen aflysning - Konsultation kr
       250". Gælder den gratis konsultation alle behandlinger? Ellers begrænser vi løftet til fillers
       og rynkebehandling.

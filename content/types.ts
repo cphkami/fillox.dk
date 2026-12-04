@@ -318,6 +318,8 @@ export type Treatment = {
     primaryCta?: Link;
     /** Secondary hero CTA next to "Book tid", e.g. "Gratis konsultation" (on a long-form page only when set). */
     secondaryCta?: Link;
+    /** A line under the hero's buttons, e.g. the laser pages' "Online booking af laser … åbner …". */
+    heroNote?: string;
     /** Accessible name of the hero's jump links to the section items that have an `id` (long-form pages). */
     jumpLabel?: string;
     /** Long-form body (see `detail` above). */
@@ -418,7 +420,7 @@ export type TeamProfile = {
   heroImage?: ImageRef;
   primaryCta: Link; // "Book tid hos Alberte"
   secondaryCta?: Link; // "Se behandlinger" → "#behandlinger"
-  /** Fact cards under the hero, e.g. Arbejder i / Tilgang / Fokus (6alb: three cards). */
+  /** Fact cards under the hero, e.g. Klinikker / Tilgang / Fokus (6alb: three cards). */
   facts: { label: string; value: string }[];
   approach?: {
     eyebrow: string; // "Sådan arbejder jeg"

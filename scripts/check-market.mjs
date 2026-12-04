@@ -78,7 +78,7 @@
  *     a practitioner (their content/team.ts entry, their "Din behandler" block on treatment pages)
  *     names a clinic outside their clinicSlugs, in any case or spacing ("city 2") or by an alias
  *     ("Frb", "Taastrup"; reviews are verbatim and not checked); a profile with clinics has the
- *     fact clinicShortList(clinicSlugs) ("Arbejder i").
+ *     fact clinicShortList(clinicSlugs) ("Klinik" / "Klinikker").
  * 18. the other prescription medicines of rule 14 (hyaluronidase / Hyalase, which dissolves filler;
  *     lidocaine / Xylocain, the anaesthetic in fillers) are named in no text a visitor reads: every
  *     row of the price list (labels, notes), every text of content/treatments.ts (FAQ answers
@@ -421,7 +421,7 @@ let formsConfigUnusable = false;
   if (atNetlifyForms.length) {
     notes.push(
       `forms still at Netlify Forms: ${atNetlifyForms.join(", ")} — stored at Netlify, Inc. in the USA, on the live site too ` +
-        `(a note only since 27/11-2026, owner: "glem alt det med data mm og bare sat formspree op"). ` +
+        `(a note only since 27/11-2026, owner: "glem alt det med data mm"; the contact form e-mails kontakt@fillox.dk since 4/12-2026). ` +
         `To move a form: config/site.ts → forms; README → "Formularerne væk fra Netlify"`,
     );
   }
@@ -1242,7 +1242,7 @@ const { securityHeaders, cspDirectives, cspHeaderName } = await importTs("config
   // case and with or without a space inside ("city 2", "AMAGER CENTRET", "Frb."). Texts are the
   // member's own (bio, quote, alt, profile: intro, facts, booking band …) and their "Din
   // behandler" block on treatment pages. Reviews are verbatim and not checked. A profile with
-  // clinics also states them: one fact is clinicShortList(clinicSlugs) (the "Arbejder i" card).
+  // clinics also states them: one fact is clinicShortList(clinicSlugs) (the "Klinik" / "Klinikker" card).
   // Other names for a clinic (content/clinics.ts slugs): the owner writes "frb"; City2 is in
   // Taastrup. Another market's slugs differ: an alias for a slug that is not a clinic is a note.
   const CLINIC_ALIASES = { frederiksberg: ["Frb"], city2: ["Taastrup"] };

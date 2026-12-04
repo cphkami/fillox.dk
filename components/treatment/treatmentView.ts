@@ -80,6 +80,8 @@ export type TreatmentView = {
     /** Always on template pages ("Book tid"); on a long-form page only when the content sets one. */
     primaryCta?: Link;
     secondaryCta?: Link;
+    /** A line under the buttons (`detail.heroNote`). */
+    note?: string;
     /** In-page links to the sections' items (long-form pages with `detail.jumpLabel`). */
     jump?: { label: string; links: Link[] };
   };
@@ -248,7 +250,8 @@ function priceRowsFromPriceList(treatment: Treatment): { items: PriceItem[]; ext
   if (only) items.sort((a, b) => only.indexOf(a.label) - only.indexOf(b.label));
 
   const extraCard = priceCards.find((c) => c.id === copy.prices.extraRowsCardId);
-  const extraLabels = copy.prices.extraRows[target.categorySlug] ?? copy.prices.extraRows.default ?? [];
+  const extraLabels =
+    copy.prices.extraRows[target.slug] ?? copy.prices.extraRows[target.categorySlug] ?? copy.prices.extraRows.default ?? [];
   const extras = extraLabels.flatMap((label) => {
     const row = extraCard?.rows.find((r) => r.label === label);
     return row ? [toPriceItem(row)] : [];
@@ -310,7 +313,9 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
         text: d?.practitionerText ?? member.bio ?? member.bioShort ?? "",
         mobileText: d?.mobile?.practitionerText ?? (d?.practitionerText ? undefined : member.bioShort),
         quote: d?.practitionerQuote,
-        link: copy.practitioner.teamLink,
+        // The practitioner's own profile ("Se hvad Annika tilbyder", as on the team cards; 2026-12-04),
+        // the team page for a member without one.
+        link: member.link ?? copy.practitioner.teamLink,
         mobileCta: d?.mobile?.practitionerCta ?? {
           label: copy.practitioner.bookWith(member.name),
           href: member.bookingHref ?? bookHref,
@@ -472,6 +477,7 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
       facts,
       primaryCta: d?.primaryCta ?? (longform ? undefined : { label: ui.bookCta, href: bookHref }),
       secondaryCta: d?.secondaryCta ?? (longform ? undefined : copy.hero.secondaryCta),
+      note: d?.heroNote,
       jump: d?.jumpLabel && jumpLinks.length ? { label: d.jumpLabel, links: jumpLinks } : undefined,
     },
     sections: longform ? d?.sections : undefined,
