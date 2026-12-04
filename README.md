@@ -330,13 +330,15 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
 
 **Før lancering (i dag, 30/11)**
 
-- [ ] **Mailen** (ejeren eller Nordicway): flyt MX-posten og `mail.fillox.dk` væk fra fillox.dk's
+- [x] **Mailen** (du, 4/12-2026: MX → `mail.fillox.dk`, `mail.fillox.dk` som A-post til
+      176.9.90.24, TTL 300; testmail ind og ud virker): flyt MX-posten og `mail.fillox.dk` væk fra fillox.dk's
       A-post, og sæt TTL ned til 300 sekunder. Ellers stopper al mail til @fillox.dk, når domænet
       peger på Netlify. → "Domæneskiftet", trin 0.
 - [ ] **Google Search Console** (ejeren): opret en domæne-ejendom for fillox.dk og bekræft den med
       Googles TXT-post hos Nordicway. → "Domæneskiftet", trin 0.
 - [ ] **Kontaktformularen** (ejeren): klik på bekræftelseslinket, Netlify har sendt til
-      kontakt@fillox.dk, og send så én testbesked fra `fillox-dk.netlify.app/kontakt`. →
+      kontakt@fillox.dk (stadig ikke klikket 4/12-2026 kl. 23), og send så én testbesked fra
+      `https://fillox.dk/kontakt`. →
       "Kontaktformularen via Netlify".
 - [ ] **Gecko: hvilken klinik** (ejeren/klinikken + os): Gecko vælger altid City2 på forhånd, også
       efter "Book i Fillox Østerbro". Spørg Gecko, hvordan et link vælger et behandlingssted, og
@@ -354,16 +356,22 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
 - [ ] **Google Tag Manager** (den, der styrer containeren): bekræft GTM-KDBJMVF2, ret udløsere og
       samtykke, og flyt Google Ads-konverteringen. → "Bekræft GTM-KDBJMVF2", "GA4 og Google Ads".
 
-**Lanceringsdagen (1/12)**
+**Lanceringsdagen (sitet gik live 4/12-2026 om aftenen)**
 
 - [x] **Priserne** (os, 4/12-2026): fillox.dk/priser hentet og sammenlignet række for række: alle
       108 priser er ens (de tre laserpakker, I fjernede 26/11, er de eneste forskelle). Ændrer I
       priser i WordPress før skiftet, så sig til. → "Priser ændret i WordPress efter kopien".
 - [x] **Trustpilot** (os, 4/12-2026): 4,7 og 174 anmeldelser, rettet. → "Trustpilot-tallene".
-- [ ] **Domæneskiftet** (ejeren): fillox.dk som primært domæne i Netlify, "Trigger deploy", vent på
+- [x] **Domæneskiftet** (4/12-2026): fillox.dk primært domæne i Netlify med www som alias (os, ca.
+      kl. 16), go-live-buildet klar og indekserbart, A-posten til 75.2.60.5 (du), HTTPS-certifikat
+      fra Let's Encrypt for fillox.dk og www.fillox.dk (os, kl. 23). fillox.dk som primært domæne i Netlify, "Trigger deploy", vent på
       "Published", så A-posten hos Nordicway, og straks derefter HTTPS-certifikatet. →
       "Domæneskiftet", trin 2–5.
-- [ ] **Tjek** (os + ejeren): https uden fejl, Google må finde sitet, www sender videre, en testmail
+- [x] **Tjek** (os, 4/12-2026 kl. 23): https uden fejl, http og www sender videre til
+      https://fillox.dk, robots.txt "Allow: /" med sitemap, intet noindex, canonical https://fillox.dk,
+      HSTS, de gamle adresser sender videre (308), alle 52 sider i sitemap'et svarer 200, webmail og
+      cPanel svarer stadig hos Nordicway, mailserveren tager imod. Mangler kun testbeskeden fra
+      kontaktformularen (se ovenfor). https uden fejl, Google må finde sitet, www sender videre, en testmail
       til kontakt@ og én testbesked fra fillox.dk/kontakt. → "Domæneskiftet", trin 6.
 - [ ] **Sitemaps** (ejeren): indsend `/sitemap.xml` og `/legacy-sitemap.xml` i Search Console. →
       "Efter lancering" → "Google Search Console".
