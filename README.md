@@ -547,15 +547,17 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
     se `integrations/gecko/README.md` → "Mails fra Gecko"): logo, plum, en ren skrift, et kort med
     behandling, tid, behandler og klinik, en knap "Se eller ændr din tid", kortere og rettet tekst
     (ingen dobbelt titel, "kontakt@" med lille k, "500 kr."), Geckos felter uændrede.
-    - [ ] Sæt den ind i Gecko (Kilde-visning), og lav en testbooking.
-    - [ ] Emnelinjen: fx "Din tid hos Fillox er bekræftet" (i stedet for "www.Fillox.dk bekræftelse").
+    - 5/12-2026 (du: "gør det selv"): sat ind i Gecko af mig, sammen med påmindelse 1 og 2,
+      ændret tid, aflyst tid, nulstil adgangskode og kode-mailen, i samme design, på dansk og
+      engelsk, med nye emnelinjer ("Din tid hos Fillox er bekræftet" osv.). Gecko gemmer dem
+      præcis som filerne (tjekket). De gamle tekster er gemt i
+      `integrations/gecko/mails/original/`.
+    - [ ] Lav en testbooking, flyt den, og aflys den, og tjek de tre mails. Prøv også "Glemt kode?".
     - [ ] Ret i Gecko: ydelsernes navne og klinikkernes adresser (de står i mailen, som Gecko har dem).
     - [ ] Mailen siger "Udebliver du … 250 kr. for en konsultation og 500 kr. for en behandling"
           (som jeres gamle mail), men handelsbetingelserne siger 100 % af prisen ved udeblivelse.
           Hvilket gælder?
     - [ ] Gælder det stadig, at lægekonsultationen før rynkebehandling foregår online via video?
-    - [ ] Send de andre skabeloner (nulstilling af kode, påmindelse, ændring/afbud, ny konto) i
-          Kilde-visning, så laver vi dem i samme design.
   - **Gecko: ny kunde i en løkke (4/12-2026)** (du: "når jeg skal bestille så kan jeg ikke oprette
     en ny bruger? den kør lidt i en loop", og så: du var allerede oprettet, og "Glemt kode" virkede;
     "hvis det en kunde som ikke har prøvet det før så ligner det at den bare kær i loop"): Gecko

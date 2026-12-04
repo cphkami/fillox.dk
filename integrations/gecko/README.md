@@ -193,7 +193,7 @@ bredde, uden at vælge noget i den rigtige kalender) og mod hjemmesiden, som den
   detaljer-formularen, venteliste, kvittering. Gå dem igennem med "Sådan tester du", når temaet
   er sat ind, på en tid langt ude i kalenderen og uden at bekræfte.
 
-## Mails fra Gecko (4/12-2026)
+## Mails fra Gecko (4.–5/12-2026)
 
 Geckos mails til kunderne (bekræftelse, nulstilling af kode osv.) redigeres i Gecko-admin under
 **Indstillinger → Tekster og skabeloner**. Mappen [`mails/`](mails/) har dem i Fillox' udseende:
@@ -202,13 +202,32 @@ kort med behandling, tid, behandler og klinik, og en knap til `fillox.dk/booking
 `style`-attributter (ingen `<style>`-blok), så de virker i Gmail, Outlook og Apple Mail og overlever
 Geckos editor. Logoet hentes fra `https://fillox.dk/brand/fillox-logo-bordeaux.png`.
 
-| Fil | Skabelon i Gecko | Geckos felter i den |
-|---|---|---|
-| `mails/bekraeftelse.html` | Bookingbekræftelsen ("Din booking er gennemført") | `[BOOKINGID]`, `[NAVN]`, `[YDELSE]`, `[WEEKDAY]`, `[DATO]`, `[KLOKKEN]`, `[KALENDERNAVN]`, `[BOOKINGSERVICE_CUSTOMERGROUPDESCRIPTION]` (klinikkens beskrivelse = adressen), `[YDELSEBESKRIVELSE]`, `[bookingFirmaNavn]` |
+Alle syv ligger i Gecko siden 5/12-2026, på dansk og engelsk (den norske tekst er urørt), og
+gemt i **Kode editor**. Fil = dansk, `-en.html` = engelsk. Emnelinjerne står i tabellen.
 
-**Sådan sætter du en mail ind:** åbn skabelonen, skift til **"Kilde"**-visning, gem det gamle
-indhold i en note, markér alt, og indsæt filens indhold. Gem, mens du stadig er i "Kilde", og lav
-en testbooking. Felterne i firkantede parenteser skal stå præcis, som de er.
+| Fil | Skabelon i Gecko (`teksterId`) | Emne | Geckos felter i den |
+|---|---|---|---|
+| `bekraeftelse.html` | Booking - Bekræftende e-mail (48) | Din tid hos Fillox er bekræftet | `[BOOKINGID]`, `[NAVN]`, `[YDELSE]`, `[WEEKDAY]`, `[DATO]`, `[KLOKKEN]`, `[KALENDERNAVN]`, `[BOOKINGSERVICE_CUSTOMERGROUPDESCRIPTION]` (klinikkens beskrivelse = adressen), `[YDELSEBESKRIVELSE]`, `[bookingFirmaNavn]` |
+| `paamindelse.html` | Påmindelse 1 - E-mail (55) og Påmindelse 2 - E-mail (1726) | Påmindelse om din tid hos Fillox | som bekræftelsen, men `[CUSTOMERNAME]` og ingen `[YDELSEBESKRIVELSE]` |
+| `aendret.html` | Bekræftende e-mail - Booking ændret (4067) | Din tid hos Fillox er ændret | som bekræftelsen + `[CHANGEDBOOKING_FROMDATE]`, `[CHANGEDBOOKING_FROMTIME]`, `[CHANGEDBOOKING_FROMCALENDARNAME]` (den gamle tid) |
+| `aflyst.html` | Bekræftende e-mail - Booking slettet (553) | Din tid hos Fillox er aflyst | `[BOOKINGID]`, `[NAVN]`, `[YDELSE]`, `[WEEKDAY]`, `[DATO]`, `[KLOKKEN]`, `[KALENDERNAVN]`, `[bookingFirmaNavn]` |
+| `nulstil-adgangskode.html` | Safetycode - Email - Customer (5178), mailen fra "Glemt kode?" | Nulstil din adgangskode hos Fillox | `[NAVN]`, `[FIRMANAVN]`, `[safetyCode]` |
+| `kode.html` | Popup kode - E-mail m. kode ifbm. kundeopret online (36) | Din kode til booking hos Fillox | `[NAVN]`, `[KODE]`, `[EMAIL]`, `[bookingFirmaNavn]` (engelsk: `[CUSTOMERNAME]`, `[CUSTOMERPASSWORD]`, `[CUSTOMEREMAIL]`, `[COMPANYNAME]`, som Geckos egen engelske tekst) |
+
+Felterne for hver skabelon står i Gecko under info-ikonet øverst på skabelonens side. De gamle
+tekster (dansk og engelsk, med emner) er gemt i
+[`mails/original/gecko-mails-2026-12-04.json`](mails/original/gecko-mails-2026-12-04.json), så de kan
+sættes tilbage.
+
+Ikke lavet om (bruges sjældent eller er interne): bekræftelsen ved flere bookinger på én gang
+("Multi Top/midt/bund"), ventelisten, "Ekstra felter ændret", "Egen kopi"-mails til klinikken og
+alle SMS'er.
+
+**Ret en mail:** filerne har ét fælles skelet, og [`mails/build.py`](mails/build.py) bygger dem alle
+(`python3 integrations/gecko/mails/build.py`). Ret teksten dér, byg, og sæt filen ind i Gecko: åbn
+skabelonen, vælg **Kode editor** (står den på "Visuel editor", så vælg Kode editor og gem én gang
+først), markér alt i feltet, indsæt filens indhold, og gem. Den visuelle editor omskriver HTML'en,
+så brug den ikke til disse mails. Felterne i firkantede parenteser skal stå præcis, som de er.
 
 Det, der står i mailen, men kommer fra Gecko selv (ret det dér, så er det rigtigt overalt):
 - **Behandlingens navn** (`[YDELSE]`): ydelsernes navne i Gecko, fx "Gratis Fillers & skinbooster
