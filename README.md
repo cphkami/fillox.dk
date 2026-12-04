@@ -356,10 +356,10 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
 
 **Lanceringsdagen (1/12)**
 
-- [ ] **Priserne** (os): hent fillox.dk/priser en sidste gang før DNS-skiftet, og sammenlign række
-      for række. → "Priser ændret i WordPress efter kopien".
-- [ ] **Trustpilot** (ejeren + os): aflæs score og antal i en browser; vi retter tallene. →
-      "Trustpilot-tallene på lanceringsdagen".
+- [x] **Priserne** (os, 4/12-2026): fillox.dk/priser hentet og sammenlignet række for række: alle
+      108 priser er ens (de tre laserpakker, I fjernede 26/11, er de eneste forskelle). Ændrer I
+      priser i WordPress før skiftet, så sig til. → "Priser ændret i WordPress efter kopien".
+- [x] **Trustpilot** (os, 4/12-2026): 4,7 og 174 anmeldelser, rettet. → "Trustpilot-tallene".
 - [ ] **Domæneskiftet** (ejeren): fillox.dk som primært domæne i Netlify, "Trigger deploy", vent på
       "Published", så A-posten hos Nordicway, og straks derefter HTTPS-certifikatet. →
       "Domæneskiftet", trin 2–5.
@@ -1499,7 +1499,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
   - [ ] Live hedder overskriften nu **"Microneedling & Exosomer"**. Skal rækkerne på det nye site
         nævne exosomer? (Vi skriver ikke selv en ny etiket.) Siden 2/12-2026 nævner
         microneedlingsiden exosomer (Albertes tekst), men prislisten har ingen række med dem.
-- [ ] **Trustpilot-tallene på lanceringsdagen**: 4,7 og 172 anmeldelser er aflæst 1/10-2026 og står i
+- [x] **Trustpilot-tallene** (aflæst igen 4/12-2026: 4,7 og 174 anmeldelser, rettet i `config/site.ts`;
+      gør det igen, hvis der går længe før lanceringen): 4,7 og 172 anmeldelser var aflæst 1/10-2026 og står i
       forsidens hero, footer-strimlen og profilernes fakta. Aflæs score og antal på
       https://dk.trustpilot.com/review/fillox.dk, og opdatér `score`, `reviewCount` og `checked` i
       `config/site.ts` samtidig (Trustpilot afviser automatiske opslag, så det skal gøres i en browser).
