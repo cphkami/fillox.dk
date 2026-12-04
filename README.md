@@ -542,6 +542,20 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       fejler, hvis et af de to billeder sættes på en anden side (håndspejlsbilledet må siden
       3/12-2026 også stå på forsidens lip filler-kort).
     - [ ] Bekræft, at de to klienters samtykke dækker hjemmesiden (deres ansigter ses).
+  - **Geckos mails i Fillox-design (4/12-2026)** (du: "burde vi ikke også optimere og designe de
+    her emailss fra gecko"): bekræftelsesmailen er lavet om (`integrations/gecko/mails/bekraeftelse.html`,
+    se `integrations/gecko/README.md` → "Mails fra Gecko"): logo, plum, en ren skrift, et kort med
+    behandling, tid, behandler og klinik, en knap "Se eller ændr din tid", kortere og rettet tekst
+    (ingen dobbelt titel, "kontakt@" med lille k, "500 kr."), Geckos felter uændrede.
+    - [ ] Sæt den ind i Gecko (Kilde-visning), og lav en testbooking.
+    - [ ] Emnelinjen: fx "Din tid hos Fillox er bekræftet" (i stedet for "www.Fillox.dk bekræftelse").
+    - [ ] Ret i Gecko: ydelsernes navne og klinikkernes adresser (de står i mailen, som Gecko har dem).
+    - [ ] Mailen siger "Udebliver du … 250 kr. for en konsultation og 500 kr. for en behandling"
+          (som jeres gamle mail), men handelsbetingelserne siger 100 % af prisen ved udeblivelse.
+          Hvilket gælder?
+    - [ ] Gælder det stadig, at lægekonsultationen før rynkebehandling foregår online via video?
+    - [ ] Send de andre skabeloner (nulstilling af kode, påmindelse, ændring/afbud, ny konto) i
+          Kilde-visning, så laver vi dem i samme design.
   - **Gecko: ny kunde i en løkke (4/12-2026)** (du: "når jeg skal bestille så kan jeg ikke oprette
     en ny bruger? den kør lidt i en loop", og så: du var allerede oprettet, og "Glemt kode" virkede;
     "hvis det en kunde som ikke har prøvet det før så ligner det at den bare kær i loop"): Gecko

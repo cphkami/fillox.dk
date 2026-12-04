@@ -192,3 +192,29 @@ bredde, uden at vælge noget i den rigtige kalender) og mod hjemmesiden, som den
 - Kunne ikke ses i dag (kræver, at man vælger en ydelse): uge-, måneds- og dagsvisning, tider,
   detaljer-formularen, venteliste, kvittering. Gå dem igennem med "Sådan tester du", når temaet
   er sat ind, på en tid langt ude i kalenderen og uden at bekræfte.
+
+## Mails fra Gecko (4/12-2026)
+
+Geckos mails til kunderne (bekræftelse, nulstilling af kode osv.) redigeres i Gecko-admin under
+**Indstillinger → Tekster og skabeloner**. Mappen [`mails/`](mails/) har dem i Fillox' udseende:
+logo, plum, Figtree med Arial som reserve (de fleste mailprogrammer viser ikke webskrifter), et
+kort med behandling, tid, behandler og klinik, og en knap til `fillox.dk/booking`. Kun tabeller og
+`style`-attributter (ingen `<style>`-blok), så de virker i Gmail, Outlook og Apple Mail og overlever
+Geckos editor. Logoet hentes fra `https://fillox.dk/brand/fillox-logo-bordeaux.png`.
+
+| Fil | Skabelon i Gecko | Geckos felter i den |
+|---|---|---|
+| `mails/bekraeftelse.html` | Bookingbekræftelsen ("Din booking er gennemført") | `[BOOKINGID]`, `[NAVN]`, `[YDELSE]`, `[WEEKDAY]`, `[DATO]`, `[KLOKKEN]`, `[KALENDERNAVN]`, `[BOOKINGSERVICE_CUSTOMERGROUPDESCRIPTION]` (klinikkens beskrivelse = adressen), `[YDELSEBESKRIVELSE]`, `[bookingFirmaNavn]` |
+
+**Sådan sætter du en mail ind:** åbn skabelonen, skift til **"Kilde"**-visning, gem det gamle
+indhold i en note, markér alt, og indsæt filens indhold. Gem, mens du stadig er i "Kilde", og lav
+en testbooking. Felterne i firkantede parenteser skal stå præcis, som de er.
+
+Det, der står i mailen, men kommer fra Gecko selv (ret det dér, så er det rigtigt overalt):
+- **Behandlingens navn** (`[YDELSE]`): ydelsernes navne i Gecko, fx "Gratis Fillers & skinbooster
+  konsultation lovpligtig forud for første behandling".
+- **Klinikkens adresse** (`[BOOKINGSERVICE_CUSTOMERGROUPDESCRIPTION]`): behandlingsstedets
+  beskrivelse i Gecko, i dag "City2 Shopping center, Cityringen 2. - Plan 3, 2630 Høje Taastrup".
+  Hjemmesiden skriver "Cityringen 2, Plan 3, 2630 Taastrup".
+- **Behandlerens navn** (`[KALENDERNAVN]`): kalenderens navn, fx "Annika - Kosmetisk sygeplejerske"
+  (derfor står titlen ikke også i skabelonen; den gamle skrev "Hos kosmetisk sygeplejerkse, …").
