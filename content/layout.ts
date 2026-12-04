@@ -7,6 +7,7 @@ import { site } from "@/config/site";
 import { routes } from "./routes";
 import { photos } from "./photos";
 import { creditWarning, laserOnlineBookingNote } from "./prices";
+import type { FooterCredential } from "./types";
 
 export const layoutCopy = {
   meta: {
@@ -204,6 +205,28 @@ export const layoutCopy = {
       // A no-break space after {count}: a 320px screen broke "172 / anmeldelser".
       summary: "{score} ud af 5 · {count}\u00a0anmeldelser på Trustpilot",
     },
+
+    /**
+     * Registration and membership, the footer's last line, under the Trustpilot strip, on every
+     * page (the owner, 2026-12-05: "flot skjold ikon og tekst der hedder Registreret hos Styrelsen
+     * for Patientsikkerhed", "Medlem af Kosmetika så link til kosmetika.dk", "i footer til sidst
+     * efter trustpilot"). Facts only, no quality claim ("godkendt", "certificeret"): registering a
+     * cosmetic treatment site with Styrelsen for Patientsikkerhed is a legal duty, and presenting a
+     * legal duty as a special advantage can mislead (markedsføringsloven § 5), so it is a quiet line
+     * in the footer, not a selling point. `icon` picks the drawing in
+     * components/layout/FooterCredentials ("shield", "seal"); `href` makes the line a link (new tab).
+     * Kosmetika (kosmetika.dk) is a platform that lists and screens cosmetic clinics; Fillox City2
+     * has a profile there (kosmetika.dk/salon/filloxcity2/, with old text and 0/5 on 2026-12-05,
+     * so the link goes to the front page, as the owner wrote). No public page per clinic at the
+     * Styrelse to link to: its Autorisationsregister (autregweb.stps.dk) is a search; the QR code
+     * on the clinic's printed registration leads to its own entry (README).
+     */
+    // TODO: copy review (2026-12-05, the owner's words)
+    credentialsLabel: "Registrering og medlemskab",
+    credentials: [
+      { icon: "shield", label: "Registreret hos Styrelsen for Patientsikkerhed" },
+      { icon: "seal", label: "Medlem af Kosmetika", href: "https://kosmetika.dk/" },
+    ] satisfies FooterCredential[],
   },
 
   /**

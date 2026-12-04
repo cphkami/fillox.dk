@@ -12,6 +12,7 @@ import { routes } from "@/content/routes";
 import { ui } from "@/content/ui";
 import { buttonClasses } from "@/components/ui";
 import { containerClasses } from "@/components/ui/Container";
+import { FooterCredentials } from "./FooterCredentials";
 import { FooterNewsletter } from "./FooterNewsletter";
 import { FooterTrust } from "./FooterTrust";
 import { logoSizes } from "./logoSizes";
@@ -94,12 +95,14 @@ function ContactCardLink({ card }: { card: ContactCard }) {
  * sense, the header keeps its sticky "Book tid"); logo + tagline; one column per clinic; footer
  * links, with the financing strip above them (an outline button to /finansiering and the credit
  * warning, 2026-12-03); copyright + legal links + the "Cookieindstillinger" button (reopens the cookie banner,
- * components/consent); the Trustpilot strip (owner, 2026-10; `FooterTrust`). Spans the
+ * components/consent); the Trustpilot strip (owner, 2026-10; `FooterTrust`); the registration and
+ * membership line (owner, 2026-12-05; `FooterCredentials`). Spans the
  * fluid site canvas with the content gutter (like the header), its fr-based grids spread with the
  * width.
  *
  * Below 1024px the block is one column: logo + tagline, newsletter, the three contact cards
- * (stacked below 768px, one row from 768px), clinics, links, legal, Trustpilot.
+ * (stacked below 768px, one row from 768px), clinics, links, legal, Trustpilot, registration and
+ * membership.
  */
 export function Footer() {
   const clinicsHref = routes.clinics;
@@ -257,8 +260,10 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Trustpilot, the last line of the footer on every page. */}
+        {/* Trustpilot, then the registration and membership line (the owner, 2026-12-05), the
+            last lines of the footer on every page. */}
         <FooterTrust className="border-t border-footer-line pt-6 lg:mt-7 lg:pt-7" />
+        <FooterCredentials className="-mt-2 lg:mt-4" />
       </div>
     </footer>
   );

@@ -334,10 +334,15 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       176.9.90.24, TTL 300; testmail ind og ud virker): flyt MX-posten og `mail.fillox.dk` væk fra fillox.dk's
       A-post, og sæt TTL ned til 300 sekunder. Ellers stopper al mail til @fillox.dk, når domænet
       peger på Netlify. → "Domæneskiftet", trin 0.
-- [ ] **Google Search Console** (ejeren): opret en domæne-ejendom for fillox.dk og bekræft den med
-      Googles TXT-post hos Nordicway. → "Domæneskiftet", trin 0.
-- [ ] **Kontaktformularen** (ejeren): klik på bekræftelseslinket, Netlify har sendt til
-      kontakt@fillox.dk (stadig ikke klikket 4/12-2026 kl. 23), og send så én testbesked fra
+- [x] **Google Search Console** (du, 5/12-2026: oprettet, begge sitemaps sendt ind): opret en
+      domæne-ejendom for fillox.dk og bekræft den med Googles TXT-post hos Nordicway. →
+      "Domæneskiftet", trin 0. Begge sitemaps er behandlet af Google (du, 5/12-2026). `sitemap.xml`
+      viste først "Sitemappet kunne ikke læses", selv om det svarede 200 med gyldig XML og 52 sider:
+      Search Consoles egen forsinkelse på et nyt sitemap.
+  - [ ] URL-inspektion på `https://fillox.dk/` → "Anmod om indeksering" (så kommer det nye favicon
+        hurtigere i Google; se "Favicon (5/12-2026)").
+- [ ] **Kontaktformularen** (ejeren): ~~klik på bekræftelseslinket, Netlify har sendt til
+      kontakt@fillox.dk~~ (gjort 5/12-2026: Netlify sender nu hver besked som mail), og send så én testbesked fra
       `https://fillox.dk/kontakt`. →
       "Kontaktformularen via Netlify".
 - [ ] **Gecko: hvilken klinik** (ejeren/klinikken + os): Gecko vælger altid City2 på forhånd, også
@@ -542,6 +547,46 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       fejler, hvis et af de to billeder sættes på en anden side (håndspejlsbilledet må siden
       3/12-2026 også stå på forsidens lip filler-kort).
     - [ ] Bekræft, at de to klienters samtykke dækker hjemmesiden (deres ansigter ses).
+  - **Før/efter på Tear trough og Næsekorrektion (5/12-2026)** (du sendte seks billeder: "Tear
+    trough og næser"). Tear trough har to par forfra og Næsekorrektion fire par i profil
+    (`public/images/resultater/tear-trough-1/2-*` og `naese-1…4-*`), i den rækkefølge, du sendte
+    dem, bortset fra den med de anderledes farver, som står sidst. Kun beskåret: ingen retouchering,
+    farve eller skalering, og begge halvdele af et par har samme størrelse. Øverst / til venstre =
+    før. To af billederne er skærmbilleder fra Instagram: det gamle FILLOX-vandmærke, "1/3" og
+    profilikonet er skåret fra. På næserne har alle efter-billeder røde stiksteder, så teksten
+    over dem siger, at de er taget lige efter behandlingen, og at det endelige resultat ses efter
+    cirka 2 uger (som FAQ'en).
+    - [ ] Bekræft i journalen, som for de andre par: samme klient på før og efter, i den
+          rækkefølge; mindst 18 år; skriftligt samtykke, der dækker hjemmesiden (ikke kun
+          Instagram).
+    - [ ] Det fjerde næsepar (`naese-4`) har meget varmere farver på efter-billedet (orange hud,
+          blålige skygger) og et løst hår foran næsen. Sig til, hvis det skal ud.
+    - [ ] Det første tear trough-par (`tear-trough-1`): efter-billedet er taget i meget lysere og
+          varmere lys (panden og næsen er tydeligt lysere), og vipperne er sminket kraftigere. Lyset
+          gør i sig selv randene lysere, så parret viser mere, end behandlingen har gjort. Sig til,
+          hvis det skal ud (det samme forbehold som ved Sunekos-øjnene).
+    - Har I originalerne (ikke Instagram-skærmbilleder), bliver to af parrene skarpere.
+  - **Favicon (5/12-2026)** (du: "favikon på ny hjemmeside viser nu den gamle fillox logo"):
+    sitet sender det nye logo (`/favicon.ico`, `/icon.png`, `/apple-icon.png`, tjekket mod
+    fillox.dk). Det gamle beige "FILL OX" kommer fra Googles gemte kopi (Googles favicon-tjeneste
+    viste stadig det gamle 5/12-2026; DuckDuckGo viser det nye) og fra browserens egen cache.
+    Google skifter, når den henter forsiden igen (typisk dage til få uger).
+    - [ ] Bed om indeksering af `https://fillox.dk/` i Search Console (URL-inspektion), så kommer det
+          nye favicon hurtigere i Google (står også under "Google Search Console" øverst).
+    - I din egen browser: åbn `https://fillox.dk/favicon.ico` og genindlæs, eller ryd historik/cache
+      for fillox.dk.
+  - **Registrering og medlemskab i bunden af footeren (5/12-2026)** (du: "flot skjold ikon og tekst
+    der hedder Registreret hos Styrelsen for Patientsikkerhed", "Medlem af Kosmetika så link til
+    kosmetika.dk", "i footer til sidst efter trustpilot"): under Trustpilot-linjen på alle sider står
+    nu et skjold med "Registreret hos Styrelsen for Patientsikkerhed" og en roset med "Medlem af
+    Kosmetika", der linker til kosmetika.dk (ny fane). Teksterne står i `content/layout.ts` →
+    `footer.credentials`. Ingen "godkendt" eller "certificeret": registreringen er et lovkrav og skal
+    ikke se ud som en særlig fordel.
+    - Fillox City2's profil på Kosmetika (`kosmetika.dk/salon/filloxcity2/`) viser 0/5 stjerner og
+      gammel tekst ("2 klinikker", "norsk … klinikkæde"). Ret den hos Kosmetika, så kan linket gå
+      direkte til profilen.
+    - [ ] Har I udskriften af registreringen fra Styrelsen for Patientsikkerhed? QR-koden på den
+          fører til jeres egen side i Autorisationsregistret. Send linket, så kan skjoldet linke dertil.
   - **Geckos mails i Fillox-design (4/12-2026)** (du: "burde vi ikke også optimere og designe de
     her emailss fra gecko"): bekræftelsesmailen er lavet om (`integrations/gecko/mails/bekraeftelse.html`,
     se `integrations/gecko/README.md` → "Mails fra Gecko"): logo, plum, en ren skrift, et kort med
@@ -2951,7 +2996,7 @@ skal du rette en tekst i en komponent, hører teksten til i `content/`.
 |---|---|
 | `config/site.ts` | `market: "no"`, `country: "NO"`, `legalName`, `domain`/`url` (`https://fillox.no`), `locale: "nb-NO"`, `lang: "nb"`, `currency: "NOK"`, `pricePattern`, telefon/e-mail, `company` (`registrationLabel: "Org.nr."`), Instagram, Trustpilot (`score`, `reviewCount`, `url` som på profilen), **booking** (se punkt 3), **`forms`** (fillox.no's egne formular-udbydere: egne Formward-endpoints / egen Klaviyo-liste, se "Formularer"), `analytics.gtmId` (fillox.no's egen GTM-container, eller `null`: så intet cookiebanner og ingen tags; cookielisten i `content/consent.ts` skal passe til containerens tags), `verification` (fillox.no's egen Meta-domænebekræftelse, eller fjern linjen) |
 | `content/routes.ts` | Norske stier, fx `/om-oss`, `/personvern`, `/kontakt/takk` — **og omdøb de matchende mapper i `app/`** |
-| `content/**` | Al tekst og data: navigation, klinikker, behandlinger, priser, behandlere, blog, sidetekster, UI-strenge, 404, `/booking`-tekst, `seo.ts` (dag-labels), `forms.ts` (formularnavne), `redirects.ts` (gamle fillox.no-URL'er), `reviews.ts` (kun ægte anmeldelser fra fillox.no's Trustpilot-profil, ordret; se kommentaren øverst i filen) |
+| `content/**` | Al tekst og data: navigation, klinikker, behandlinger, priser, behandlere, blog, sidetekster, UI-strenge, 404, `/booking`-tekst, `seo.ts` (dag-labels), `forms.ts` (formularnavne), `redirects.ts` (gamle fillox.no-URL'er), `reviews.ts` (kun ægte anmeldelser fra fillox.no's Trustpilot-profil, ordret; se kommentaren øverst i filen), `layout.ts` → `footer.credentials` (Styrelsen for Patientsikkerhed og Kosmetika er danske: erstat med fillox.no's egne, eller tom liste) |
 | `public/__forms.html` | Kun for formularer hos Netlify Forms (`config/site.ts` → `forms`): samme formularnavne som `content/forms.ts`; en formular hos en anden udbyder må ikke stå der |
 | `public/__kontakt-sendt.html` | Kun med Netlify Forms: videresender til `routes.contactThanks` (fx `/kontakt/takk`); filnavnet er `content/forms.ts` → `netlifyNoJsActions.contact` |
 | `public/__nyhedsbrev-tilmeldt.html` | Kun med Netlify Forms: videresender til `routes.newsletterThanks` (fx `/nyhetsbrev/takk`); filnavnet er `content/forms.ts` → `netlifyNoJsActions.newsletter` |

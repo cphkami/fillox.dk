@@ -779,3 +779,14 @@ export type TextPageContent = {
     actions: Link[];
   };
 };
+
+/**
+ * One line of the footer's registration / membership row (content/layout.ts → footer.credentials):
+ * an icon drawn by components/layout/FooterCredentials, the text, and an optional external link.
+ */
+export type FooterCredential = {
+  icon: "shield" | "seal";
+  label: string;
+  /** External page (opens in a new tab). Without it the line is plain text. */
+  href?: string;
+};

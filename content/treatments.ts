@@ -214,6 +214,16 @@ const categoryImage = (categorySlug: string): ImageRef =>
  * - Skinbooster: one pair of the eye area after Sunekos (`sunekosResults`, "Før/efter - Hjemmeside"
  *   › "SUNEKOS" › "Billede 11", the clinic's BEFORE / AFTER composite; its logo and labels are
  *   outside the crop, so the brows are too). The "after" half is lit warmer.
+ * - Tear trough and Næsekorrektion (2026-12-05, the owner in chat: "Tear trough og næser", six
+ *   composites, not on Drive): `tearTroughResults` (two clients from the front, top = before) and
+ *   `noseResults` (four profiles, left = before; every "efter" half shows red injection marks, so
+ *   the intro says they are taken right after treatment, with the page's own "cirka 2 uger"). Two
+ *   are screenshots of the clinic's Instagram (tear-trough-2, naese-1): the old FILLOX watermark,
+ *   the "1/3" badge and the profile icon are outside the windows, never retouched. Windows shifted
+ *   by the pupils on the tear trough pairs (never scaled), the same window on both nose halves.
+ *   naese-4's "efter" half is lit much warmer (orange skin, bluish shadows) and shows a stray hair;
+ *   it is last. tear-trough-1's "efter" half is lit much brighter (the README asks the owner). Recipe and offsets: scratchpad tt-nose/cut.mjs (crop only, mozjpeg q82, no
+ *   metadata), README → "Før/efter på Tear trough og Næsekorrektion".
  * Not shown (reasons in the README): the pairs listed under "still never"; the gummy smile
  * screenshots IMG_8600 / IMG_8601 (different distance and light, and the order cannot be read from
  * the files); from the same folders
@@ -241,9 +251,11 @@ type Pair = NonNullable<Detail["results"]>[number];
 
 /**
  * One pair: both halves have the same pixel size and the treated area at the same place, so they
- * share one crop ("50% 50%"). `subject` is what the photo shows ("Læber set forfra"), used in both
- * alt texts; `caption` the treated area only. `treatment` ends both alt texts: " med filler", or
- * "" on the rynkebehandling pages, which never name the product (check:market rule 19).
+ * share one crop (`position`, "50% 50%" unless the treated area sits off centre, as on some nose
+ * profiles: noseResults). `subject` is what the photo shows
+ * ("Læber set forfra"), used in both alt texts; `caption` the treated area only. `treatment` ends
+ * both alt texts: " med filler", or "" on the rynkebehandling pages, which never name the product
+ * (check:market rule 19).
  */
 function resultPair(
   file: string,
@@ -252,11 +264,12 @@ function resultPair(
   subject: string,
   caption: string,
   treatment = " med filler",
+  position = "50% 50%",
 ): Pair {
   const half = (name: string, alt: string) => ({
     src: `/images/resultater/${file}-${name}.jpg`,
     alt,
-    position: "50% 50%",
+    position,
     width,
     height,
   });
@@ -359,6 +372,39 @@ const sunekosResults: Results = {
   resultsIntro:
     "Billeder af en af vores egne klienter, vist med klientens samtykke. Billederne viser den samme person før og efter behandling med Sunekos omkring øjnene. Resultater varierer fra person til person.",
   results: [resultPair("sunekos-1", 900, 285, "Øjenparti set forfra", "Omkring øjnene", " med skinbooster")],
+};
+
+// Tear trough (2026-12-05): two clients from the front. No marks of the treatment in the "efter"
+// halves, so the plain intro. The alt texts differ by the framing. tear-trough-1's "efter" half is
+// lit much brighter and warmer (forehead and nose ≈ +30/255; brighter light alone lightens dark
+// circles) and the lashes are made up more heavily: shown as sent, the owner asked (README).
+// TODO: copy review (alt texts, captions and the intro)
+const tearTroughResults: Results = {
+  resultsTitle: "Før og efter",
+  resultsIntro: RESULTS_INTRO,
+  results: [
+    resultPair("tear-trough-1", 954, 433, "Øjne, bryn og næse set forfra", "Under øjnene"),
+    resultPair("tear-trough-2", 1226, 424, "Øjne set forfra tæt på", "Under øjnene"),
+  ],
+};
+
+// Næsekorrektion (2026-12-05): four profiles. The "efter" halves show red injection marks, so the
+// intro says they are taken right after treatment, with the page's FAQ "cirka 2 uger". The alt
+// texts differ by what else is in the frame (naese-2's lips are outside the box at most widths, so
+// its alt names the bridge and tip). naese-2…4 are taller (aspect ≈ 0.49) than the card's box
+// (0.55–0.76), so the box cuts the top and bottom: `position` keeps the bridge, tip and nostril in
+// view where the tip sits low (naese-2 81% down, naese-4 72%). naese-1 (0.66) is wider than the box
+// at 768–1100px, where "30%" keeps its tip (11–13% from the left edge) in view.
+// TODO: copy review (alt texts, captions and the intro)
+const noseResults: Results = {
+  resultsTitle: "Før og efter",
+  resultsIntro: `${RESULTS_INTRO} Efter-billederne er taget lige efter behandlingen, hvor huden kan være rød og hævet. Det endelige resultat ses efter cirka 2 uger.`,
+  results: [
+    resultPair("naese-1", 596, 898, "Næse i profil tæt på", "Næse", undefined, "30% 50%"),
+    resultPair("naese-2", 474, 977, "Næseryg og næsespids i profil", "Næse", undefined, "50% 75%"),
+    resultPair("naese-3", 476, 978, "Næse og kind i profil", "Næse"),
+    resultPair("naese-4", 477, 977, "Næse og øjenvipper i profil", "Næse", undefined, "50% 65%"),
+  ],
 };
 
 // TODO: copy review — the posts are signed "Fillox-holdet" (content/pages/blog.ts → teamAuthor), not
@@ -1158,6 +1204,8 @@ export const treatments: Treatment[] = [
         "Skygger, der skyldes volumentab",
         "En blødere overgang mellem øjenområdet og kinderne",
       ],
+      // Before/after since 2026-12-05 (see "Before/after results").
+      ...tearTroughResults,
       faq: [
         {
           question: "Hvorfor er placeringen så vigtig?",
@@ -1216,6 +1264,8 @@ export const treatments: Treatment[] = [
         "Ofte kan en lille mængde filler gøre en tydelig forskel, og vi stræber altid efter et naturligt og medicinsk sikkert resultat. Næsekorrektion med filler kan være et godt alternativ til en kirurgisk operation.",
       ],
       goodFor: ["Ujævnheder på næseryggen", "Formen på næsespidsen", "Et alternativ til kirurgi"],
+      // Before/after since 2026-12-05 (see "Before/after results").
+      ...noseResults,
       faq: [
         {
           // "injiceres" (was "sprøjtes ind"; Alberte 2026-12-02: "HUSK - skriv injektion og ikke sprøjte").
