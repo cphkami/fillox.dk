@@ -36,6 +36,16 @@ export function practitionerBookingHref(slug: string): string {
   return withParam(params.practitioner, slug);
 }
 
+/**
+ * Gecko's own booking page, outside the iframe (the same page iframe.js embeds). In the iframe on
+ * fillox.dk, Gecko's login cookie is a third-party cookie, which Safari (and Chrome with third-party
+ * cookies blocked) refuses: signing up as a new customer then loops (the owner, 2026-12-04). On
+ * Gecko's own page the cookie is first-party and it works.
+ */
+export function geckoDirectUrl(host: string, bookingId: string, icCode: string): string {
+  return `https://${host}/site/index.php?id=${encodeURIComponent(bookingId)}&icCode=${encodeURIComponent(icCode)}`;
+}
+
 /** TIMMA reservation page of a clinic, e.g. https://bestill.timma.no/reservation/filloxstortingsgata. */
 export function timmaReservationUrl(baseUrl: string, timmaId: string): string {
   return `${baseUrl.replace(/\/?$/, "/")}${encodeURIComponent(timmaId)}`;

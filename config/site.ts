@@ -75,6 +75,8 @@ export const site: SiteConfig = {
     href: routes.booking,
     geckoHost: "filloxdanmark.app4.geckobooking.dk",
     geckoIcCode: "8e00766ca8cc633be72131fc48608e4bb8796",
+    // From Gecko's iframe.js (its iframe src: /site/index.php?id=8796&icCode=…), 2026-12-04.
+    geckoBookingId: "8796",
   },
 
   /**

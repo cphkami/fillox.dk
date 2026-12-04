@@ -2,7 +2,9 @@ import { site } from "@/config/site";
 import { openClinics } from "@/content/clinics";
 import { layoutCopy } from "@/content/layout";
 import { team } from "@/content/team";
-import { timmaReservationUrl } from "@/lib/booking";
+import { inlineLinkClasses } from "@/components/ui";
+import { ui } from "@/content/ui";
+import { geckoDirectUrl, timmaReservationUrl } from "@/lib/booking";
 import { cn } from "@/lib/cn";
 import { formatChoice } from "@/lib/format";
 import { BookingUnavailable } from "./BookingUnavailable";
@@ -78,6 +80,21 @@ export function BookingEmbed({ className }: { className?: string }) {
             fallback={<BookingUnavailable />}
             className="mx-auto xl:max-w-[1184px]"
           />
+          {/* Gecko's own page in a new window: inside the iframe Safari blocks Gecko's login cookie,
+              so signing up loops there (2026-12-04). Hidden with the calendar's fallback. The link's
+              invisible hit area (12px above and below) makes it a 44px touch target. */}
+          <p className="mx-auto px-3 pt-4 pb-2 text-center text-body-sm text-pretty text-muted group-has-[[role=status]:not(:empty)]/booking:hidden md:px-0 md:pb-0 xl:max-w-[1184px]">
+            {layoutCopy.booking.geckoDirect.text}{" "}
+            <a
+              href={geckoDirectUrl(booking.geckoHost, booking.geckoBookingId, booking.geckoIcCode)}
+              target="_blank"
+              rel="noopener"
+              className={cn(inlineLinkClasses, "relative after:absolute after:-inset-x-1 after:-inset-y-3")}
+            >
+              {layoutCopy.booking.geckoDirect.link}
+              <span className="sr-only">{` (${ui.opensInNewTab})`}</span>
+            </a>
+          </p>
         </div>
       );
 

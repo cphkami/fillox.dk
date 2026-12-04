@@ -351,7 +351,7 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       Frederiksbergs og Østerbros tider (man–fre 9–18, lør 10–17 siden 2/12-2026), også i
       Google-profilerne. → "Gecko og fillox.dk", "Gecko og Google
       Business-profilen".
-- [ ] **Gecko-tema** (ejeren): kopiér `integrations/gecko/indsaet-i-gecko.html` ind i Gecko-admin
+- [x] **Gecko-tema** (du, 4/12-2026: sat ind): kopiér `integrations/gecko/indsaet-i-gecko.html` ind i Gecko-admin
       (ca. 5 minutter; rettet til hjemmesiden 2/12-2026). → "Gecko-tema".
 - [ ] **Google Tag Manager** (den, der styrer containeren): bekræft GTM-KDBJMVF2, ret udløsere og
       samtykke, og flyt Google Ads-konverteringen. → "Bekræft GTM-KDBJMVF2", "GA4 og Google Ads".
@@ -542,6 +542,13 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       fejler, hvis et af de to billeder sættes på en anden side (håndspejlsbilledet må siden
       3/12-2026 også stå på forsidens lip filler-kort).
     - [ ] Bekræft, at de to klienters samtykke dækker hjemmesiden (deres ansigter ses).
+  - **Gecko: ny kunde i en løkke (4/12-2026)** (du: "når jeg skal bestille så kan jeg ikke oprette
+    en ny bruger? den kør lidt i en loop"): bookingen på `/booking` ligger i en ramme fra Geckos
+    eget domæne (som på det gamle WordPress-site), og Safari (og Chrome, hvis tredjeparts-cookies er
+    slået fra) blokerer den cookie, Gecko bruger til login dér. Under kalenderen står nu "Kan du
+    ikke logge ind eller oprette dig som ny kunde? Åbn bookingen i et nyt vindue": linket åbner
+    Geckos egen side, hvor login og oprettelse virker. Gecko-temaet er sat ind (du, 4/12-2026).
+    - [ ] Spørg gerne Gecko, om de har en løsning til Safari i deres indlejrede kalender.
   - **Forsidens skinbooster-kort og PRF-billederne (4/12-2026)** (du: "Kan du af billedet med
     annika på forsiden - Skinbooster vælge det andet måske? Det fremstår meget mørkt på
     hjemmesiden" og "Kan man eventuelt fjerne/slører baggrundene på PRF hår før/efter billederne"):

@@ -281,6 +281,15 @@ export const layoutCopy = {
     // TODO: copy review (not in the design)
     iframeTitle: "Online booking hos Fillox",
     /**
+     * Under the Gecko calendar (2026-12-04): Gecko's own page in a new window, for visitors whose
+     * browser blocks the login inside the embedded calendar (Safari: signing up looped).
+     */
+    // TODO: copy review (not in the design)
+    geckoDirect: {
+      text: "Kan du ikke logge ind eller oprette dig som ny kunde?",
+      link: "Åbn bookingen i et nyt vindue",
+    },
+    /**
      * In the booking card until the calendar has loaded (2026-12-03): the card was a blank white
      * box for a second or more on a phone (components/booking/GeckoEmbed.tsx).
      */
