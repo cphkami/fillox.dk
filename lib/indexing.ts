@@ -25,6 +25,8 @@ const host = (url: string | undefined) => {
  *
  * Go-live: after the domain is set as the project's primary domain, trigger a new production
  * deploy (README → "Domæneskiftet"); the build then sees `URL = site.url` and is indexable.
+ * From then on the netlify.app host serves that same indexable build, so netlify.toml sends it on
+ * to the domain with a 301 (all but /fonts/*, which the Gecko booking theme loads from there).
  *
  * Outside Netlify (local `npm run build`, `next start`) nothing changes: indexable.
  */

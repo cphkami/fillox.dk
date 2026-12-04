@@ -84,7 +84,10 @@ content/
 lib/                           helpers (formatPrice, cn, …); metadata.ts builds every route's
                                metadata + Open Graph (pageMetadata), forms.ts sends each form to its
                                provider and gives its no-JS form attributes (see "Forms providers"),
-                               analytics.ts: Consent Mode, stored choice, GTM loader, cookie deletion
+                               analytics.ts: Consent Mode, stored choice, GTM loader, cookie deletion,
+                               llms.ts builds /llms.txt (app/llms.txt/route.ts, static, noindex) from
+                               the pages' own titles and descriptions, treatments, clinics,
+                               practitioners and articles; its headings are content/pages/llms.ts
 scripts/check-market.mjs       `npm run check:market` (runs as prebuild): routes.ts ↔ app/ folders,
                                redirect targets (and the price list's and the long-form cards'
                                treatment links: the treatment exists, an #anchor is a section /

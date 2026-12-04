@@ -575,6 +575,31 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
           nye favicon hurtigere i Google (står også under "Google Search Console" øverst).
     - I din egen browser: åbn `https://fillox.dk/favicon.ico` og genindlæs, eller ryd historik/cache
       for fillox.dk.
+  - **Kan Google og AI-tjenester læse sitet? Og `/llms.txt` (5/12-2026)** (du: "kan siden crawles af
+    google osv nu? og skal vi have en llm side?"). Ny fil `https://fillox.dk/llms.txt`: et kort,
+    tekstbaseret kort over sitet til AI-assistenter (formatet fra llmstxt.org): sider med deres egne
+    titler og beskrivelser, alle behandlinger med kort tekst og "Pris fra …", klinikker med adresse
+    og åbningstider, behandlere, artikler og kontakt. Den bygges af sidernes eget indhold ved hver
+    deploy, så den aldrig siger mere end siderne og altid følger med. Google bruger den ikke; den
+    er til assistenter, der læser den. Den står ikke i sitemappet og er markeret `noindex`, så den
+    ikke dukker op som søgeresultat.
+    - **Crawl-tjek af den live side** (fire uafhængige tjek, hvert fund forsøgt modbevist): alle 52
+      sider svarer 200 til Googlebot med egen canonical, titel, beskrivelse og én H1, og teksten
+      ligger i HTML'en (ingen JavaScript nødvendig); alle 44 gamle adresser sender videre i ét hop;
+      alle interne links og billeder svarer 200; ægte 404 på ukendte adresser. Googlebot, Bingbot og
+      AI-crawlerne (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended m.fl.) får alle
+      samme side; intet blokerer dem. De strukturerede data (klinikker, behandlinger, FAQ,
+      artikler) er gyldige.
+    - Rettet samme dag: to gamle adresser, som søgemaskinerne stadig har, endte i 404:
+      `/hudforbedring/prp-behandling/` går nu til PRF hud og `/hudforbedring/prx-t33/` til Signatur
+      ansigtsbehandling (som den gamle peeling-side); begge står også i `legacy-sitemap.xml`.
+      `fillox-dk.netlify.app` sender nu videre til fillox.dk (301), undtagen skrifterne, som
+      Gecko-temaet henter derfra.
+    - Google viser stadig de gamle WordPress-adresser og -titler i søgeresultaterne. Det er normalt
+      de første dage efter et domæneskift; de skifter, efterhånden som Google besøger dem og ser
+      viderestillingen (typisk en til få uger).
+    - [ ] Valgfrit: opret sitet i Bing Webmaster Tools (kan importere fra Search Console med ét klik).
+          ChatGPTs søgning og Copilot bruger Bings indeks.
   - **Registrering og medlemskab i bunden af footeren (5/12-2026)** (du: "flot skjold ikon og tekst
     der hedder Registreret hos Styrelsen for Patientsikkerhed", "Medlem af Kosmetika så link til
     kosmetika.dk", "i footer til sidst efter trustpilot"): under Trustpilot-linjen på alle sider står
@@ -690,7 +715,7 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
           med et link, der bekræfter, at adressen må få beskederne. Indtil nogen har klikket på
           det, sender Netlify ingen beskeder videre (de ligger stadig under **Forms → kontakt**).
           Find mailen (kig også i spam), og klik på linket.
-    - [ ] Send derefter én testbesked fra `https://fillox-dk.netlify.app/kontakt` og se, at den
+    - [ ] Send derefter én testbesked fra `https://fillox.dk/kontakt` og se, at den
           kommer til kontakt@fillox.dk med emnet "Ny besked fra kontaktformularen på fillox.dk"
           (vi sender ikke selv beskeder gennem jeres formular).
     - [ ] Netlify gemmer også beskederne under **Forms → kontakt**. Afsnit 14 lover, at vi sletter
@@ -2996,13 +3021,13 @@ skal du rette en tekst i en komponent, hører teksten til i `content/`.
 |---|---|
 | `config/site.ts` | `market: "no"`, `country: "NO"`, `legalName`, `domain`/`url` (`https://fillox.no`), `locale: "nb-NO"`, `lang: "nb"`, `currency: "NOK"`, `pricePattern`, telefon/e-mail, `company` (`registrationLabel: "Org.nr."`), Instagram, Trustpilot (`score`, `reviewCount`, `url` som på profilen), **booking** (se punkt 3), **`forms`** (fillox.no's egne formular-udbydere: egne Formward-endpoints / egen Klaviyo-liste, se "Formularer"), `analytics.gtmId` (fillox.no's egen GTM-container, eller `null`: så intet cookiebanner og ingen tags; cookielisten i `content/consent.ts` skal passe til containerens tags), `verification` (fillox.no's egen Meta-domænebekræftelse, eller fjern linjen) |
 | `content/routes.ts` | Norske stier, fx `/om-oss`, `/personvern`, `/kontakt/takk` — **og omdøb de matchende mapper i `app/`** |
-| `content/**` | Al tekst og data: navigation, klinikker, behandlinger, priser, behandlere, blog, sidetekster, UI-strenge, 404, `/booking`-tekst, `seo.ts` (dag-labels), `forms.ts` (formularnavne), `redirects.ts` (gamle fillox.no-URL'er), `reviews.ts` (kun ægte anmeldelser fra fillox.no's Trustpilot-profil, ordret; se kommentaren øverst i filen), `layout.ts` → `footer.credentials` (Styrelsen for Patientsikkerhed og Kosmetika er danske: erstat med fillox.no's egne, eller tom liste) |
+| `content/**` | Al tekst og data: navigation, klinikker, behandlinger, priser, behandlere, blog, sidetekster, UI-strenge, 404, `/booking`-tekst, `seo.ts` (dag-labels), `forms.ts` (formularnavne), `redirects.ts` (gamle fillox.no-URL'er), `reviews.ts` (kun ægte anmeldelser fra fillox.no's Trustpilot-profil, ordret; se kommentaren øverst i filen), `layout.ts` → `footer.credentials` (Styrelsen for Patientsikkerhed og Kosmetika er danske: erstat med fillox.no's egne, eller tom liste), `pages/llms.ts` (overskrifterne i `/llms.txt`; resten bygges af sidernes egne tekster) |
 | `public/__forms.html` | Kun for formularer hos Netlify Forms (`config/site.ts` → `forms`): samme formularnavne som `content/forms.ts`; en formular hos en anden udbyder må ikke stå der |
 | `public/__kontakt-sendt.html` | Kun med Netlify Forms: videresender til `routes.contactThanks` (fx `/kontakt/takk`); filnavnet er `content/forms.ts` → `netlifyNoJsActions.contact` |
 | `public/__nyhedsbrev-tilmeldt.html` | Kun med Netlify Forms: videresender til `routes.newsletterThanks` (fx `/nyhetsbrev/takk`); filnavnet er `content/forms.ts` → `netlifyNoJsActions.newsletter` |
 | `public/images/**` | Fotos; **klinikkortet** `public/images/clinics/kort.svg` er et København-kort |
 | `public/legacy-sitemap.xml` | De gamle fillox.dk-adresser: slet filen (og de to `wp-sitemap-…`-redirects), eller erstat den med fillox.no's gamle URL'er |
-| `config/securityHeaders.ts` + `netlify.toml` | Samme ændring i begge: CSP'en nævner Geckos værter. Til TIMMA `frame-src https://bestill.timma.no` i stedet for Geckos værter, ingen Gecko-script-vært, fillox.no's GTM-værter og formular-udbydernes værter (`connect-src`, for Formward også `form-action`). `check:market` fejler, hvis CSP'en ikke tillader TIMMA-siden eller en formular-udbyder i brug |
+| `config/securityHeaders.ts` + `netlify.toml` | I `netlify.toml` også 301'en fra `fillox-dk.netlify.app` (fillox.no's egen Netlify-adresse i stedet). Samme ændring i begge: CSP'en nævner Geckos værter. Til TIMMA `frame-src https://bestill.timma.no` i stedet for Geckos værter, ingen Gecko-script-vært, fillox.no's GTM-værter og formular-udbydernes værter (`connect-src`, for Formward også `form-action`). `check:market` fejler, hvis CSP'en ikke tillader TIMMA-siden eller en formular-udbyder i brug |
 | `ARCHITECTURE.md`, `README.md` | Rutetabel og tekst for NO |
 
 `config/types.ts` og `content/types.ts` er fælles kontrakter — TypeScript tjekker det norske

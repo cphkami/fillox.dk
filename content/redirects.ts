@@ -63,6 +63,11 @@ export const legacyRedirects: LegacyRedirect[] = [
   { source: "/hudforbedring/hyalual-electri", destination: "/behandlinger/skinbooster", note: "Hyalual Electri (skinbooster)" },
   { source: "/hudforbedring/xela-rederm", destination: "/behandlinger/skinbooster", note: "Xela Rederm (skinbooster)" },
   { source: "/hudforbedring/kemisk-peeling", destination: "/behandlinger/signatur-ansigtsbehandling", note: "Peeling (del af Signatur)" },
+  // Two old URLs search engines still listed on 2026-12-05 (crawl check after launch), not in the
+  // WordPress sitemap: prp-behandling was itself a 301 to /hudforbedring/prf-behandling/ on the old
+  // site; prx-t33 (a peel) was already a 404 there, so it goes where the old peeling page goes.
+  { source: "/hudforbedring/prp-behandling", destination: "/behandlinger/prf-hud", note: "PRP-behandling (gammel 301 til PRF-behandling)" },
+  { source: "/hudforbedring/prx-t33", destination: "/behandlinger/signatur-ansigtsbehandling", note: "PRX-T33 (peeling; som kemisk peeling)" },
   { source: "/prf-hudbehandling", destination: "/behandlinger/prf-hud", note: "PRF hudbehandling" },
   { source: "/prp-hudbehandling", destination: "/behandlinger/prf-hud", note: "Gammel slug (PRP)" },
   { source: "/morpheus8", destination: "/behandlinger/microneedling", note: "Morpheus8 (ikke i nyt udbud; nærmeste er microneedling)" },

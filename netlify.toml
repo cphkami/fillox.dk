@@ -9,6 +9,24 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
+# Netlify's own host for this project, fillox-dk.netlify.app, answers with the same production build
+# as fillox.dk since the domain move (2026-12-04). One 301 per URL to fillox.dk keeps a second copy
+# of the site out of search and AI crawls (the canonicals already point to fillox.dk, but they are
+# only a hint; crawl check 2026-12-05). /fonts/* is served first and never redirected: the Gecko
+# booking theme loads its two font files from this host (integrations/gecko/fillox-booking-theme.css),
+# with the CORS header below. Deploy previews and branch deploys have their own hostnames
+# (deploy-preview-N--fillox-dk.netlify.app) and are not touched. The first rule that matches wins.
+[[redirects]]
+  from = "https://fillox-dk.netlify.app/fonts/*"
+  to = "/fonts/:splat"
+  status = 200
+
+[[redirects]]
+  from = "https://fillox-dk.netlify.app/*"
+  to = "https://fillox.dk/:splat"
+  status = 301
+  force = true
+
 # Security headers on the files Netlify's CDN serves on its own: public/ (/images/*, /brand/*),
 # /_next/static/*. /_next/image (Image CDN) sends only HSTS, its own CSP and the source image's
 # Cache-Control (measured 2026-11-30; harmless for images). These rules do NOT reach the responses of the
