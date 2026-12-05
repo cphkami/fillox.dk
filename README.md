@@ -557,8 +557,7 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
     (flade kinder og dybere huler før; fylde over kindbenene og røde stiksteder efter). Teksten over
     siger, at efter-billedet er taget lige efter behandlingen, og at det endelige resultat ses efter
     cirka en uge.
-    - [ ] Bekræft i journalen: samme klient, i den rækkefølge; skriftligt samtykke, der dækker
-          hjemmesiden.
+    - [x] Godkendt af dig 5/12-2026 ("signatur er god nok.. altså billede der. før efter").
     - **Kæbelinje-parret i profil** ("Og endnu en flot kæbelinje") er par nr. 2 på Kæbelinje og
       Kæbelinje for mænd (`kaebelinje-2-*`). Efter-billedet er redigeret med Apples "Clean Up" (det
       står i filen; det fjernede ser ud til at være på væggen, uden for udsnittet); du sagde god for
