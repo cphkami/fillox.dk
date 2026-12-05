@@ -49,6 +49,8 @@ der linker til dem inde fra teksten, er cirka fordoblet.
 
 ## Fase 2 – Tekst, I skal godkende
 
+Udkast til alle punkter: [SEO-FASE2-UDKAST.md](SEO-FASE2-UDKAST.md) (5/12).
+
 1. **Overskrifter med det, folk søger på** (S). Brug det mønster, I allerede har: "Kindben –
    filler i kindbenene", "Hage – filler i hagen", "Næsekorrektion – filler uden operation". Nævn
    "København" én gang i første linje på de vigtigste sider. Ret desuden titel og overskrift til
