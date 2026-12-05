@@ -90,9 +90,10 @@ import { site } from "@/config/site";
  * of the most-searched pages, a meta description per page, own "Om behandlingen" and FAQ for hage,
  * tindinger, linjer og folder and Fillox Signatur (they keep the template's "Sådan foregår det"
  * list), PRF hud's own answers where it repeated PRF hår, a block only for men on the men's jaw and
- * hair pages, four laser FAQs. Left out on purpose: "uden nåle" on Signatur ansigtsbehandling
- * (unconfirmed, and the page says 1–3 days' recovery). TODO: copy review (Alberte, the texts of
- * 2.2, 2.5, 2.6, 2.7)
+ * hair pages, four laser FAQs. The laser preparation and suitability answers and Signatur
+ * ansigtsbehandling's "uden nåle" and recovery were checked against sources the same day (the
+ * owner: "det med laser mm kan vi selv undersøge online"; see `laserFaq` and the entry).
+ * TODO: copy review (Alberte, the texts of 2.2 and 2.6)
  */
 
 /* ------------------------------------------------------------------ helpers */
@@ -730,10 +731,17 @@ const laserForMenFaq: FaqItem = {
 
 /**
  * Laser FAQ items of SEO fase 2 (plan item 2.7; see the header). Pain and cooling from the page's
- * own text; preparation, hair colour and pregnancy are the drafts' answers as approved (no number
- * of weeks: the drafts had none); the prices come from the price list ("Armhuler", "Ryg (inkl.
- * lænd)", "Hele ben (inkl. fødder)" and the package "Hel krop"), per treatment as approved.
- * TODO: copy review (Alberte)
+ * own text; the prices from the price list ("Armhuler", "Ryg (inkl. lænd)", "Hele ben (inkl.
+ * fødder)" and the package "Hel krop"), per treatment as Danish laser clinics quote them.
+ * Preparation and suitability since 2026-12-05 from sources (the owner: "det med laser mm kan vi
+ * selv undersøge online"; checked twice): shave the day before (most clinics and NHS leaflets;
+ * sundhed.dk says a week), no waxing, epilating or tweezing for at least 4 weeks (clinics 4,
+ * sundhed.dk 6), no sun or sunbed for about 4 weeks and no self-tanner on the skin; little or no
+ * effect on white, grey and very light hair and often little on red hair (sundhed.dk: "ingen
+ * effekt … på lyse eller grå hår"); no treatment in pregnancy, while breastfeeding (Aalborg
+ * Universitetshospital's leaflet: "Du må ikke være gravid eller ammende") or with tanned skin.
+ * https://www.sundhed.dk/borger/patienthaandbogen/hud/sygdomme/haar-og-hovedbund/haarfjerning-med-laser/
+ * TODO: copy review
  */
 const LASER_AREAS = "laser-harfjerning";
 const laserFaq = {
@@ -745,18 +753,18 @@ const laserFaq = {
   preparation: {
     question: "Hvordan forbereder jeg mig til laser hårfjerning?",
     answer:
-      "Barbér området dagen før. I ugerne op til behandlingen bør du undgå voks, epilator og pincet og også sol og selvbruner.",
+      "Barbér området dagen før, og kom med ren hud uden creme, deodorant og make-up. I mindst 4\u00a0uger før lader du voks, epilator og pincet ligge, så laseren har et hår at ramme. Undgå også sol og solarium i den periode, og kom uden selvbruner på huden.",
   },
   suits: {
     question: "Passer laser hårfjerning til alle?",
     answer:
-      "Laserlyset optages af det mørke pigment i håret, så laseren har ofte mindre effekt på meget lyst, gråt eller rødt hår. Er du gravid, venter vi med behandlingen. Er du i tvivl, kan du altid få en gratis konsultation.",
+      "Laserlyset optages af hårets mørke pigment, så behandlingen virker sjældent på hvidt, gråt eller meget lyst hår og ofte kun lidt på rødt. Vi venter med behandlingen, hvis du er gravid, ammer eller er solbrun. Er du i tvivl, fx om medicin, kan du altid få en gratis konsultation.",
   },
-  /** The same answer on "Laser for mænd", without the sentence about pregnancy. */
+  /** The same answer on "Laser for mænd", without pregnancy and breastfeeding. */
   suitsMen: {
     question: "Passer laser hårfjerning til alle?",
     answer:
-      "Laserlyset optages af det mørke pigment i håret, så laseren har ofte mindre effekt på meget lyst, gråt eller rødt hår. Er du i tvivl, kan du altid få en gratis konsultation.",
+      "Laserlyset optages af hårets mørke pigment, så behandlingen virker sjældent på hvidt, gråt eller meget lyst hår og ofte kun lidt på rødt. Er du solbrun, venter vi med behandlingen. Er du i tvivl, fx om medicin, kan du altid få en gratis konsultation.",
   },
   howMany: {
     question: "Hvor mange behandlinger skal jeg have?",
@@ -2371,10 +2379,11 @@ export const treatments: Treatment[] = [
     metaTitle: "Signatur ansigtsbehandling i København",
     categorySlug: "hudforbedring",
     priceFrom: lowestListPrice("signatur-ansigtsbehandling"),
-    // "Ansigtsbehandling" first, so it is not mistaken for the filler package "Fillox Signatur" (SEO
-    // fase 2, plan item 2.9; was "Peeling, maske og LED med Dr. Dennis Gross."). The drafts' "uden
-    // nåle" is left out until Fillox confirms it (the page says 1–3 days' recovery). TODO: copy review
-    short: "Ansigtsbehandling: peeling, maske og LED med Dr. Dennis\u00a0Gross.",
+    // "Ansigtsbehandling uden nåle" first, so it is not mistaken for the filler package "Fillox
+    // Signatur" (SEO fase 2, plan item 2.9, as approved; was "Peeling, maske og LED med Dr. Dennis
+    // Gross."). "uden nåle": the page's own steps (peeling, gel-maske, LED) and the Dr. Dennis Gross
+    // protocol have no needles (checked 2026-12-05; it was held back for a day). TODO: copy review
+    short: "Ansigtsbehandling uden nåle: peeling, maske og LED med Dr. Dennis\u00a0Gross.",
     detail: {
       // SEO fase 2 (header): the search result text, 120–155 characters.
       metaDescription:
@@ -2386,19 +2395,22 @@ export const treatments: Treatment[] = [
       // mig. alt fra punkt 1-9"; VEJ 9319/2013 pkt. 6.2 ("Det vil normalt være sjældent, at man kan
       // garantere samme resultat"), https://www.retsinformation.dk/eli/retsinfo/2013/9319.
       // TODO: copy review
-      lead: "Klinisk ansigtsbehandling med Dr. Dennis Gross: peeling, gel-maske og LED-lys for glød, bedre hudstruktur og fugt.",
+      // "uden nåle" since 2026-12-05 (SEO fase 2, plan item 2.9; see `short`).
+      lead: "Klinisk ansigtsbehandling uden nåle med Dr. Dennis Gross: peeling, gel-maske og LED-lys for glød, bedre hudstruktur og fugt.",
       // The skincare shelves at Fillox Frederiksberg (since 2026-12-01; the hudforbedring window
       // photo before). Since 2026-12-02 the photo of every skin page but Skinbooster, which has its
       // own since 2026-12-03 (the window photo is deleted,
       // content/pages/treatments.ts → categoryImages.hudforbedring). No person: "Din behandler:
       // Alberte" below. TODO: copy review (image choice)
       heroImage: categoryImage("hudforbedring"),
-      // fillox.dk/hudforbedring/infini-microneedling-copy: ca. 60 min, restitution 1–3 dage, no
-      // stated longevity. Its FAQ is the microneedling page's (pen, numbing cream), so it is not used.
+      // fillox.dk/hudforbedring/infini-microneedling-copy: ca. 60 min, no stated longevity. Its FAQ
+      // and its "restitution 1–3 dage" were the microneedling page's (pen, numbing cream), so they are
+      // not used: "Stort set ingen" since 2026-12-05, as the other pages say it (an acid peel and LED
+      // without needles; the Dr. Dennis Gross protocol and LED therapy have no downtime).
       facts: [
         { label: "Pris", value: from(lowestListPrice("signatur-ansigtsbehandling")) },
         { label: "Varighed", value: "ca. 60 min" },
-        { label: "Restitution", value: "1–3 dage" },
+        { label: "Restitution", value: "Stort set ingen" },
         { label: "Produkter", value: "Dr. Dennis Gross" },
       ],
       about: [

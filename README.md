@@ -606,13 +606,17 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       Hårtab for mænd; fire nye laser-FAQ'er, og "Er resultatet permanent?" hedder nu "Hvor længe
       holder resultatet?".
     - Klinikkortene på `/klinikker` viser "Behandlere: …" med links til profilerne.
-    - [ ] **Udeladt, til I bekræfter:** "uden nåle" på Signatur ansigtsbehandling (siden siger 1–3
-          dages restitution). Kortteksten begynder nu med "Ansigtsbehandling".
+    - [x] "Uden nåle" på Signatur ansigtsbehandling: undersøgt (du: "det med laser mm kan vi selv
+          undersøge online"). Behandlingen er peeling, gel-maske og LED uden nåle, og restitutionen
+          er nu "Stort set ingen" (de "1–3 dage" var kopieret fra microneedling-siden).
     - [ ] **Venter på jer:** linket til Styrelsen for Patientsikkerhed (skjoldet i footeren og Toms
           profil: send linket fra QR-koden og til Toms eget opslag) og linjen "Fagligt gennemgået af
           Tom Haugland, ansvarlig læge" på de artikler, Tom har læst.
-    - [ ] Alberte bør læse de nye behandlingstekster og laser-svarene (forberedelse, hårfarve,
-          graviditet). Ret gerne direkte; de står i `content/treatments.ts` (søg efter "SEO fase 2").
+    - Laser-svarene er undersøgt og rettet efter kilderne (sundhed.dk, Aalborg Universitetshospital,
+      danske klinikker): barbér dagen før, mindst 4 uger uden voks, epilator, pincet og sol; virker
+      sjældent på hvidt, gråt og meget lyst hår; vi venter ved graviditet, amning og solbrun hud.
+    - [ ] Alberte bør læse de nye behandlingstekster (hage, tindinger, linjer og folder, Fillox
+          Signatur, og afsnittene for mænd) og svare på, om Fillox Signatur altid er 4 ml.
   - **SEO: interne links, fase 1 (5/12-2026)** (du: "derefter skal vi arbejde på seo optimere hele
     website, intern linkbuilding mm"). Gennemgang af hele sitet og plan i `docs/SEO-PLAN.md`
     (score ca. 72/100; svagest: interne links, overskrifter og indhold). Lavet nu, uden ny tekst ud

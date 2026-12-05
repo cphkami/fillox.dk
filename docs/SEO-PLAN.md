@@ -50,8 +50,8 @@ der linker til dem inde fra teksten, er cirka fordoblet.
 ## Fase 2 – Tekst, I skal godkende (gjort 5/12)
 
 Udkast til alle punkter: [SEO-FASE2-UDKAST.md](SEO-FASE2-UDKAST.md), godkendt 5/12 og lagt ind. Venter på jer:
-linket til Styrelsen for Patientsikkerhed og "Fagligt gennemgået af Tom" (punkt 4); "uden nåle" på
-Signatur ansigtsbehandling er udeladt, til I bekræfter det.
+linket til Styrelsen for Patientsikkerhed og "Fagligt gennemgået af Tom" (punkt 4). "Uden nåle" på
+Signatur ansigtsbehandling og laser-svarene er undersøgt og lagt ind.
 
 1. **Overskrifter med det, folk søger på** (S). Brug det mønster, I allerede har: "Kindben –
    filler i kindbenene", "Hage – filler i hagen", "Næsekorrektion – filler uden operation". Nævn

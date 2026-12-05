@@ -234,11 +234,13 @@ The drafts in `docs/SEO-FASE2-UDKAST.md`, approved by the owner as a whole ("OK 
   purpose and carry `faqShared` (no FAQPage there); the jaw and hair pages have one block only for
   men (`aboutBlocks`).
 - **Laser FAQ** (`laserFaq`): pain, preparation, "Passer laser hårfjerning til alle?" (Laser for
-  mænd: without pregnancy), prices read from the price list; "Er resultatet permanent?" became "Hvor
+  mænd: without pregnancy and breastfeeding), prices read from the price list; preparation and
+  suitability checked against sundhed.dk, a Danish hospital leaflet and clinics (sources in the code); "Er resultatet permanent?" became "Hvor
   længe holder resultatet?".
 - **The two "Signatur"s:** Fillox Signatur's `short` and lead say "filler"; Signatur
-  ansigtsbehandling's `short` starts with "Ansigtsbehandling" (the drafts' "uden nåle" is left out
-  until Fillox confirms it: the page says 1–3 days' recovery).
+  ansigtsbehandling's `short` starts with "Ansigtsbehandling uden nåle" (checked against its steps
+  and the Dr. Dennis Gross protocol on 2026-12-05; its recovery is "Stort set ingen" since then, not
+  the old microneedling page's "1–3 dage").
 - **/klinikker:** "Behandlere: …" on each open clinic's card, profile links from `clinicSlugs`
   (`app/klinikker/page.tsx` → `practitionersAt`; content/pages/clinics.ts → `card.practitioners`, the
   doctor noted and last), inline links in running text.
