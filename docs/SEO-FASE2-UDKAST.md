@@ -1,6 +1,6 @@
 # SEO fase 2 – udkast til godkendelse (5/12-2026)
 
-Intet af det her er på sitet endnu. Svar fx “2.1 ok, 2.3 ok, 2.2 hage: ret …”, så lægger jeg det ind.
+**Godkendt og lagt ind 5/12-2026** (undtagen 2.4, som venter på links, og “uden nåle” i 2.9, som venter på bekræftelse).
 Tekst i **[skal bekræftes]** er et tal eller en påstand, som vi ikke har en kilde til: ret eller godkend den.
 Behandlingstekster og FAQ'er (2.2, 2.5, 2.6, 2.7) bør læses af Alberte eller Tom før de går live.
 

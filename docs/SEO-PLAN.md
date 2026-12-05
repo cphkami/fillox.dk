@@ -47,9 +47,11 @@ Indsats: S = under en halv dag · M = 1–2 dage · L = flere dage.
 Målt bagefter: de ni svage sider linkes fra alle 51 andre sider (før 1–4), og antallet af sider,
 der linker til dem inde fra teksten, er cirka fordoblet.
 
-## Fase 2 – Tekst, I skal godkende
+## Fase 2 – Tekst, I skal godkende (gjort 5/12)
 
-Udkast til alle punkter: [SEO-FASE2-UDKAST.md](SEO-FASE2-UDKAST.md) (5/12).
+Udkast til alle punkter: [SEO-FASE2-UDKAST.md](SEO-FASE2-UDKAST.md), godkendt 5/12 og lagt ind. Venter på jer:
+linket til Styrelsen for Patientsikkerhed og "Fagligt gennemgået af Tom" (punkt 4); "uden nåle" på
+Signatur ansigtsbehandling er udeladt, til I bekræfter det.
 
 1. **Overskrifter med det, folk søger på** (S). Brug det mønster, I allerede har: "Kindben –
    filler i kindbenene", "Hage – filler i hagen", "Næsekorrektion – filler uden operation". Nævn

@@ -179,7 +179,7 @@ public/images/                 fillox/ (the clinic's mood photos), resultater/ (
 | `/priser` | `6b` / `mp` (mobile unfolded at the owner's request: open cards with the label under the title, no chip current at rest; the mobile menu is unchanged). At 1024–1215px (two narrow columns) every card header is stacked like on mobile, so the header rules of two cards side by side stay level ("Laserpakker, overkrop" and its label fit one row from 1190px, from 1207px with a classic scrollbar). Laser has three cards: single areas, "Laserpakker, overkrop" (`laser-overkrop`, chip "Laser overkrop": the live "Mænd" list, for everyone since 2026-11-26) and "Laserpakker"; each area combination has one price, and no card or row ties a price to gender (owner 2026-11-26; ligestillingsloven § 2). The package rows link to laser hårfjerning |
 | `/behandlinger` | overview built from existing components (no dedicated design). A category with a page of its own either keeps its section, with a link to the page beside "Se priser" (`content/pages/treatments.ts` → `treatmentsOverview.categoryPageLinks`: Fillers, "Læs om fillers"; its jump chip stays an in-page jump), or gets a teaser and a chip that opens the page (For mænd, below) |
 | `/behandlinger/fillers` | no design: "Filler hos Fillox" (Alberte, 2026-11-26: "Opret Filler som underside under Behandlinger"; see "Alberte's corrections"). Static route (`routes.fillers`, wins over `[slug]`, rule 12); page `app/behandlinger/fillers/page.tsx`, copy `content/pages/fillers.ts`. The treatment hero (`TreatmentHero` takes a `TreatmentHeroView`, the hero's part of a TreatmentView: breadcrumb Behandlinger → Fillers, H1 "Filler hos Fillox – vi forbedrer, vi forandrer ikke", her lead, "Book en konsultation", "Se behandlingsområder" (a jump to the cards), the fillers category photo) → "Hvad er filler?" (a long-form plain section, `LongformSections`) → "Behandlingsområder" (`components/treatment/TreatmentCardsSection`: the /behandlinger `TreatmentCard` (`treatmentCardView(treatment, { title, text })`) with the page's own `title` / `text`, her nine cards in her order, each with its treatment's "fra" price and "Læs mere"; 1 / 2 / 3 columns from 0 / 768 / 1024px, an odd last card spans both at 768–1023; "Se alle priser →" to the /priser fillers card) → "Fra bloggen" (`RelatedPosts`, the treatment pages' block, with the three filler articles; since 2026-12-05) → the closing `BookingBand` ("Book en konsultation"). The rynkebehandling hub has the same order with the same components (Alberte 2026-12-02, "Samme opbygning på filler- og botoxsiderne"; next rows); the grid's id, heading and hero link are shared (`content/pages/treatments.ts` → `treatmentPage.areas`). Structured data: `TreatmentCollectionJsonLd` (CollectionPage + ItemList of the nine pages + BreadcrumbList; no FAQ, no reviews). The module throws when a fillers-category treatment has no card or two cards, or a card's treatment has no `priceFrom`, so the category and this page list the same nine. `content/navigation.ts` → `categoryPages.fillers`: the mega menu's "Alle fillers", the mobile menu's "Se alle fillers", every filler page's breadcrumb (and BreadcrumbList), the home "Filler" bestseller row and /ny-hos-fillox's fillers links go here |
-| `/behandlinger/[slug]` | template `6c` / Lip filler `mb`. The Botox design (`6bx`) is retired: that page became the rynkebehandling hub (next row). The design's before/after section (`ResultsSection`, "Før og efter") shows the clinic's own pairs on the pages listed under "Photos" → "Before/after"; the design's lip filler pairs were one stock photo with invented captions and are gone. Since 2026-12-05 every treatment page outside the rynkebehandling category has "Relaterede behandlinger" after the prices (`components/treatment/RelatedTreatments`: the header of "Fra bloggen" over up to three /behandlinger `TreatmentCard`s; sets in `detail.relatedTreatmentSlugs`, check:market rule 26; SEO audit, `docs/SEO-PLAN.md`). The fillers category has nine pages since 2026-11-26: three of them (`tindinger`, `linjer-og-folder`, `ansigtskonturering`) have only Alberte's card text and the template's fallbacks, except `linjer-og-folder`'s own hero photo (`behandlingsrum3`, since 2026-12-01; see "Alberte's corrections") |
+| `/behandlinger/[slug]` | template `6c` / Lip filler `mb`. The Botox design (`6bx`) is retired: that page became the rynkebehandling hub (next row). The design's before/after section (`ResultsSection`, "Før og efter") shows the clinic's own pairs on the pages listed under "Photos" → "Before/after"; the design's lip filler pairs were one stock photo with invented captions and are gone. Since 2026-12-05 every treatment page outside the rynkebehandling category has "Relaterede behandlinger" after the prices (`components/treatment/RelatedTreatments`: the header of "Fra bloggen" over up to three /behandlinger `TreatmentCard`s; sets in `detail.relatedTreatmentSlugs`, check:market rule 26; SEO audit, `docs/SEO-PLAN.md`). The fillers category has nine pages since 2026-11-26; the three new ones (`tindinger`, `linjer-og-folder`, `ansigtskonturering`) and hage have their own text and FAQ since SEO phase 2 (2026-12-05), `linjer-og-folder` its own hero photo (`behandlingsrum3`, since 2026-12-01; see "Alberte's corrections") |
 | `/behandlinger/rynkebehandling` | no design: a long-form page (`detail.sections`, see "Long-form treatment pages") with the owner's agency text, verbatim. Replaces the Botox page: `/behandlinger/botox`, `/behandlinger/botox-for-maend` and the live `/rynkebehandling` redirect here. Since 2026-12-02 in the fillers page's order (Alberte: "Samme opbygning på filler- og botoxsiderne"): hero with the lead only, "Book en konsultation" and "Se behandlingsområder" → "Hvad er Botox?" (hers) → "Behandlingsområder" (a section with `cards`, `content/treatments.ts` → `wrinkleAreaCards`: the hub's four areas, the first three text only, then the seven areas of Andre behandlingsmuligheder, each its heading and first paragraph linking to its section there; no prices; "Se alle priser →" to the /priser card) → the "vaelg-behandling" band → "Vi forbedrer, vi forandrer ikke" → konsultation → faglig kompetence → Priser + Find klinik → blog → FAQ → closing band |
 | `/behandlinger/andre-behandlingsmuligheder` | no design: long-form page under the hub (breadcrumb via `detail.parentSlug`, compact H1). Replaces the live `/ovrige-botox-behandlinger` and the lip flip, gummy smile, hyperhidrose and Traptox pages, which redirect here (the first three to their sections `#lip-flip`, `#gummy-smile`, `#svedtendens`; Traptox has no section) |
 | `/behandlinger/for-maend` | no design (owner, round 3: fewer treatments, cleaner, more masculine). Static route (`routes.men`, wins over `[slug]`); copy `content/pages/men.ts`, components `components/men/`. Darker neutrals only: espresso (`bg-heading`) hero + closing band with offwhite text, Sandbeige accents, offwhite pills (sand on hover) and an offwhite focus ring (`components/men/surface.ts`); cream sections on straight hairlines; one sand panel; no rose bands, no reviews (its wrinkle row is "Rynkebehandling", linking to the hub). Prices sit on the treatment rows; the laser packages fold out under the list (`MenPrices`, a native `<details>`: the "Laserpakker, overkrop" card from `content/prices.ts`, the same prices for everyone, never called prices for men). Every "For mænd" link goes here (`content/navigation.ts` → `categoryPages` / `treatmentCategoryHref`); /behandlinger shows a teaser with `id="for-maend"` instead of the category section |
@@ -211,6 +211,39 @@ nine pages linked from only 1–4 others. Where links come from now, so a change
 
 Re-measure with a crawl of the sitemap after bigger changes (the audit's scripts: inbound links per
 page, contextual vs site-wide, click depth).
+
+## SEO phase 2: copy (2026-12-05)
+
+The drafts in `docs/SEO-FASE2-UDKAST.md`, approved by the owner as a whole ("OK TIL DET HELE PUSH";
+`content/treatments.ts` header, marked `SEO fase 2` at each change):
+
+- **H1 second line** (`detail.headingAccent`) where the H1 was only the name: "Kindben – filler i
+  kindbenene", "Næsekorrektion – filler uden operation", "PRF hår – behandling ved hårtab" … Laser for
+  mænd: `heading` "Laser hårfjerning for mænd", `headingSize: "compact"` (four lines at the page
+  size). PRF hud, PRF hår and PolyPhil Hair: `metaTitle` = the H1 + " i København".
+- **"hos Fillox i København"** once in the lead of lip filler, kindben, tear trough, næsekorrektion,
+  skinbooster, Profhilo, laser hårfjerning and the fillers page.
+- **A meta description per treatment page** (`detail.metaDescription`, 120–155 characters, "… hos
+  Fillox i København …"; "Pris fra …" built from the price list, never on rynkebehandling and andre
+  behandlinger); /behandlinger and /behandlinger/fillers in their page copy.
+- **Own "Om behandlingen" and FAQ** on hage, tindinger, linjer og folder and Fillox Signatur, each
+  with the template's "Sådan foregår det" list (`howItGoesList`) and the Revanesse® question; their
+  FAQs are marked up as FAQPage now.
+- **Repeated answers:** PRF hud and PRF hår no longer share answers (`prfFaq.skinCourse`,
+  `skinSideEffects`, `hairHow`, `hairAfter`). The men's pages repeat their main page's FAQ on
+  purpose and carry `faqShared` (no FAQPage there); the jaw and hair pages have one block only for
+  men (`aboutBlocks`).
+- **Laser FAQ** (`laserFaq`): pain, preparation, "Passer laser hårfjerning til alle?" (Laser for
+  mænd: without pregnancy), prices read from the price list; "Er resultatet permanent?" became "Hvor
+  længe holder resultatet?".
+- **The two "Signatur"s:** Fillox Signatur's `short` and lead say "filler"; Signatur
+  ansigtsbehandling's `short` starts with "Ansigtsbehandling" (the drafts' "uden nåle" is left out
+  until Fillox confirms it: the page says 1–3 days' recovery).
+- **/klinikker:** "Behandlere: …" on each open clinic's card, profile links from `clinicSlugs`
+  (`app/klinikker/page.tsx` → `practitionersAt`; content/pages/clinics.ts → `card.practitioners`, the
+  doctor noted and last), inline links in running text.
+- **Waiting for the owner:** the Styrelsen for Patientsikkerhed links (footer shield, Tom's profile)
+  and "Fagligt gennemgået af Tom Haugland, ansvarlig læge" on the articles he has read (2.4).
 
 ## The owner's agency texts (2026-10)
 
@@ -412,18 +445,17 @@ portrait (Team → Portraits); her "Zoom ud på Annikas portræt" is on hold (th
   `headingAccent`, with `metaTitleAbsolute`, so the <title> names the brand once, without " · Fillox";
   and `mobileMenuName` "Fillox Signatur (ansigtskonturering)", because the facial
   "Signatur ansigtsbehandling" exists too; `treatmentPage.brandNames` keeps the capital in "Læs mere
-  om Fillox Signatur"). Their `short` is her card text; everything else is the template's fallback,
-  except the hero facts (`fillerFacts`, since 2026-12-03: the live pages' figures for linjer og
-  folder and Fillox Signatur, a proposal for tindinger; check:market rule 24) and
-  `linjer-og-folder`'s hero photo (`behandlingsrum3` since 2026-12-01; tindinger and
+  om Fillox Signatur"). Their `short` is her card text (Fillox Signatur's shortened, with "filler",
+  since SEO phase 2). They have hero facts (`fillerFacts`, since 2026-12-03: the live pages' figures
+  for linjer og folder and Fillox Signatur, kindben's for tindinger; check:market rule 24) and
+  `linjer-og-folder` its own hero photo (`behandlingsrum3` since 2026-12-01; tindinger and
   ansigtskonturering keep the fillers category's photo, the empty room `behandlingsrum` since the
-  evening of 2026-12-03; `behandlingLaeber` for a few hours before). Their
-  fallback "Om behandlingen", and hage's, is Alberte's filler text of 2026-12-03 ("Filler – naturlig
-  balance og harmoni", an h3 block with three paragraphs, `treatmentPage.fallbackAbout.categoryBlocks.fillers`,
-  in place of the category sentence and the shared paragraph; `treatmentView` uses a category's
-  blocks when it has them), with `sharedFillerFaq` as their FAQ (`fillerFaqFallback`: the shared FAQ and the Revanesse®
-  question). It is shown, but `detail.faqShared` keeps it out of the FAQPage JSON-LD, which would be
-  the same on all four pages. `detail.lead` is optional: without it the hero shows `short`, and
+  evening of 2026-12-03; `behandlingLaeber` for a few hours before). Since SEO phase 2 (the section
+  above) the three and hage have their own text, FAQ, meta description and H1 second line (linjer
+  og folder, Fillox Signatur and hage also a lead); until then they showed the template's fallbacks:
+  Alberte's filler text of 2026-12-03 ("Filler – naturlig balance og harmoni",
+  `treatmentPage.fallbackAbout.categoryBlocks.fillers`, which `treatmentView` uses for a filler page
+  without its own text: now none, kept for a new one) and the shared FAQ. `detail.lead` is optional: without it the hero shows `short`, and
   `treatmentPage.metaDescription` drops "Konsultation og kontrol er altid gratis." when the text
   would pass 160 characters. Prices come from the price-list rows tagged with their slugs
   (Tindinger 2.499; Marionetlinjer and Nasolabiale folder 1.699; Ansigtskonturering · 4 ml 3.999
@@ -438,7 +470,9 @@ portrait (Team → Portraits); her "Zoom ud på Annikas portræt" is on hold (th
   Kæbelinje for mænd); Infini, Belotero and Juvéderm are gone. `longevity(interval)` is "Hvor
   længe holder filler?": lips 6–9 months, kindben and kæbelinje 9–12 (their Holdbarhed facts
   follow: kindben was 6–12, kæbelinje 12–18), tear trough and næsekorrektion their facts' ca.
-  6–12; none on hage and the three new pages (she gave no interval). Her "Den amerikanske
+  6–12. Hage and the three new pages had none (she gave no interval); since SEO phase 2 (approved by
+  the owner 2026-12-05, not by her) hage and tindinger say 9–12, linjer og folder 4–6 and Fillox
+  Signatur 6–12. Her "Den amerikanske
   lægemiddelmyndighed FDA har godkendt." is left out everywhere (owner 2026-11-27).
 - **"Om behandlingen" blocks** — `detail.aboutBlocks` (`content/types.ts` → `AboutBlock`), rendered
   by `components/treatment/AboutBand` after the `about` paragraphs: an h3 per block at the
@@ -469,9 +503,8 @@ portrait (Team → Portraits); her "Zoom ud på Annikas portræt" is on hold (th
   paragraphs (`kaebelinjeAboutMen` leaves out the feminine sentence); the lead (also the meta
   description), `goodFor` and the one-liners were rebuilt from her text, so no "slankere", "hoved og
   hals" or slack-skin claim is left. No before/after: the chin pair moved to Hage.
-- **Hage** — a `detail` with `chinResults`, `sharedFillerFaq` and, since 2026-12-03, its own hero
-  facts (`fillerFacts`, a proposal for Fillox to confirm); hero, text and prices stay the
-  template's fallbacks.
+- **Hage** — a `detail` with `chinResults`, hero facts (`fillerFacts`, since 2026-12-03) and, since
+  SEO phase 2, its own lead, "Om behandlingen" and FAQ; prices stay the template's fallbacks.
 - **Skinbooster** — H1 "Skinbooster hos Fillox" (`heading`), her intro as the lead (own meta
   description), blocks "Hvad er en skinbooster, og hvordan adskiller Profhilo sig?" (2026-12-02),
   "Hvad er forskellen på skinbooster og filler?", "Hvilke behandlinger tilbyder vi hos Fillox?"
@@ -732,7 +765,9 @@ files in `public/images/resultater/<pair>-foer.jpg` / `-efter.jpg`. Shown since 
 clinic: real pairs are shown even when pose or light differs slightly): Lip filler (`lipResults`,
 four pairs since 2026-12-03, with a note that the "efter" photos are taken right after
 treatment), Hage (`chinResults`, three since 2026-12-03, with a note that some "efter" photos are
-taken right after treatment), Kæbelinje and Kæbelinje for mænd (`jawResults`, one), PRF hår and
+taken right after treatment), Kæbelinje and Kæbelinje for mænd (`jawResults`, two: one from the
+front and, since 2026-12-05, one in profile whose "efter" carries Apple's Clean Up marker, used on
+the owner's word), PRF hår and
 Hårtab for mænd (`prfHairResults`, one: the clinic's crown composite IMG_2116, bottom = before, the
 owner confirmed the order on 2026-12-03; since 2026-12-04 at the owner's request with the room behind
 the head blurred and the head, hair and shoulders untouched, files `prf-har-1b-*`), Rynkebehandling
@@ -740,8 +775,9 @@ the head blurred and the head, hair and shoulders untouched, files `prf-har-1b-*
 2025-05-07 and 2025-05-26; the intro says which movement each pair shows), Skinbooster
 (`sunekosResults`: the eye area after Sunekos, cut from the clinic's composite without its logo
 and labels), Tear trough (`tearTroughResults`, two clients from the front) and Næsekorrektion
-(`noseResults`, four profiles, with a note that the "efter" photos are taken right after treatment).
-The last two since 2026-12-05, from the owner's chat; two of their six pairs are cut from screenshots
+(`noseResults`, four profiles, with a note that the "efter" photos are taken right after treatment),
+and Fillox Signatur (`signaturResults`, one frontal pair, the "efter" taken right after treatment).
+The last three since 2026-12-05, from the owner's chat; two of their six pairs are cut from screenshots
 of the clinic's Instagram, without the old watermark and Instagram's badge and icon. Each section has the heading "Før og efter", an intro that
 says it is the same person, shown with consent, and "Resultater varierer fra person til person"
 (shown at every width: the design hid the intro below 768px), captions with the treated area only

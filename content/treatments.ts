@@ -82,6 +82,17 @@ import { site } from "@/config/site";
  * facts (`fillerFacts`; PolyPhil Hair's in its entry), partly proposals for Fillox to confirm. Copy marked
  * `// TODO: copy review` is not from the design, the live site or the owner's documents and needs
  * a review by Fillox before launch.
+ *
+ * SEO phase 2 (2026-12-05; marked `SEO fase 2` below): the drafts in docs/SEO-FASE2-UDKAST.md,
+ * approved by the owner as a whole ("OK TIL DET HELE PUSH"), the values in it marked "[skal
+ * bekræftes]" included (hage and tindinger 9–12 mdr, linjer og folder 4–6 mdr, Fillox Signatur
+ * 6–12 mdr and 4 ml, the laser answers). H1 second lines (`headingAccent`), "København" in the leads
+ * of the most-searched pages, a meta description per page, own "Om behandlingen" and FAQ for hage,
+ * tindinger, linjer og folder and Fillox Signatur (they keep the template's "Sådan foregår det"
+ * list), PRF hud's own answers where it repeated PRF hår, a block only for men on the men's jaw and
+ * hair pages, four laser FAQs. Left out on purpose: "uden nåle" on Signatur ansigtsbehandling
+ * (unconfirmed, and the page says 1–3 days' recovery). TODO: copy review (Alberte, the texts of
+ * 2.2, 2.5, 2.6, 2.7)
  */
 
 /* ------------------------------------------------------------------ helpers */
@@ -89,6 +100,9 @@ import { site } from "@/config/site";
 type Detail = NonNullable<Treatment["detail"]>;
 
 const from = (amount: number) => `fra ${formatPrice(amount)}`;
+
+/** A price inside an FAQ answer: "1.699 kr" with a no-break space, so the amount and "kr" stay on one line. */
+const priceInText = (amount: number) => formatPrice(amount).replace(/ /g, "\u00a0");
 
 const row = (label: string, amount: number, extra: Omit<PriceRow, "label" | "price" | "amount"> = {}): PriceRow => ({
   label,
@@ -132,8 +146,8 @@ const categoryImage = (categorySlug: string): ImageRef =>
  * owner, 2026-11-24; the written consent per client stays in the journal, README). Files:
  * public/images/resultater/<pair>-foer.jpg / -efter.jpg, cut from the clinic's composites: crop
  * only, both halves the same pixel size, no other edit (no retouching, exposure or colour change,
- * and no resizing except one uniform scale where one half is closer or zoomed in more: rynker-1
- * and laeber-4, below; the clinic's logo, frame, labels and divider are left out). hage-1 uses the
+ * and no resizing except one uniform scale where one half is closer or zoomed in more: rynker-1,
+ * laeber-4 and kaebelinje-2, below; the clinic's logo, frame, labels and divider are left out). hage-1 uses the
  * same window on both halves; in the other pairs of 2026-12-02 the window is shifted a few pixels
  * between the halves (never scaled) so the treated area sits at the same place in both.
  *
@@ -162,7 +176,8 @@ const categoryImage = (categorySlug: string): ImageRef =>
  *   Up" marker may be used when the owner vouches for it ("du må godt bruge de billeder, de er fint
  *   og kun gemt i den app"; Clean Up erases a spot in a real photo). That word covers IMG_2118
  *   and, since 2026-12-03, "Billede 28.jpg" (Alberte uploaded it again that day for the website:
- *   laeber-5); another Clean Up file needs the same word. An image that ChatGPT or another
+ *   laeber-5), and since 2026-12-05 kaebelinje-2's "efter" (the owner, asked about it: "Yes"; the
+ *   smudge it left is on the wall, outside the window); another Clean Up file needs the same word. An image that ChatGPT or another
  *   generator drew (C2PA "c2pa.created", trainedAlgorithmicMedia) is not a photo and stays out;
  * - the caption is the treated area only; "Resultater varierer fra person til person" in the intro;
  * - Botox before/after may be shown on the clinic's own website, never on social media (the owner,
@@ -198,9 +213,15 @@ const categoryImage = (categorySlug: string): ImageRef =>
  *   2026-12-03, unlabelled, top = before, the "efter" half red from the treatment; the head turned
  *   a little between the shots (nose and ear matched −61/+8 and 0/−14 px), so the windows are
  *   shifted by the mean, −30/−3 px, never scaled);
- * - Kæbelinje and Kæbelinje for mænd: one jawline pair from the front (`jawResults`: kaebelinje-1
- *   from "Filler kæbe" › "Billede 11", labelled FØR / EFTER; the chin is slightly raised and the
- *   colour balance pinker in its "efter" half).
+ * - Kæbelinje and Kæbelinje for mænd: two jawline pairs (`jawResults`): kaebelinje-1 from the
+ *   front, from "Filler kæbe" › "Billede 11", labelled FØR / EFTER (the chin is slightly raised and
+ *   the colour balance pinker in its "efter" half); kaebelinje-2 in profile, 2026-12-05 from the
+ *   owner's chat ("Og endnu en flot kæbelinje"), two screenshots, before = the softer jawline, after
+ *   = the sharper jaw and chin with red marks from the treatment; the before half is closer, so it
+ *   is scaled to 0.77 (eye–chin and nose–chin matched), then the same landscape 880 x 530 window
+ *   (eye line to below the jaw; landscape like kaebelinje-1, so the section keeps its
+ *   before-over-after cards and the frontal pair is not cut to a portrait strip); the head is
+ *   turned a little more towards the camera in the before half.
  * - Rynkebehandling (2026-12-02, the owner: "det her også før efter til botox … lad os smide det
  *   på", linking BOTOX › "Billede 11", the composite under "still never"): two pairs of that same
  *   client from the camera files it was made from (`wrinkleResults`, Drive "Før/efter - Hjemmeside"
@@ -341,12 +362,17 @@ const prfHairResults: Results = {
   results: [resultPair("prf-har-1b", 1206, 1053, "Hovedbund og hår set oppefra", "Hovedbund", " med PRF")],
 };
 
-// Kæbelinje and Kæbelinje for mænd (2026-12-02): one pair, a jawline from the front.
-// TODO: copy review (alt texts, caption and the intro)
+// Kæbelinje and Kæbelinje for mænd: a jawline from the front (2026-12-02) and one in profile
+// (2026-12-05), whose "efter" is red from the treatment: the intro's note and the page's "cirka en
+// uge" (its FAQ), as on Hage. TODO: copy review (alt texts, caption and the intro)
 const jawResults: Results = {
   resultsTitle: "Før og efter",
-  resultsIntro: RESULTS_INTRO_SINGLE,
-  results: [resultPair("kaebelinje-1", 1254, 537, "Kæbelinje set forfra", "Kæbelinje")],
+  resultsIntro: `${RESULTS_INTRO} Nogle efter-billeder er taget lige efter behandlingen, hvor huden kan være rød og hævet. Det endelige resultat ses efter cirka en uge.`,
+  results: [
+    resultPair("kaebelinje-1", 1254, 537, "Kæbelinje set forfra", "Kæbelinje"),
+    // "50% 70%": the section's slot is wider than the photo, so it loses rows; keep the jaw and chin.
+    resultPair("kaebelinje-2", 880, 530, "Kæbelinje og hage i profil", "Kæbelinje", undefined, "50% 70%"),
+  ],
 };
 
 // Rynkebehandling (2026-12-02): two pairs of one client, the same movement in both halves of each
@@ -396,6 +422,18 @@ const tearTroughResults: Results = {
 // view where the tip sits low (naese-2 81% down, naese-4 72%). naese-1 (0.66) is wider than the box
 // at 768–1100px, where "30%" keeps its tip (11–13% from the left edge) in view.
 // TODO: copy review (alt texts, captions and the intro)
+// Fillox Signatur (2026-12-05, the owner in chat: "Her har vi en signatur behandling af fillox"): one
+// frontal pair, cut from two screenshots (scratch recipe: both the same 1080 x 1280 window, eyes at
+// the same place, no scaling). The owner sent the "efter" first; the order follows the visible
+// change (flat cheeks and deeper hollows before; volume over the cheekbones and the red marks of
+// the injections after). The "efter" is taken right after treatment: the page's "cirka en uge" (its
+// FAQ). TODO: copy review (alt texts, caption; the order and consent in the journal, README)
+const signaturResults: Results = {
+  resultsTitle: "Før og efter",
+  resultsIntro: `${RESULTS_INTRO_SINGLE} Efter-billedet er taget lige efter behandlingen, hvor huden kan være rød og hævet. Det endelige resultat ses efter cirka en uge.`,
+  results: [resultPair("ansigtskonturering-1", 1080, 1280, "Ansigt set forfra", "Ansigtskonturering")],
+};
+
 const noseResults: Results = {
   resultsTitle: "Før og efter",
   resultsIntro: `${RESULTS_INTRO} Efter-billederne er taget lige efter behandlingen, hvor huden kan være rød og hævet. Det endelige resultat ses efter cirka 2 uger.`,
@@ -498,10 +536,10 @@ const CHEEKS_JAW_LAST = "I områder som kindben og kæbelinje holder det ofte 9�
  * - Fillox Signatur: the live fillox.dk/fillers/ansigtskonturering (the 4 ml package): "Ca. 50
  *   minutter", "Hævelse er almindelig i ca. 3-5 dage" ("3–5 dage": a range without "ca.", as the
  *   other recovery values), "Cirka 6-12 måneder";
- * - hage and tindinger: no live page and no interval from Alberte. PROPOSALS, to be confirmed by
- *   Fillox (README): kæbelinje's duration ("ca. 30 min", from the live kæbelinje page) and
- *   Alberte's interval for "områder som kindben og kæbelinje" (9–12 months), both deep, structural
- *   areas like these.
+ * - hage and tindinger: no live page and no interval from Alberte: kæbelinje's duration ("ca. 30
+ *   min", from the live kæbelinje page) and Alberte's interval for "områder som kindben og
+ *   kæbelinje" (9–12 months), both deep, structural areas like these; proposals until the owner
+ *   approved them with the SEO fase 2 drafts (2026-12-05).
  * "Ingen reel restitutionstid" is "Stort set ingen" here, as on kindben and kæbelinje, whose live
  * pages said the same. TODO: copy review (2026-12-03)
  */
@@ -512,17 +550,16 @@ const fillerFacts = (slug: string, duration: string, longevity: string, recovery
   { label: "Restitution", value: recovery },
 ];
 
+
 /**
- * FAQ of the filler pages without one of their own (hage, tindinger, linjer-og-folder,
- * ansigtskonturering): the template's shared FAQ (content/pages/treatments.ts → faq.fallback) and
- * the Revanesse® question, which Alberte wants on every filler page ("i FAQ'erne på alle
- * fillersider"). No "Hvor længe holder filler?": she gave no interval for these areas. The four
- * pages would have the same FAQPage structured data, so it is shown but not marked up
- * (`faqShared`; Google: mark up an FAQ that repeats across a site once). Use `sharedFillerFaq`.
- * TODO: copy review (2026-11-27, Alberte)
+ * The template's "Sådan foregår det" list (Alberte's "Der tilbydes altid kontrol efter
+ * behandlingen" included) on a page with an "Om behandlingen" of its own, which would otherwise show
+ * an empty "Godt til" box: hage, tindinger, linjer og folder, Fillox Signatur (SEO fase 2).
  */
-const fillerFaqFallback: FaqItem[] = [...treatmentPage.faq.fallback, fillerFaq.products];
-const sharedFillerFaq = { faq: fillerFaqFallback, faqShared: true } as const;
+const howItGoesList = {
+  goodForLabel: treatmentPage.fallbackAbout.listLabel,
+  goodFor: treatmentPage.fallbackAbout.items,
+} satisfies Pick<Detail, "goodForLabel" | "goodFor">;
 
 /** PRF (skin and hair): fillox.dk/prf-hudbehandling and /prf-mod-hartab. */
 const prfFaq = {
@@ -547,6 +584,33 @@ const prfFaq = {
     question: "Er der bivirkninger?",
     answer:
       "PRF er generelt en sikker behandling, og bivirkninger er sjældne. Der kan komme blå mærker, hævelse, rødme eller let ømhed, som normalt forsvinder af sig selv. Kontakt os, hvis du er i tvivl.",
+  },
+  /*
+   * SEO fase 2 (plan item 2.5): PRF hud and PRF hår gave the same four answers. PRF hud keeps
+   * `how` and `after` and gets its own course and side-effects answers; PRF hår (and Hårtab for
+   * mænd, which shows its FAQ) keeps `before` and `sideEffects` and gets hair versions of `how` and
+   * `after`. Facts: fillox.dk/prf-hudbehandling ("en serie på tre behandlinger med et interval på 1
+   * måned", "Cirka 6-12 mdr.", "30-40 minutter") and the answers above.
+   */
+  skinCourse: {
+    question: "Hvor mange behandlinger skal jeg have?",
+    answer:
+      "Typisk tre behandlinger med en måneds mellemrum. Holdbarheden er cirka 6–\u206012 måneder og varierer fra person til person. Ved konsultationen vurderer din behandler, hvad der passer til din hud.",
+  },
+  skinSideEffects: {
+    question: "Er der bivirkninger?",
+    answer:
+      "Huden kan blive let rød, hævet eller øm, og der kan komme blå mærker, hvor plasmaet er injiceret. Det går normalt over af sig selv inden for kort tid. Som ved alle injektioner er der en lille risiko for infektion, så kontakt os, hvis du er i tvivl.",
+  },
+  hairHow: {
+    question: "Hvordan foregår behandlingen?",
+    answer:
+      "Vi tager 15 ml blod fra en vene i armen og skiller plasmaet fra i en centrifuge. Plasmaet injiceres derefter i hovedbunden med en meget tynd nål, og vi kombinerer det med mesoterapi. Behandlingen tager 30–\u206040\u00a0minutter.",
+  },
+  hairAfter: {
+    question: "Hvad skal jeg undgå bagefter?",
+    answer:
+      "Du kan gå direkte tilbage til hverdagen, men undgå hård træning og kosmetiske produkter i 24–\u206048 timer, varme bade og sauna de første dage og direkte sol på hovedbunden. Undgå også rygning og alkohol i tiden efter behandlingen.",
   },
 } satisfies Record<string, FaqItem>;
 
@@ -644,9 +708,9 @@ const prfHarAbout: Pick<Detail, "facts" | "about" | "goodFor" | "faq"> = {
       answer:
         "Det er forskelligt. Nogle oplever mindre hårtab inden for de første måneder, men for mange går der 3–6 måneder, før håret bliver tydeligt fyldigere, og de største resultater kan tage 6 måneder eller mere. Vedligeholdelse er ofte nødvendig for at bevare resultatet.",
     },
-    prfFaq.how,
+    prfFaq.hairHow,
     prfFaq.before,
-    prfFaq.after,
+    prfFaq.hairAfter,
     prfFaq.sideEffects,
   ],
 };
@@ -664,6 +728,57 @@ const laserForMenFaq: FaqItem = {
     "Ja. Behandlingen tilbydes både til kvinder og mænd, og priserne er de samme for alle. Vi har også faste priser på kombinerede områder som ryg, skuldre og bryst.",
 };
 
+/**
+ * Laser FAQ items of SEO fase 2 (plan item 2.7; see the header). Pain and cooling from the page's
+ * own text; preparation, hair colour and pregnancy are the drafts' answers as approved (no number
+ * of weeks: the drafts had none); the prices come from the price list ("Armhuler", "Ryg (inkl.
+ * lænd)", "Hele ben (inkl. fødder)" and the package "Hel krop"), per treatment as approved.
+ * TODO: copy review (Alberte)
+ */
+const LASER_AREAS = "laser-harfjerning";
+const laserFaq = {
+  pain: {
+    question: "Gør laser hårfjerning ondt?",
+    answer:
+      "Det er forskelligt fra person til person, men vi gør det så behageligt som muligt. Laseren har indbygget køling, der beskytter huden under behandlingen og kan mindske ubehag og rødme.",
+  },
+  preparation: {
+    question: "Hvordan forbereder jeg mig til laser hårfjerning?",
+    answer:
+      "Barbér området dagen før. I ugerne op til behandlingen bør du undgå voks, epilator og pincet og også sol og selvbruner.",
+  },
+  suits: {
+    question: "Passer laser hårfjerning til alle?",
+    answer:
+      "Laserlyset optages af det mørke pigment i håret, så laseren har ofte mindre effekt på meget lyst, gråt eller rødt hår. Er du gravid, venter vi med behandlingen. Er du i tvivl, kan du altid få en gratis konsultation.",
+  },
+  /** The same answer on "Laser for mænd", without the sentence about pregnancy. */
+  suitsMen: {
+    question: "Passer laser hårfjerning til alle?",
+    answer:
+      "Laserlyset optages af det mørke pigment i håret, så laseren har ofte mindre effekt på meget lyst, gråt eller rødt hår. Er du i tvivl, kan du altid få en gratis konsultation.",
+  },
+  howMany: {
+    question: "Hvor mange behandlinger skal jeg have?",
+    answer:
+      "Typisk 6–8 behandlinger med 4–8 ugers mellemrum. Laseren virker bedst på hår i vækstfasen, og ikke alle hår er i den fase på samme tid.",
+  },
+  durability: {
+    question: "Hvor længe holder resultatet?",
+    answer:
+      "Laseren beskadiger hårsækkene, så hårvæksten reduceres eller stopper. Det kan ikke garanteres, at alle hår forsvinder: resultatet afhænger blandt andet af hårfarve, hårtæthed, område og hormoner. Hår, der vokser tilbage, er ofte tyndere og lysere, og nogle har brug for en vedligeholdelsesbehandling med tiden.",
+  },
+  sideEffects: {
+    question: "Er der bivirkninger?",
+    answer:
+      "Området kan føles let ujævnt og følsomt og være lyserødt i nogle timer, lidt som en mild solskoldning. Forbrændinger og blærer kan forekomme, men er sjældne. Beskyt huden med solcreme efter behandlingen.",
+  },
+  prices: {
+    question: "Hvad koster laser hårfjerning?",
+    answer: `Prisen pr. behandling afhænger af området: armhuler koster ${priceInText(listPrice(LASER_AREAS, "Armhuler"))}, ryg inkl. lænd ${priceInText(listPrice(LASER_AREAS, "Ryg (inkl. lænd)"))}, hele ben inkl. fødder ${priceInText(listPrice(LASER_AREAS, "Hele ben (inkl. fødder)"))} og hel krop ${priceInText(listPrice("laser-pakker", "Hel krop"))}. Ved konsultationen får du den endelige pris, også på et helt forløb.`,
+  },
+} satisfies Record<string, FaqItem>;
+
 const laserAbout: Pick<Detail, "about" | "goodFor" | "faq"> = {
   about: [
     // 2026-11-28 content check: without the course (6–8 behandlinger med 4–8 ugers mellemrum: the fact
@@ -672,36 +787,40 @@ const laserAbout: Pick<Detail, "about" | "goodFor" | "faq"> = {
     "Alle laserbehandlinger udføres af personale, der er særligt uddannet gennem Fillox Academy.",
   ],
   goodFor: ["Ansigt og hals", "Armhuler, arme og ben", "Bikinilinje og Brazilian", "Ryg, skuldre og bryst"],
+  // SEO fase 2 (2.7): the four new questions around the page's own; "Hvor længe holder resultatet?"
+  // was "Er resultatet permanent?" (the owner's OK to the drafts: never "permanent" on the laser
+  // pages; the answer is unchanged). Laser for mænd shows the shared answers (`laserAboutMen`).
   faq: [
-    {
-      question: "Er resultatet permanent?",
-      answer:
-        "Laseren beskadiger hårsækkene, så hårvæksten reduceres eller stopper. Det kan ikke garanteres, at alle hår forsvinder: resultatet afhænger blandt andet af hårfarve, hårtæthed, område og hormoner. Hår, der vokser tilbage, er ofte tyndere og lysere, og nogle har brug for en vedligeholdelsesbehandling med tiden.",
-    },
-    {
-      question: "Hvor mange behandlinger skal jeg have?",
-      answer:
-        "Typisk 6–8 behandlinger med 4–8 ugers mellemrum. Laseren virker bedst på hår i vækstfasen, og ikke alle hår er i den fase på samme tid.",
-    },
-    {
-      question: "Er der bivirkninger?",
-      answer:
-        "Området kan føles let ujævnt og følsomt og være lyserødt i nogle timer, lidt som en mild solskoldning. Forbrændinger og blærer kan forekomme, men er sjældne. Beskyt huden med solcreme efter behandlingen.",
-    },
+    laserFaq.pain,
+    laserFaq.preparation,
+    laserFaq.howMany,
+    laserFaq.durability,
+    laserFaq.sideEffects,
+    laserFaq.suits,
+    laserFaq.prices,
     laserForMenFaq,
   ],
 };
 
 /**
- * "Laser for mænd": the same text and FAQ without "Bikinilinje og Brazilian" and without the question
- * whether men can have it. The list names the areas of the body-area packages
+ * "Laser for mænd": the same text without "Bikinilinje og Brazilian"; its FAQ is three of Laser
+ * hårfjerning's answers and `laserFaq.suitsMen` (SEO fase 2), without the question whether men can
+ * have it. The list names the areas of the body-area packages
  * (content/prices.ts → laser-overkrop, for everyone) and the general list's "Armhuler, arme og
  * ben". TODO: copy review
  */
 const laserAboutMen: typeof laserAbout = {
   ...laserAbout,
   goodFor: ["Ryg og skuldre", "Bryst og mave", "Nakke og skæglinje", "Armhuler, arme og ben"],
-  faq: laserAbout.faq?.filter((item) => item !== laserForMenFaq),
+  // SEO fase 2 (2.7): the general page's answers about courses, how long it lasts and side effects,
+  // and "Passer laser hårfjerning til alle?" without pregnancy; the other new questions only on
+  // Laser hårfjerning (the drafts). The shared answers are not marked up here (`faqShared` on the page).
+  faq: [
+    laserFaq.howMany,
+    laserFaq.durability,
+    laserFaq.sideEffects,
+    laserFaq.suitsMen,
+  ],
 };
 
 /**
@@ -902,12 +1021,10 @@ export const treatments: Treatment[] = [
       // altid kan bygge på senere.", two "Om behandlingen" paragraphs and shorter mobile texts.
       // TODO: copy review (2026-11-26, Alberte)
       headingAccent: "vi forbedrer, vi forandrer ikke",
-      lead: "Hos Fillox arbejder vi med diskrete forbedringer, der fremhæver dine naturlige træk. Måske ønsker du lidt mere fylde, en tydeligere læbekontur eller bedre balance mellem over- og underlæben. Vi tager udgangspunkt i din egen læbeform og ser på, hvordan læberne passer til resten af dit ansigt.",
-      // ≤ 160 characters (the lead is ≈ 290): her first two sentences, shortened (136 characters),
-      // with her "mellem over- og underlæben" after "bedre balance". TODO: copy review (2026-11-26,
-      // Alberte)
+      lead: "Hos Fillox i København arbejder vi med diskrete forbedringer, der fremhæver dine naturlige træk. Måske ønsker du lidt mere fylde, en tydeligere læbekontur eller bedre balance mellem over- og underlæben. Vi tager udgangspunkt i din egen læbeform og ser på, hvordan læberne passer til resten af dit ansigt.",
+      // SEO fase 2 (header): the search result text, 120–155 characters.
       metaDescription:
-        "Lip filler hos Fillox: diskrete forbedringer – lidt mere fylde, en tydeligere læbekontur eller bedre balance mellem over- og underlæben.",
+        `Lip filler hos Fillox i København: diskrete forbedringer, fx lidt mere fylde eller en tydeligere læbekontur. Pris ${from(lowestListPrice("lip-filler"))}. Gratis konsultation.`,
       // A woman looking into a hand mirror right after her lip filler treatment (content/photos.ts
       // → klientSpejl), the owner's choice on 2026-12-03 ("Og lip filler … billeder vi kan bruge på
       // de sider fremfor billeder af Alberte kun"). No team member in it, so nothing reads as "Din
@@ -1046,6 +1163,11 @@ export const treatments: Treatment[] = [
     // TODO: copy review
     short: "Filler, der kan give markerede kindben og genoprette tabt volumen.",
     detail: {
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `Filler i kindben hos Fillox i København kan fremhæve kindbenenes naturlige kontur og genskabe tabt volumen. Pris ${from(lowestListPrice("kindben"))}. Gratis konsultation.`,
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "filler i kindbenene",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["kaebelinje", "tear-trough", "tindinger"],
       // Lead, behandlingstid, "Om behandlingen" and "Godt til dig, der ønsker": Alberte 2026-11-26
@@ -1054,7 +1176,7 @@ export const treatments: Treatment[] = [
       // Varighed "ca. 20 min", two paragraphs ("Med hyaluronsyre genskaber vi volumen og blødhed …")
       // and "Godt til": "Tabt volumen i kinderne", "Mere markerede kindben", "Et slankere ansigt",
       // "Opstramning af huden". TODO: copy review (2026-11-26, Alberte)
-      lead: "Med filler kan vi fremhæve kindbenenes naturlige kontur og genskabe tabt volumen. Målet er et diskret løft i kindområdet, der passer til dine ansigtstræk.",
+      lead: "Hos Fillox i København kan vi med filler fremhæve kindbenenes naturlige kontur og genskabe tabt volumen. Målet er et diskret løft i kindområdet, der passer til dine ansigtstræk.",
       heroImage: categoryImage("fillers"),
       facts: [
         { label: "Pris", value: from(lowestListPrice("kindben")) },
@@ -1105,6 +1227,11 @@ export const treatments: Treatment[] = [
     // profil."). TODO: copy review (2026-11-27, Alberte)
     short: "Filler, der kan fremhæve kæbelinjens kontur og give en tydeligere overgang mellem kæbe og hals.",
     detail: {
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `Filler i kæbelinjen hos Fillox i København kan fremhæve kæbens kontur og give en tydeligere overgang til halsen. Pris ${from(lowestListPrice("kaebelinje"))}. Gratis konsultation.`,
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "filler i kæbelinjen",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["hage", "kindben", "kaebelinje-for-maend"],
       // Also the meta description (≤ 160 characters). From Alberte's "Om behandlingen" (2026-11-26):
@@ -1131,17 +1258,46 @@ export const treatments: Treatment[] = [
     priceFrom: lowestListPrice("hage"),
     short: "Filler, der kan give hagen mere form og balance i profilen.", // TODO: copy review (no live page)
     // The before/after pairs (the first from Kæbelinje, Alberte 2026-11-26: "før/efter billede af
-    // hage"; the second from "Filler Hage", 2026-12-02) and
-    // the filler FAQ's Revanesse® question (`fillerFaqFallback`); hero, "Om behandlingen" and
-    // prices stay the template's fallbacks (no `lead`: the one-liner, and the shared meta description
-    // with the price). Facts since 2026-12-03 (`fillerFacts`: a proposal, no source for hage).
+    // hage"; the second from "Filler Hage", 2026-12-02). Lead, "Om behandlingen" and FAQ of its own
+    // since SEO fase 2 (header; the lead is her card text after "Med filler kan vi"), with the
+    // template's "Sådan foregår det" list and the Revanesse® question; prices stay the template's.
+    // Facts since 2026-12-03 (`fillerFacts`), "ca. 9–12 mdr" approved with the drafts.
     // TODO: copy review (2026-11-26, Alberte)
     detail: {
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `Filler i hagen hos Fillox i København kan fremhæve hagens kontur og skabe balance i profilen. Pris ${from(lowestListPrice("hage"))}. Gratis konsultation.`,
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "filler i hagen",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["kaebelinje", "naesekorrektion", "lip-filler"],
+      lead: "Med filler kan vi tilføre volumen for at fremhæve hagens kontur og skabe balance mellem hage, kæbelinje og profil.",
       facts: fillerFacts("hage", "ca. 30 min", "ca. 9–12 mdr", "Stort set ingen"),
+      about: [
+        "Med ikke-permanent filler baseret på hyaluronsyre kan vi give hagen mere form. Behandlingen kan være relevant, hvis du ønsker en tydeligere kontur på hagen eller mere balance i profilen.",
+        "Ved konsultationen vurderer din behandler hagen i forhold til kæbelinjen og resten af ansigtet, både forfra og i profil. Hvis filler er egnet til dig, tilpasser vi placering og mængde til din anatomi. Målet er en hage, der harmonerer med dine naturlige træk.",
+      ],
+      ...howItGoesList,
       ...chinResults,
-      ...sharedFillerFaq,
+      faq: [
+        {
+          question: "Kan filler i hagen give mere balance i profilen?",
+          answer: "Ja, det kan det. Filler kan give hagen mere form og fremhæve dens kontur.",
+        },
+        {
+          question: "Hvor meget filler skal der til i hagen?",
+          answer: `Det vurderer din behandler ved konsultationen ud fra din anatomi og dine ønsker. Prisen er ${priceInText(lowestListPrice("hage"))} for op til 1\u00a0ml. Skal du bruge mere, eller vil du også have behandlet kæbelinjen, kan Fillox Signatur, vores ansigtskonturering med 4\u00a0ml filler, være en mulighed.`,
+        },
+        fillerFaq.longevity("I hagen holder resultatet ofte 9–\u206012 måneder."),
+        {
+          // Tom's specialities (content/team.ts: "ansigtskonturering samt næse- og hagekorrektioner")
+          // and the price list's "Specialist-tillæg (behandling v. læge) · valgfrit · efter aftale".
+          question: "Kan jeg blive behandlet af en læge?",
+          answer:
+            "Ja. Tom, vores ansvarlige læge, har blandt andet hagekorrektioner som specialområde. Behandling hos læge er valgfri og har et specialist-tillæg efter aftale.",
+        },
+        fillerFaq.products,
+      ],
     },
   },
   {
@@ -1169,10 +1325,10 @@ export const treatments: Treatment[] = [
       // (2026-12-03, Alberte)
       heading: "Tear trough",
       headingAccent: "filler under øjnene",
-      lead: "Et friskere og mere veludhvilet udtryk. Behandlingen udføres udelukkende af Tom, vores ansvarlige læge.",
-      // ≤ 160 characters: her title, her P2's "genskaber tabt volumen", her subtitle and Tom.
+      lead: "Et friskere og mere veludhvilet udtryk. Hos Fillox i København udføres behandlingen udelukkende af Tom, vores ansvarlige læge.",
+      // SEO fase 2 (header): the search result text, 120–155 characters.
       metaDescription:
-        "Tear trough hos Fillox: filler under øjnene, der genskaber tabt volumen for et friskere udtryk. Udføres udelukkende af Tom, vores ansvarlige læge.",
+        `Tear trough hos Fillox i København: filler under øjnene, der kan genskabe tabt volumen. Udføres kun af Tom, vores ansvarlige læge. Pris ${from(lowestListPrice("tear-trough"))}.`,
       // The empty treatment room, as on næsekorrektion: never a photo of a practitioner, which
       // would sit above "Din behandler: Tom" (the fillers category photo is the same room since
       // 2026-12-03; set here so a later category photo of a practitioner never lands on this page).
@@ -1246,16 +1402,18 @@ export const treatments: Treatment[] = [
     // it), so the card text stays two lines at every width, as before (measured 320–1600px).
     short: "Uden kirurgi med filler, udført af Tom, vores ansvarlige læge.",
     detail: {
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "filler uden operation",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["hage", "tear-trough", "ansigtskonturering"],
       // Also the meta description. "kan rette", as the page's own about text ("Filler kan rette
       // ujævnheder …"; before: "… retter ujævnheder langs næseryggen og kan ændre …"). Owner
       // 2026-11-26: "ret det hele som du har skrevet til mig. alt fra punkt 1-9"; VEJ 9319/2013
       // pkt. 6.2, https://www.retsinformation.dk/eli/retsinfo/2013/9319. TODO: copy review
-      lead: "Næsekorrektion med filler, et ikke-kirurgisk næsejob, kan rette ujævnheder langs næseryggen og ændre formen på næsespidsen. Udføres af Tom, vores ansvarlige læge.",
-      // ≤ 160 characters (the lead, 162, lost "… læge." in search results): "forme" for "ændre formen på".
+      lead: "Næsekorrektion med filler, et ikke-kirurgisk næsejob, kan rette ujævnheder langs næseryggen og ændre formen på næsespidsen. Hos Fillox i København udføres behandlingen af Tom, vores ansvarlige læge.",
+      // SEO fase 2 (header): the search result text, 120–155 characters.
       metaDescription:
-        "Næsekorrektion med filler, et ikke-kirurgisk næsejob, kan rette ujævnheder langs næseryggen og forme næsespidsen. Udføres af Tom, vores ansvarlige læge.",
+        `Næsekorrektion med filler hos Fillox i København: et ikke-kirurgisk næsejob, udført af Tom, vores ansvarlige læge. Pris ${from(lowestListPrice("naesekorrektion"))}.`,
       // The empty treatment room, no person: never a photo of a practitioner, which would sit above
       // "Din behandler: Tom", who performs the treatment (the fillers category photo is the same room
       // since 2026-12-03; set here so a later category photo of a practitioner never lands on this
@@ -1307,15 +1465,15 @@ export const treatments: Treatment[] = [
    * The areas without a page until 2026-11-26. Alberte (forwarded by the owner): "Gør de manglende
    * områder synlige i oversigten. Jeg har samlet marionetlinjer og nasolabiale folder under Linjer og
    * folder og lagt ansigtskonturering under Fillox Signatur, så oversigten fortsat har ni kort."
-   * Each `short` is her card text, verbatim: the hero lead and the fillers page's card
-   * (content/pages/fillers.ts; until 2026-11-28 also the first sentence of "Om behandlingen", right
-   * under the hero that had just said it). Everything else is the template's
-   * fallback for fillers ("Om behandlingen", closing band; content/pages/treatments.ts), except the
-   * hero facts (`fillerFacts`, since 2026-12-03: the live pages' figures for linjer og folder and
-   * Fillox Signatur, a proposal for tindinger), and the FAQ is the shared one plus the Revanesse®
-   * question (`fillerFaqFallback`): no "Hvor længe holder filler?" of their own until Fillox
-   * documents the intervals (README; Alberte gave intervals only for lips, kindben and kæbelinje).
-   * Prices:
+   * Each `short` is her card text, verbatim (Fillox Signatur's shortened, with "filler", since SEO
+   * fase 2): the fillers page's card (content/pages/fillers.ts) and tindinger's hero lead; linjer og
+   * folder and Fillox Signatur have a lead of their own since SEO fase 2 (until 2026-11-28 the card
+   * text was also the first sentence of "Om behandlingen", right under the hero that had just said it). The hero facts (`fillerFacts`, since 2026-12-03: the
+   * live pages' figures for linjer og folder and Fillox Signatur, kindben's for tindinger) and,
+   * since SEO fase 2 (header), an "Om behandlingen" and FAQ of their own (the old pages' facts:
+   * fillox.dk/fillers/nasolabiale-linjer, /marionettelinjer, /ansigtskonturering), with the
+   * template's "Sådan foregår det" list and the Revanesse® question. Linjer og folder's and Fillox
+   * Signatur's leads add "Med filler kan vi" / "med filler og" to her card text. Prices:
    * the price-list rows tagged with the slug (content/prices.ts), never typed here.
    * TODO: copy review (2026-11-26, Alberte)
    */
@@ -1327,11 +1485,39 @@ export const treatments: Treatment[] = [
     priceFrom: lowestListPrice("tindinger"),
     short: "Genskab fylde ved tindingerne, og blødgør overgangen mellem pande og kindben.",
     detail: {
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `Filler i tindingerne hos Fillox i København kan genskabe fylde og blødgøre overgangen mellem pande og kindben. Pris ${from(lowestListPrice("tindinger"))}. Gratis konsultation.`,
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "filler i tindingerne",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["kindben", "tear-trough", "ansigtskonturering"],
-      // A proposal (`fillerFacts`: no source for tindinger). TODO: copy review (2026-12-03)
+      // Kindben's and kæbelinje's figures (`fillerFacts`), approved with the drafts (SEO fase 2).
+      // TODO: copy review (2026-12-03)
       facts: fillerFacts("tindinger", "ca. 30 min", "ca. 9–12 mdr", "Stort set ingen"),
-      ...sharedFillerFaq,
+      about: [
+        "Med alderen mister vi naturligt volumen, og hos nogle kan det ses som fordybninger ved tindingerne. Med ikke-permanent filler baseret på hyaluronsyre kan vi genskabe tabt volumen i området.",
+        "Ved konsultationen vurderer din behandler tindingerne i forhold til pande, kindben og resten af ansigtet. Hvis filler er egnet til dig, tilpasser vi placering og mængde til din anatomi. Målet er et naturligt resultat, der passer til dine ansigtstræk.",
+      ],
+      ...howItGoesList,
+      faq: [
+        {
+          question: "Hvornår giver filler i tindingerne mening?",
+          answer:
+            "Det kan være relevant, hvis du med tiden har mistet fylde ved tindingerne, eller hvis du ønsker en blødere overgang mellem pande og kindben. Ved konsultationen vurderer din behandler, om filler er egnet til dig.",
+        },
+        {
+          question: "Hvor meget filler skal der til i tindingerne?",
+          answer: `Det afhænger af, hvor meget fylde du har mistet ved tindingerne, og det vurderer din behandler ved konsultationen. Prisen er ${priceInText(lowestListPrice("tindinger"))} for op til 1\u00a0ml.`,
+        },
+        {
+          question: "Kan tindinger behandles sammen med kindben?",
+          answer:
+            "Ja. Ønsker du at få behandlet flere områder, for eksempel tindinger og kindben, lægger vi en samlet plan og vurderer mængden for hvert område.",
+        },
+        fillerFaq.longevity("I tindingerne holder resultatet ofte 9–\u206012 måneder."),
+        fillerFaq.products,
+      ],
     },
   },
   {
@@ -1344,6 +1530,12 @@ export const treatments: Treatment[] = [
     priceFrom: lowestListPrice("linjer-og-folder"),
     short: "Blødgør nasolabiale folder fra næsen til mundvigene eller marionetlinjer fra mundvigene ned mod hagen.",
     detail: {
+      lead: "Med filler kan vi blødgøre nasolabiale folder fra næsen til mundvigene eller marionetlinjer fra mundvigene ned mod hagen.",
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `Filler i nasolabiale folder og marionetlinjer hos Fillox i København kan blødgøre linjerne omkring munden. Pris ${from(lowestListPrice("linjer-og-folder"))}. Gratis konsultation.`,
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "filler omkring munden",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["lip-filler", "hage", "rynkebehandling"],
       // Fillox Frederiksberg's second treatment room (since 2026-12-01; the fillers category's
@@ -1353,7 +1545,29 @@ export const treatments: Treatment[] = [
       heroImage: photos.behandlingsrum3,
       // The live nasolabiale-linjer and marionettelinjer pages (`fillerFacts`).
       facts: fillerFacts("linjer-og-folder", "ca. 20 min", "ca. 4–6 mdr", "Stort set ingen"),
-      ...sharedFillerFaq,
+      about: [
+        "Nasolabiale folder og marionetlinjer opstår ofte, når ansigtet mister volumen med alderen. Arvelige anlæg og et hurtigt vægttab kan også spille ind. Vi injicerer filler baseret på hyaluronsyre langs linjerne, og målet er et blødere udtryk.",
+        "Ved konsultationen ser din behandler på hele ansigtet. Nogle gange giver det også mening at genskabe volumen i kinderne eller langs kæbelinjen, fordi tabt volumen dér kan være en del af årsagen.",
+      ],
+      ...howItGoesList,
+      faq: [
+        {
+          question: "Kan alle linjer behandles med filler?",
+          answer:
+            "Ikke alle. Det afhænger af, hvorfor de er opstået. Linjer, der skyldes tab af volumen, kan i nogle tilfælde behandles med filler. Mimiske rynker skyldes gentagne bevægelser i ansigtets muskler, og her kan en læge vurdere, om rynkebehandling er relevant.",
+        },
+        {
+          question: "Kan jeg få behandlet både nasolabiale folder og marionetlinjer?",
+          answer: `Ja, hvis din behandler vurderer, at det passer til dig. Hvert område koster ${priceInText(lowestListPrice("linjer-og-folder"))} for op til 1\u00a0ml. Skal flere områder behandles på samme tid, fx også kinderne, kan Fillox Signatur, vores ansigtskonturering med 4\u00a0ml filler, være en mulighed.`,
+        },
+        {
+          question: "Hvor lang tid tager det, og hvornår kan jeg se resultatet?",
+          answer:
+            "Behandlingen tager cirka 20 minutter. Resultatet ses med det samme, men der vil være lidt hævelse. Det endelige resultat ses efter cirka en uge, når hævelsen har lagt sig.",
+        },
+        fillerFaq.longevity("I nasolabiale folder og marionetlinjer holder resultatet cirka 4–\u20606 måneder."),
+        fillerFaq.products,
+      ],
     },
   },
   {
@@ -1369,15 +1583,40 @@ export const treatments: Treatment[] = [
     metaTitleAbsolute: true,
     categorySlug: "fillers",
     priceFrom: lowestListPrice("ansigtskonturering"),
-    short:
-      "Ansigtskonturering med en individuel plan, hvor vi ser på flere områder i sammenhæng og diskret genskaber volumen og fremhæver konturer.",
+    // Her card text, shortened, with "filler" early, so it is not mistaken for the facial
+    // "Signatur ansigtsbehandling" (SEO fase 2, plan item 2.9). TODO: copy review (Alberte)
+    short: "Ansigtskonturering med filler og en individuel plan, hvor vi ser på flere områder i sammenhæng.",
     detail: {
+      lead: "Ansigtskonturering med filler og en individuel plan, hvor vi ser på flere områder i sammenhæng og diskret genskaber volumen og fremhæver konturer.",
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `Ansigtskonturering hos Fillox i København: Fillox Signatur er 4 ml filler, der kan fordeles på flere områder efter en individuel plan. Pris ${from(lowestListPrice("ansigtskonturering"))}.`,
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["kindben", "kaebelinje", "tindinger"],
       headingAccent: "ansigtskonturering",
       // The live ansigtskonturering page (`fillerFacts`): its swelling "i ca. 3-5 dage".
       facts: fillerFacts("ansigtskonturering", "ca. 50 min", "ca. 6–12 mdr", "3–5 dage"),
-      ...sharedFillerFaq,
+      // Before/after since 2026-12-05 (see "Before/after results").
+      ...signaturResults,
+      about: [
+        "Fillox Signatur er vores pakke til ansigtskonturering med 4\u00a0ml filler baseret på hyaluronsyre. De 4\u00a0ml kan fordeles på flere områder, fx kindben, hage og kæbelinje, i samme behandling.",
+        "Vi starter med en analyse af dit ansigt. Derefter lægger din behandler en plan sammen med dig og vurderer mængden for hvert område. Målet er et harmonisk resultat, der passer til dine naturlige træk.",
+      ],
+      ...howItGoesList,
+      faq: [
+        {
+          question: "Hvem passer Fillox Signatur til?",
+          answer:
+            "Fillox Signatur kan passe, hvis du ønsker at få behandlet flere områder på samme tid, eller hvis ét område, fx kæbelinjen, kræver mere filler. Prisen pr. område gælder op til 1\u00a0ml, mens pakken har 4\u00a0ml. Din behandler vurderer det sammen med dig.",
+        },
+        {
+          question: "Hvor lang tid tager det, og hvornår kan jeg se resultatet?",
+          answer:
+            "Behandlingen tager cirka 50 minutter. Resultatet ses med det samme, men hævelse er almindelig i 3–\u20605 dage. Det endelige resultat ses efter cirka en uge.",
+        },
+        fillerFaq.longevity("Ved ansigtskonturering holder resultatet cirka 6–\u206012 måneder."),
+        fillerFaq.products,
+      ],
     },
   },
   // Rynkebehandling: long-form pages, the owner's copy verbatim (see the header).
@@ -1405,11 +1644,9 @@ export const treatments: Treatment[] = [
       // mening for dig." ("Faglig kompetence hos Fillox" and the closing band say it). README →
       // "Rettet 2/12-2026 (Albertes rettelser)".
       lead: "Rynker og fine linjer er en naturlig del af livet. Nogle opstår, når vi smiler eller rynker panden, mens andre bliver mere synlige i takt med, at huden ændrer sig.",
-      // The source's second paragraph (it says what the page is about), shortened to ≤ 160 characters
-      // (168: cut off in search results). The page showed the source's own sentence until 2026-12-02.
-      // TODO: copy review
+      // SEO fase 2 (header): the search result text, 120–155 characters.
       metaDescription:
-        "Der findes forskellige muligheder for at behandle rynker. Hvilken behandling der er relevant, afhænger af årsagen, hudens tilstand og dine ønsker.",
+        "Rynkebehandling hos Fillox i København: hvilken behandling der er relevant, afhænger af årsagen til rynkerne, hudens tilstand og dine ønsker.",
       primaryCta: { label: "Book en konsultation", href: site.booking.href },
       // As on the fillers page: a link to the cards. TODO: copy review (2026-12-02, Alberte)
       secondaryCta: treatmentPage.areas.heroLink,
@@ -1616,7 +1853,7 @@ export const treatments: Treatment[] = [
         "Hos Fillox tager vi udgangspunkt i den konkrete problemstilling. Der kan være forskellige årsager til det, du oplever, og det er ikke alle behandlinger, der er relevante for alle.",
       ],
       metaDescription:
-        "Nogle ønsker en vurdering af læbernes form eller ansigtets konturer. Andre søger hjælp til gener som kraftig svedtendens eller spændinger i kæbemusklerne.",
+        "Andre behandlingsmuligheder hos Fillox i København: fx lip flip, gummy smile, kraftige tyggemuskler og svedtendens. Vi starter med en individuel vurdering.",
       // TODO: copy review (image choice + alt text; the design has no photo for this page). A page
       // under the rynkebehandling hub: a mood photo without product, syringe or device
       // (content/photos.ts): Fillox Frederiksberg's treatment room with the laser cut out of the
@@ -1699,6 +1936,8 @@ export const treatments: Treatment[] = [
     priceFrom: lowestListPrice("skinbooster"),
     short: "Fugt, glød og forbedring af hudens kvalitet.",
     detail: {
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "for hudens fugt og kvalitet",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["profhilo", "microneedling", "prf-hud"],
       // Alberte 2026-11-26 (forwarded by the owner), "Skinbooster hos Fillox (forslag)": her heading is
@@ -1716,11 +1955,10 @@ export const treatments: Treatment[] = [
       // 12, https://www.retsinformation.dk/eli/retsinfo/2013/9319).
       // TODO: copy review (2026-11-26, Alberte)
       heading: "Skinbooster hos Fillox",
-      lead: "Når du ønsker mere fugt, en glattere hudstruktur eller mindre synlige fine linjer, kan en skinbooster være en mulighed. Hos Fillox tilbyder vi et bredt udvalg af skinboostere: Ejal40, Sunekos og polynukleotider. Ved konsultationen ser vi på din hud og taler om, hvad du gerne vil forbedre, og hvad du kan forvente af de forskellige behandlinger.",
-      // ≤ 160 characters (the lead is ≈ 340): her heading, products and first sentence's wishes.
-      // TODO: copy review (2026-11-26, Alberte)
+      lead: "Når du ønsker mere fugt, en glattere hudstruktur eller mindre synlige fine linjer, kan en skinbooster være en mulighed. Hos Fillox i København tilbyder vi et bredt udvalg af skinboostere: Ejal40, Sunekos og polynukleotider. Ved konsultationen ser vi på din hud og taler om, hvad du gerne vil forbedre, og hvad du kan forvente af de forskellige behandlinger.",
+      // SEO fase 2 (header): the search result text, 120–155 characters.
       metaDescription:
-        "Skinbooster hos Fillox: Ejal40, Sunekos og polynukleotider, når du ønsker mere fugt, en glattere hudstruktur eller mindre synlige fine linjer.",
+        `Skinbooster hos Fillox i København: Ejal40, Sunekos og polynukleotider, når du ønsker mere fugt og en glattere hudstruktur. Pris ${from(lowestListPrice("skinbooster"))}.`,
       // A skinbooster treatment in progress (content/photos.ts → behandlingSkinbooster), the
       // owner's choice on 2026-12-03 ("Skinbooster … billeder vi kan bruge på de sider"); the skin
       // pages' shelves photo until then. This page only (check:market rule 23). Also the page's
@@ -1911,10 +2149,10 @@ export const treatments: Treatment[] = [
       heading: "Profhilo og Profhilo Structura",
       // Compact size: at the page H1 size it broke into three lines with one word alone from 1024px.
       headingSize: "compact",
-      lead: "Profhilo er en injektionsbehandling med hyaluronsyre. Den bruges til at forbedre hudens fugt og elasticitet og til at behandle let hudslaphed og kreppet væv.",
-      // ≤ 160 characters, in her words. TODO: copy review (2026-12-02, Alberte)
+      lead: "Profhilo er en injektionsbehandling med hyaluronsyre. Hos Fillox i København bruges den til at forbedre hudens fugt og elasticitet og til at behandle let hudslaphed og kreppet væv.",
+      // SEO fase 2 (header): the search result text, 120–155 characters.
       metaDescription:
-        "Profhilo og Profhilo Structura hos Fillox: injektionsbehandlinger med hyaluronsyre til hudens fugt og elasticitet og til kindernes fylde og kontur.",
+        `Profhilo og Profhilo Structura hos Fillox i København: hyaluronsyre til hudens fugt og elasticitet og til kindernes fylde og kontur. Pris ${from(lowestListPrice("profhilo"))}.`,
       heroImage: categoryImage("hudforbedring"),
       facts: [
         { label: "Pris", value: from(lowestListPrice("profhilo")) },
@@ -2018,9 +2256,9 @@ export const treatments: Treatment[] = [
       // 1024px. The meta description keeps the plain space (meta text never carries joiners).
       heading: "Microneedling med Dr. Pen",
       lead: "Hos Fillox udfører vi microneedling med Dr. Pen. De fine nåle laver små, kontrollerede mikrokanaler i huden og sætter gang i hudens naturlige helingsproces, hvor der blandt andet dannes nyt kollagen. Det kan gradvist forbedre hudens struktur.",
-      // ≤ 160 characters, in her words. TODO: copy review (2026-12-02, Alberte)
+      // SEO fase 2 (header): the search result text, 120–155 characters.
       metaDescription:
-        "Microneedling med Dr. Pen hos Fillox sætter gang i hudens naturlige helingsproces, hvor der dannes nyt kollagen, og kan gradvist forbedre hudens struktur.",
+        `Microneedling med Dr. Pen hos Fillox i København sætter gang i hudens naturlige helingsproces og kan gradvist forbedre hudens struktur. Pris ${from(lowestListPrice("microneedling"))}.`,
       heroImage: categoryImage("hudforbedring"),
       facts: [
         { label: "Pris", value: from(lowestListPrice("microneedling")) },
@@ -2080,11 +2318,16 @@ export const treatments: Treatment[] = [
   {
     slug: "prf-hud",
     name: "PRF hud",
-    metaTitle: "PRF til huden i København",
+    metaTitle: "PRF hud – hudbehandling med eget blod i København",
     categorySlug: "hudforbedring",
     priceFrom: lowestListPrice("prf-hud"),
     short: "Kroppens egne vækstfaktorer til naturlig hudforbedring.",
     detail: {
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `PRF hud hos Fillox i København: en hudbehandling med dit eget blodplasma, der kan give bedre tekstur og færre fine linjer. Pris ${from(lowestListPrice("prf-hud"))}.`,
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "hudbehandling med eget blod",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["microneedling", "skinbooster", "prf-har"],
       // No result promised (before: "…, for bedre tekstur, færre fine linjer og et friskere udseende."
@@ -2102,9 +2345,13 @@ export const treatments: Treatment[] = [
       ],
       about: [
         "PRF (platelet-rich fibrin) er plasma fra dit eget blod. Det indeholder vækstfaktorer, der stimulerer hudens fornyelse, og kan give en naturlig hudforbedring uden kunstige fyldstoffer.",
-        "For den bedste hudkvalitet anbefaler vi tre behandlinger med en måneds mellemrum.",
+        // SEO fase 2 (2.5): without "bedste" (was "For den bedste hudkvalitet anbefaler vi tre
+        // behandlinger med en måneds mellemrum.").
+        "Vi anbefaler et forløb på tre behandlinger med en måneds mellemrum.",
       ],
       goodFor: ["Fine linjer og rynker", "Hudtekstur og store porer", "Akne-ar og pigmentering", "Tør eller solskadet hud"],
+      // SEO fase 2 (2.5): its own course and side-effects answers in place of PRF hår's
+      // "Hvordan forbereder jeg mig?" and side effects (`prfFaq`).
       faq: [
         prfFaq.how,
         {
@@ -2112,9 +2359,9 @@ export const treatments: Treatment[] = [
           answer:
             "Det er forskelligt. Nogle ser en bedre hudtekstur og færre synlige rynker efter en uge eller to, for andre tager det 3–5 uger eller mere at se det fulde resultat.",
         },
-        prfFaq.before,
+        prfFaq.skinCourse,
         prfFaq.after,
-        prfFaq.sideEffects,
+        prfFaq.skinSideEffects,
       ],
     },
   },
@@ -2124,8 +2371,14 @@ export const treatments: Treatment[] = [
     metaTitle: "Signatur ansigtsbehandling i København",
     categorySlug: "hudforbedring",
     priceFrom: lowestListPrice("signatur-ansigtsbehandling"),
-    short: "Peeling, maske og LED med Dr. Dennis Gross.",
+    // "Ansigtsbehandling" first, so it is not mistaken for the filler package "Fillox Signatur" (SEO
+    // fase 2, plan item 2.9; was "Peeling, maske og LED med Dr. Dennis Gross."). The drafts' "uden
+    // nåle" is left out until Fillox confirms it (the page says 1–3 days' recovery). TODO: copy review
+    short: "Ansigtsbehandling: peeling, maske og LED med Dr. Dennis\u00a0Gross.",
     detail: {
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `Signatur ansigtsbehandling hos Fillox i København: peeling, gel-maske og LED-lys med Dr. Dennis Gross. Pris ${from(lowestListPrice("signatur-ansigtsbehandling"))}. Gratis konsultation.`,
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["microneedling", "skinbooster", "profhilo"],
       // No result promised (before: "Synlige resultater fra første gang." and the FAQ "Du ser resultater
@@ -2177,9 +2430,14 @@ export const treatments: Treatment[] = [
     // cannot be guaranteed that every hair goes. "Langvarig" as in the lead. TODO: copy review
     short: "Langvarig hårfjerning til alle hudtyper, fra overlæbe til hel krop.",
     detail: {
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `Laser hårfjerning hos Fillox i København: langvarig hårfjerning med diodelaser, for kvinder og mænd. Typisk 6–8 behandlinger. Pris ${from(lowestListPrice("laser-harfjerning"))}.`,
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "diodelaser til hele kroppen",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["laser-for-maend"],
-      lead: "Effektiv og langvarig hårfjerning med diodelaser. Indbygget køling gør behandlingen behagelig, og den kan udføres på hele kroppen, for både kvinder og mænd.",
+      lead: "Effektiv og langvarig hårfjerning med diodelaser hos Fillox i København. Indbygget køling gør behandlingen behagelig, og den kan udføres på hele kroppen, for både kvinder og mænd.",
       heroImage: categoryImage("laser-harfjerning"),
       facts: laserFacts(lowestListPrice("laser-harfjerning")),
       ...laserAbout,
@@ -2194,7 +2452,7 @@ export const treatments: Treatment[] = [
   {
     slug: "prf-har",
     name: "PRF hår",
-    metaTitle: "PRF til hår og hovedbund i København",
+    metaTitle: "PRF hår – behandling ved hårtab i København",
     categorySlug: "hartab",
     priceFrom: lowestListPrice("prf-har"),
     // On /behandlinger and in the team's offers. "kan", as `prfHarAbout` (before: "…, der styrker
@@ -2202,6 +2460,11 @@ export const treatments: Treatment[] = [
     // 9319/2013 pkt. 6.2, https://www.retsinformation.dk/eli/retsinfo/2013/9319. TODO: copy review
     short: "PRF fra dit eget blod og mesoterapi i hovedbunden, der kan styrke håret.",
     detail: {
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `PRF hår hos Fillox i København: dit eget blodplasma kombineret med mesoterapi i hovedbunden ved hårtab, for kvinder og mænd. Pris ${from(lowestListPrice("prf-har"))}.`,
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "behandling ved hårtab",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["polyphil-hair", "hartab-for-maend", "prf-hud"],
       lead: "PRF fra dit eget blodplasma kombineret med mesoterapi i hovedbunden. En skræddersyet behandling, der skal styrke og genoplive dit hår.",
@@ -2216,11 +2479,16 @@ export const treatments: Treatment[] = [
   {
     slug: "polyphil-hair",
     name: "PolyPhil Hair",
-    metaTitle: "PolyPhil Hair til hovedbunden i København",
+    metaTitle: "PolyPhil Hair – kur ved tyndt hår i København",
     categorySlug: "hartab",
     priceFrom: lowestListPrice("polyphil-hair"),
     short: "Behandlingskur med polynukleotider til hovedbunden ved tyndt hår.", // TODO: copy review (no live page)
     detail: {
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `PolyPhil Hair hos Fillox i København: en kur med polynukleotider til hovedbunden ved tyndt hår. Pris ${from(lowestListPrice("polyphil-hair"))}. Gratis konsultation.`,
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "kur ved tyndt hår",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["prf-har", "hartab-for-maend", "skinbooster"],
       // Since 2026-12-03 its own facts, as every treatment page (the fallback ended in "Finansiering:
@@ -2253,6 +2521,11 @@ export const treatments: Treatment[] = [
     // profil."). TODO: copy review (2026-11-27, Alberte)
     short: "Filler, der kan give en tydeligere kæbevinkel og en mere markeret kontur.",
     detail: {
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `Kæbelinje for mænd hos Fillox i København: filler kan give en tydeligere kæbevinkel og en mere markeret kontur. Pris ${from(lowestListPrice("kaebelinje"))}. Gratis konsultation.`,
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "filler i kæbelinjen",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["kaebelinje", "hartab-for-maend", "laser-for-maend"],
       // Also the meta description. Alberte's masculine expression ("en tydeligere kæbevinkel og en mere
@@ -2264,6 +2537,17 @@ export const treatments: Treatment[] = [
       heading: "Kæbelinje for\u00a0mænd",
       heroImage: categoryImage("for-maend"),
       ...kaebelinjeAboutMen,
+      // SEO fase 2 (2.6): a block only for men after "Om behandlingen" (the rest is Kæbelinje's).
+      aboutBlocks: [
+        {
+          title: "Kæbelinjen hos mænd\u00a0– formet efter dit ansigt",
+          paragraphs: [
+            "Vi planlægger efter mænds anatomi, men først og fremmest efter dig, ikke efter en skabelon. Målet er en tydeligere kæbevinkel – og at du stadig ligner dig selv. Har du et vigtigt møde i kalenderen, så sig det ved konsultationen: der kan komme hævelse og blå mærker i op til en uge.",
+          ],
+        },
+      ],
+      // Kæbelinje's FAQ word for word: shown, marked up as FAQPage on Kæbelinje only.
+      faqShared: true,
       // The jawline pair of Kæbelinje (2026-12-02; the same treatment, and the pair fits this page).
       ...jawResults,
     },
@@ -2277,6 +2561,11 @@ export const treatments: Treatment[] = [
     mobileMenuName: "Hårtab for mænd (PRF)",
     short: "PRF og mesoterapi i hovedbunden ved hårtab og tyndere hår.",
     detail: {
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `Hårtab for mænd hos Fillox i København: PRF fra dit eget blodplasma og mesoterapi i hovedbunden ved tyndere hår. Pris ${from(lowestListPrice("prf-har"))}. Gratis konsultation.`,
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "PRF i hovedbunden",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["prf-har", "polyphil-hair", "laser-for-maend"],
       lead: "PRF fra dit eget blodplasma og mesoterapi i hovedbunden, til dig med hårtab eller tyndere hår.",
@@ -2288,6 +2577,18 @@ export const treatments: Treatment[] = [
       ...prfHairResults,
       // Without the shared list's last point, "Både mænd og kvinder": this is the men's page.
       goodFor: ["Hårtab", "Tyndere hår", "Mere glans og styrke"],
+      // SEO fase 2 (2.6): a block only for men after "Om behandlingen" (the rest is PRF hår's).
+      // "fx på issen": the page's before/after pair (a man's crown). TODO: copy review (Alberte)
+      aboutBlocks: [
+        {
+          title: "Hårtab hos mænd\u00a0– sådan griber vi det an",
+          paragraphs: [
+            "Ved konsultationen ser vi på, hvor håret er blevet tyndere, fx på issen, og om PRF giver mening for dig. PRF er til tyndere hår og begyndende hårtab, og det gives typisk som en kur over flere behandlinger. Du kender planen og prisen, før vi går i gang.",
+          ],
+        },
+      ],
+      // PRF hår's FAQ word for word: shown, marked up as FAQPage on PRF hår only.
+      faqShared: true,
     },
   },
   {
@@ -2299,6 +2600,11 @@ export const treatments: Treatment[] = [
     mobileMenuName: "Laser hårfjerning",
     short: "Laser hårfjerning på ryg, skuldre, bryst og resten af kroppen, med faste priser på kombinerede områder.", // TODO: copy review
     detail: {
+      // SEO fase 2 (header): the search result text, 120–155 characters.
+      metaDescription:
+        `Laser hårfjerning for mænd hos Fillox i København: diodelaser på ryg, skuldre, bryst og resten af kroppen. Typisk 6–8 behandlinger. Pris ${from(lowestListPrice("laser-harfjerning"))}.`,
+      // SEO fase 2 (header): the H1's second line.
+      headingAccent: "ryg, skuldre og bryst",
       // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
       relatedTreatmentSlugs: ["laser-harfjerning", "hartab-for-maend", "kaebelinje-for-maend"],
       lead: "Hårfjerning med diodelaser på ryg, skuldre, bryst og resten af kroppen. Indstillingerne tilpasses din hudtype og hårstruktur.", // TODO: copy review
@@ -2306,10 +2612,16 @@ export const treatments: Treatment[] = [
       // for-maend category image (kæbelinje and hårtab for mænd, the men's page share image) stays
       // the round-mirror room. The practitioner section shows Alberte. TODO: copy review (image choice)
       heroImage: categoryImage("laser-harfjerning"),
-      // "for mænd" stays on one line in the H1 (no-break space; was "Laser for / mænd").
-      heading: "Laser for\u00a0mænd",
+      // "for mænd" stays on one line in the H1 (no-break space; was "Laser for / mænd"). "Laser
+      // hårfjerning for mænd" since SEO fase 2 (the title's words; the menus keep "Laser for mænd").
+      // Compact size: at the page H1 size the name filled three lines (four with the accent line)
+      // from 768px, as Profhilo's did.
+      heading: "Laser hårfjerning for\u00a0mænd",
+      headingSize: "compact",
       facts: laserFacts(lowestListPrice("laser-harfjerning")),
       ...laserAboutMen,
+      // Three of Laser hårfjerning's answers word for word: shown, marked up as FAQPage there only.
+      faqShared: true,
       // Was "Priser for mænd" / "Faste priser på kombinerede områder." (2026-11-26: the packages are
       // for everyone, see LASER_BODY_CARD). TODO: copy review ("de samme for alle")
       pricesTitle: priceCards.find((c) => c.id === LASER_BODY_CARD)?.title,

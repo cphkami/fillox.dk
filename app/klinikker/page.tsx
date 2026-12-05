@@ -1,16 +1,30 @@
 import type { Metadata } from "next";
-import { ClinicCard } from "@/components/clinics/ClinicCard";
+import { ClinicCard, type ClinicPractitioner } from "@/components/clinics/ClinicCard";
 import { ClinicMap } from "@/components/clinics/ClinicMap";
 import { UspStrip } from "@/components/clinics/UspStrip";
 import { containerClasses, Eyebrow, ResponsiveText } from "@/components/ui";
 import { clinics } from "@/content/clinics";
 import { clinicsPage } from "@/content/pages/clinics";
 import { routes } from "@/content/routes";
+import { team, teamMemberHref } from "@/content/team";
 import { cn } from "@/lib/cn";
 import { pageMetadata } from "@/lib/metadata";
 
 const PATH = routes.clinics;
 const { hero, map, meta } = clinicsPage;
+
+/**
+ * The practitioners at a clinic (content/team.ts → `clinicSlugs`), profile links, in the team's
+ * order with the noted ones (the doctor, at every clinic) last (content/pages/clinics.ts →
+ * card.practitioners).
+ */
+function practitionersAt(clinicSlug: string): ClinicPractitioner[] {
+  const { notes } = clinicsPage.card.practitioners;
+  const here = team
+    .filter((member) => member.clinicSlugs?.includes(clinicSlug))
+    .map((member) => ({ name: member.name, href: teamMemberHref(member.slug), note: notes[member.slug] }));
+  return [...here.filter((p) => !p.note), ...here.filter((p) => p.note)];
+}
 
 export const metadata: Metadata = pageMetadata(meta, PATH);
 
@@ -43,6 +57,7 @@ export default function ClinicsPage() {
               <ClinicCard
                 clinic={clinic}
                 copy={clinicsPage.card}
+                practitioners={clinic.status === "open" ? practitionersAt(clinic.slug) : undefined}
                 comingSoon={clinicsPage.comingSoon[clinic.slug]}
                 priorityPhoto={i < 2}
               />

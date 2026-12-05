@@ -276,9 +276,10 @@ export const treatmentPage = {
   },
 
   /**
-   * Meta description for treatments without a `detail.lead`: one-liner + price + consultation note,
-   * without the consultation note when that would pass 160 characters (search results cut it): the
-   * long one-liners of 2026-11-26 (Alberte's card texts for "Linjer og folder", "Fillox Signatur").
+   * Meta description for treatments without a `detail.lead` or `detail.metaDescription`: one-liner +
+   * price + consultation note, without the consultation note when that would pass 160 characters
+   * (search results cut it). Used by no treatment since SEO fase 2 (2026-12-05: every treatment has
+   * its own `metaDescription`); kept for a new one.
    */
   // TODO: copy review
   metaDescription: (text: string, price?: string) => {
@@ -318,9 +319,10 @@ export const treatmentPage = {
      * verbatim). It replaced "Filleren er lavet af hyaluronsyre, et stof, der findes naturligt i
      * huden, og er tilsat et lokalbedøvende middel. Resultatet ses med det samme, …" and the
      * consultation sentence below (her "Ret 'filleren' til 'filler'" and "indeholder lidocain" were
-     * about that text; the anaesthetic is in the filler FAQ's "Gør det ondt?"). The filler pages
-     * without an "Om behandlingen" of their own show it: hage, linjer og folder, tindinger, Fillox
-     * Signatur. TODO: copy review (2026-12-03, Alberte)
+     * about that text; the anaesthetic is in the filler FAQ's "Gør det ondt?"). Shown on a filler
+     * page without an "Om behandlingen" of its own: none since SEO fase 2 (2026-12-05; hage, linjer
+     * og folder, tindinger and Fillox Signatur showed it until then); kept for a new filler page.
+     * TODO: copy review (2026-12-03, Alberte)
      */
     categoryBlocks: {
       fillers: [
@@ -454,8 +456,9 @@ export const treatmentsOverview = {
   meta: {
     title: "Æstetiske behandlinger i København",
     description:
-      // "rynkebehandling" in place of "botox" (a prescription medicine), 2026-10.
-      "Se alle behandlinger hos Fillox: fillers, rynkebehandling, hudforbedring, laser hårfjerning og behandling af hårtab. Konsultation og kontrol er altid gratis.",
+      // "rynkebehandling" in place of "botox" (a prescription medicine), 2026-10. The city since SEO
+      // fase 2 (docs/SEO-FASE2-UDKAST.md, approved 2026-12-05).
+      "Æstetiske behandlinger hos Fillox i København: fillers, rynkebehandling, hudforbedring, laser hårfjerning og behandling af hårtab. Gratis konsultation.",
   },
   title: "Behandlinger",
   intro:

@@ -1,5 +1,6 @@
 import type { ImageRef, Link, Treatment, TreatmentSection } from "../types";
 import { site } from "@/config/site";
+import { formatPrice } from "@/lib/format";
 import { mainNav, treatmentCategories } from "../navigation";
 import { priceCards } from "../prices";
 import { routes } from "../routes";
@@ -62,6 +63,11 @@ if (!overviewLabel) throw new Error("fillers page: no treatments item in mainNav
 
 const heroImage: ImageRef | undefined = treatmentPage.categoryImages[FILLERS];
 if (!heroImage) throw new Error(`fillers page: no category image "${FILLERS}"`);
+
+/** "fra 999 kr": the lowest "fra" price of the category's treatments (the meta description). */
+const fillersFrom = `fra ${formatPrice(
+  Math.min(...category.treatments.map((slug) => fillerTreatment(slug).priceFrom)),
+)}`;
 
 /**
  * Alberte's nine cards: her name for the area, her text, and the treatment page it opens. In her
@@ -135,9 +141,9 @@ export const fillersPage = {
     // Search title with the city (the owner, 2026-12-03: "skriv nye titler med København"); until
     // then the H1 and its second line, "Filler hos Fillox – vi forbedrer, vi forandrer ikke".
     title: "Filler i København – læber, kindben og kæbelinje",
-    // ≤ 160 characters. TODO: copy review (2026-11-26, Alberte)
-    description:
-      "Filler hos Fillox: diskrete forbedringer, der fremhæver dine naturlige træk. Se behandlingsområderne, fra læber og kindben til kæbelinje, med priser.",
+    // SEO fase 2 (docs/SEO-FASE2-UDKAST.md, approved 2026-12-05): 120–155 characters, the city, the
+    // lowest filler price (lip filler's) and the free consultation. TODO: copy review
+    description: `Filler hos Fillox i København: diskrete forbedringer af læber, kindben, kæbelinje og flere områder med Revanesse®. Pris ${fillersFrom}. Gratis konsultation.`,
   },
 
   /** Share image: the hero photo (its link-preview crop, content/photos.ts → behandlingsrum). */
@@ -156,7 +162,8 @@ export const fillersPage = {
   hero: {
     title: "Filler hos Fillox",
     titleAccent: "vi forbedrer, vi forandrer ikke",
-    lead: "Hos Fillox arbejder vi med diskrete forbedringer, der fremhæver dine naturlige træk. Måske ønsker du at genskabe lidt fylde, fremhæve en kontur eller skabe mere balance mellem ansigtets forskellige områder. Vi tager udgangspunkt i dit ansigt og det, du ønsker at opnå.",
+    // "i København" since SEO fase 2 (approved 2026-12-05). TODO: copy review (Alberte)
+    lead: "Hos Fillox i København arbejder vi med diskrete forbedringer, der fremhæver dine naturlige træk. Måske ønsker du at genskabe lidt fylde, fremhæve en kontur eller skabe mere balance mellem ansigtets forskellige områder. Vi tager udgangspunkt i dit ansigt og det, du ønsker at opnå.",
     /**
      * The fillers category photo, as on the filler pages (the empty treatment room since
      * 2026-12-03; content/pages/treatments.ts → categoryImages).

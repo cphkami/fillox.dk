@@ -1,14 +1,20 @@
 import Link from "next/link";
 import { Photo, ResponsiveText } from "@/components/ui";
 import { buttonClasses } from "@/components/ui/Button";
+import { inlineLinkClasses } from "@/components/ui/inlineLink";
 import { site } from "@/config/site";
 import type { ClinicsPageCopy } from "@/content/pages/clinics";
 import type { Clinic } from "@/content/types";
 import { cn } from "@/lib/cn";
 
+/** A practitioner who works at the clinic: name, profile link and an optional note ("læge"). */
+export type ClinicPractitioner = { name: string; href: string; note?: string };
+
 type ClinicCardProps = {
   clinic: Clinic;
   copy: ClinicsPageCopy["card"];
+  /** "Behandlere: …" under the hours (open clinics; SEO fase 2, docs/SEO-FASE2-UDKAST.md 2.8). */
+  practitioners?: ClinicPractitioner[];
   /** Mobile wording for a coming-soon clinic (badge, note). */
   comingSoon?: ClinicsPageCopy["comingSoon"][string];
   /** Load the photo eagerly (first row on desktop). */
@@ -16,18 +22,42 @@ type ClinicCardProps = {
 };
 
 /**
+ * "Annika, Simone og Tom (læge)": the names as profile links, joined by the locale's list format
+ * (", " and " og "), each note in brackets after its link.
+ */
+function PractitionerList({ practitioners }: { practitioners: ClinicPractitioner[] }) {
+  const parts = new Intl.ListFormat(site.locale, { style: "long", type: "conjunction" }).formatToParts(
+    practitioners.map((p) => p.name),
+  );
+  let index = 0;
+  return parts.map((part, i) => {
+    if (part.type === "literal") return <span key={i}>{part.value}</span>;
+    const practitioner = practitioners[index++];
+    return (
+      <span key={i}>
+        <Link href={practitioner.href} className={inlineLinkClasses}>
+          {practitioner.name}
+        </Link>
+        {practitioner.note ? ` (${practitioner.note})` : null}
+      </span>
+    );
+  });
+}
+
+/**
  * One clinic on /klinikker (design 6kl desktop / mk mobile). The card carries
  * id="<slug>" so the header dropdown, footer and map pins can link to it.
  *
- * Desktop: photo, name, address, hours grid, transport note, "Book i <name>" +
- * "Rutevejledning →". Mobile: no photo; hours in a sand box, then the transport
- * note; two pill buttons "Book her" / "Rutevejledning".
+ * Desktop: photo, name, address, hours grid, the practitioners ("Behandlere: …", profile
+ * links; SEO fase 2), transport note, "Book i <name>" + "Rutevejledning →". Mobile: no
+ * photo; hours in a sand box, then the practitioners and the transport note; two pill
+ * buttons "Book her" / "Rutevejledning".
  *
  * Between 768 and 1024px the button reads "Book her" (as on mobile), so the button
  * and the directions link fit on one line in every card and neighbouring cards'
  * action rows line up.
  */
-export function ClinicCard({ clinic, copy, comingSoon, priorityPhoto }: ClinicCardProps) {
+export function ClinicCard({ clinic, copy, practitioners, comingSoon, priorityPhoto }: ClinicCardProps) {
   const soon = clinic.status === "coming-soon";
   const titleId = `${clinic.slug}-title`;
 
@@ -127,6 +157,21 @@ export function ClinicCard({ clinic, copy, comingSoon, priorityPhoto }: ClinicCa
                 </div>
               ) : null}
             </div>
+
+            {/* Who works here (SEO fase 2): the names link to the profiles; inline links in running text,
+                so no 44px hit area (WCAG 2.5.8 inline exception), as the word links in the
+                treatment texts. Above the transport note, the card's text size and colour. */}
+            {practitioners?.length ? (
+              <p
+                className={cn(
+                  "text-small leading-[1.6] text-pretty text-muted xl:max-w-[64ch]",
+                  clinic.note ? "md:mb-3 xl:mb-fluid-12" : "md:mb-6 xl:mb-fluid-24",
+                )}
+              >
+                <span className="font-semibold text-ink">{copy.practitioners.label}: </span>
+                <PractitionerList practitioners={practitioners} />
+              </p>
+            ) : null}
 
             {/* Transport / parking note. Not drawn in mk, shown on mobile too: it is what people
                 heading to a clinic need. From 1280px capped at 64ch (≈ 563px at 14px, the same

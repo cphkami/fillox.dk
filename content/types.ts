@@ -359,7 +359,7 @@ export type Treatment = {
     pricesIntro?: string;
     faq?: FaqItem[];
     /**
-     * `faq` is shared with other pages (content/treatments.ts → sharedFillerFaq): shown, but not
+     * `faq` repeats another page's word for word (the men's pages since SEO fase 2): shown, but not
      * marked up as FAQPage, which would be the same on each of them.
      */
     faqShared?: true;

@@ -11,8 +11,8 @@ import type { TreatmentView } from "./treatmentView";
  * long-form page's parent → /behandlinger/rynkebehandling); otherwise it is an anchor on the overview
  * (/behandlinger#hudforbedring), which search engines treat as the overview URL itself. The shared fallback FAQ is not
  * marked up (it would be the same FAQPage on every page without its own FAQ), nor an FAQ shared by
- * several pages (`detail.faqShared`, the filler pages hage, tindinger, linjer og folder and Fillox
- * Signatur).
+ * several pages (`detail.faqShared`: the men's pages, which repeat Kæbelinje's, PRF hår's and
+ * Laser hårfjerning's answers).
  */
 export function TreatmentJsonLd({ view }: { view: TreatmentView }) {
   const url = absoluteUrl(view.path);

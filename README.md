@@ -551,6 +551,20 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       fejler, hvis et af de to billeder sættes på en anden side (håndspejlsbilledet må siden
       3/12-2026 også stå på forsidens lip filler-kort).
     - [ ] Bekræft, at de to klienters samtykke dækker hjemmesiden (deres ansigter ses).
+  - **Før/efter på Fillox Signatur (5/12-2026)** (du: "Her har vi en signatur behandling af fillox"):
+    ét par forfra (`public/images/resultater/ansigtskonturering-1-*`), kun beskåret til samme
+    udsnit, øjnene samme sted. Du sendte efter-billedet først; rækkefølgen følger det, man kan se
+    (flade kinder og dybere huler før; fylde over kindbenene og røde stiksteder efter). Teksten over
+    siger, at efter-billedet er taget lige efter behandlingen, og at det endelige resultat ses efter
+    cirka en uge.
+    - [ ] Bekræft i journalen: samme klient, i den rækkefølge; skriftligt samtykke, der dækker
+          hjemmesiden.
+    - **Kæbelinje-parret i profil** ("Og endnu en flot kæbelinje") er par nr. 2 på Kæbelinje og
+      Kæbelinje for mænd (`kaebelinje-2-*`). Efter-billedet er redigeret med Apples "Clean Up" (det
+      står i filen; det fjernede ser ud til at være på væggen, uden for udsnittet); du sagde god for
+      det ("Yes"). Før-billedet var taget tættere på, så det er gjort lidt mindre (samme mål på
+      ansigtet), ellers kun beskåret. Teksten over parrene siger nu, at nogle efter-billeder er
+      taget lige efter behandlingen.
   - **Før/efter på Tear trough og Næsekorrektion (5/12-2026)** (du sendte seks billeder: "Tear
     trough og næser"). Tear trough har to par forfra og Næsekorrektion fire par i profil
     (`public/images/resultater/tear-trough-1/2-*` og `naese-1…4-*`), i den rækkefølge, du sendte
@@ -579,6 +593,27 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
           nye favicon hurtigere i Google (står også under "Google Search Console" øverst).
     - I din egen browser: åbn `https://fillox.dk/favicon.ico` og genindlæs, eller ryd historik/cache
       for fillox.dk.
+  - **SEO fase 2: tekster (5/12-2026)** (du: "OK TIL DET HELE PUSH" til `docs/SEO-FASE2-UDKAST.md`).
+    Alt i udkastet er lagt ind, også de tal, der stod med [skal bekræftes]:
+    - Overskrifter med anden linje på 14 sider ("Kindben – filler i kindbenene", "PRF hår – behandling
+      ved hårtab" …); "Laser hårfjerning for mænd" i en lidt mindre størrelse, så den ikke fylder fire
+      linjer. Titlen i Google siger det samme som overskriften på PRF hud, PRF hår og PolyPhil Hair.
+    - "hos Fillox i København" i første linje på de mest søgte sider og en ny beskrivelse i Google på
+      alle behandlingssider (med pris fra prislisten, undtagen på de to rynkesider).
+    - Egen tekst og egne FAQ'er på Hage, Tindinger, Linjer og folder og Fillox Signatur; listen "Sådan
+      foregår det" og Revanesse®-spørgsmålet står der stadig. Holdbarheden står nu i deres FAQ
+      (hage og tindinger 9–12 mdr., linjer og folder 4–6, Fillox Signatur 6–12).
+    - PRF hud har egne svar, hvor den gentog PRF hår; et afsnit kun for mænd på Kæbelinje for mænd og
+      Hårtab for mænd; fire nye laser-FAQ'er, og "Er resultatet permanent?" hedder nu "Hvor længe
+      holder resultatet?".
+    - Klinikkortene på `/klinikker` viser "Behandlere: …" med links til profilerne.
+    - [ ] **Udeladt, til I bekræfter:** "uden nåle" på Signatur ansigtsbehandling (siden siger 1–3
+          dages restitution). Kortteksten begynder nu med "Ansigtsbehandling".
+    - [ ] **Venter på jer:** linket til Styrelsen for Patientsikkerhed (skjoldet i footeren og Toms
+          profil: send linket fra QR-koden og til Toms eget opslag) og linjen "Fagligt gennemgået af
+          Tom Haugland, ansvarlig læge" på de artikler, Tom har læst.
+    - [ ] Alberte bør læse de nye behandlingstekster og laser-svarene (forberedelse, hårfarve,
+          graviditet). Ret gerne direkte; de står i `content/treatments.ts` (søg efter "SEO fase 2").
   - **SEO: interne links, fase 1 (5/12-2026)** (du: "derefter skal vi arbejde på seo optimere hele
     website, intern linkbuilding mm"). Gennemgang af hele sitet og plan i `docs/SEO-PLAN.md`
     (score ca. 72/100; svagest: interne links, overskrifter og indhold). Lavet nu, uden ny tekst ud
@@ -605,7 +640,7 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       sider, der linker til dem inde fra teksten, er cirka fordoblet.
     - [ ] Godkend overskriften "Se også · Relaterede behandlinger" og de tre kort pr. side (listen
           står i `content/treatments.ts` → `relatedTreatmentSlugs`; sig til, hvis et kort skal byttes).
-    - Næste: fase 2 i `docs/SEO-PLAN.md` (overskrifter og tekster, I skal godkende).
+    - Fase 2 (overskrifter og tekster) er lavet, se ovenfor.
   - **Kan Google og AI-tjenester læse sitet? Og `/llms.txt` (5/12-2026)** (du: "kan siden crawles af
     google osv nu? og skal vi have en llm side?"). Ny fil `https://fillox.dk/llms.txt`: et kort,
     tekstbaseret kort over sitet til AI-assistenter (formatet fra llmstxt.org): sider med deres egne
@@ -728,8 +763,9 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
           prisliste.
     - [ ] **Dit valg:** Behandlingssidernes anden knap øverst, "Gratis konsultation", går til samme
           kalender som "Book tid". Skal den hellere være "Se priser" (som på forsiden)?
-    - [ ] **Dit valg:** Seks fillersider har kun området som overskrift ("Kindben", "Hage" …).
+    - [x] **Dit valg:** Seks fillersider har kun området som overskrift ("Kindben", "Hage" …).
           Skal de hedde fx "Kindben – filler i kindbenene", som Tear trough og Fillox Signatur?
+          Ja: SEO fase 2 (5/12-2026).
     - [ ] **Dit valg:** "Ny hos Fillox?" er den længste side på mobilen (ca. dobbelt så meget tekst
           som Om os). Skal den kortes ned (fx kun første afsnit i hvert kort på mobilen, og ét
           afsnit om konsultationen i stedet for to)?
@@ -765,7 +801,8 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
         nasolabiale linjer og marionetlinjer på fillox.dk).
       - Fillox Signatur: ca. 50 min · ca. 6–12 mdr · 3–5 dage (fra den gamle side om
         ansigtskonturering: "Hævelse er almindelig i ca. 3-5 dage").
-      - [ ] **Forslag, bekræft:** Hage og Tindinger: ca. 30 min · ca. 9–12 mdr · stort set ingen
+      - [x] **Forslag, bekræft:** (Hage og Tindinger godkendt med SEO fase 2, 5/12-2026; PolyPhil Hair
+            står stadig åben) Hage og Tindinger: ca. 30 min · ca. 9–12 mdr · stort set ingen
             (tiden som kæbelinje; Alberte: "I områder som kindben og kæbelinje holder det ofte
             9–12 måneder"). PolyPhil Hair: 30–40 min · 4 behandlinger · stort set ingen (de 4 fra
             prislisten; tiden og restitutionen er PRF hårs, men PRF tager også blod, så PolyPhil er
@@ -2899,15 +2936,17 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
 - [ ] **Lip filler-FAQ'en** har to spørgsmål om opløsning lige efter hinanden: "Kan filler opløses
       igen?" (ja, og prisen pr. område) og hendes "Hvorfor vælger nogle at få opløst læbefiller?".
       Skal prisen ind i hendes svar, så der kun er ét spørgsmål?
-- [ ] **Holdbarhed** for hage, tindinger, linjer og folder og Fillox Signatur (de har intet "Hvor
+- [x] **Holdbarhed** for hage, tindinger, linjer og folder og Fillox Signatur (godkendt med SEO
+      fase 2, 5/12-2026: 9–12, 9–12, 4–6 og 6–12 mdr. i deres FAQ; spørgsmålet om tear trough og
+      næsekorrektion nedenfor står åbent) (de havde intet "Hvor
       længe holder filler?" i dag; faktakortene viser siden 3/12-2026 holdbarhed: Linjer og folder
       og Fillox Signatur fra det gamle site, Hage og Tindinger et forslag, se "Sundhed+-side og ens
       faktakort"). Tear trough og næsekorrektion: er ca. 6–12 måneder rigtigt? Deres
       FAQ-svar er vores ("Under øjnene holder resultatet cirka 6–12 måneder.", "Ved næsekorrektion
       holder resultatet cirka 6–12 måneder.", fra sidernes fakta).
-- [ ] **De tre nye sider** har hendes korttekst, sidens fælles fillertekst og -FAQ og (siden
-      3/12-2026) faktakort med behandlingstid (Linjer og folder og Fillox Signatur fra det gamle
-      site, Tindinger et forslag): hvem der udfører behandlingen, og egne spørgsmål mangler.
+- [ ] **De tre nye sider** har hendes korttekst, (siden 3/12-2026) faktakort med behandlingstid og
+      (siden SEO fase 2, 5/12-2026) egen tekst og egne spørgsmål. Mangler stadig: hvem der udfører
+      behandlingen.
 - [ ] **To "Signatur"-behandlinger**: "Fillox Signatur" (ansigtskonturering) og "Signatur
       ansigtsbehandling" (Dr. Dennis Gross; på `/priser` "Signatur · Dr. Dennis Gross"). Siden hedder
       derfor "Fillox Signatur – ansigtskonturering". Skal en af dem omdøbes?

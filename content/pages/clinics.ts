@@ -117,6 +117,17 @@ export const clinicsPage = {
     directionsContext: (clinicName: string) => ` til ${clinicName} (åbner Google Maps i en ny fane)`,
     // TODO: copy review (screen-reader-only heading; not in the design)
     hoursLabel: "Åbningstider",
+    /**
+     * "Behandlere: Annika, Simone og Tom (læge)" on each open clinic's card, the names linked to the
+     * profiles, from content/team.ts (`worksAt` → `clinicSlugs`, the profiles' own source). SEO fase
+     * 2, plan item 2.8 (docs/SEO-FASE2-UDKAST.md, approved 2026-12-05; the label "Behandlere" as the
+     * final read proposed). A member with a note (the doctor, at every clinic) comes last, as in the
+     * drafts. TODO: copy review
+     */
+    practitioners: {
+      label: "Behandlere",
+      notes: { tom: "læge" } as Partial<Record<string, string>>,
+    },
     /** Mobile writes the days out in full (mk). Keyed by `Clinic.hours[].days`. */
     daysLong: {
       "Man–fre": "Mandag–fredag",

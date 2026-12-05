@@ -833,7 +833,9 @@ const members: TeamRosterMember[] = [
           // one-liner since 2026-11-28, as on Annika's profile: the design's text named Profhilo (a
           // treatment of its own, from 2.499 kr) and promised "strammere hud".
           treatmentOffer("skinbooster"),
-          treatmentOffer("signatur-ansigtsbehandling", { description: "Peeling, maske og LED med Dr. Dennis\u00a0Gross." }),
+          // The page's own card text since SEO fase 2 (2.9: "Ansigtsbehandling" first, so it is not
+          // mistaken for the filler package Fillox Signatur).
+          treatmentOffer("signatur-ansigtsbehandling"),
           treatmentOffer("prf-hud"),
           // Lip filler and fillers: her reviews; rynkebehandling: the owner (see the comment at
           // `clinicSlugs`). Lip filler links to its page, whose "Din behandler" stays Annika (set on
