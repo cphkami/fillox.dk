@@ -95,7 +95,8 @@ function heroSizes(image: ImageRef, longform: boolean): string {
 export type TreatmentHeroView = Pick<
   TreatmentView,
   "hero" | "heading" | "headingAccent" | "headingSize" | "overviewLink" | "category" | "title" | "longform"
->;
+> &
+  Partial<Pick<TreatmentView, "bookingClosed">>;
 
 export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
   const { hero } = view;
@@ -170,6 +171,15 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
             <ResponsiveText mobile={hero.mobileLead} desktop={hero.lead} />
           </p>
 
+          {/* A treatment that takes no bookings yet (laser, 2026-12-06): its note right under the lead,
+              in a white box as wide as the fact tiles below it (Alberte: "Øverst på siden … skal det fortsat stå
+              tydeligt"), before the photo on phones; no buttons further down. */}
+          {view.bookingClosed && hero.note ? (
+            <p className="order-3 rounded-[18px] bg-white px-4 py-3.5 text-[15px] leading-[1.6] font-semibold text-pretty text-heading max-md:shadow-card md:mb-[30px] md:rounded-2xl md:p-[18px] md:text-body xl:mb-fluid-30 xl:p-fluid-18">
+              {hero.note}
+            </p>
+          ) : null}
+
           {hasIntro ? (
             // The hero intro's one style (ARCHITECTURE → "Like for like"): the paragraphs after the
             // lead are the lead's size, colour and 44ch measure, 12 → 16px apart (the lead's own
@@ -180,7 +190,8 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
           ) : null}
 
           {hero.facts.length ? (
-            <dl className="order-5 grid grid-cols-2 gap-2 md:mb-[30px] md:gap-2.5 xl:mb-fluid-30">
+            // `md:last:mb-0`: the last item of the column when there are no buttons (bookingClosed).
+            <dl className="order-5 grid grid-cols-2 gap-2 md:mb-[30px] md:gap-2.5 md:last:mb-0 xl:mb-fluid-30">
               {hero.facts.map((fact) => (
                 // Below 768px a free-standing white card (18px, as the profiles' fact rows); from
                 // 768px a nested shape inside the sand panel (16px). Below 340px the side padding
@@ -244,8 +255,8 @@ export function TreatmentHero({ view }: { view: TreatmentHeroView }) {
               ) : null}
             </div>
           ) : null}
-          {/* A line under the buttons (the laser pages until online laser booking opens). */}
-          {hero.note ? (
+          {/* A line under the buttons (a page that takes bookings; see the box above for one that does not). */}
+          {hero.note && !view.bookingClosed ? (
             <p className="order-6 text-small leading-[1.6] font-semibold text-pretty text-heading md:mt-4">{hero.note}</p>
           ) : null}
         </div>

@@ -324,6 +324,7 @@ function treatmentOffer(slug: string, overrides: Partial<Pick<TeamOffer, "name" 
     description: treatment.short,
     price: { kind: "amount", amount: treatment.priceFrom, from: new Set(amounts).size > 1 },
     treatmentSlug: slug,
+    ...(treatment.detail?.bookingClosed ? { bookingClosed: true as const } : {}),
     ...overrides,
   };
 }
@@ -397,7 +398,7 @@ const fillersInGeneral: TeamOffer = {
  * fillers without an area, rynkebehandling under the hub's name (`wrinkleOffer`, never the product
  * name), skinbooster and microneedling with their pages' own one-liners, then the free
  * consultation and follow-up. Six cards: two rows of three. Laser is not here until the owner
- * says it has come ("når det kommer"; online booking of laser opens 2027-01-01, README). The linked cards change no page's "Din behandler": skinbooster names Annika
+ * says it has come ("når det kommer"; laser takes no bookings until Fillox's registration for it is in place, README). The linked cards change no page's "Din behandler": skinbooster names Annika
  * on the page, Alberte comes first for microneedling, and the rynkebehandling hub shows nobody.
  */
 const newNurseOffers = (name: string): TeamOffer[] => [
@@ -415,6 +416,9 @@ const offersCopy = (name: string) => ({
   title: `Det tilbyder ${name} dig`,
   ctaLabel: `Book hos ${name}`,
   ctaLabelShort: "Book",
+  // On the laser card while laser takes no bookings (2026-12-06; content/prices.ts →
+  // laserOnlineBookingNote). TODO: copy review
+  closedLabel: "Kan ikke bookes endnu",
 });
 
 /** In-page link from the hero to the offers section (practitionerPage.offersId). */
@@ -807,8 +811,11 @@ const members: TeamRosterMember[] = [
           },
           {
             title: "Jeg følger op",
-            text: "Du får altid en gratis kontrol, og du kan skrive til mig, hvis du har spørgsmål bagefter.",
-            textShort: "Du får altid en gratis kontrol bagefter.",
+            // Since 2026-12-06 her own rule: no kontrol after skin treatments unless agreed ("generelt
+            // ved hudbehandlinger … tilbyder vi oftes ikke kontroller"); was "Du får altid en gratis
+            // kontrol, …" / "Du får altid en gratis kontrol bagefter.". TODO: copy review (Alberte)
+            text: "Efter fillers og rynkebehandling får du en gratis kontrol, og du kan altid skrive til mig, hvis du har spørgsmål bagefter.",
+            textShort: "Efter fillers og rynkebehandling får du en gratis kontrol.",
           },
         ],
       },

@@ -235,9 +235,11 @@ export function PriceSection({ prices }: { prices: NonNullable<TreatmentView["pr
                 {prices.note}
               </p>
             ) : null}
-            <ButtonLink href={prices.cta.href} size="md" className={cn("max-md:hidden", priceOrNote && "mt-7")}>
-              {prices.cta.label}
-            </ButtonLink>
+            {prices.cta ? (
+              <ButtonLink href={prices.cta.href} size="md" className={cn("max-md:hidden", priceOrNote && "mt-7")}>
+                {prices.cta.label}
+              </ButtonLink>
+            ) : null}
           </div>
         </div>
 

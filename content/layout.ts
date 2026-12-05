@@ -279,7 +279,7 @@ export const layoutCopy = {
      */
     // TODO: copy review (2026-11-26)
     ageNote: "Vi udfører kun kosmetiske behandlinger på personer, der er fyldt 18 år.",
-    /** Under the age note: the owner's laser line from the live /priser (content/prices.ts; remove 2027-01-01). */
+    /** Under the age note: Alberte's laser line (content/prices.ts; until the laser registration is in place). */
     laserNote: laserOnlineBookingNote,
     /**
      * Above the calendar when a clinic or practitioner link brought the visitor here

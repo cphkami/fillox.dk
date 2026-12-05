@@ -389,7 +389,8 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
 
 - [ ] **Første uge** (os): testbooking i tre browsere og CSP'en slået helt til, billedernes cache,
       de gamle Netlify-formularer slettet. → "Efter lancering".
-- [ ] **1/1-2027** (os): fjern linjen om online booking af laser. → "Efter lancering".
+- [ ] **Når registreringen af laser hos Styrelsen for Patientsikkerhed er på plads** (os): åbn for
+      laser-booking. → "Efter lancering" (ikke længere en dato; Alberte 6/12-2026).
 - [ ] **Åbne spørgsmål** (ejeren, Alberte, Tom): tekster, fotos, jura og resten af listen nedenfor;
       intet af det stopper lanceringen.
 
@@ -399,8 +400,10 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
   1/1-2027. Det står nu også på det nye site, kort: "Online booking af laser hårfjerning åbner 1.
   januar 2027." under laserkortet på `/priser`, i priskortet på Laser hårfjerning og Laser for mænd,
   i laserpakkerne på `/behandlinger/for-maend` og under introen på `/booking` (`content/prices.ts` →
-  `laserOnlineBookingNote`; fjernes 1/1-2027). Siden 4/12-2026 står den også lige under knapperne
-  øverst på Laser hårfjerning og Laser for mænd.
+  `laserOnlineBookingNote`). Siden 4/12-2026 stod den også lige under knapperne øverst på Laser
+  hårfjerning og Laser for mænd. Siden 6/12-2026 er teksten Albertes ("Fillox tilbyder endnu ikke
+  laserhårfjerning …"), og laser kan slet ikke bookes, før registreringen er på plads (se "Albertes
+  svar (6/12-2026)").
 - **Klinik i Gecko**: efter "Book i Fillox Østerbro" (og de andre klinikker) og "Book tid hos …"
   skriver `/booking` over kalenderen, hvilken klinik man skal vælge, fx "Vælg Fillox Østerbro under
   “Dit behandlingssted” i kalenderen." (se "Booking via Gecko").
@@ -592,6 +595,37 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
           nye favicon hurtigere i Google (står også under "Google Search Console" øverst).
     - I din egen browser: åbn `https://fillox.dk/favicon.ico` og genindlæs, eller ryd historik/cache
       for fillox.dk.
+  - **Albertes svar (6/12-2026)** (videresendt af dig), lagt ind:
+    - **Laser:** Fillox tilbyder endnu ikke laserhårfjerning. Hendes tekst står nu øverst på de to
+      laser-sider i en tydelig boks, under laserkortet på `/priser`, ved laser på siden for mænd, på
+      laser-kortet på "Ny hos Fillox?" og på `/booking`. Alle "Book"-knapper er væk fra laser-siderne
+      (top, behandler, priser, bookingbåndet, mobilens bookbar) og fra laser-kortet på "Ny hos
+      Fillox?", og laser på behandlerprofilerne siger "Kan ikke bookes endnu".
+      Hendes tekster: "Fire grunde til at overveje laserhårfjerning", forberedelse, ny
+      "Hvordan plejer jeg huden efter behandlingen?", "Passer laserhårfjerning til alle?" (med hendes
+      svar: virker ikke på lyst, gråt, hvidt eller rødt hår; ingen gravide eller ammende) og
+      "laserens indstillinger". Når registreringen er på plads: sæt `laserOnlineBookingNote` til
+      `undefined` i `content/prices.ts` og fjern `bookingClosed` fra de to laser-sider.
+    - **Face Contouring med filler** er det nye navn på 4 ml-behandlingen (samme adresse,
+      `/behandlinger/ansigtskonturering`), med hendes tekst (hvad den ikke omfatter), uden fast
+      holdbarhed. Prislisten siger "Face Contouring · 4 ml".
+    - **Dr. Dennis Gross Signaturbehandling** er det nye navn på ansigtsbehandlingen, med hendes
+      beskrivelse ("uden nåle eller injektioner").
+    - **PRF hud:** hendes svar om, hvornår man ser resultatet (tre behandlinger med ca. fire ugers
+      mellemrum), "langvarigt resultat" og 1–2 vedligeholdelsesbehandlinger om året i stedet for
+      6–12 mdr., og Ipren og andre antiinflammatoriske præparater under "Hvad skal jeg undgå
+      bagefter?" (også på PRF hår).
+    - **Hudbehandlinger** (skinbooster, Profhilo, microneedling, PRF hud, Dr. Dennis Gross): ingen
+      "Kontrol efter behandling" i prisboksen længere, men "Konsultationen er altid gratis".
+    - **Hage:** hendes svar om Tom og specialisttillægget. **Linjer og folder:** 6–9 mdr.
+      **Kæbelinje for mænd:** afsnittet handler nu om dine træk, de maskuline træk, bredde, en
+      skarpere kæbelinje og asymmetri.
+    - [ ] **Tindinger:** holdbarheden (9–12 mdr.) afventer Annika.
+    - [ ] **Mesoterapi** på PRF hår og Hårtab for mænd: Alberte skriver "Vi benytter ikke mesoterapi
+          (Annika??)". Står stadig på siderne, til Annika har svaret.
+    - [ ] **Fillox Signatur** som eget skræddersyet forløb (fx rynkebehandling, filler og
+          microneedling i kombination): skal den have sin egen side nu? Der er ingen side med det navn
+          lige nu.
   - **SEO fase 2: tekster (5/12-2026)** (du: "OK TIL DET HELE PUSH" til `docs/SEO-FASE2-UDKAST.md`).
     Alt i udkastet er lagt ind, også de tal, der stod med [skal bekræftes]:
     - Overskrifter med anden linje på 14 sider ("Kindben – filler i kindbenene", "PRF hår – behandling
@@ -758,9 +792,9 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       fra, som billedteksten nævner), én fælles afstand fra H1 til intro på alle sider (designet har
       forskellige), Kæbelinjes intro (bygget på Albertes tekst) og et link til "Ny hos Fillox?" i
       menuens "I tvivl om, hvad du skal vælge?" (panelets højde er fast).
-    - [ ] **Dit valg:** Laser før 1/1-2027: alle "Book"-knapper på lasersiderne går til kalenderen,
-          hvor laser ikke kan bookes endnu. Skal de i stedet pege på telefonen (35 10 00 50) eller
-          en gratis konsultation?
+    - [x] **Dit valg:** Laser før 1/1-2027: alle "Book"-knapper på lasersiderne går til kalenderen,
+          hvor laser ikke kan bookes endnu. Besvaret af Alberte 6/12-2026: alle "Book"-knapper til
+          laser er fjernet, til registreringen er på plads (se "Albertes svar (6/12-2026)").
     - [ ] **Dit valg:** Hvem holder konsultationen før tear trough og næsekorrektion (Tom eller en
           sygeplejerske, og er den gratis)? Indtil da står der ingen konsultationslinje i deres
           prisliste.
@@ -2125,8 +2159,8 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         områdets laveste listepris: Fillers fra 999 kr (= Lip filler 0,3 ml), Skinbooster fra
         1.499 kr (= Ejal40) og Rynkebehandling fra 799 kr. Laver de ikke netop den behandling,
         skal prisen på kortet rettes.
-  - [ ] **Laser** kommer på deres profiler, når I siger til (du: "når det kommer"; online booking
-        af laser åbner 1/1-2027).
+  - [ ] **Laser** kommer på deres profiler, når I siger til (du: "når det kommer"; laser kan ikke
+        bookes, før registreringen hos Styrelsen for Patientsikkerhed er på plads).
   - [x] **Deres tekster**: Frederikkes kom 2/12-2026 og Simones 3/12-2026 (se "Rettet 2/12-2026
         (Albertes rettelser)" → "Frederikkes tekst" og "Simones tekst"). De står ordret som
         kommentar ved hver post i `content/team.ts`.
@@ -2950,7 +2984,8 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
 - [ ] **De tre nye sider** har hendes korttekst, (siden 3/12-2026) faktakort med behandlingstid og
       (siden SEO fase 2, 5/12-2026) egen tekst og egne spørgsmål. Mangler stadig: hvem der udfører
       behandlingen.
-- [ ] **To "Signatur"-behandlinger**: "Fillox Signatur" (ansigtskonturering) og "Signatur
+- [x] **To "Signatur"-behandlinger** (besvaret af Alberte 6/12-2026: "Face Contouring med filler" og
+      "Dr. Dennis Gross Signaturbehandling"; se "Albertes svar (6/12-2026)"): "Fillox Signatur" (ansigtskonturering) og "Signatur
       ansigtsbehandling" (Dr. Dennis Gross; på `/priser` "Signatur · Dr. Dennis Gross"). Siden hedder
       derfor "Fillox Signatur – ansigtskonturering". Skal en af dem omdøbes?
 - [ ] **Billedteksten "Hage og læber"** på før/efter-parret (fra jeres komposit): blev læberne også
@@ -3060,10 +3095,12 @@ komma- og grammatikfejl er rettet, se "Godkend vores tekster"); det, vi selv har
       måneder efter lanceringen.
 - [ ] **Hastighed i praksis**: se feltdata (Core Web Vitals) for fillox.dk i PageSpeed Insights ca.
       28 dage efter lanceringen.
-- [ ] **Linjen om laser-booking** (1/1-2027): sæt `laserOnlineBookingNote` i `content/prices.ts` til
-      `undefined`, så forsvinder "Online booking af laser hårfjerning åbner 1. januar 2027." fra
-      `/priser`, de to laser-sider, laserpakkerne på `/behandlinger/for-maend` og `/booking` (åbner
-      Gecko laser før, så gør det samme dag).
+- [ ] **Åbn for laser** (når registreringen hos Styrelsen for Patientsikkerhed er på plads; Alberte
+      6/12-2026, ikke længere 1/1-2027): sæt `laserOnlineBookingNote` i `content/prices.ts` til
+      `undefined` OG fjern `bookingClosed: true` fra Laser hårfjerning og Laser for mænd i
+      `content/treatments.ts`. Så forsvinder "Fillox tilbyder endnu ikke laserhårfjerning …" fra de to
+      laser-sider, `/priser`, siden for mænd, "Ny hos Fillox?" og `/booking`, og "Book"-knapperne
+      kommer tilbage (også på behandlernes laser-kort). Åbn laser i Gecko samme dag.
 - [x] **Billedernes cache** (rettet 3/12-2026: `netlify.toml` → `/images/*` og `/brand/*`): billeder i `public/` og fra `/_next/image` får
       `cache-control: public,max-age=0,must-revalidate` på Netlify, så browseren spørger igen ved hvert
       besøg (ca. 15 kald på forsiden). Tilføj i `netlify.toml` `[[headers]]` for `/images/*` og

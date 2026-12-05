@@ -116,8 +116,10 @@ const areaCards: { slug: string; title: string; text: string }[] = [
   },
   {
     slug: "ansigtskonturering",
-    title: "Fillox Signatur",
-    text: "Ansigtskonturering med en individuel plan, hvor vi ser på flere områder i sammenhæng og diskret genskaber volumen og fremhæver konturer.",
+    // "Face Contouring med filler" and Alberte's description since 2026-12-06 (was "Fillox Signatur",
+    // "Ansigtskonturering med en individuel plan, …"; content/treatments.ts).
+    title: "Face Contouring med filler",
+    text: "En injektionsbehandling med 4\u00a0ml filler med fokus på at fremhæve ansigtets konturer og skabe balance mellem ansigtstrækkene.",
   },
 ];
 

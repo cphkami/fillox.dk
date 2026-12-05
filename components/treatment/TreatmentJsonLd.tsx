@@ -29,7 +29,8 @@ export function TreatmentJsonLd({ view }: { view: TreatmentView }) {
       url,
       image: absoluteUrl(view.hero.image.src),
       provider: { "@id": ORGANIZATION_ID },
-      ...(priceFrom !== undefined
+      // No Offer while the treatment takes no bookings (`detail.bookingClosed`: laser, 2026-12-06).
+      ...(priceFrom !== undefined && !view.bookingClosed
         ? {
             offers: {
               "@type": "Offer",

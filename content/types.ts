@@ -256,6 +256,11 @@ export type Treatment = {
   /** Name in the mobile menu level 2 when it differs (design mm3), e.g. "Hårtab for mænd (PRF)". */
   mobileMenuName?: string;
   /**
+   * A shorter name for the mobile book bar, where the long one would take two lines beside "Book
+   * tid" (e.g. "Signaturbehandling" for "Dr. Dennis Gross Signaturbehandling").
+   */
+  bookBarName?: string;
+  /**
    * Search/share title (before " · Fillox") when it should say more than the page title: since
    * 2026-12-03 every treatment has one with the city (the owner: "skriv nye titler med København"),
    * e.g. "Filler i hagen i København". Keep the full title ≤ 60 characters; never a product name
@@ -318,7 +323,10 @@ export type Treatment = {
     primaryCta?: Link;
     /** Secondary hero CTA next to "Book tid", e.g. "Gratis konsultation" (on a long-form page only when set). */
     secondaryCta?: Link;
-    /** A line under the hero's buttons, e.g. the laser pages' "Online booking af laser … åbner …". */
+    /**
+     * A line under the hero's buttons; on a page with `bookingClosed` a box under the lead instead
+     * (the laser pages: "Fillox tilbyder endnu ikke laserhårfjerning …", content/prices.ts).
+     */
     heroNote?: string;
     /** Accessible name of the hero's jump links to the section items that have an `id` (long-form pages). */
     jumpLabel?: string;
@@ -374,6 +382,15 @@ export type Treatment = {
      * texts and prices are the treatments' own. check:market rule 26 checks the sets.
      */
     relatedTreatmentSlugs?: string[];
+    /**
+     * No booking yet: the page shows no "Book" anywhere (hero buttons, the practitioner's and the
+     * price card's buttons, the closing band, the mobile book bar) and no Offer in its structured
+     * data; `heroNote` says why. Laser hårfjerning and Laser for mænd since 2026-12-06 (Alberte:
+     * "Fillox tilbyder endnu ikke laserhårfjerning … Fjern derfor opfordringer til at booke
+     * laserbehandling, indtil registreringen er på plads"). The practitioners' offer cards follow it
+     * (content/team.ts → `treatmentOffer`).
+     */
+    bookingClosed?: true;
     /** Text under "Klar til at booke?" in the closing booking band. */
     bookingText?: string;
     /** Mobile copy overrides (design `mb`). */
@@ -421,6 +438,8 @@ export type TeamOffer = {
    * internal links from the profiles). Ignored when `treatmentSlug` is set.
    */
   href?: string;
+  /** The treatment takes no bookings yet (`detail.bookingClosed`): the card has no "Book" button. */
+  bookingClosed?: true;
 };
 
 /** Full practitioner profile for /behandlere/[slug] (design 6alb / ma). */
@@ -447,6 +466,8 @@ export type TeamProfile = {
     ctaLabel: string;
     /** Button label on mobile, e.g. "Book". */
     ctaLabelShort?: string;
+    /** In place of the button on a card whose treatment takes no bookings yet (`TeamOffer.bookingClosed`). */
+    closedLabel?: string;
     items: TeamOffer[];
     /**
      * A line under the cards, at every width, about all their prices (Tom: the doctor's

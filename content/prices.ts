@@ -46,11 +46,18 @@ export type PriceCard = {
  * Jan 2027."), shortened. Under the laser card on /priser, in the price card of the two laser pages
  * (content/treatments.ts → pricesIntro), in the laser packages on /behandlinger/for-maend
  * (content/pages/men.ts → laserPackages.intro), under the /booking intro (content/layout.ts →
- * booking.laserNote) and under the hero buttons of the two laser pages (content/treatments.ts →
- * detail.heroNote, since 2026-12-04). On 2027-01-01 set it to `undefined`: every place then drops it (README →
- * "Efter lancering"). The date never breaks inside (no-break spaces; at 390px "1." ended a line).
+ * booking.laserNote), in the hero of the two laser pages (content/treatments.ts → detail.heroNote:
+ * under the buttons from 2026-12-04, a box under the lead since 2026-12-06), and since 2026-12-06 in
+ * the laser row on /behandlinger/for-maend and the laser card on /ny-hos-fillox. Since 2026-12-06 Alberte's text (forwarded by the owner, verbatim:
+ * "Øverst på siden under laser skal det fortsat stå tydeligt: Fillox tilbyder endnu ikke
+ * laserhårfjerning. Vi åbner først for behandling og booking, når den nødvendige registrering hos
+ * Styrelsen for Patientsikkerhed er på plads."), and the laser pages take no bookings
+ * (`detail.bookingClosed`). Was "Online booking af laser hårfjerning åbner 1. januar 2027.". When
+ * the registration is in place, set it to `undefined` and remove `bookingClosed` from the two laser
+ * pages: every place then drops it (README → "Efter lancering").
  */
-export const laserOnlineBookingNote: string | undefined = "Online booking af laser hårfjerning åbner 1.\u00a0januar\u00a02027.";
+export const laserOnlineBookingNote: string | undefined =
+  "Fillox tilbyder endnu ikke laserhårfjerning. Vi åbner først for behandling og booking, når den nødvendige registrering hos Styrelsen for Patientsikkerhed er på plads.";
 
 /** `text` followed by the laser booking line while there is one. */
 export const withLaserBookingNote = (text: string) => [text, laserOnlineBookingNote].filter(Boolean).join(" ");
@@ -160,7 +167,8 @@ export const priceCards: PriceCard[] = [
       // ansigtskonturering), which take their "fra" price and price list from these rows. No amount
       // changed. Kindben, kæbelinje and hage still list the 4 ml row by its label
       // (content/pages/treatments.ts → priceRowLabels).
-      { label: "Ansigtskonturering · 4 ml", note: AREAS_4ML, ...kr(3999, "ansigtskonturering") },
+      // "Face Contouring" since 2026-12-06 (Alberte's name for the 4 ml treatment; was "Ansigtskonturering · 4 ml").
+      { label: "Face Contouring · 4 ml", note: AREAS_4ML, ...kr(3999, "ansigtskonturering") },
       // Without the product name (live: "Opløsning af filler (Hyalase)"): Hyalase is a prescription
       // medicine (hyaluronidase), and the owner's rule for Botox applies (owner 2026-11-26: "ret det
       // hele som du har skrevet til mig. alt fra punkt 1-9"; lægemiddelloven § 66,
@@ -240,7 +248,8 @@ export const priceCards: PriceCard[] = [
       { label: "Sunekos Performa · 1\u00a0behandling", ...kr(1599, "skinbooster") },
       { label: "Sunekos Performa · 3\u00a0behandlinger", ...kr(3999, "skinbooster") },
       {
-        label: "Signatur · Dr. Dennis Gross",
+        // "Signaturbehandling" since 2026-12-06 (Alberte: "Dr. Dennis Gross Signaturbehandling"; was "Signatur").
+        label: "Signaturbehandling · Dr. Dennis Gross",
         note: "peeling, maske & LED",
         ...kr(999, "signatur-ansigtsbehandling"),
       },

@@ -148,7 +148,9 @@ export const menPage = {
       {
         slug: "laser-for-maend",
         name: "Laser hårfjerning",
-        text: "Fra mindre områder som lænd og hals til ryg, skuldre og bryst. Til dig, der er træt af skraberen.",
+        // + Alberte's laser line while laser takes no bookings (2026-12-06; content/prices.ts), visible
+        // here and not only in the closed packages fold-out below.
+        text: withLaserBookingNote("Fra mindre områder som lænd og hals til ryg, skuldre og bryst. Til dig, der er træt af skraberen."),
         priceNote: "pr. område",
       },
       {
@@ -166,7 +168,10 @@ export const menPage = {
         // 2026-11-27 Alberte's masculine expression from the Kæbelinje text ("en tydeligere
         // kæbevinkel og en mere markeret kontur"; was "… en skarpere kæbelinje og en mere markant
         // profil."). TODO: copy review (2026-11-27, Alberte)
-        text: "Filler, der kan give en tydeligere kæbevinkel og en mere markeret kontur. Formet efter dit ansigt, ikke efter en skabelon.",
+        // "Med fokus på dine træk …" since 2026-12-06 (Alberte, on the Kæbelinje for mænd page: "Hellere
+        // skriv, at vi har fokus på dine individuelle træk …"; was "Formet efter dit ansigt, ikke efter
+        // en skabelon.").
+        text: "Filler, der kan give en tydeligere kæbevinkel og en mere markeret kontur. Med fokus på dine træk, fx en skarpere kæbelinje, mere bredde eller en mere symmetrisk kæbe.",
       },
       {
         slug: "rynkebehandling",
@@ -180,7 +185,7 @@ export const menPage = {
     /**
      * The body-area laser packages, "Laserpakker, overkrop" (live: the "Mænd" list under laser;
      * for everyone since 2026-11-26, content/prices.ts), folded out under the list. Same facts as
-     * the laser-for-maend page's price intro (also its laser booking line, until 2027-01-01),
+     * the laser-for-maend page's price intro (also Alberte's laser line, until the registration is in place),
      * plus the course length.
      */
     laserPackages: {

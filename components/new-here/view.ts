@@ -23,7 +23,8 @@ export type NeedTreatmentRow = {
 
 export type NeedView = Omit<NewHereNeed, "treatments" | "bookCta"> & {
   treatments: NeedTreatmentRow[];
-  bookCta: Link;
+  /** None when every treatment of the card takes no bookings yet (`detail.bookingClosed`: laser). */
+  bookCta?: Link;
 };
 
 /**
@@ -34,7 +35,11 @@ export function needViews(copy: Pick<NewHerePage, "needs" | "pricesHiddenFor">):
   const hidden = new Set(copy.pricesHiddenFor);
   return copy.needs.items.map((need: NewHereNeed) => ({
     ...need,
-    bookCta: need.bookCta ?? copy.needs.bookCta,
+    // No "Book tid" on a card whose treatments all take no bookings yet (the laser card, 2026-12-06:
+    // Alberte, "Fjern derfor opfordringer til at booke laserbehandling").
+    bookCta: need.treatments.every((slug) => getTreatment(slug)?.detail?.bookingClosed)
+      ? undefined
+      : (need.bookCta ?? copy.needs.bookCta),
     treatments: need.treatments.map((slug) => {
       const treatment = getTreatment(slug);
       if (!treatment) throw new Error(`new-here: unknown treatment "${slug}" in need "${need.id}"`);

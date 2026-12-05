@@ -148,6 +148,12 @@ export const treatmentPage = {
      */
     // TODO: copy review (not in the design)
     note: "Konsultation og kontrol er altid gratis.",
+    /**
+     * The note by category where it differs. Skin treatments (Alberte 2026-12-06, forwarded by the
+     * owner: "generelt ved hudbehandlinger: microneedling, skinbooster, PRF tilbyder vi oftes ikke
+     * kontroller medmindre andet er aftalt mellem kunden og behandleren"): no kontrol.
+     */
+    noteByCategory: { hudforbedring: "Konsultationen er altid gratis." } as Record<string, string>,
     /** True when a text already tells that konsultation and kontrol are included / free. */
     noteCoveredBy: (text: string) => /\bkontrol\b/i.test(text),
     /**
@@ -163,6 +169,8 @@ export const treatmentPage = {
       // says who holds their consultation; README). Looked up by slug before the category.
       "tear-trough": ["Kontrol efter behandling"],
       naesekorrektion: ["Kontrol efter behandling"],
+      // Skin treatments: no kontrol unless agreed (Alberte 2026-12-06, see `noteByCategory`).
+      hudforbedring: [],
       default: ["Kontrol efter behandling"],
     } as Record<string, string[]>,
     /**
@@ -232,10 +240,11 @@ export const treatmentPage = {
    * Treatments whose name keeps its capital letter inside a sentence (brand names).
    * Other names are lower-cased there: "Læs mere om skinbooster", as in the design
    * ("Læs mere om lip filler", "Læs mere om botox"). Acronyms (PRF) are never lower-cased.
-   * "ansigtskonturering" is "Fillox Signatur", the clinic's own name for it (Alberte 2026-11-26):
-   * "Læs mere om Fillox Signatur", not "… fillox Signatur".
+   * "ansigtskonturering" is "Face Contouring med filler" (Alberte 2026-12-06; "Fillox Signatur" until
+   * then) and "signatur-ansigtsbehandling" "Dr. Dennis Gross Signaturbehandling" (since 2026-12-06):
+   * "Læs mere om Face Contouring med filler", not "… face Contouring …".
    */
-  brandNames: ["profhilo", "polyphil-hair", "ansigtskonturering"] as string[],
+  brandNames: ["profhilo", "polyphil-hair", "ansigtskonturering", "signatur-ansigtsbehandling"] as string[],
 
   faq: {
     title: "Ofte stillede spørgsmål",
@@ -432,10 +441,10 @@ export const treatmentPage = {
     // A filler area costs the "op til 1 ml" price; larger amounts are the 4 ml package
     // (fillox.dk/fillers/ansigtskonturering: kindben, hage, kæbelinje …). Listed in the order
     // to show: the treatment's own row (its "fra" price) first.
-    kindben: ["Kindben", "Ansigtskonturering · 4 ml"],
-    kaebelinje: ["Kæbelinje", "Ansigtskonturering · 4 ml"],
-    "kaebelinje-for-maend": ["Kæbelinje", "Ansigtskonturering · 4 ml"],
-    hage: ["Hage", "Ansigtskonturering · 4 ml"],
+    kindben: ["Kindben", "Face Contouring · 4 ml"],
+    kaebelinje: ["Kæbelinje", "Face Contouring · 4 ml"],
+    "kaebelinje-for-maend": ["Kæbelinje", "Face Contouring · 4 ml"],
+    hage: ["Hage", "Face Contouring · 4 ml"],
     // The most booked areas; the full list (25 areas, the two package cards) is on /priser.
     "laser-harfjerning": [
       "Helt ansigt",

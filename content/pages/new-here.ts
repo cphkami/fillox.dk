@@ -5,6 +5,7 @@ import { layoutCopy } from "../layout";
 import { treatmentCategories, treatmentCategoryHref } from "../navigation";
 import { routes } from "../routes";
 import { getTreatment, treatmentHref } from "../treatments";
+import { laserOnlineBookingNote } from "../prices";
 import { ui } from "../ui";
 import { photos } from "../photos";
 
@@ -217,6 +218,9 @@ export const newHerePage = {
         text: [
           "Hårfjerning med laser kan reducere uønsket hårvækst. Om behandlingen passer til dig, afhænger blandt andet af hudtype, hårfarve og det område, du ønsker at behandle.",
           "Vi hjælper dig med at forstå behandlingsforløbet, og hvad du kan forvente, før du starter.",
+          // Alberte's laser line while laser takes no bookings (content/prices.ts; the card then has
+          // no "Book tid", components/new-here/view.ts).
+          ...(laserOnlineBookingNote ? [laserOnlineBookingNote] : []),
         ],
         treatments: ["laser-harfjerning", "laser-for-maend"],
         // The category has one page: link it, not a section with a single card.
@@ -252,7 +256,8 @@ export const newHerePage = {
       {
         title: "Hudplejebehandlinger og peelinger",
         text: "Bruges blandt andet til at forbedre hudens overflade, glød og jævnhed. Behandlingen tilpasses hudens behov og kan kombineres med produkter til hjemmebrug.",
-        link: treatmentLink("Læs om Signatur ansigtsbehandling", "signatur-ansigtsbehandling"),
+        // The treatment's name since 2026-12-06 (was "Læs om Signatur ansigtsbehandling").
+        link: treatmentLink("Læs om Signaturbehandlingen", "signatur-ansigtsbehandling"),
       },
       {
         title: "Microneedling",

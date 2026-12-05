@@ -83,16 +83,21 @@ export default async function TreatmentPage({ params }: Props) {
 
       {view.faq?.length ? <FaqSection items={view.faq} afterBand={faqAfterBand} /> : null}
 
-      <BookingBand id={BOOKING_BAND_ID} title={view.booking.title} text={view.booking.text} cta={view.booking.cta} />
+      {/* None while the treatment takes no bookings (`detail.bookingClosed`: laser, 2026-12-06). */}
+      {view.booking ? (
+        <BookingBand id={BOOKING_BAND_ID} title={view.booking.title} text={view.booking.text} cta={view.booking.cta} />
+      ) : null}
 
-      <MobileBookBar
-        name={view.title}
-        price={view.priceFromText}
-        cta={view.bookBarCta}
-        hideAtId={BOOKING_BAND_ID}
-        // The long-form hubs (rynkebehandling): not while the hero's two buttons are on screen.
-        waitForHeroCta={Boolean(view.sections?.length)}
-      />
+      {view.bookBarCta ? (
+        <MobileBookBar
+          name={view.bookBarName}
+          price={view.priceFromText}
+          cta={view.bookBarCta}
+          hideAtId={BOOKING_BAND_ID}
+          // The long-form hubs (rynkebehandling): not while the hero's two buttons are on screen.
+          waitForHeroCta={Boolean(view.sections?.length)}
+        />
+      ) : null}
     </>
   );
 }

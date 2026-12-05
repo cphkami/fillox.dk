@@ -229,16 +229,18 @@ The drafts in `docs/SEO-FASE2-UDKAST.md`, approved by the owner as a whole ("OK 
 - **Own "Om behandlingen" and FAQ** on hage, tindinger, linjer og folder and Fillox Signatur, each
   with the template's "Sådan foregår det" list (`howItGoesList`) and the Revanesse® question; their
   FAQs are marked up as FAQPage now.
-- **Repeated answers:** PRF hud and PRF hår no longer share answers (`prfFaq.skinCourse`,
-  `skinSideEffects`, `hairHow`, `hairAfter`). The men's pages repeat their main page's FAQ on
+- **Repeated answers:** PRF hud and PRF hår no longer share answers (`prfFaq.skinResult`, `skinMaintenance`,
+  `skinSideEffects`, `hairHow`, `hairAfter`; Alberte's answers of 2026-12-06). The men's pages repeat their main page's FAQ on
   purpose and carry `faqShared` (no FAQPage there); the jaw and hair pages have one block only for
   men (`aboutBlocks`).
-- **Laser FAQ** (`laserFaq`): pain, preparation, "Passer laser hårfjerning til alle?" (Laser for
-  mænd: without pregnancy and breastfeeding), prices read from the price list; preparation and
-  suitability checked against sundhed.dk, a Danish hospital leaflet and clinics (sources in the code); "Er resultatet permanent?" became "Hvor
-  længe holder resultatet?".
-- **The two "Signatur"s:** Fillox Signatur's `short` and lead say "filler"; Signatur
-  ansigtsbehandling's `short` starts with "Ansigtsbehandling uden nåle" (checked against its steps
+- **Laser FAQ** (`laserFaq`): pain, preparation, aftercare and "Passer laserhårfjerning til alle?" in
+  Alberte's words since 2026-12-06 (Laser for mænd: without pregnancy and breastfeeding), prices read
+  from the price list; "Er resultatet permanent?" became "Hvor længe holder resultatet?".
+- **The two "Signatur"s:** renamed on 2026-12-06 by Alberte's answers (below): the 4 ml filler page is
+  "Face Contouring med filler", the facial "Dr. Dennis Gross Signaturbehandling" (slugs unchanged);
+  "Fillox Signatur" is kept for an individual plan that has no page yet. Before that: Fillox
+  Signatur's `short` and lead said "filler"; Signatur ansigtsbehandling's `short` started with
+  "Ansigtsbehandling uden nåle" (checked against its steps
   and the Dr. Dennis Gross protocol on 2026-12-05; its recovery is "Stort set ingen" since then, not
   the old microneedling page's "1–3 dage").
 - **/klinikker:** "Behandlere: …" on each open clinic's card, profile links from `clinicSlugs`
@@ -246,6 +248,23 @@ The drafts in `docs/SEO-FASE2-UDKAST.md`, approved by the owner as a whole ("OK 
   doctor noted and last), inline links in running text.
 - **Waiting for the owner:** the Styrelsen for Patientsikkerhed links (footer shield, Tom's profile)
   and "Fagligt gennemgået af Tom Haugland, ansvarlig læge" on the articles he has read (2.4).
+
+Alberte's answers (2026-12-06, forwarded by the owner; README → "Albertes svar"):
+- **No laser bookings yet:** `detail.bookingClosed` on Laser hårfjerning and Laser for mænd removes
+  every "Book" from the page (hero buttons, the practitioner's and the price card's buttons, the
+  closing band, the mobile book bar), the Offer from its JSON-LD and the "Book" button from the
+  practitioners' laser offer cards (`TeamOffer.bookingClosed`); `heroNote` (content/prices.ts →
+  `laserOnlineBookingNote`, her text) then sits under the lead in a white box. The same note is on
+  /priser, the men's laser row and packages, the laser card on /ny-hos-fillox (which then has no "Book
+  tid": components/new-here/view.ts) and /booking; the practitioners' laser cards say "Kan ikke
+  bookes endnu" (`offers.closedLabel`). Reopen when the registration is in place: the note to
+  `undefined`, drop the two flags (README → "Efter lancering").
+- **Skin treatments:** no kontrol (`extraRows.hudforbedring` is empty) and the price card's note is
+  "Konsultationen er altid gratis." (`prices.noteByCategory`).
+- Laser FAQ in her words (`laserFaq`), the "Fire grunde til at overveje laserhårfjerning" list,
+  PRF hud's result and maintenance answers (no 6–12 months), Face Contouring's text (what it does not
+  include; no fixed longevity, the tile shows the amount), hage's doctor answer, linjer og folder
+  6–9 months, the men's jaw block.
 
 ## The owner's agency texts (2026-10)
 

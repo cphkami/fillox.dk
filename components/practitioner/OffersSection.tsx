@@ -88,20 +88,31 @@ export function OffersSection({ offers, bookingHref, id, titleId }: OffersSectio
               <p className="mb-[22px] text-body leading-[1.75] text-pretty text-muted max-md:hidden">{offer.description}</p>
               <div className="shrink-0 md:mt-auto md:flex md:flex-wrap md:items-center md:justify-between md:gap-3">
                 <span className="text-small font-semibold whitespace-nowrap text-accent max-md:hidden">{price}</span>
-                <Link
-                  href={bookingHref}
-                  className={cn(
-                    buttonClasses({ variant: "outline", size: "xs", mobileSize: "chip" }),
-                    "md:border-0 md:bg-accent md:text-on-accent md:hover:bg-accent-deep",
-                  )}
-                >
-                  <ResponsiveText mobile={offers.ctaLabelShort} desktop={offers.ctaLabel} />
-                  {/* Unique accessible name per button ("Book hos Alberte: Microneedling"). */}
-                  <span className="sr-only">
-                    {practitionerPage.offerLabelSeparator}
-                    {offer.name}
-                  </span>
-                </Link>
+                {/* No "Book" for a treatment that takes no bookings yet (laser, 2026-12-06): a plain
+                    line in the button's place and at its height, so the price stays level with the
+                    neighbouring cards' prices. */}
+                {offer.bookingClosed ? (
+                  offers.closedLabel ? (
+                    <span className="inline-flex min-h-[44.5px] items-center text-small text-muted xl:min-h-[47.5px]">
+                      {offers.closedLabel}
+                    </span>
+                  ) : null
+                ) : (
+                  <Link
+                    href={bookingHref}
+                    className={cn(
+                      buttonClasses({ variant: "outline", size: "xs", mobileSize: "chip" }),
+                      "md:border-0 md:bg-accent md:text-on-accent md:hover:bg-accent-deep",
+                    )}
+                  >
+                    <ResponsiveText mobile={offers.ctaLabelShort} desktop={offers.ctaLabel} />
+                    {/* Unique accessible name per button ("Book hos Alberte: Microneedling"). */}
+                    <span className="sr-only">
+                      {practitionerPage.offerLabelSeparator}
+                      {offer.name}
+                    </span>
+                  </Link>
+                )}
               </div>
             </li>
           );

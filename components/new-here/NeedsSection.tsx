@@ -85,9 +85,11 @@ export function NeedsSection({ copy, needs }: { copy: NewHerePage["needs"]; need
               </div>
 
               <div className="flex flex-col gap-5 pt-6 md:items-start">
-                <ButtonLink href={need.bookCta.href} size="mdTight" mobileSize="lg" fullWidth="mobile">
-                  {need.bookCta.label}
-                </ButtonLink>
+                {need.bookCta ? (
+                  <ButtonLink href={need.bookCta.href} size="mdTight" mobileSize="lg" fullWidth="mobile">
+                    {need.bookCta.label}
+                  </ButtonLink>
+                ) : null}
                 <ArrowLink href={need.more.href} className="self-start">
                   {need.more.label}
                 </ArrowLink>

@@ -78,10 +78,13 @@ export type TreatmentView = {
     intro?: string[];
     image: ImageRef;
     facts: Fact[];
-    /** Always on template pages ("Book tid"); on a long-form page only when the content sets one. */
+    /**
+     * Always on template pages ("Book tid"); on a long-form page only when the content sets one;
+     * never on a page that takes no bookings (`detail.bookingClosed`).
+     */
     primaryCta?: Link;
     secondaryCta?: Link;
-    /** A line under the buttons (`detail.heroNote`). */
+    /** `detail.heroNote`: a line under the buttons, or a box under the lead when booking is closed. */
     note?: string;
     /** In-page links to the sections' items (long-form pages with `detail.jumpLabel`). */
     jump?: { label: string; links: Link[] };
@@ -112,7 +115,8 @@ export type TreatmentView = {
     mobileText?: string;
     quote?: string;
     link: Link;
-    mobileCta: Link;
+    /** "Book hos …" on phones; none while the treatment takes no bookings (`detail.bookingClosed`). */
+    mobileCta?: Link;
   };
   results?: { title: string; intro?: string; items: BeforeAfter[] };
   /** Verified reviews about the treatment, filled up with general ones (content/reviews.ts). */
@@ -132,8 +136,8 @@ export type TreatmentView = {
      * `extras` lists the free konsultation / kontrol rows.
      */
     note?: string;
-    /** "Book tid" in the price card. */
-    cta: Link;
+    /** "Book tid" in the price card; none while the treatment takes no bookings. */
+    cta?: Link;
     /** The list: one untitled group, or the groups of copy.prices.groups. */
     groups: PriceGroup[];
     /** The free konsultation / kontrol rows (fallback lists), full width under the list. */
@@ -150,10 +154,17 @@ export type TreatmentView = {
    * (`detail.faqShared`): no FAQPage structured data for it.
    */
   faqIsOwn: boolean;
-  /** Closing band: "Klar til at booke?" or a long-form page's own (detail.closing). */
-  booking: { title: string; text: string | string[]; cta: Link };
+  /**
+   * Closing band: "Klar til at booke?" or a long-form page's own (detail.closing). None, and no
+   * mobile book bar, while the treatment takes no bookings (`detail.bookingClosed`).
+   */
+  booking?: { title: string; text: string | string[]; cta: Link };
+  /** The mobile book bar's name: `Treatment.bookBarName` or the page title. */
+  bookBarName: string;
   /** The mobile book bar's button: "Book tid", or the closing band's CTA on a long-form page. */
-  bookBarCta: Link;
+  bookBarCta?: Link;
+  /** `detail.bookingClosed`: no "Book" on the page and no Offer in its structured data. */
+  bookingClosed: boolean;
   /** Canonical path of the page. */
   path: string;
   /** Meta description. */
@@ -297,6 +308,8 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
   const shownPrice = longform ? undefined : treatment.priceFrom;
   const priceFromText = shownPrice !== undefined ? formatPriceFrom(shownPrice) : undefined;
   const bookHref = site.booking.href;
+  /* Laser until Fillox is registered for it: no "Book" anywhere on the page (`detail.bookingClosed`). */
+  const bookingOpen = !d?.bookingClosed;
 
   /* Practitioner: on a long-form page only the one its content names */
   const member = longform
@@ -319,10 +332,12 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
         // The practitioner's own profile ("Se hvad Annika tilbyder", as on the team cards; 2026-12-04),
         // the team page for a member without one.
         link: member.link ?? copy.practitioner.teamLink,
-        mobileCta: d?.mobile?.practitionerCta ?? {
-          label: copy.practitioner.bookWith(member.name),
-          href: member.bookingHref ?? bookHref,
-        },
+        mobileCta: bookingOpen
+          ? (d?.mobile?.practitionerCta ?? {
+              label: copy.practitioner.bookWith(member.name),
+              href: member.bookingHref ?? bookHref,
+            })
+          : undefined,
       }
     : undefined;
 
@@ -342,8 +357,8 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
     return {
       eyebrow: copy.prices.eyebrow,
       fromPrice: treatment.priceFrom !== undefined && backed ? formatPrice(treatment.priceFrom) : undefined,
-      note: noteSaid ? undefined : copy.prices.note,
-      cta: { label: ui.bookCta, href: bookHref },
+      note: noteSaid ? undefined : (copy.prices.noteByCategory[treatment.categorySlug] ?? copy.prices.note),
+      cta: bookingOpen ? { label: ui.bookCta, href: bookHref } : undefined,
       groups,
       extras,
     };
@@ -488,8 +503,8 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
       intro: d?.intro,
       image: d?.heroImage ?? copy.categoryImages[treatment.categorySlug] ?? copy.defaultImage,
       facts,
-      primaryCta: d?.primaryCta ?? (longform ? undefined : { label: ui.bookCta, href: bookHref }),
-      secondaryCta: d?.secondaryCta ?? (longform ? undefined : copy.hero.secondaryCta),
+      primaryCta: bookingOpen ? (d?.primaryCta ?? (longform ? undefined : { label: ui.bookCta, href: bookHref })) : undefined,
+      secondaryCta: bookingOpen ? (d?.secondaryCta ?? (longform ? undefined : copy.hero.secondaryCta)) : undefined,
       note: d?.heroNote,
       jump: d?.jumpLabel && jumpLinks.length ? { label: d.jumpLabel, links: jumpLinks } : undefined,
     },
@@ -530,14 +545,18 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
     related,
     faq,
     faqIsOwn,
-    booking: closing
-      ? { title: closing.title, text: closing.paragraphs, cta: closing.cta }
-      : {
-          title: copy.booking.title,
-          text: d?.bookingText ?? copy.booking.fallbackText,
-          cta: bookingCta,
-        },
-    bookBarCta: closing?.cta ?? { label: ui.bookCta, href: bookingCta.href },
+    booking: !bookingOpen
+      ? undefined
+      : closing
+        ? { title: closing.title, text: closing.paragraphs, cta: closing.cta }
+        : {
+            title: copy.booking.title,
+            text: d?.bookingText ?? copy.booking.fallbackText,
+            cta: bookingCta,
+          },
+    bookBarCta: bookingOpen ? (closing?.cta ?? { label: ui.bookCta, href: bookingCta.href }) : undefined,
+    bookingClosed: !bookingOpen,
+    bookBarName: treatment.bookBarName ?? title,
     path: treatmentHref(treatment.slug),
     description: d?.metaDescription ?? d?.lead ?? copy.metaDescription(treatment.short, priceFromText),
     metaTitle: treatment.metaTitle ?? title,
