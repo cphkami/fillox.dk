@@ -191,6 +191,21 @@ export const fillersPage = {
     cards: areaCards.map((card) => ({ ...card, treatment: fillerTreatment(card.slug) })),
   },
 
+  /**
+   * "Fra bloggen" after the cards (SEO audit 2026-12-05: the page for "filler København" linked to
+   * no article): the treatment pages' block and words (content/pages/treatments.ts → posts, "Læs
+   * mere om fillers") with the three filler articles, and "Alle artikler om filler" (the blog's
+   * filter, which takes the aftercare article too: it is tagged filler).
+   */
+  posts: {
+    eyebrow: treatmentPage.posts.eyebrow,
+    title: treatmentPage.posts.title(category.name.toLocaleLowerCase(site.locale)),
+    intro: treatmentPage.posts.intro,
+    // "fillers", as the heading above it (the blog's chip is called "Filler"; its slug stays "filler").
+    link: treatmentPage.posts.categoryPostsLink("Fillers", "filler"),
+    slugs: ["lip-filler-for-foerste-gang", "lip-filler-0-5-eller-1-ml", "haevelse-og-blaa-maerker"],
+  },
+
   /** Closing band: the treatment pages' heading and line, with Alberte's "Book en konsultation". */
   cta: {
     id: "book",

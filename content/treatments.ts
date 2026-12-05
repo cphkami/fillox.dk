@@ -741,7 +741,8 @@ const otherAreaSections: TreatmentSection[] = [
         navLabel: "Lip flip",
         paragraphs: [
           "En lip flip er betegnelsen for en behandling, der har til formål at påvirke overlæbens stilling.",
-          "Den adskiller sig fra en fillerbehandling, hvor der tilføres volumen.",
+          // Internal link on the existing word (SEO audit 2026-12-05; no wording changed).
+          ["Den adskiller sig fra en ", { text: "fillerbehandling", href: treatmentHref("lip-filler") }, ", hvor der tilføres volumen."],
           "Hvilken løsning der eventuelt er relevant, afhænger blandt andet af læbernes anatomi og dine ønsker.",
         ],
       },
@@ -882,6 +883,8 @@ export const treatments: Treatment[] = [
     priceFrom: lowestListPrice("lip-filler"),
     short: "Naturlig volumen og symmetri, formet efter din læbeform og anatomi.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["hage", "kindben", "linjer-og-folder"],
       // No `title`: the page, its breadcrumb, book bar, booking card and blog cards use the name
       // ("Lip filler", as in the menus, on /priser and in the posts); the design's "Lip Filler" was
       // the only capital F on the site.
@@ -1043,6 +1046,8 @@ export const treatments: Treatment[] = [
     // TODO: copy review
     short: "Filler, der kan give markerede kindben og genoprette tabt volumen.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["kaebelinje", "tear-trough", "tindinger"],
       // Lead, behandlingstid, "Om behandlingen" and "Godt til dig, der ønsker": Alberte 2026-11-26
       // (forwarded by the owner), "Kindben", verbatim (the list items without her full stops, as every
       // list on the site). Was: lead "Markerede kindben kan give en flot profil og løfte ansigtet. …",
@@ -1100,6 +1105,8 @@ export const treatments: Treatment[] = [
     // profil."). TODO: copy review (2026-11-27, Alberte)
     short: "Filler, der kan fremhæve kæbelinjens kontur og give en tydeligere overgang mellem kæbe og hals.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["hage", "kindben", "kaebelinje-for-maend"],
       // Also the meta description (≤ 160 characters). From Alberte's "Om behandlingen" (2026-11-26):
       // her first paragraph's "fremhæve kæbelinjens kontur og give en tydeligere overgang mellem kæbe
       // og hals" and her last sentence's goal ("… harmonerer med dine naturlige træk"), in the shape of
@@ -1130,6 +1137,8 @@ export const treatments: Treatment[] = [
     // with the price). Facts since 2026-12-03 (`fillerFacts`: a proposal, no source for hage).
     // TODO: copy review (2026-11-26, Alberte)
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["kaebelinje", "naesekorrektion", "lip-filler"],
       facts: fillerFacts("hage", "ca. 30 min", "ca. 9–12 mdr", "Stort set ingen"),
       ...chinResults,
       ...sharedFillerFaq,
@@ -1146,6 +1155,8 @@ export const treatments: Treatment[] = [
     // text says filler is not the answer to every dark circle). TODO: copy review (2026-12-03, Alberte)
     short: "Filler under øjnene, der kan genskabe tabt volumen, udført af Tom, vores ansvarlige læge.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["kindben", "naesekorrektion", "skinbooster"],
       // Alberte 2026-12-03 (forwarded by the owner), "Tear trough": "Det skal fremgå, at denne
       // behandling udelukkende udføres af Tom. Jeg vil gerne have følgende behandlingstekst", all of
       // it verbatim. Her title is the H1 ("Tear trough – filler under øjnene", heading + accent line,
@@ -1235,6 +1246,8 @@ export const treatments: Treatment[] = [
     // it), so the card text stays two lines at every width, as before (measured 320–1600px).
     short: "Uden kirurgi med filler, udført af Tom, vores ansvarlige læge.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["hage", "tear-trough", "ansigtskonturering"],
       // Also the meta description. "kan rette", as the page's own about text ("Filler kan rette
       // ujævnheder …"; before: "… retter ujævnheder langs næseryggen og kan ændre …"). Owner
       // 2026-11-26: "ret det hele som du har skrevet til mig. alt fra punkt 1-9"; VEJ 9319/2013
@@ -1314,6 +1327,8 @@ export const treatments: Treatment[] = [
     priceFrom: lowestListPrice("tindinger"),
     short: "Genskab fylde ved tindingerne, og blødgør overgangen mellem pande og kindben.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["kindben", "tear-trough", "ansigtskonturering"],
       // A proposal (`fillerFacts`: no source for tindinger). TODO: copy review (2026-12-03)
       facts: fillerFacts("tindinger", "ca. 30 min", "ca. 9–12 mdr", "Stort set ingen"),
       ...sharedFillerFaq,
@@ -1329,6 +1344,8 @@ export const treatments: Treatment[] = [
     priceFrom: lowestListPrice("linjer-og-folder"),
     short: "Blødgør nasolabiale folder fra næsen til mundvigene eller marionetlinjer fra mundvigene ned mod hagen.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["lip-filler", "hage", "rynkebehandling"],
       // Fillox Frederiksberg's second treatment room (since 2026-12-01; the fillers category's
       // syringe photo before). No person, and no practitioner is named on the page. The other filler
       // pages show the clinic's other empty room since 2026-12-03 (categoryImages). TODO: copy
@@ -1355,6 +1372,8 @@ export const treatments: Treatment[] = [
     short:
       "Ansigtskonturering med en individuel plan, hvor vi ser på flere områder i sammenhæng og diskret genskaber volumen og fremhæver konturer.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["kindben", "kaebelinje", "tindinger"],
       headingAccent: "ansigtskonturering",
       // The live ansigtskonturering page (`fillerFacts`): its swelling "i ca. 3-5 dage".
       facts: fillerFacts("ansigtskonturering", "ca. 50 min", "ca. 6–12 mdr", "3–5 dage"),
@@ -1441,11 +1460,16 @@ export const treatments: Treatment[] = [
             ],
             [
               { text: "Linjer, der skyldes tab af volumen", strong: true },
-              ", kan i nogle tilfælde vurderes med henblik på fillerbehandling.",
+              // Links on the existing words (SEO audit 2026-12-05; no wording changed).
+              ", kan i nogle tilfælde vurderes med henblik på ",
+              { text: "fillerbehandling", href: treatmentHref("linjer-og-folder") },
+              ".",
             ],
             [
               { text: "Fine linjer og ændringer i hudens kvalitet", strong: true },
-              " kan også være relevante at vurdere i forhold til hudforbedrende behandlinger som microneedling eller peeling.",
+              " kan også være relevante at vurdere i forhold til hudforbedrende behandlinger som ",
+              { text: "microneedling", href: treatmentHref("microneedling") },
+              " eller peeling.",
             ],
             "Behandlingerne har forskellige formål, effekter og risici. Det er derfor vigtigt at vælge ud fra en individuel vurdering frem for blot at vælge en behandling ud fra navnet.",
           ],
@@ -1648,6 +1672,13 @@ export const treatments: Treatment[] = [
           answer: "Ja. Du kan kontakte os for at få afklaret, hvilke muligheder for vurdering der findes hos Fillox.",
         },
       ],
+      // "Fra bloggen" (SEO audit 2026-12-05: the page showed no article, though "Hvornår giver
+      // rynkebehandling mening?" links here): the hub's three articles, that one first.
+      relatedPostSlugs: [
+        "hvornaar-giver-rynkebehandling-mening",
+        "rynkebehandling-for-foerste-gang",
+        "de-foerste-24-timer-efter-rynkebehandling",
+      ],
       closing: {
         title: "Kontakt Fillox",
         paragraphs: [
@@ -1668,6 +1699,8 @@ export const treatments: Treatment[] = [
     priceFrom: lowestListPrice("skinbooster"),
     short: "Fugt, glød og forbedring af hudens kvalitet.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["profhilo", "microneedling", "prf-hud"],
       // Alberte 2026-11-26 (forwarded by the owner), "Skinbooster hos Fillox (forslag)": her heading is
       // the H1 (as "Filler hos Fillox", content/pages/fillers.ts) and her intro the lead, verbatim
       // except one fix: "bred valg af skinbooster" → "et bredt udvalg af skinboostere". "Ejal40" is her
@@ -1739,7 +1772,16 @@ export const treatments: Treatment[] = [
         {
           title: "Hvad er forskellen på skinbooster og filler?",
           paragraphs: [
-            "En skinbooster er en injektionsbehandling med fokus på hudens kvalitet. Filler bruges primært til at tilføre volumen eller fremhæve konturer, for eksempel i læberne, ved kindbenene eller langs kæbelinjen. Begge typer behandling kan indeholde hyaluronsyre, og valget afhænger af, hvad du ønsker at opnå.",
+            // Links on the existing words (SEO audit 2026-12-05; no wording changed).
+            [
+              "En skinbooster er en injektionsbehandling med fokus på hudens kvalitet. Filler bruges primært til at tilføre volumen eller fremhæve konturer, for eksempel i ",
+              { text: "læberne", href: treatmentHref("lip-filler") },
+              ", ved ",
+              { text: "kindbenene", href: treatmentHref("kindben") },
+              " eller langs ",
+              { text: "kæbelinjen", href: treatmentHref("kaebelinje") },
+              ". Begge typer behandling kan indeholde hyaluronsyre, og valget afhænger af, hvad du ønsker at opnå.",
+            ],
           ],
         },
         {
@@ -1764,7 +1806,9 @@ export const treatments: Treatment[] = [
               id: "polynukleotider",
               text: [
                 { text: "Polynukleotider", strong: true },
-                " er DNA-fragmenter, der bruges i injektionsbehandlinger med fokus på hudens kvalitet og struktur. Vi tilbyder behandlingen i ansigtet, under øjnene og i hårbunden.",
+                " er DNA-fragmenter, der bruges i injektionsbehandlinger med fokus på hudens kvalitet og struktur. Vi tilbyder behandlingen i ansigtet, under øjnene og i ",
+                { text: "hårbunden", href: treatmentHref("polyphil-hair") },
+                ".",
               ],
             },
             {
@@ -1840,6 +1884,8 @@ export const treatments: Treatment[] = [
     // TODO: copy review (2026-12-02, Alberte)
     short: "Injektionsbehandling med hyaluronsyre til hudens fugt og elasticitet og til let hudslaphed.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["skinbooster", "microneedling", "signatur-ansigtsbehandling"],
       // Alberte 2026-12-02 (e-mail "Hjemmeside", "Profhilo og Profhilo Structura"): her heading is the
       // H1 and her first paragraph the lead (as the skinbooster page, 2026-11-26), "Hvad er forskellen?"
       // the "Om behandlingen" block, verbatim except: her note "(HUSK - skriv injektion og ikke
@@ -1939,6 +1985,8 @@ export const treatments: Treatment[] = [
     // https://www.retsinformation.dk/eli/retsinfo/2013/9319. TODO: copy review
     short: "Stimulerer hudens eget kollagen og kan give jævnere tekstur og glød.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["skinbooster", "prf-hud", "signatur-ansigtsbehandling"],
       // Alberte 2026-12-02 (e-mail "Hjemmeside", "Microneedling med Dr. Pen"): her heading is the H1 and
       // her first paragraph the lead (as the skinbooster and Profhilo pages), "Godt til" the box,
       // "Microneedling alene, med NCTF eller med exosomer" the "Om behandlingen" block (her bullets as
@@ -2037,6 +2085,8 @@ export const treatments: Treatment[] = [
     priceFrom: lowestListPrice("prf-hud"),
     short: "Kroppens egne vækstfaktorer til naturlig hudforbedring.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["microneedling", "skinbooster", "prf-har"],
       // No result promised (before: "…, for bedre tekstur, færre fine linjer og et friskere udseende."
       // and "… og giver en naturlig hudforbedring …"). Owner 2026-11-26: "ret det hele som du har
       // skrevet til mig. alt fra punkt 1-9"; VEJ 9319/2013 pkt. 6.2,
@@ -2076,6 +2126,8 @@ export const treatments: Treatment[] = [
     priceFrom: lowestListPrice("signatur-ansigtsbehandling"),
     short: "Peeling, maske og LED med Dr. Dennis Gross.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["microneedling", "skinbooster", "profhilo"],
       // No result promised (before: "Synlige resultater fra første gang." and the FAQ "Du ser resultater
       // allerede efter første behandling: …"). Owner 2026-11-26: "ret det hele som du har skrevet til
       // mig. alt fra punkt 1-9"; VEJ 9319/2013 pkt. 6.2 ("Det vil normalt være sjældent, at man kan
@@ -2125,6 +2177,8 @@ export const treatments: Treatment[] = [
     // cannot be guaranteed that every hair goes. "Langvarig" as in the lead. TODO: copy review
     short: "Langvarig hårfjerning til alle hudtyper, fra overlæbe til hel krop.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["laser-for-maend"],
       lead: "Effektiv og langvarig hårfjerning med diodelaser. Indbygget køling gør behandlingen behagelig, og den kan udføres på hele kroppen, for både kvinder og mænd.",
       heroImage: categoryImage("laser-harfjerning"),
       facts: laserFacts(lowestListPrice("laser-harfjerning")),
@@ -2148,6 +2202,8 @@ export const treatments: Treatment[] = [
     // 9319/2013 pkt. 6.2, https://www.retsinformation.dk/eli/retsinfo/2013/9319. TODO: copy review
     short: "PRF fra dit eget blod og mesoterapi i hovedbunden, der kan styrke håret.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["polyphil-hair", "hartab-for-maend", "prf-hud"],
       lead: "PRF fra dit eget blodplasma kombineret med mesoterapi i hovedbunden. En skræddersyet behandling, der skal styrke og genoplive dit hår.",
       // A PRF treatment in the scalp (content/photos.ts → behandlingPrfHar), since 2026-12-03
       // (Alberte's photos in "PRF - Hår"); the empty treatment room before. The practitioner is seen
@@ -2165,6 +2221,8 @@ export const treatments: Treatment[] = [
     priceFrom: lowestListPrice("polyphil-hair"),
     short: "Behandlingskur med polynukleotider til hovedbunden ved tyndt hår.", // TODO: copy review (no live page)
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["prf-har", "hartab-for-maend", "skinbooster"],
       // Since 2026-12-03 its own facts, as every treatment page (the fallback ended in "Finansiering:
       // Via Sundhed+" and the credit warning; the owner: "giver ikke mening"). A course, so the laser
       // pages' "Behandlinger" in place of longevity: the price list's package, "PolyPhil Hair · 4
@@ -2195,6 +2253,8 @@ export const treatments: Treatment[] = [
     // profil."). TODO: copy review (2026-11-27, Alberte)
     short: "Filler, der kan give en tydeligere kæbevinkel og en mere markeret kontur.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["kaebelinje", "hartab-for-maend", "laser-for-maend"],
       // Also the meta description. Alberte's masculine expression ("en tydeligere kæbevinkel og en mere
       // markeret kontur") and the goal of her last sentence, as on Kæbelinje. Was "Kæbelinjen definerer
       // maskulinitet. Filler kan give en tydeligere overgang mellem hoved og hals, en mere markant
@@ -2217,6 +2277,8 @@ export const treatments: Treatment[] = [
     mobileMenuName: "Hårtab for mænd (PRF)",
     short: "PRF og mesoterapi i hovedbunden ved hårtab og tyndere hår.",
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["prf-har", "polyphil-hair", "laser-for-maend"],
       lead: "PRF fra dit eget blodplasma og mesoterapi i hovedbunden, til dig med hårtab eller tyndere hår.",
       // "for mænd" stays on one line in the H1 (no-break space; was "Hårtab for / mænd").
       heading: "Hårtab for\u00a0mænd",
@@ -2237,6 +2299,8 @@ export const treatments: Treatment[] = [
     mobileMenuName: "Laser hårfjerning",
     short: "Laser hårfjerning på ryg, skuldre, bryst og resten af kroppen, med faste priser på kombinerede områder.", // TODO: copy review
     detail: {
+      // "Relaterede behandlinger" (SEO audit 2026-12-05; check:market rule 26).
+      relatedTreatmentSlugs: ["laser-harfjerning", "hartab-for-maend", "kaebelinje-for-maend"],
       lead: "Hårfjerning med diodelaser på ryg, skuldre, bryst og resten af kroppen. Indstillingerne tilpasses din hudtype og hårstruktur.", // TODO: copy review
       // The diode laser room, as on laser hårfjerning (since 2026-12-01; brand plate removed). The
       // for-maend category image (kæbelinje and hårtab for mænd, the men's page share image) stays

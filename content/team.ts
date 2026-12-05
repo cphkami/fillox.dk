@@ -86,7 +86,8 @@ import { formatList } from "@/lib/format";
  *   page since 2026-12-03 (its hero photo shows her); Alberte's other skin offers → Alberte, who
  *   comes first; the rynkebehandling hub is a long-form page and shows no
  *   practitioner, content/types.ts, so the nurses' wrinkle offers pick nobody) carry one; Tom's
- *   chin and contouring offers and the nurses' "Fillers i ansigtet" are unlinked, so kindben,
+ *   chin and contouring offers and the nurses' "Fillers i ansigtet" carry no `treatmentSlug` (since
+ *   2026-12-05 they link with `href`, which picks nobody), so kindben,
  *   kæbelinje and hage keep their pages as they are. A card-only member has no offers, so no
  *   treatment page can pick one. Simone's and Frederikke's offers (`newNurseOffers`, 2026-12-03)
  *   are areas: their linked cards (skinbooster, microneedling, the rynkebehandling hub) change no
@@ -342,6 +343,8 @@ const facialFillers: TeamOffer = {
   name: "Fillers i ansigtet",
   description: "Kindben, kæbelinje og hage formet med hyaluronsyre, pr. område op til 1\u00a0ml.",
   price: fromPrice("kindben", "kaebelinje", "hage"),
+  // The title links to the fillers page (a link only: no "Din behandler" effect; TeamOffer → href).
+  href: routes.fillers,
 };
 
 /**
@@ -381,6 +384,8 @@ const followUpOffer: TeamOffer = {
 const fillersInGeneral: TeamOffer = {
   name: "Fillers",
   description: "Diskrete forbedringer, der fremhæver dine naturlige træk.",
+  // The title links to the fillers page (a link only; TeamOffer → href).
+  href: routes.fillers,
   // Not tear trough and næsekorrektion: Tom's alone (otherwise the price list's lowest filler price).
   price: fromPrice("lip-filler", "kindben", "kaebelinje", "hage", "linjer-og-folder", "tindinger", "ansigtskonturering"),
 };
@@ -680,6 +685,8 @@ const members: TeamRosterMember[] = [
             name: "Hagekorrektion",
             description: "Mere form og balance i profilen med hyaluronsyrefiller.",
             price: fromPrice("hage"),
+            // A link only (TeamOffer → href): the hage page keeps its own "Din behandler".
+            href: `${routes.treatments}/hage`,
           },
           // Was "Ansigtskonturering" until 2026-11-30: next to "fra 1.699 kr" (the kindben / kæbelinje
           // area price) it read as the price list's "Ansigtskonturering · 4 ml" (3.999 kr) and the
@@ -688,6 +695,8 @@ const members: TeamRosterMember[] = [
             name: "Kindben og kæbelinje",
             description: "Formet med hyaluronsyrefiller, pr. område eller 4 ml samlet.",
             price: fromPrice("kindben", "kaebelinje"),
+            // A link only (TeamOffer → href), to the first of the two areas.
+            href: `${routes.treatments}/kindben`,
           },
         ],
       },

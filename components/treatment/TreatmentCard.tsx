@@ -1,42 +1,14 @@
 import Link from "next/link";
-import type { Treatment } from "@/content/types";
-import { treatmentHref } from "@/content/treatments";
 import { ui } from "@/content/ui";
 import { cn } from "@/lib/cn";
 import { formatPriceFrom } from "@/lib/content";
+import type { TreatmentCardView } from "./treatmentCardView";
 
-/** What a treatment card shows (TreatmentCard). */
-export type TreatmentCardView = {
-  title: string;
-  text: string;
-  /**
-   * The page or #section the card opens: the whole card is the link, with "Læs mere →". Without
-   * it the card is text only (the rynkebehandling hub's own areas, content/types.ts →
-   * TreatmentSectionCard).
-   */
-  href?: string;
-  /** "fra" price; none on the rynkebehandling pages, which show no prices. */
-  priceFrom?: number;
-  /** Anchor id (a text-only card that stands for a part of the page). */
-  id?: string;
-};
+export { treatmentCardView, type TreatmentCardView } from "./treatmentCardView";
 
 /**
- * A treatment's card: its page, "fra" price, name (`detail.title` when it has one) and one-liner,
- * or the page's own `title` / `text` (the fillers page: Alberte's "Læber", "Kindben og kinder" …);
- * price and link are always the treatment's.
- */
-export function treatmentCardView(treatment: Treatment, own?: { title?: string; text?: string }): TreatmentCardView {
-  return {
-    title: own?.title ?? treatment.detail?.title ?? treatment.name,
-    text: own?.text ?? treatment.short,
-    href: treatmentHref(treatment.slug),
-    priceFrom: treatment.priceFrom,
-  };
-}
-
-/**
- * Treatment card on /behandlinger, /behandlinger/fillers and the rynkebehandling hub: "fra" price,
+ * Treatment card on /behandlinger, /behandlinger/fillers, the rynkebehandling hub and every treatment
+ * page's "Relaterede behandlinger" (RelatedTreatments, 2026-12-05): "fra" price,
  * name, text and "Læs mere →" (mobile: an accent arrow on the right instead). The name is the
  * heading face (card title). The price is the site's one "fra" price (ARCHITECTURE → "Like for
  * like": "fra 999 kr", normal case, `text-small` semibold accent; an uppercase bold eyebrow until

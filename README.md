@@ -100,7 +100,11 @@ npm run build            # kører check:market først (prebuild)
   kvinden med håndspejlet andre steder end øverst på Lip filler og på ét forsidekort (regel 23);
 - en behandlingsside (ikke de lange sider) ikke har sine egne fire faktakort, eller de to første
   ikke hedder det samme som på de andre sider ("Pris", "Varighed") (regel 24);
-- en gammel adresse i `content/redirects.ts` sender videre fra en side, der findes (regel 25).
+- en gammel adresse i `content/redirects.ts` sender videre fra en side, der findes (regel 25);
+- "Relaterede behandlinger" (`relatedTreatmentSlugs`) nævner en behandling, der ikke findes, siden
+  selv, den samme to gange eller mere end tre, står på en lang side, eller en behandling uden for
+  rynkebehandling ikke står i noget sæt; eller fillersidens "Fra bloggen" nævner en artikel, der
+  ikke findes eller er sat på pause (regel 26).
 
 Klinikker uden Gecko-kalender-id vises som en note (ikke en fejl), og det samme gør
 Trustpilot-tallene i `config/site.ts`, når `trustpilot.checked` er mere end 60 dage gammel, og
@@ -575,6 +579,33 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
           nye favicon hurtigere i Google (står også under "Google Search Console" øverst).
     - I din egen browser: åbn `https://fillox.dk/favicon.ico` og genindlæs, eller ryd historik/cache
       for fillox.dk.
+  - **SEO: interne links, fase 1 (5/12-2026)** (du: "derefter skal vi arbejde på seo optimere hele
+    website, intern linkbuilding mm"). Gennemgang af hele sitet og plan i `docs/SEO-PLAN.md`
+    (score ca. 72/100; svagest: interne links, overskrifter og indhold). Lavet nu, uden ny tekst ud
+    over én overskrift:
+    - **Mobilmenuen** ligger nu i HTML'en på alle sider (skjult, til den åbnes; den ser ud og virker
+      som før). Alle 22 behandlinger og siderne for mænd linkes nu fra alle 52 sider. Før: tear trough,
+      næsekorrektion, tindinger, linjer og folder, Fillox Signatur, Signatur ansigtsbehandling og de tre
+      sider for mænd fik links fra kun 1–4 sider.
+    - **"Relaterede behandlinger"** efter priserne på alle behandlingssider undtagen rynkebehandling
+      og andre behandlinger: tre kort med behandlingens eget navn, korte tekst og pris (en på laser
+      hårfjerning: Laser for mænd). Fx Lip filler → Hage, Kindben, Linjer og folder; Tear trough →
+      Kindben, Næsekorrektion, Skinbooster; Kæbelinje → Hage, Kindben, Kæbelinje for mænd.
+    - **Ord, der allerede står der, er blevet links**: skinbooster ("læberne", "kindbenene",
+      "kæbelinjen", "hårbunden"), rynkebehandling ("fillerbehandling", "microneedling"), andre
+      behandlinger ("fillerbehandling").
+    - **Artikler**: fillersiden har "Fra bloggen" med de tre filler-artikler; "Andre behandlinger"
+      viser de tre rynkeartikler; "Hvornår giver rynkebehandling mening?" linker til fillersiden og
+      microneedling, "Hævelse og blå mærker" til skinbooster.
+    - **Behandlerprofiler**: Toms "Hagekorrektion" og "Kindben og kæbelinje" og sygeplejerskernes
+      "Fillers i ansigtet" / "Fillers" er nu links (det ændrer ikke, hvem der står som "Din behandler").
+    - **`/klinikker`**: "Samme priser", "Vagtlæge 24/7" og "Gratis konsultation" linker til priser,
+      kontakt og Ny hos Fillox.
+    - Målt bagefter: de ni svage sider linkes nu fra alle 51 andre sider (før 1–4), og antallet af
+      sider, der linker til dem inde fra teksten, er cirka fordoblet.
+    - [ ] Godkend overskriften "Se også · Relaterede behandlinger" og de tre kort pr. side (listen
+          står i `content/treatments.ts` → `relatedTreatmentSlugs`; sig til, hvis et kort skal byttes).
+    - Næste: fase 2 i `docs/SEO-PLAN.md` (overskrifter og tekster, I skal godkende).
   - **Kan Google og AI-tjenester læse sitet? Og `/llms.txt` (5/12-2026)** (du: "kan siden crawles af
     google osv nu? og skal vi have en llm side?"). Ny fil `https://fillox.dk/llms.txt`: et kort,
     tekstbaseret kort over sitet til AI-assistenter (formatet fra llmstxt.org): sider med deres egne

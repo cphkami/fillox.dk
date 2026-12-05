@@ -24,6 +24,7 @@ import type {
   TreatmentSection,
 } from "@/content/types";
 import { ui } from "@/content/ui";
+import { treatmentCardView, type TreatmentCardView } from "./treatmentCardView";
 import { formatPrice } from "@/lib/format";
 import { formatPriceFrom, formatPriceValue, postsBySlugs, relatedPostsForTreatment } from "@/lib/content";
 
@@ -141,6 +142,8 @@ export type TreatmentView = {
     link?: Link;
   };
   posts?: { eyebrow: string; title: string; intro?: string; link?: Link; items: BlogPost[] };
+  /** "Relaterede behandlinger" (detail.relatedTreatmentSlugs): /behandlinger cards. */
+  related?: { eyebrow: string; title: string; link: Link; cards: TreatmentCardView[] };
   faq?: FaqItem[];
   /**
    * False when `faq` is the template's shared fallback or shared with other pages
@@ -382,6 +385,16 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
     }
   }
 
+  /* Related treatments: the page's own set, as /behandlinger cards (none when it names none; never
+     on a long-form page, which shows only what its content gives: check:market rule 26) */
+  const relatedCards = (longform ? [] : (d?.relatedTreatmentSlugs ?? [])).flatMap((relatedSlug) => {
+    const related = getTreatment(relatedSlug);
+    return related ? [treatmentCardView(related)] : [];
+  });
+  const related: TreatmentView["related"] = relatedCards.length
+    ? { eyebrow: copy.related.eyebrow, title: copy.related.title, link: copy.related.link, cards: relatedCards }
+    : undefined;
+
   /* Blog (a long-form page: only the posts its content names) */
   const postItems = longform ? postsBySlugs(d?.relatedPostSlugs).slice(0, 3) : relatedPostsForTreatment(treatment);
   const [firstPost] = postItems;
@@ -514,6 +527,7 @@ export function buildTreatmentView(treatment: Treatment): TreatmentView {
     reviews,
     prices,
     posts,
+    related,
     faq,
     faqIsOwn,
     booking: closing

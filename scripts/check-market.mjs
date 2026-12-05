@@ -148,6 +148,12 @@
  *     before the file system, so a redirect from a route, a treatment, a practitioner or a post
  *     would make the page unreachable (/finansiering redirected to /priser until it became a page,
  *     2026-12-03).
+ * 26. "Relaterede behandlinger" (content/treatments.ts → detail.relatedTreatmentSlugs; SEO audit
+ *     2026-12-05): every slug in a set is a treatment, not the page itself, at most once, at most
+ *     three per page, never on a long-form page (it would not be shown); and every treatment outside
+ *     the rynkebehandling category (whose hub links its own page) is in at least one set, so none
+ *     is left without a link from another treatment. The fillers page's "Fra bloggen" names
+ *     published posts only (checked with the treatment pages' relatedPostSlugs).
  *
  * Notes (never fail the build): clinics without a Gecko calendar id (7), Trustpilot numbers
  * in config/site.ts last checked more than 60 days ago (11), a form that is still at Netlify
@@ -986,6 +992,19 @@ const blog = await importSite("content/blog.ts");
     }
   }
 
+  // The fillers page's "Fra bloggen" (2026-12-05): the same checks as a treatment page's.
+  {
+    const { fillersPage: fillers } = await importSite("content/pages/fillers.ts");
+    for (const slug of fillers.posts.slugs) {
+      if (!slugs.has(slug)) errors.push(`content/pages/fillers.ts posts.slugs names an unknown post "${slug}"`);
+      else if (!published.has(slug)) errors.push(`content/pages/fillers.ts posts.slugs names "${slug}", which is on hold`);
+    }
+    const filter = new URL(fillers.posts.link.href, "https://x.invalid").searchParams.get(blogPage.filterParam);
+    if (filter && !shownFilters.has(filter)) {
+      errors.push(`content/pages/fillers.ts posts.link opens the blog filter "${filter}", which has no published post`);
+    }
+  }
+
   // Nothing links a post on hold: redirects, and `/blog/<slug>` literals in the code, content and Netlify config.
   if (held.length) {
     const heldPaths = held.map((post) => `${routes.blog}/${post.slug}`);
@@ -1604,6 +1623,31 @@ const { securityHeaders, cspDirectives, cspHeaderName } = await importTs("config
     for (const page of pages) {
       if (pattern.test(page)) errors.push(`redirect ${source} → ${destination} shadows the page ${page}: remove the redirect (rule 25)`);
     }
+  }
+}
+
+// 26. Related treatments: real, not self, unique, ≤ 3; every treatment but the rynkebehandling
+//     category's is the target of at least one set.
+{
+  const slugs = new Set(treatments.map((treatment) => treatment.slug));
+  const targeted = new Set();
+  for (const treatment of treatments) {
+    const related = treatment.detail?.relatedTreatmentSlugs ?? [];
+    const where = `content/treatments.ts "${treatment.slug}" relatedTreatmentSlugs`;
+    if (related.length && treatment.detail?.sections?.length) {
+      errors.push(`${where}: a long-form page shows only its own sections, so the cards would not appear (rule 26)`);
+    }
+    if (related.length > 3) errors.push(`${where}: ${related.length} cards; at most three (rule 26)`);
+    if (new Set(related).size !== related.length) errors.push(`${where}: a treatment is listed twice (rule 26)`);
+    for (const slug of related) {
+      if (!slugs.has(slug)) errors.push(`${where}: "${slug}" is not a treatment (rule 26)`);
+      else if (slug === treatment.slug) errors.push(`${where}: lists the page itself (rule 26)`);
+      else targeted.add(slug);
+    }
+  }
+  for (const treatment of treatments) {
+    if (treatment.categorySlug === "rynkebehandling" || targeted.has(treatment.slug)) continue;
+    errors.push(`content/treatments.ts "${treatment.slug}": in no other page's relatedTreatmentSlugs; give it a link from a related treatment (rule 26)`);
   }
 }
 

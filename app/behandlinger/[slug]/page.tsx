@@ -8,6 +8,7 @@ import { MobileBookBar } from "@/components/treatment/MobileBookBar";
 import { PractitionerSection } from "@/components/treatment/PractitionerSection";
 import { PriceSection } from "@/components/treatment/PriceSection";
 import { RelatedPosts } from "@/components/treatment/RelatedPosts";
+import { RelatedTreatments } from "@/components/treatment/RelatedTreatments";
 import { ResultsSection } from "@/components/treatment/ResultsSection";
 import { ReviewsSection } from "@/components/treatment/ReviewsSection";
 import { TreatmentHero } from "@/components/treatment/TreatmentHero";
@@ -54,7 +55,9 @@ export default async function TreatmentPage({ params }: Props) {
   if (!treatment) notFound();
 
   const view = buildTreatmentView(treatment);
-  const hasPlainSections = Boolean(view.practitioner || view.results || view.reviews || view.prices || view.posts);
+  const hasPlainSections = Boolean(
+    view.practitioner || view.results || view.reviews || view.prices || view.related || view.posts,
+  );
   // The FAQ panel keeps the surface margin above it unless page-level sections end right before it.
   const faqAfterBand = !hasPlainSections && !endsOnPlainSection(view.sections);
 
@@ -66,11 +69,14 @@ export default async function TreatmentPage({ params }: Props) {
       {view.sections?.length ? <LongformSections sections={view.sections} /> : null}
 
       {hasPlainSections ? (
-        <div className="pt-12 md:pt-fluid-84">
+        // After long-form sections that end on a plain one (andre behandlingsmuligheder, whose "Fra
+        // bloggen" came 2026-12-05) that section's own 72px is the gap; 84 more left 156.
+        <div className={endsOnPlainSection(view.sections) ? undefined : "pt-12 md:pt-fluid-84"}>
           {view.practitioner ? <PractitionerSection practitioner={view.practitioner} /> : null}
           {view.results ? <ResultsSection results={view.results} /> : null}
           {view.reviews ? <ReviewsSection reviews={view.reviews} /> : null}
           {view.prices ? <PriceSection prices={view.prices} /> : null}
+          {view.related ? <RelatedTreatments related={view.related} /> : null}
           {view.posts ? <RelatedPosts posts={view.posts} /> : null}
         </div>
       ) : null}

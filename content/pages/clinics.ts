@@ -1,6 +1,7 @@
 import type { ImageRef } from "../types";
 import { ui } from "../ui";
 import { photos as clinicPhotos } from "../photos";
+import { routes } from "../routes";
 
 /**
  * Copy for /klinikker — "Find klinik" (design 6kl desktop, mk mobile). The clinics
@@ -135,11 +136,15 @@ export const clinicsPage = {
    */
   comingSoon: {} as Record<string, { openingNoteShort?: string; noteShort?: string }>,
 
-  /** Plum USP strip under the cards (6kl; not in the mobile design). */
+  /**
+   * Plum USP strip under the cards (6kl; not in the mobile design). Each title links to the page
+   * that says more (SEO audit 2026-12-05: /klinikker, one of the most linked pages, linked on only
+   * to /booking): prices, the on-call line on /kontakt, and what a first consultation is.
+   */
   usps: [
-    { title: "Samme priser", text: "Du betaler det samme i alle klinikker." },
-    { title: "Vagtlæge 24/7", text: "Du kan altid ringe, også efter lukketid." },
-    { title: "Gratis konsultation", text: "I alle klinikker, uden forpligtelse." },
+    { title: "Samme priser", text: "Du betaler det samme i alle klinikker.", href: routes.prices },
+    { title: "Vagtlæge 24/7", text: "Du kan altid ringe, også efter lukketid.", href: routes.contact },
+    { title: "Gratis konsultation", text: "I alle klinikker, uden forpligtelse.", href: routes.newHere },
   ],
   // TODO: copy review (accessible name; not in the design)
   uspsLabel: "Det får du i alle klinikker",

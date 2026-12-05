@@ -49,13 +49,23 @@ const layouts = {
  * "Fra bloggen · Læs mere om …" (6c/6bx: header with "Alle artikler om …" and three
  * photo cards; mb: heading and compact text cards).
  */
-export function RelatedPosts({ posts }: { posts: NonNullable<TreatmentView["posts"]> }) {
+export function RelatedPosts({
+  posts,
+  spacing = "pt-2 pb-12 md:pt-0 md:pb-fluid-96",
+}: {
+  posts: NonNullable<TreatmentView["posts"]>;
+  /**
+   * The section's padding: on a treatment page 96px from the section above and to the band below.
+   * /behandlinger/fillers passes its own, after a card grid that ends on 72px (2026-12-05).
+   */
+  spacing?: string;
+}) {
   // Only published posts reach the page (content/blog.ts → posts); a section without one is not rendered.
   if (!posts.items.length) return null;
   const layout = layouts[Math.min(posts.items.length, 3) as 1 | 2 | 3];
   const single = posts.items.length === 1;
   return (
-    <Container as="section" aria-labelledby={copy.sectionIds.posts} className="pt-2 pb-12 leading-[1.5] md:pt-0 md:pb-fluid-96">
+    <Container as="section" aria-labelledby={copy.sectionIds.posts} className={cn("leading-[1.5]", spacing)}>
       <div className="mb-4 md:mb-9 md:flex md:items-end md:justify-between md:gap-6 xl:mb-fluid-36">
         <div>
           <Eyebrow className="mb-3.5 max-md:hidden">{posts.eyebrow}</Eyebrow>

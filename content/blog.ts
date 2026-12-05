@@ -95,6 +95,8 @@ const links = {
   fillers: { label: "Se vores fillerbehandlinger", href: routes.fillers },
   skinbooster: treatmentLink("Læs om skinbooster", "skinbooster"),
   profhilo: treatmentLink("Læs om Profhilo", "profhilo"),
+  // SEO audit 2026-12-05: the wrinkle article names microneedling as the route for fine lines.
+  microneedling: treatmentLink("Læs om microneedling", "microneedling"),
   prices: { label: "Se priser på fillers", href: `${routes.prices}#fillers` },
   skinPrices: { label: "Se priser på hudforbedring", href: `${routes.prices}#hudforbedring` },
   contact: { label: "Kontakt os", href: routes.contact },
@@ -567,7 +569,9 @@ export const allPosts: BlogPost[] = [
         text: "Cirka 14 dage efter behandlingen kan du komme til en gratis kontrol. Den er valgfri, og du booker den selv. Her kan I tale om, hvordan de første dage er gået, og se på resultatet sammen. Kontrollen tilbydes én gang pr. behandling og skal ligge inden for 21 dage efter behandlingen.",
       },
       { type: "h2", id: "vil-du-vide-mere", text: "Vil du vide mere?" },
-      { type: "links", items: [links.fillers, links.contact, links.consultation] },
+      // Skinbooster too (SEO audit 2026-12-05): the article has a section on it ("Efter en skinbooster
+      // eller Profhilo"). The skin pages still do not list the article (see `treatmentSlugs`).
+      { type: "links", items: [links.fillers, links.skinbooster, links.contact, links.consultation] },
     ],
   },
   {
@@ -933,7 +937,9 @@ export const allPosts: BlogPost[] = [
         type: "paragraph",
         text: "Handler dit ønske om for eksempel mundvigene, tyggemusklerne eller svedtendens, finder du det under andre behandlingsmuligheder.",
       },
-      { type: "links", items: [links.wrinkles, links.otherOptions, links.wrinkleConsultation] },
+      // The fillers page and microneedling too (SEO audit 2026-12-05): "Årsagen afgør behandlingen"
+      // sends volume loss to filler and fine lines to microneedling.
+      { type: "links", items: [links.wrinkles, links.otherOptions, links.fillers, links.microneedling, links.wrinkleConsultation] },
     ],
   },
   {

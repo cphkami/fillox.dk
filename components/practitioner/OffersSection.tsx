@@ -58,6 +58,8 @@ export function OffersSection({ offers, bookingHref, id, titleId }: OffersSectio
         {offers.items.map((offer, i) => {
           const price = formatPriceValue(offer.price);
           const treatment = offer.treatmentSlug ? getTreatment(offer.treatmentSlug) : undefined;
+          // The title's link: the offer's treatment, else its link-only page (TeamOffer → href).
+          const titleHref = treatment ? treatmentHref(treatment.slug) : offer.href;
           return (
             <li
               key={offer.name}
@@ -68,11 +70,11 @@ export function OffersSection({ offers, bookingHref, id, titleId }: OffersSectio
             >
               <div className="min-w-0">
                 <h3 className="font-heading text-[16px] text-balance text-heading md:mb-2 md:py-[.2em] md:text-h3 md:leading-[1.1] md:tracking-display">
-                  {treatment ? (
+                  {titleHref ? (
                     // Invisible hit area: the mobile row's name is a 44px target without moving it. Hover
                     // underlines, as the other title links do: heading → accent alone is too close to see.
                     <Link
-                      href={treatmentHref(treatment.slug)}
+                      href={titleHref}
                       className="relative decoration-1 underline-offset-4 transition-colors after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-accent hover:underline"
                     >
                       {offer.name}

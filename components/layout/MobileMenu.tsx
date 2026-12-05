@@ -41,6 +41,14 @@ function rowClasses(expanded = false) {
  *
  * Every accordion is closed when the menu opens (the owner, 2026-12-02: the design, mm1, opened
  * "Behandlinger", which filled the screen for a visitor who wanted the prices or a clinic).
+ *
+ * The dialog is in the server HTML of every page, `hidden` until it opens (SEO audit 2026-12-05):
+ * its links are the only site-wide links to the treatments the desktop mega menu leaves out (tear
+ * trough, næsekorrektion, the men's pages …), and a dialog rendered only while open put none of
+ * them in the HTML. For the same reason level 2 holds every category's list, each `hidden` unless
+ * it is the one shown. Nothing changes on screen: `hidden` is display: none (Tailwind's preflight
+ * makes it win over `flex`), so a closed menu is not seen, focused or read, and opening it replays
+ * the fade-in.
  */
 export function MobileMenu({ items, categories, clinics, navLabel, homeLabel }: MobileMenuProps) {
   const pathname = usePathname();
@@ -137,7 +145,9 @@ export function MobileMenu({ items, categories, clinics, navLabel, homeLabel }: 
     }
     if (wasOpen.current) {
       wasOpen.current = false;
-      if (restoreFocus.current) burgerRef.current?.focus();
+      // `preventScroll`: the burger is in the sticky header, so it is always on screen; a plain focus()
+      // scrolled the page up by the scroll padding (88px) and the visitor lost their place.
+      if (restoreFocus.current) burgerRef.current?.focus({ preventScroll: true });
     }
   }, [open]);
 
@@ -193,7 +203,7 @@ export function MobileMenu({ items, categories, clinics, navLabel, homeLabel }: 
         type="button"
         aria-label={ui.openMenu}
         aria-expanded={open}
-        aria-controls={open ? dialogId : undefined}
+        aria-controls={dialogId}
         onClick={openMenu}
         className="flex size-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-full bg-sand"
       >
@@ -202,253 +212,254 @@ export function MobileMenu({ items, categories, clinics, navLabel, homeLabel }: 
         <span className="h-0.5 w-[18px] rounded-[2px] bg-ink" />
       </button>
 
-      {open ? (
-        <div
-          ref={dialogRef}
-          id={dialogId}
-          role="dialog"
-          aria-modal="true"
-          aria-label={ui.menu}
-          tabIndex={-1}
-          className="fixed inset-0 z-[70] flex animate-fade-in flex-col bg-cream outline-none lg:hidden"
-        >
-          {/* Top bar: logo + round close button */}
-          <div className="flex items-center justify-between px-5 py-3.5 md:px-10">
-            <Link
-              href="/"
-              aria-label={homeLabel}
-              onClick={onNavigate}
-              // White plate behind the dark logo in Windows high contrast (dark canvas), as in the header.
-              className="flex min-h-11 items-center rounded-sm forced-colors:bg-white forced-colors:outline-[color:CanvasText] forced-colors:forced-color-adjust-none"
-            >
-              <Image
-                src={site.brand.logoDark}
-                alt=""
-                width={site.brand.logoWidth}
-                height={site.brand.logoHeight}
-                sizes={logoSizes(22)}
-                className="h-[22px] w-auto"
-              />
-            </Link>
-            <button
-              ref={closeRef}
-              type="button"
-              aria-label={ui.closeMenu}
-              onClick={closeMenu}
-              className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-sand text-[20px] text-ink"
-            >
-              <span aria-hidden="true">✕</span>
-            </button>
-          </div>
-
-          {/* Levels: level 1 (accordions) and level 2 (category) slide horizontally. `overflow: clip`
-              where supported: unlike `hidden` it is not a scroll container, so nothing (focus,
-              find-in-page, assistive tech) can scroll the two panels sideways out of place; older
-              browsers keep `hidden`, and onScroll puts any sideways scroll back to 0. */}
-          <div
-            className="relative flex-1 overflow-hidden supports-[overflow:clip]:overflow-clip"
-            onScroll={(e) => {
-              if (e.currentTarget.scrollLeft !== 0) e.currentTarget.scrollLeft = 0;
-            }}
+      <div
+        ref={dialogRef}
+        id={dialogId}
+        role="dialog"
+        aria-modal="true"
+        aria-label={ui.menu}
+        tabIndex={-1}
+        hidden={!open}
+        className="fixed inset-0 z-[70] flex animate-fade-in flex-col bg-cream outline-none lg:hidden"
+      >
+        {/* Top bar: logo + round close button */}
+        <div className="flex items-center justify-between px-5 py-3.5 md:px-10">
+          <Link
+            href="/"
+            aria-label={homeLabel}
+            onClick={onNavigate}
+            // White plate behind the dark logo in Windows high contrast (dark canvas), as in the header.
+            className="flex min-h-11 items-center rounded-sm forced-colors:bg-white forced-colors:outline-[color:CanvasText] forced-colors:forced-color-adjust-none"
           >
-            <nav
-              aria-label={navLabel}
-              inert={level2}
-              className={cn(
-                "absolute inset-0 overflow-y-auto overscroll-contain px-5 pt-1 pb-6 transition-transform duration-300 ease-out md:px-10",
-                level2 ? "-translate-x-full" : "translate-x-0",
-              )}
-            >
-              <ul>
-                {items.map((item) => {
-                  // Priser has a desktop dropdown but is a plain row in the mobile menu (design mm1).
-                  if (item.kind === "link" || item.kind === "prices") {
-                    return (
-                      <li key={item.href}>
+            <Image
+              src={site.brand.logoDark}
+              alt=""
+              width={site.brand.logoWidth}
+              height={site.brand.logoHeight}
+              sizes={logoSizes(22)}
+              className="h-[22px] w-auto"
+            />
+          </Link>
+          <button
+            ref={closeRef}
+            type="button"
+            aria-label={ui.closeMenu}
+            onClick={closeMenu}
+            className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-sand text-[20px] text-ink"
+          >
+            <span aria-hidden="true">✕</span>
+          </button>
+        </div>
+
+        {/* Levels: level 1 (accordions) and level 2 (category) slide horizontally. `overflow: clip`
+            where supported: unlike `hidden` it is not a scroll container, so nothing (focus,
+            find-in-page, assistive tech) can scroll the two panels sideways out of place; older
+            browsers keep `hidden`, and onScroll puts any sideways scroll back to 0. */}
+        <div
+          className="relative flex-1 overflow-hidden supports-[overflow:clip]:overflow-clip"
+          onScroll={(e) => {
+            if (e.currentTarget.scrollLeft !== 0) e.currentTarget.scrollLeft = 0;
+          }}
+        >
+          <nav
+            aria-label={navLabel}
+            inert={level2}
+            className={cn(
+              "absolute inset-0 overflow-y-auto overscroll-contain px-5 pt-1 pb-6 transition-transform duration-300 ease-out md:px-10",
+              level2 ? "-translate-x-full" : "translate-x-0",
+            )}
+          >
+            <ul>
+              {items.map((item) => {
+                // Priser has a desktop dropdown but is a plain row in the mobile menu (design mm1).
+                if (item.kind === "link" || item.kind === "prices") {
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={onNavigate}
+                        aria-current={ariaCurrent(item.href)}
+                        className={rowClasses()}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                }
+                const section: Section = item.kind === "menu" ? `menu-${item.href}` : item.kind;
+                const isOpen = expanded === section;
+                const panelId = `${id}-${section}`;
+                return (
+                  <li key={item.href}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggle(section)}
+                      className={cn(rowClasses(isOpen), "cursor-pointer")}
+                    >
+                      <span>{item.label}</span>
+                      <span aria-hidden="true" className={cn("text-[22px]", isOpen ? "text-accent" : "text-muted")}>
+                        {isOpen ? "–" : "+"}
+                      </span>
+                    </button>
+
+                    {item.kind === "treatments" ? (
+                      <div id={panelId} hidden={!isOpen} className="border-b border-line pt-1.5 pb-2.5 pl-1">
+                        <ul>
+                          {categories.map((c) => (
+                            <li key={c.slug}>
+                              <button
+                                type="button"
+                                data-category-trigger={c.slug}
+                                onClick={() => showCategory(c.slug)}
+                                className="flex min-h-[46px] w-full cursor-pointer items-center justify-between text-left text-[16px] text-ink"
+                              >
+                                <span>{c.label}</span>
+                                <span aria-hidden="true" className="text-muted">
+                                  ›
+                                </span>
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
                         <Link
                           href={item.href}
                           onClick={onNavigate}
                           aria-current={ariaCurrent(item.href)}
-                          className={rowClasses()}
+                          className="flex min-h-[46px] items-center text-[15px] font-semibold text-accent"
                         >
-                          {item.label}
+                          {ui.seeAllTreatments}&nbsp;<span aria-hidden="true">→</span>
                         </Link>
-                      </li>
-                    );
-                  }
-                  const section: Section = item.kind === "menu" ? `menu-${item.href}` : item.kind;
-                  const isOpen = expanded === section;
-                  const panelId = `${id}-${section}`;
-                  return (
-                    <li key={item.href}>
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={panelId}
-                        onClick={() => toggle(section)}
-                        className={cn(rowClasses(isOpen), "cursor-pointer")}
-                      >
-                        <span>{item.label}</span>
-                        <span aria-hidden="true" className={cn("text-[22px]", isOpen ? "text-accent" : "text-muted")}>
-                          {isOpen ? "–" : "+"}
-                        </span>
-                      </button>
+                      </div>
+                    ) : null}
 
-                      {item.kind === "treatments" ? (
-                        <div id={panelId} hidden={!isOpen} className="border-b border-line pt-1.5 pb-2.5 pl-1">
-                          <ul>
-                            {categories.map((c) => (
-                              <li key={c.slug}>
-                                <button
-                                  type="button"
-                                  data-category-trigger={c.slug}
-                                  onClick={() => showCategory(c.slug)}
-                                  className="flex min-h-[46px] w-full cursor-pointer items-center justify-between text-left text-[16px] text-ink"
-                                >
-                                  <span>{c.label}</span>
-                                  <span aria-hidden="true" className="text-muted">
-                                    ›
-                                  </span>
-                                </button>
-                              </li>
-                            ))}
-                          </ul>
-                          <Link
-                            href={item.href}
-                            onClick={onNavigate}
-                            aria-current={ariaCurrent(item.href)}
-                            className="flex min-h-[46px] items-center text-[15px] font-semibold text-accent"
-                          >
-                            {ui.seeAllTreatments}&nbsp;<span aria-hidden="true">→</span>
-                          </Link>
-                        </div>
-                      ) : null}
-
-                      {item.kind === "clinics" ? (
-                        <ul id={panelId} hidden={!isOpen} className="border-b border-line pt-1 pb-2">
-                          {clinics.map((c) => (
-                            <li key={c.slug} className="flex items-start justify-between gap-3 py-2">
-                              <div className="text-[14px] leading-[1.55] text-muted">
-                                <Link
-                                  href={c.href}
-                                  onClick={onNavigate}
-                                  aria-current={ariaCurrent(c.href)}
-                                  // An invisible hit area 10px above and below (45px), as the footer's clinic names.
-                                  className="relative block text-[16px] font-semibold text-ink after:absolute after:inset-x-0 after:-inset-y-2.5"
-                                >
-                                  {c.name}
-                                </Link>
-                                {c.comingSoon ? (
-                                  <span className="font-semibold text-accent">{c.openingNote}</span>
-                                ) : (
-                                  <>
-                                    {/* Lines break only between the address lines and the hours parts. */}
-                                    <JoinedLines parts={c.address} separator=", " />
-                                    {/* Hours in the accent, as the Find klinik dropdown and the footer. */}
-                                    <HoursSummary as="span" parts={c.hours} className="text-accent" />
-                                  </>
-                                )}
-                              </div>
-                              {c.comingSoon ? null : (
-                                <Link
-                                  href={c.bookingHref}
-                                  onClick={onNavigate}
-                                  aria-label={`${ui.bookAt} ${c.name}`}
-                                  className="relative pt-0.5 text-[14px] font-semibold whitespace-nowrap text-accent after:absolute after:-inset-3"
-                                >
-                                  {ui.book}&nbsp;<span aria-hidden="true">→</span>
-                                </Link>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-
-                      {item.kind === "menu" ? (
-                        <ul id={panelId} hidden={!isOpen} className="border-b border-line pt-1.5 pb-2.5 pl-1">
-                          {/* A sub-item that is also a top-level row (Kontakt) is not repeated. */}
-                          {item.items
-                            .filter((sub) => !items.some((top) => top.kind === "link" && top.href === sub.href))
-                            .map((sub) => (
-                            <li key={sub.href}>
+                    {item.kind === "clinics" ? (
+                      <ul id={panelId} hidden={!isOpen} className="border-b border-line pt-1 pb-2">
+                        {clinics.map((c) => (
+                          <li key={c.slug} className="flex items-start justify-between gap-3 py-2">
+                            <div className="text-[14px] leading-[1.55] text-muted">
                               <Link
-                                href={sub.href}
+                                href={c.href}
                                 onClick={onNavigate}
-                                aria-current={ariaCurrent(sub.href)}
-                                className="flex min-h-[46px] items-center text-[16px] text-ink"
+                                aria-current={ariaCurrent(c.href)}
+                                // An invisible hit area 10px above and below (45px), as the footer's clinic names.
+                                className="relative block text-[16px] font-semibold text-ink after:absolute after:inset-x-0 after:-inset-y-2.5"
                               >
-                                {sub.label}
+                                {c.name}
                               </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
+                              {c.comingSoon ? (
+                                <span className="font-semibold text-accent">{c.openingNote}</span>
+                              ) : (
+                                <>
+                                  {/* Lines break only between the address lines and the hours parts. */}
+                                  <JoinedLines parts={c.address} separator=", " />
+                                  {/* Hours in the accent, as the Find klinik dropdown and the footer. */}
+                                  <HoursSummary as="span" parts={c.hours} className="text-accent" />
+                                </>
+                              )}
+                            </div>
+                            {c.comingSoon ? null : (
+                              <Link
+                                href={c.bookingHref}
+                                onClick={onNavigate}
+                                aria-label={`${ui.bookAt} ${c.name}`}
+                                className="relative pt-0.5 text-[14px] font-semibold whitespace-nowrap text-accent after:absolute after:-inset-3"
+                              >
+                                {ui.book}&nbsp;<span aria-hidden="true">→</span>
+                              </Link>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
 
-            <div
-              inert={!level2}
-              className={cn(
-                "absolute inset-0 overflow-y-auto overscroll-contain px-5 pt-1 pb-6 transition-transform duration-300 ease-out md:px-10",
-                level2 ? "translate-x-0" : "translate-x-full",
-              )}
+                    {item.kind === "menu" ? (
+                      <ul id={panelId} hidden={!isOpen} className="border-b border-line pt-1.5 pb-2.5 pl-1">
+                        {/* A sub-item that is also a top-level row (Kontakt) is not repeated. */}
+                        {item.items
+                          .filter((sub) => !items.some((top) => top.kind === "link" && top.href === sub.href))
+                          .map((sub) => (
+                          <li key={sub.href}>
+                            <Link
+                              href={sub.href}
+                              onClick={onNavigate}
+                              aria-current={ariaCurrent(sub.href)}
+                              className="flex min-h-[46px] items-center text-[16px] text-ink"
+                            >
+                              {sub.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div
+            inert={!level2}
+            className={cn(
+              "absolute inset-0 overflow-y-auto overscroll-contain px-5 pt-1 pb-6 transition-transform duration-300 ease-out md:px-10",
+              level2 ? "translate-x-0" : "translate-x-full",
+            )}
+          >
+            <button
+              ref={backRef}
+              type="button"
+              hidden={!category}
+              onClick={hideCategory}
+              aria-label={`${ui.back}: ${treatmentsItem?.label ?? ""}`}
+              className="flex min-h-12 cursor-pointer items-center text-[15px] text-muted"
             >
-              {category ? (
-                <>
-                  <button
-                    ref={backRef}
-                    type="button"
-                    onClick={hideCategory}
-                    aria-label={`${ui.back}: ${treatmentsItem?.label ?? ""}`}
-                    className="flex min-h-12 cursor-pointer items-center text-[15px] text-muted"
-                  >
-                    <span aria-hidden="true">‹&nbsp;</span>
-                    {treatmentsItem?.label}
-                  </button>
-                  <h2 className="mt-1 mb-3 font-heading text-[28px] tracking-display text-heading">{category.label}</h2>
-                  <ul>
-                    {category.treatments.map((t) => (
-                      <li key={t.slug}>
-                        <Link
-                          href={t.href}
-                          onClick={onNavigate}
-                          aria-current={ariaCurrent(t.href)}
-                          className="flex min-h-[61px] items-center justify-between gap-3 border-b border-line"
-                        >
-                          <span className="text-[17px] font-medium">{t.mobileName}</span>
-                          {/* The site's one "fra" price (ARCHITECTURE → "Like for like"): text-small semibold accent. */}
-                          <span className="text-small font-semibold whitespace-nowrap text-accent">
-                            {t.price}&nbsp;<span aria-hidden="true">›</span>
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={category.href}
-                    onClick={onNavigate}
-                    aria-current={ariaCurrent(category.href)}
-                    className="flex min-h-14 items-center text-[15px] font-semibold text-accent"
-                  >
-                    {category.allLabel}&nbsp;<span aria-hidden="true">→</span>
-                  </Link>
-                </>
-              ) : null}
-            </div>
-          </div>
-
-          {/* Fixed bottom: Book tid + Trustpilot */}
-          <div className="flex flex-col gap-2.5 border-t border-line px-5 pt-3.5 pb-[max(16px,env(safe-area-inset-bottom))] md:px-10">
-            <ButtonLink href={site.booking.href} size="lg" fullWidth onClick={onNavigate}>
-              {ui.bookCta}
-            </ButtonLink>
-            <TrustpilotRating size="sm" className="justify-center" />
+              <span aria-hidden="true">‹&nbsp;</span>
+              {treatmentsItem?.label}
+            </button>
+            {/* Every category's list is in the HTML (see above); only the chosen one is shown. */}
+            {categories.map((c) => (
+              <div key={c.slug} hidden={c.slug !== category?.slug}>
+                <h2 className="mt-1 mb-3 font-heading text-[28px] tracking-display text-heading">{c.label}</h2>
+                <ul>
+                  {c.treatments.map((t) => (
+                    <li key={t.slug}>
+                      <Link
+                        href={t.href}
+                        onClick={onNavigate}
+                        aria-current={ariaCurrent(t.href)}
+                        className="flex min-h-[61px] items-center justify-between gap-3 border-b border-line"
+                      >
+                        <span className="text-[17px] font-medium">{t.mobileName}</span>
+                        {/* The site's one "fra" price (ARCHITECTURE → "Like for like"): text-small semibold accent. */}
+                        <span className="text-small font-semibold whitespace-nowrap text-accent">
+                          {t.price}&nbsp;<span aria-hidden="true">›</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={c.href}
+                  onClick={onNavigate}
+                  aria-current={ariaCurrent(c.href)}
+                  className="flex min-h-14 items-center text-[15px] font-semibold text-accent"
+                >
+                  {c.allLabel}&nbsp;<span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
-      ) : null}
+
+        {/* Fixed bottom: Book tid + Trustpilot */}
+        <div className="flex flex-col gap-2.5 border-t border-line px-5 pt-3.5 pb-[max(16px,env(safe-area-inset-bottom))] md:px-10">
+          <ButtonLink href={site.booking.href} size="lg" fullWidth onClick={onNavigate}>
+            {ui.bookCta}
+          </ButtonLink>
+          <TrustpilotRating size="sm" className="justify-center" />
+        </div>
+      </div>
     </>
   );
 }

@@ -65,7 +65,7 @@ export function TreatmentCardsSection({
  * rule it had, an odd last card spans both. From 1024px (three columns) the hub's three text-only
  * cards fill the first row.
  */
-function spansBoth(cards: TreatmentCardView[]): boolean[] {
+export function spansBoth(cards: TreatmentCardView[]): boolean[] {
   const linked = (card: TreatmentCardView) => Boolean(card.href);
   let run = 0;
   return cards.map((card, i) => {

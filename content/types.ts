@@ -368,6 +368,12 @@ export type Treatment = {
     relatedPostsIntro?: string;
     relatedPostsLink?: Link;
     relatedPostSlugs?: string[];
+    /**
+     * "Relaterede behandlinger": treatment slugs shown as /behandlinger cards after the prices
+     * (SEO audit 2026-12-05: the treatment pages did not link to each other). The cards' names,
+     * texts and prices are the treatments' own. check:market rule 26 checks the sets.
+     */
+    relatedTreatmentSlugs?: string[];
     /** Text under "Klar til at booke?" in the closing booking band. */
     bookingText?: string;
     /** Mobile copy overrides (design `mb`). */
@@ -408,6 +414,13 @@ export type TeamOffer = {
   price: PriceValue;
   /** Linked treatment (omit for e.g. "Gratis konsultation"). */
   treatmentSlug?: string;
+  /**
+   * A page the card's title links to WITHOUT `treatmentSlug`'s second effect (making this
+   * practitioner "Din behandler" on that treatment page, content/team.ts → "Offers"): Tom's chin
+   * card → /behandlinger/hage, "Fillers i ansigtet" → /behandlinger/fillers (SEO audit 2026-12-05:
+   * internal links from the profiles). Ignored when `treatmentSlug` is set.
+   */
+  href?: string;
 };
 
 /** Full practitioner profile for /behandlere/[slug] (design 6alb / ma). */

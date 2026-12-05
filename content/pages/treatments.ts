@@ -33,6 +33,7 @@ export const treatmentPage = {
     results: "resultater",
     prices: "priser",
     posts: "fra-bloggen",
+    related: "relaterede-behandlinger",
     reviews: "anmeldelser",
   },
 
@@ -179,6 +180,18 @@ export const treatmentPage = {
       // label without the product name (Hyalase, a prescription medicine; owner 2026-11-26).
       "lip-filler": [{ title: "Andre ydelser", labels: ["Opløsning af filler"] }],
     } as Record<string, PriceGroupCopy[]>,
+  },
+
+  /**
+   * "Relaterede behandlinger" (content/treatments.ts → detail.relatedTreatmentSlugs; SEO audit
+   * 2026-12-05): three /behandlinger cards after the prices, with the header of "Fra bloggen"
+   * (eyebrow, heading, outline button to the overview). Not in the design; only these words are new.
+   */
+  // TODO: copy review (2026-12-05)
+  related: {
+    eyebrow: "Se også",
+    title: "Relaterede behandlinger",
+    link: { label: ui.seeAllTreatments, href: routes.treatments } satisfies Link,
   },
 
   posts: {
