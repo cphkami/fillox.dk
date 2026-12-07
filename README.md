@@ -2509,6 +2509,10 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       brugergenererede data er slået fra. Testet på fillox.dk: "Afvis alle" → intet; kun Statistik
       → GA4 (sidevisning og en simuleret Gecko-booking som `purchase`); kun Marketing → kun Meta.
       En rigtig booking fra Gecko er endnu ikke set i GA4 (se "Din testbooking" nedenfor).
+      Efter rettelsen 7/12-2026 (live, simuleret Gecko-booking, alle hits stoppet før Google og
+      Meta): booking før cookievalget → "Accepter alle" → GA4 `purchase` og Meta `Purchase`;
+      → "Afvis alle" → intet (GTM indlæses ikke); gemt Statistik → kun GA4; gemt Marketing → kun
+      Meta.
   - [x] **GA4: "automatisk registrering af brugerleverede data"** (7/12-2026): indsamlingen af
         brugerleverede data er slået fra på GA4-ejendommen "Fillox.dk", så e-mail og telefon fra
         formularer sendes ikke til Google.
