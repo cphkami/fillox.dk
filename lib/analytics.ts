@@ -57,6 +57,37 @@ function dataLayer(): unknown[] {
   return window.dataLayer;
 }
 
+/** The fields of a Gecko booking message that go on to the dataLayer (nothing else: no personal data). */
+const GECKO_MESSAGE_FIELDS = ["event", "transaction_id", "value", "currency", "items"] as const;
+
+/**
+ * A message from the Gecko booking iframe on /booking, passed on to the dataLayer: Gecko posts JSON
+ * whose `event` starts with "custom.postMessage" when a booking is made (e.g.
+ * "custom.postMessage.purchase" with `transaction_id`, `value` and `items`; the old WordPress
+ * container listened for them with a Custom HTML tag, read 2026-12-07). Only from Gecko's own
+ * origin, only those fields. The dataLayer is a plain array until the visitor consents and GTM loads
+ * (it then reads what is queued), and the GA4 event in the container requires `analytics_storage`,
+ * so nothing is sent without consent. Returns true when the message was passed on.
+ */
+export function forwardGeckoMessage(message: MessageEvent, geckoOrigin: string): boolean {
+  if (!analyticsEnabled || message.origin !== geckoOrigin) return false;
+  let data: unknown = message.data;
+  if (typeof data === "string") {
+    try {
+      data = JSON.parse(data);
+    } catch {
+      return false;
+    }
+  }
+  if (!data || typeof data !== "object") return false;
+  const record = data as Record<string, unknown>;
+  if (typeof record.event !== "string" || !record.event.startsWith("custom.postMessage")) return false;
+  const entry: Record<string, unknown> = {};
+  for (const field of GECKO_MESSAGE_FIELDS) if (record[field] !== undefined) entry[field] = record[field];
+  dataLayer().push(entry);
+  return true;
+}
+
 /**
  * Google's `gtag()` command queue. GTM only treats an entry as a command (consent, set) when it
  * is an `arguments` object, not an array, so this pushes `arguments` exactly like Google's snippet.

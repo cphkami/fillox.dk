@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { preconnect } from "react-dom";
+import { forwardGeckoMessage } from "@/lib/analytics";
 
 /** How long the calendar may take to appear before the fallback shows (it hides again when the calendar arrives). */
 const FALLBACK_DELAY_MS = 8000;
@@ -49,6 +50,17 @@ export function GeckoEmbed({ host, icCode, title, loadingText, fallback, classNa
   const [loaded, setLoaded] = useState(
     () => typeof document !== "undefined" && document.getElementById(`iframe_${icCode}`) !== null,
   );
+
+  // Booking measurement: Gecko's "custom.postMessage.*" messages to the dataLayer (lib/analytics.ts →
+  // forwardGeckoMessage: its origin only, no personal data, nothing sent without consent).
+  useEffect(() => {
+    const origin = `https://${host}`;
+    const onMessage = (message: MessageEvent) => {
+      forwardGeckoMessage(message, origin);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [host]);
 
   useEffect(() => {
     const container = containerRef.current;

@@ -2477,8 +2477,12 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
        samtykkeoversigt" til under Containerindstillinger.
     5. Test i Tag Assistant på fillox.dk: "Afvis alle" → GTM indlæses ikke; kun Statistik → kun
        GA4; kun Marketing → kun Ads/Meta; "Accepter alle" → alle. Udgiv containeren.
-    6. Booking-målingen fra Gecko-kalenderen (en booking som konvertering) kræver et lille
-       tag, der lytter efter Geckos beskeder: sig til, når GA4 er oprettet, så sætter jeg det op.
+    6. **Booking-målingen** (7/12-2026): sitet sender selv Gecko-kalenderens beskeder videre til
+       dataLayer (`components/booking/GeckoEmbed.tsx` → `lib/analytics.ts` → `forwardGeckoMessage`:
+       kun fra Geckos egen adresse og kun `event`, `transaction_id`, `value`, `currency` og `items`,
+       aldrig navn eller e-mail). En booking giver `custom.postMessage.purchase`; i GTM udløser den
+       GA4-eventet `purchase` (DKK) med samtykke `analytics_storage`. Intet "Brugerdefineret
+       HTML"-tag er nødvendigt.
     7. Nyt værktøj (Hotjar, TikTok …): sig til, så kommer det i CSP'en og cookielisten.
   - [ ] **GA4: "automatisk registrering af brugerleverede data"** skal være slået fra i den nye
         GA4-ejendom (GA4 → Datastrømme → Google-tagindstillinger), ellers sendes e-mail og telefon
