@@ -158,7 +158,7 @@ gennemsigtig, så kortet er baggrunden, og der skal ikke ændres noget på hjemm
 ## Måling af bookinger
 
 Sat op 7/12-2026. Når en booking er gennemført, sender Geckos side "Gennemført" bookingen til
-fillox.dk: booking-nr., beløb og ydelsernes numre med pris og antal. Den sender aldrig navn,
+fillox.dk: booking-nr., bookingens pris og ydelsens nummer. Den sender aldrig navn,
 e-mail, telefon eller behandlingens navn: et behandlingsnavn som "Hyperhidrose" eller en
 Botox-behandling, knyttet til en besøgendes cookie hos Google eller Meta, er helbredsoplysninger
 (og Metas vilkår forbyder dem). Antal bookinger pr. behandling ses i Geckos egen statistik.
@@ -180,6 +180,18 @@ sidevisning. Inde i kalenderen kører ingen kode fra Google eller Meta.
 - **Modtagere:** scriptet sender kun til `https://fillox.dk`, `https://www.fillox.dk` og
   `https://fillox-dk.netlify.app` (til test). Får sitet en ny adresse, skal listen i filen rettes
   og sættes ind i Gecko igen.
+- **Beløbet:** Geckos e-handelskoder (`[GAEcommerceTransactionTotal]`, produktlinjerne) viser kun
+  det, der er betalt online. Uden onlinebetaling er de 0 og uden ydelser (set på to rigtige
+  bookinger 7/12-2026: en SMOOTH-tid til 0 kr. og en tid til 999 kr. kom begge som 0 kr.). Derfor
+  bruger teksten bookingens egne koder fra Geckos guide "Erstatningskoder: Booking":
+  `[servicesTotalPrice]` (ydelse + tillæg, fx "999,00") som beløb og `[YDELSEID]` /
+  `[servicePrice]` som ydelse. E-handelskoderne bruges kun, hvis bookingens koder mangler.
+- **Meta:** Meta har selv begrænset hændelsen "Purchase" for pixel 1769395847939325
+  (pixelens konfiguration hos Meta: `restrictedEventNames: ["Purchase"]` og "Protected Data
+  Mode", set 7/12-2026; Metas regler for sundhedsvirksomheder). Pixlen undertrykker derfor
+  bookingen i browseren ("You are attempting to send a restricted event"); PageView kommer
+  igennem. Se det i Meta Events Manager under pixlen. Det skal ikke omgås (fx med et andet
+  hændelsesnavn). GA4 får alle bookinger.
 - **Test:** sig ja til Statistik på fillox.dk, book en tid via fillox.dk/booking, og se bookingen
   som `purchase` i GA4 → Rapporter → Realtid (eller DebugView). Aflys tiden bagefter.
 - **Fortryd:** sæt teksten fra `original/gecko-tekster-2026-12-07.json` ind igen (eller "Nulstil

@@ -1,10 +1,13 @@
 [GAEcommerceStart]
-<!-- Fillox: sender den gennemførte booking til fillox.dk (booking-nr., beløb og ydelsernes numre; ingen navne, e-mails eller behandlingsnavne).
+<!-- Fillox: sender den gennemførte booking til fillox.dk (booking-nr., pris og ydelsens nummer; ingen navne, e-mails eller behandlingsnavne).
      fillox.dk sender den videre til GA4 og Meta, men kun hvis den besøgende har sagt ja til cookies.
      Kilde: integrations/gecko/gennemfoert-maaling.html i hjemmesidens repo (se README.md, "Måling af bookinger"). -->
 <div class="fillox-booking" style="display:none !important" aria-hidden="true">
 <span class="fx-transaction-id">[GAEcommerceTransactionId]</span>
 <span class="fx-value">[GAEcommerceTransactionTotal]</span>
+<span class="fx-services-total">[servicesTotalPrice]</span>
+<span class="fx-service-id">[YDELSEID]</span>
+<span class="fx-service-price">[servicePrice]</span>
 [GAEcommerceProductStart]<span class="fx-item"><span class="fx-item-id">[GAEcommerceProductNo]</span><span class="fx-price">[GAEcommerceProductPrice]</span><span class="fx-quantity">[GAEcommerceProductQuantity]</span></span>[GAEcommerceProductEnd]
 </div>
 <script>
@@ -24,6 +27,13 @@
     var n = parseFloat(kept);
     return isFinite(n) ? n : undefined;
   }
+  function digits(value) {
+    if (!value) return false;
+    for (var i = 0; i < value.length; i++) {
+      if ("0123456789".indexOf(value.charAt(i)) === -1) return false;
+    }
+    return true;
+  }
   try {
     if (window.parent === window) return;
     var boxes = document.getElementsByClassName("fillox-booking");
@@ -35,14 +45,25 @@
     for (var r = 0; r < rows.length; r++) {
       var row = rows.item(r);
       var item = { item_id: field(row, "item-id") };
+      if (!item.item_id) continue;
       var price = number(field(row, "price"));
       if (price !== undefined) item.price = price;
       var quantity = number(field(row, "quantity"));
       item.quantity = quantity !== undefined ? quantity : 1;
       items.push(item);
     }
+    // Without online payment Gecko's e-commerce codes are 0 and list no products: then the booking's
+    // own codes (price incl. additions, service id) are used.
+    var serviceId = field(box, "service-id");
+    if (!items.length && digits(serviceId)) {
+      var service = { item_id: serviceId, quantity: 1 };
+      var servicePrice = number(field(box, "service-price"));
+      if (servicePrice !== undefined) service.price = servicePrice;
+      items.push(service);
+    }
     var message = { event: "custom.postMessage.purchase", transaction_id: field(box, "transaction-id"), currency: "DKK", items: items };
-    var value = number(field(box, "value"));
+    var total = number(field(box, "services-total"));
+    var value = total !== undefined ? total : number(field(box, "value"));
     if (value !== undefined) message.value = value;
     var json = JSON.stringify(message);
     targets.forEach(function (origin) {

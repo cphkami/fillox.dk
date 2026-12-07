@@ -323,7 +323,7 @@ væk fra Netlify" for mulighederne bagefter.
   hjemmesidens farver og skrifter og henter skrifterne fra hjemmesiden (`public/fonts`); ændres
   de, skal temaet opdateres og sættes ind i Gecko igen.
 - **Måling af bookinger** (7/12-2026): Geckos side "Gennemført" sender bookingen (booking-nr.,
-  beløb og ydelsernes numre; aldrig navn, e-mail eller behandlingens navn) til fillox.dk. Det sker med
+  pris og ydelsens nummer; aldrig navn, e-mail eller behandlingens navn) til fillox.dk. Det sker med
   `integrations/gecko/gennemfoert-maaling.html`, sat ind i Gecko-teksten "Booking - Gennemført -
   Google Ecommerce - Tag manager". Sitet giver den videre til GA4 og Meta som `purchase`, men kun
   efter et ja i cookiebanneret. Læg **ikke** GTM, GA4 eller Meta Pixel ind i Gecko: kalenderen har
@@ -2508,7 +2508,7 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       Indstillinger. GA4-ejendommen "Fillox.dk": Google-signaler og indsamling af
       brugergenererede data er slået fra. Testet på fillox.dk: "Afvis alle" → intet; kun Statistik
       → GA4 (sidevisning og en simuleret Gecko-booking som `purchase`); kun Marketing → kun Meta.
-      En rigtig booking fra Gecko er endnu ikke set i GA4 (se "Din testbooking" nedenfor).
+      Rigtige bookinger fra Gecko er set i GA4 7/12-2026 (se "Din testbooking" nedenfor).
       Efter rettelsen 7/12-2026 (live, simuleret Gecko-booking, alle hits stoppet før Google og
       Meta): booking før cookievalget → "Accepter alle" → GA4 `purchase` og Meta `Purchase`;
       → "Afvis alle" → intet (GTM indlæses ikke); gemt Statistik → kun GA4; gemt Marketing → kun
@@ -2521,9 +2521,12 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         ikke målt. Bookingen sendes nu af en tekst i Gecko direkte til fillox.dk, og de to døde
         `<noscript>`-linjer (GTM-5JMDCX4G, GTM-K388CKJQ) er fjernet
         (`integrations/gecko/README.md` → "Måling af bookinger").
-    - [ ] **Din testbooking**: sig ja til Statistik på fillox.dk, book en tid via fillox.dk/booking,
-          og aflys den bagefter. Så tjekker udvikleren i GA4 (Realtid), at den kom frem som
-          `purchase`.
+    - [x] **Din testbooking** (7/12-2026): to rigtige bookinger (B6706997, SMOOTH 0 kr.; B6707063,
+          999 kr.) kom frem i GA4 som `purchase`. Begge kom som 0 kr., fordi Geckos
+          e-handelskoder kun viser onlinebetalinger; teksten bruger nu bookingens pris
+          (`[servicesTotalPrice]`). Meta har selv begrænset "Purchase" for pixlen
+          (`integrations/gecko/README.md` → "Måling af bookinger").
+    - [ ] **Én booking mere med pris** efter rettelsen: tjek i GA4, at beløbet kommer med.
   - [ ] **Juristen**: banneret og "13. Cookies" (`content/consent.ts`) er nye tekster. Åbne punkter:
         overførselsgrundlaget for Google og Meta (USA, fx EU-US Data Privacy Framework), og om de
         er databehandlere eller selvstændigt dataansvarlige.
