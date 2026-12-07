@@ -170,7 +170,8 @@ Bookes der, før den besøgende har svaret, venter bookingen og sendes lige efte
 sidevisning. Inde i kalenderen kører ingen kode fra Google eller Meta.
 
 - **Hvor:** Indstillinger → Tekster og skabeloner → "Booking - Gennemført - Google Ecommerce - Tag
-  manager". Dansk, engelsk og norsk har samme indhold: hele `gennemfoert-maaling.html`. Editoren
+  manager" (hele `gennemfoert-maaling.html`) og "Booking - Gennemført (side 5) - Bund" (hele
+  `gennemfoert-bund-data.html`, tom før 7/12-2026). Dansk, engelsk og norsk har samme indhold. Editoren
   er kildekode; markér alt i hvert sprogfelt og erstat det. Mangler et sprog, bliver bookinger på
   det sprog ikke målt.
 - **Skal være slået til:** Indsætningskoder → "default booking" (den, fillox.dk bruger) → "Google
@@ -181,11 +182,13 @@ sidevisning. Inde i kalenderen kører ingen kode fra Google eller Meta.
   `https://fillox-dk.netlify.app` (til test). Får sitet en ny adresse, skal listen i filen rettes
   og sættes ind i Gecko igen.
 - **Beløbet:** Geckos e-handelskoder (`[GAEcommerceTransactionTotal]`, produktlinjerne) viser kun
-  det, der er betalt online. Uden onlinebetaling er de 0 og uden ydelser (set på to rigtige
-  bookinger 7/12-2026: en SMOOTH-tid til 0 kr. og en tid til 999 kr. kom begge som 0 kr.). Derfor
-  bruger teksten bookingens egne koder fra Geckos guide "Erstatningskoder: Booking":
-  `[servicesTotalPrice]` (ydelse + tillæg, fx "999,00") som beløb og `[YDELSEID]` /
-  `[servicePrice]` som ydelse. E-handelskoderne bruges kun, hvis bookingens koder mangler.
+  det, der er betalt online. Uden onlinebetaling er de 0 og uden ydelser (set på tre rigtige
+  bookinger 7/12-2026, fx en tid til 999 kr., der kom som 0 kr.). Bookingens egne koder fra Geckos
+  guide "Erstatningskoder: Booking" (`[servicesTotalPrice]`, `[PRIS]`, `[YDELSEID]`,
+  `[servicePrice]`, `[BOOKINGID]`) udfylder Gecko ikke i e-handelsteksten (heller set 7/12-2026).
+  De står derfor skjult i **"Booking - Gennemført (side 5) - Bund"** (`gennemfoert-bund-data.html`,
+  kode-editor, alle tre sprog), og scriptet læser dem, når siden er indlæst. Mangler de, bruges
+  e-handelskoderne.
 - **Meta:** Meta har selv begrænset hændelsen "Purchase" for pixel 1769395847939325
   (pixelens konfiguration hos Meta: `restrictedEventNames: ["Purchase"]` og "Protected Data
   Mode", set 7/12-2026; Metas regler for sundhedsvirksomheder). Pixlen undertrykker derfor
@@ -210,6 +213,7 @@ sidevisning. Inde i kalenderen kører ingen kode fra Google eller Meta.
 | `indsaet-i-gecko.html` | Det, der indsættes i Gecko (bygget af kilden med `npm run gecko:paste`). |
 | `fillox-booking-theme.css` | Kilden med kommentarer, der forklarer hver sektion. |
 | `gennemfoert-maaling.html` | Teksten til "Booking - Gennemført - Google Ecommerce - Tag manager" (se "Måling af bookinger"). |
+| `gennemfoert-bund-data.html` | Teksten til "Booking - Gennemført (side 5) - Bund": bookingens pris og ydelses-id, skjult, til scriptet. |
 | `original/gecko-tekster-2026-12-07.json` | Geckos to tekster, som de var før 7/12-2026 (til at fortryde). |
 | `preview/` | Skærmbilleder af den rigtige booking med temaet: desktop 1280 px (vist i 75 %), mobil 390 px, 350 og 280 px (så bred er bookingen inde på fillox.dk på en telefon på 390 og 320 px) og fillox.dk/booking. `11-...-simuleret` viser antal-vælgeren (Geckos egen kode, som normalt er skjult) og et rabatkodefelt bygget efter Geckos mønster, uden for den rigtige formular. Opdateret med det nye tema i oktober 2026: trin 1, log ind og Ny kunde er taget på den rigtige booking; trinnene efter **Videre** (uge, måned, tider, venteliste, datovælger) er gemte kopier af de rigtige sider fra 1. oktober med det nye tema, så der ikke blev valgt en ydelse i den rigtige kalender. I `3b` er "7 Dage tilbage" slået til i kopien, så begge knapper ses. **Anettes farver (11. oktober 2026):** `1-tjenester-*`, `1c`, `2`, `8`, `9` og `fillox-dk-booking-*` er taget igen på den rigtige booking med de nye farver. Billederne `3`–`7`, `10` og `11` er stadig fra før farveskiftet (plum-brun, varm creme, lyse feltkanter): kopierne af siderne efter **Videre** findes ikke længere, og vi vælger ikke en ydelse i den rigtige kalender for at tage dem igen. Layoutet er det samme; kun farverne er ændret. |
 
