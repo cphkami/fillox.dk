@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ButtonLink, Container, Eyebrow, Photo } from "@/components/ui";
+import { BrandText, ButtonLink, Container, Eyebrow, Photo } from "@/components/ui";
 import type { AboutPageCopy } from "@/content/pages/about";
 
 type AboutHeroProps = { hero: AboutPageCopy["hero"]; titleId: string };
@@ -64,7 +64,9 @@ export function AboutHero({ hero, titleId }: AboutHeroProps) {
             {hero.title}
           </h1>
           <div className="grid gap-3 text-[16px] leading-[1.7] text-pretty text-muted md:max-w-[44ch] md:gap-4 md:text-lead md:leading-[1.75]">
-            <p>{hero.lead}</p>
+            <p>
+              <BrandText text={hero.lead} />
+            </p>
             {hero.paragraphs.map((text) => (
               <p key={text}>{text}</p>
             ))}

@@ -77,7 +77,8 @@ export function organizationGraph() {
   const clinicNodes = openClinics.map((clinic) => ({
     "@type": ["MedicalBusiness", "BeautySalon"],
     "@id": clinicUrl(clinic),
-    name: clinic.fullName,
+    // "Fillox® City2", as on the clinic's Google Business Profile (content/clinics.ts → markedName).
+    name: clinic.markedName ?? clinic.fullName,
     url: clinicUrl(clinic),
     image: absoluteUrl(clinic.seoImage ?? seoContent.clinicImage),
     telephone,

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ResponsiveText } from "@/components/ui";
+import { BrandText, ResponsiveText } from "@/components/ui";
 import { buttonClasses } from "@/components/ui/Button";
 import { inlineLinkClasses } from "@/components/ui/inlineLink";
 import { site } from "@/config/site";
@@ -95,7 +95,7 @@ export function ClinicCard({ clinic, copy, practitioners, comingSoon, map, clini
             id={titleId}
             className="py-[.2em] font-heading text-[20px] leading-[1.1] text-balance text-heading md:py-0 md:text-[24px] md:leading-[normal] md:tracking-display lg:text-h3-lg xl:py-[.2em] xl:leading-[1.1]"
           >
-            {clinic.fullName}
+            <BrandText text={clinic.markedName ?? clinic.fullName} />
           </h2>
           {soon && (comingSoon?.openingNoteShort ?? clinic.openingNote) ? (
             // The shared badge, as the photo's opening-note pill from 768px: uppercase micro,

@@ -547,7 +547,7 @@ const { organizationGraph } = await importSite("components/seo/OrganizationJsonL
 const { seoContent } = await importSite("content/seo.ts");
 const nodes = organizationGraph();
 for (const clinic of openClinics) {
-  const node = nodes.find((n) => n.name === clinic.fullName && n.address);
+  const node = nodes.find((n) => n.name === (clinic.markedName ?? clinic.fullName) && n.address);
   if (!node) {
     errors.push(`structured data: no node for open clinic "${clinic.slug}"`);
     continue;

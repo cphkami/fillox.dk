@@ -32,7 +32,8 @@ function treatmentName(slug: string): string {
 export const homePage = {
   meta: {
     // TODO: copy review (the design has no SEO title for the front page)
-    title: "Fillox · Æstetisk medicin i København og omegn",
+    // Fillox® (registered; the owner, 2026-12-08): the page title and the hero's first mention.
+    title: "Fillox® · Æstetisk medicin i København og omegn",
     description:
       "Hos Fillox får du trygge, professionelle behandlinger, udført af læger og sygeplejersker og tilpasset din egen anatomi.",
   },
@@ -43,7 +44,7 @@ export const homePage = {
     title: "Fremhæv din",
     /** H1 part 2 (the emphasis colour). Desktop puts each entry on its own line; mobile runs them together. */
     titleAccent: ["naturlige", "skønhed"],
-    lead: "Hos Fillox får du trygge, professionelle behandlinger, udført af læger og sygeplejersker og tilpasset din egen anatomi.",
+    lead: "Hos Fillox® får du trygge, professionelle behandlinger, udført af læger og sygeplejersker og tilpasset din egen anatomi.",
     leadShort: "Trygge, professionelle behandlinger, udført af læger og sygeplejersker og tilpasset din egen anatomi.",
     primaryCta: { label: ui.bookCta, href: site.booking.href } satisfies Link,
     secondaryCta: { label: ui.seePrices, href: routes.prices } satisfies Link,

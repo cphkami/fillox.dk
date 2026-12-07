@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { ButtonLink, Container, Eyebrow, Photo, ResponsiveText, TrustpilotRating } from "@/components/ui";
+import { BrandText, ButtonLink, Container, Eyebrow, Photo, ResponsiveText, TrustpilotRating } from "@/components/ui";
 import type { HomePage } from "@/content/pages/home";
 
 /**
@@ -46,7 +46,7 @@ export function Hero({ hero }: { hero: HomePage["hero"] }) {
           </h1>
 
           <p className="text-[16px] leading-[1.7] text-pretty text-muted md:mb-[34px] md:max-w-[40ch] md:text-lead md:leading-[1.75]">
-            <ResponsiveText mobile={hero.leadShort} desktop={hero.lead} />
+            <ResponsiveText mobile={hero.leadShort} desktop={<BrandText text={hero.lead} />} />
           </p>
 
           <div className="flex items-center gap-4 md:mb-[22px] md:gap-[18px]">

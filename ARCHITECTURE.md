@@ -147,7 +147,8 @@ components/
   consent/                     ConsentManager (the cookie banner, client), ConsentSettingsButton (footer),
                                consentStore
   ui/                          primitives: Button, Eyebrow, SectionHeading, Photo, ScrollRow,
-                               ResponsiveText (mobile/desktop copy), JoinedLines, HoneypotField,
+                               ResponsiveText (mobile/desktop copy), BrandText (the ® in "Fillox®"
+                               small and raised, as in the logo), JoinedLines, HoneypotField,
                                ReviewRotator (client), AllReviewsLink, TrustpilotRating, …
   seo/                         OrganizationJsonLd (root layout), organizationGraph, ORGANIZATION_ID,
                                WEBSITE_ID; JsonLd, absoluteUrl, breadcrumbList, faqQuestion (an FAQ

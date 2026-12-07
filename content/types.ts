@@ -78,6 +78,13 @@ export type Clinic = {
   name: string;
   /** Full name used on the Find klinik page, e.g. "Fillox City2". */
   fullName: string;
+  /**
+   * The clinic's name with the registered-trademark sign, as on its Google Business Profile, e.g.
+   * "Fillox® City2": the /klinikker card's title and the clinic's name in the structured data
+   * (OrganizationJsonLd), so the site and the profile name the clinic the same way. Running text,
+   * buttons and menus keep `fullName`. Omit it in a market where the brand is not registered.
+   */
+  markedName?: string;
   /** Address lines, e.g. ["Cityringen 2, Plan 3", "2630 Taastrup"]. */
   address: string[];
   hours: OpeningHours[];

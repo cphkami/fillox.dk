@@ -32,7 +32,9 @@ export const clinicsPage = {
 
   hero: {
     eyebrow: "Find klinik",
-    title: "Her finder du Fillox",
+    // Fillox® (registered; the owner, 2026-12-08); the cards name each clinic as its Google profile
+    // does ("Fillox® City2", content/clinics.ts → markedName).
+    title: "Her finder du Fillox®",
     // 6kl / mk say "Samme behandlere, …", but each practitioner works at one or two given clinics
     // (the owner's list of 2026-11-25, content/team.ts → clinicSlugs), so the line only promises
     // prices and standard.

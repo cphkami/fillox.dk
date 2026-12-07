@@ -69,7 +69,8 @@ if (!doctorPhoto) throw new Error(`about: no team member "${doctorSlug}"`);
 export const aboutPage = {
   meta: {
     // Names the brand, so no " · Fillox" after it (absoluteTitle; the owner, 2026-12-03: titles with København).
-    title: "Om Fillox – æstetisk medicin i København",
+    // Fillox® (registered; the owner, 2026-12-08): the page title and the hero's first mention.
+    title: "Om Fillox® – æstetisk medicin i København",
     absoluteTitle: true,
     // TODO: copy review (not in the source as one sentence): the hero's H1 and first paragraph,
     // joined. Keep it at 155 characters or fewer so search results don't truncate it.
@@ -93,7 +94,7 @@ export const aboutPage = {
      * at betale." on the fourth, so the shortening did not show in the hero.
      */
     // TODO: copy review (2026-11-28, shortened)
-    lead: "Det var en af tankerne bag Fillox: avancerede æstetiske behandlinger til flere\u00A0– med høj medicinsk kvalitet, kompetente behandlere og priser, der er til at betale.",
+    lead: "Det var en af tankerne bag Fillox®: avancerede æstetiske behandlinger til flere\u00A0– med høj medicinsk kvalitet, kompetente behandlere og priser, der er til at betale.",
     paragraphs: [
       // The 2026-11-28 text, and after it the one point of the dropped quality-and-price section
       // said nowhere else on the page (since 2026-12-01; new words for the source's "Vi bruger

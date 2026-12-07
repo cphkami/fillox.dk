@@ -71,6 +71,7 @@ export const clinics: Clinic[] = withBookingLinks([
     slug: "city2",
     name: "City2",
     fullName: "Fillox City2",
+    markedName: "Fillox® City2",
     // fillox.dk/kontakt (mobile block + its map): "Cityringen 2, Plan 3, 2630 Taastrup".
     // TODO: owner to confirm the street number: the desktop block on fillox.dk/kontakt says
     // "Cityringen 4, 2630 Taastrup" (also City2's own centre address on city2.dk), so
@@ -93,6 +94,7 @@ export const clinics: Clinic[] = withBookingLinks([
     slug: "amager-centret",
     name: "Amager Centret",
     fullName: "Fillox Amager Centret",
+    markedName: "Fillox® Amager Centret",
     address: ["Reberbanegade 3", "2300 København S"],
     hours: centreHours,
     hoursSummary: centreHoursSummary,
@@ -109,6 +111,7 @@ export const clinics: Clinic[] = withBookingLinks([
     slug: "frederiksberg",
     name: "Frederiksberg",
     fullName: "Fillox Frederiksberg",
+    markedName: "Fillox® Frederiksberg",
     // 1862 Frederiksberg C (OpenStreetMap for the address and for the Google place's coordinates,
     // 2026-12-02). The old fillox.dk and this site until then said "1852 Frederiksberg", a typo.
     address: ["Rathsacksvej 1", "1862 Frederiksberg C"],
@@ -131,6 +134,7 @@ export const clinics: Clinic[] = withBookingLinks([
     slug: "osterbro",
     name: "Østerbro",
     fullName: "Fillox Østerbro",
+    markedName: "Fillox® Østerbro",
     // From the owner, 25 November 2026: "Nordre Frihavnsgade 13A", "2100 København Ø" (postcode and
     // the map position below checked against OpenStreetMap: Indre Østerbro).
     address: ["Nordre Frihavnsgade 13A", "2100 København Ø"],

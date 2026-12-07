@@ -3161,6 +3161,11 @@ skal du rette en tekst i en komponent, hører teksten til i `content/`.
 | `config/securityHeaders.ts` + `netlify.toml` | I `netlify.toml` også 301'en fra `fillox-dk.netlify.app` (fillox.no's egen Netlify-adresse i stedet). Samme ændring i begge: CSP'en nævner Geckos værter. Til TIMMA `frame-src https://bestill.timma.no` i stedet for Geckos værter, ingen Gecko-script-vært, fillox.no's GTM-værter og formular-udbydernes værter (`connect-src`, for Formward også `form-action`). `check:market` fejler, hvis CSP'en ikke tillader TIMMA-siden eller en formular-udbyder i brug |
 | `ARCHITECTURE.md`, `README.md` | Rutetabel og tekst for NO |
 
+**Varemærket:** "Fillox®" står i `content/` (forsidens og Om os' titel og første omtale,
+"Her finder du Fillox®" på klinik-siden) og som `markedName` på hver klinik i `content/clinics.ts`
+("Fillox® City2", som på Google-profilerne; ejeren 8/12-2026: Fillox er et registreret mærke i
+Danmark). Er mærket ikke registreret i Norge, så fjern "®" i teksterne og udelad `markedName`.
+
 `config/types.ts` og `content/types.ts` er fælles kontrakter — TypeScript tjekker det norske
 indhold mod samme typer, som komponenterne bruger. Kør `npx tsc --noEmit` og
 `npm run check:market` efter hvert skridt.

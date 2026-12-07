@@ -12,6 +12,7 @@ export type { Gutter } from "./Container";
 export { ArrowLink } from "./ArrowLink";
 export { ScrollRow, revealFocusedItem } from "./ScrollRow";
 export { ResponsiveText } from "./ResponsiveText";
+export { BrandText } from "./BrandText";
 export { HoneypotField } from "./HoneypotField";
 export { JoinedLines } from "./JoinedLines";
 export { HoursSummary, splitHours } from "./HoursSummary";
