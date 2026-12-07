@@ -51,8 +51,8 @@ export function GeckoEmbed({ host, icCode, title, loadingText, fallback, classNa
     () => typeof document !== "undefined" && document.getElementById(`iframe_${icCode}`) !== null,
   );
 
-  // Booking measurement: Gecko's "custom.postMessage.*" messages to the dataLayer (lib/analytics.ts →
-  // forwardGeckoMessage: its origin only, no personal data, nothing sent without consent).
+  // Booking measurement: Gecko's booking message to the dataLayer as GA4 "purchase" (lib/analytics.ts
+  // → forwardGeckoMessage: its origin only, no personal data, nothing sent without consent).
   useEffect(() => {
     const origin = `https://${host}`;
     const onMessage = (message: MessageEvent) => {

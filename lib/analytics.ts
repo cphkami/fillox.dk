@@ -57,17 +57,16 @@ function dataLayer(): unknown[] {
   return window.dataLayer;
 }
 
-/** The fields of a Gecko booking message that go on to the dataLayer (nothing else: no personal data). */
-const GECKO_MESSAGE_FIELDS = ["event", "transaction_id", "value", "currency", "items"] as const;
-
 /**
- * A message from the Gecko booking iframe on /booking, passed on to the dataLayer: Gecko posts JSON
- * whose `event` starts with "custom.postMessage" when a booking is made (e.g.
- * "custom.postMessage.purchase" with `transaction_id`, `value` and `items`; the old WordPress
- * container listened for them with a Custom HTML tag, read 2026-12-07). Only from Gecko's own
- * origin, only those fields. The dataLayer is a plain array until the visitor consents and GTM loads
- * (it then reads what is queued), and the GA4 event in the container requires `analytics_storage`,
- * so nothing is sent without consent. Returns true when the message was passed on.
+ * A booking from the Gecko calendar on /booking, put on the dataLayer as GA4's standard `purchase`:
+ * Gecko posts JSON to the page when a booking is made ("custom.postMessage.purchase" with
+ * `transaction_id`, `value` and `items`; the old WordPress container caught it with a Custom HTML
+ * tag, read 2026-12-07). Only that message, only from Gecko's own origin, only those fields (no
+ * name or e-mail), as `{ event: "purchase", ecommerce: { … } }` (DKK unless Gecko says otherwise):
+ * the GA4 event tag in GTM-NZFBQ6MG sends it to GA4 (consent `analytics_storage`) and the Meta Pixel
+ * template maps it to "Purchase" (consent `ad_storage` …). The dataLayer is a plain array until the
+ * visitor consents and GTM loads (it then reads what is queued), so nothing is sent without consent.
+ * Returns true when a booking was passed on.
  */
 export function forwardGeckoMessage(message: MessageEvent, geckoOrigin: string): boolean {
   if (!analyticsEnabled || message.origin !== geckoOrigin) return false;
@@ -81,10 +80,14 @@ export function forwardGeckoMessage(message: MessageEvent, geckoOrigin: string):
   }
   if (!data || typeof data !== "object") return false;
   const record = data as Record<string, unknown>;
-  if (typeof record.event !== "string" || !record.event.startsWith("custom.postMessage")) return false;
-  const entry: Record<string, unknown> = {};
-  for (const field of GECKO_MESSAGE_FIELDS) if (record[field] !== undefined) entry[field] = record[field];
-  dataLayer().push(entry);
+  if (record.event !== "custom.postMessage.purchase") return false;
+  const ecommerce: Record<string, unknown> = { currency: typeof record.currency === "string" ? record.currency : "DKK" };
+  for (const field of ["transaction_id", "value", "items"] as const) {
+    if (record[field] !== undefined) ecommerce[field] = record[field];
+  }
+  // Google's advice for ecommerce events: clear the previous ecommerce object first.
+  dataLayer().push({ ecommerce: null });
+  dataLayer().push({ event: "purchase", ecommerce });
   return true;
 }
 
