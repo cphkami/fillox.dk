@@ -65,7 +65,7 @@ export function ClinicCard({ clinic, copy, practitioners, comingSoon, priorityPh
     <article
       id={clinic.slug}
       aria-labelledby={titleId}
-      className="flex h-full flex-col overflow-hidden rounded-[18px] bg-white shadow-card md:rounded-[24px]"
+      className="flex h-full flex-col overflow-hidden rounded-[18px] bg-white shadow-card target:animate-target-flash md:rounded-[24px]"
     >
       {/* 200px (md) / 260px (lg) as in 6kl; from 1280px the photo keeps its 7:3 shape as the card
           grows with the canvas (604 × 259 at 1280 → 752 × 322 on the 1600px canvas). */}

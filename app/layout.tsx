@@ -74,7 +74,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={site.lang} className={`${figtree.variable} ${poppins.variable} h-full`}>
+    <html lang={site.lang} data-scroll-behavior="smooth" className={`${figtree.variable} ${poppins.variable} h-full`}>
       {/* min-height: the viewport plus the open cookie banner's reserve (--consent-reserve, set by
           ConsentManager), so on a short page its spacer after the footer extends the page instead
           of shrinking <main> and moving the footer up (no layout shift when the banner appears). */}
