@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { Photo, ResponsiveText } from "@/components/ui";
+import { ResponsiveText } from "@/components/ui";
 import { buttonClasses } from "@/components/ui/Button";
 import { inlineLinkClasses } from "@/components/ui/inlineLink";
 import { site } from "@/config/site";
-import type { ClinicsPageCopy } from "@/content/pages/clinics";
-import type { Clinic } from "@/content/types";
+import type { ClinicMapPin, ClinicsPageCopy } from "@/content/pages/clinics";
+import type { Clinic, ImageRef } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { ClinicLocationMap } from "./ClinicLocationMap";
 
 /** A practitioner who works at the clinic: name, profile link and an optional note ("læge"). */
 export type ClinicPractitioner = { name: string; href: string; note?: string };
@@ -17,8 +18,10 @@ type ClinicCardProps = {
   practitioners?: ClinicPractitioner[];
   /** Mobile wording for a coming-soon clinic (badge, note). */
   comingSoon?: ClinicsPageCopy["comingSoon"][string];
-  /** Load the photo eagerly (first row on desktop). */
-  priorityPhoto?: boolean;
+  /** The clinic map (artwork and every clinic's pin), cropped around this clinic from 768px. */
+  map: { image: ImageRef; pins: ClinicMapPin[] };
+  /** All clinics, for the other pins on the map. */
+  clinics: Clinic[];
 };
 
 /**
@@ -48,16 +51,17 @@ function PractitionerList({ practitioners }: { practitioners: ClinicPractitioner
  * One clinic on /klinikker (design 6kl desktop / mk mobile). The card carries
  * id="<slug>" so the header dropdown, footer and map pins can link to it.
  *
- * Desktop: photo, name, address, hours grid, the practitioners ("Behandlere: …", profile
- * links; SEO fase 2), transport note, "Book i <name>" + "Rutevejledning →". Mobile: no
- * photo; hours in a sand box, then the practitioners and the transport note; two pill
+ * Desktop: location map (ClinicLocationMap), name, address, hours grid, the practitioners
+ * ("Behandlere: …", profile links; SEO fase 2), transport note, "Book i <name>" +
+ * "Rutevejledning →". Mobile: no map (the page's overview map is above the cards); hours in a
+ * sand box, then the practitioners and the transport note; two pill
  * buttons "Book her" / "Rutevejledning".
  *
  * Between 768 and 1024px the button reads "Book her" (as on mobile), so the button
  * and the directions link fit on one line in every card and neighbouring cards'
  * action rows line up.
  */
-export function ClinicCard({ clinic, copy, practitioners, comingSoon, priorityPhoto }: ClinicCardProps) {
+export function ClinicCard({ clinic, copy, practitioners, comingSoon, map, clinics }: ClinicCardProps) {
   const soon = clinic.status === "coming-soon";
   const titleId = `${clinic.slug}-title`;
 
@@ -65,20 +69,12 @@ export function ClinicCard({ clinic, copy, practitioners, comingSoon, priorityPh
     <article
       id={clinic.slug}
       aria-labelledby={titleId}
-      className="flex h-full flex-col overflow-hidden rounded-[18px] bg-white shadow-card target:animate-target-flash md:rounded-[24px]"
+      className="group/card flex h-full flex-col overflow-hidden rounded-[18px] bg-white shadow-card target:animate-target-flash md:rounded-[24px]"
     >
-      {/* 200px (md) / 260px (lg) as in 6kl; from 1280px the photo keeps its 7:3 shape as the card
-          grows with the canvas (604 × 259 at 1280 → 752 × 322 on the 1600px canvas). */}
+      {/* 200px (md) / 260px (lg) as in 6kl's photo; from 1280px the map keeps its 7:3 shape as the
+          card grows with the canvas (604 × 259 at 1280 → 752 × 322 on the 1600px canvas). */}
       <div className="relative h-[200px] shrink-0 lg:h-[260px] xl:aspect-[7/3] xl:h-auto max-md:hidden">
-        <Photo
-          image={copy.photos[clinic.slug] ?? copy.photo}
-          // Card = (band − gap) / 2; band and gap follow the surface margin (24 · 32px at 2xl):
-          // 752px on the 1600px canvas. Hidden below 768px: the 1px slot makes phones fetch
-          // the tiniest variant.
-          sizes="(min-width: 1600px) 752px, (min-width: 1536px) calc(50vw - 48px), (min-width: 768px) calc(50vw - 36px), 1px"
-          priority={priorityPhoto}
-          className="h-full"
-        />
+        <ClinicLocationMap clinic={clinic} clinics={clinics} image={map.image} pins={map.pins} />
         {soon && clinic.openingNote ? (
           <p className="absolute top-[18px] left-[18px] rounded-full bg-accent px-4 py-[7px] text-micro font-semibold tracking-[.12em] text-on-accent uppercase">
             {clinic.openingNote}

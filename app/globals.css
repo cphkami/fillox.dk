@@ -100,8 +100,9 @@
   /* Motion */
   --animate-menu-in: menu-in 200ms ease-out;
   --animate-fade-in: fade-in 150ms ease-out;
-  /* Clinic map pins (components/clinics/ClinicMap): a soft ring twice per pin, staggered, all done
-     within 5 s (WCAG 2.2.2). */
+  /* Clinic map pins: a soft ring twice, done within 5 s (WCAG 2.2.2). The mobile overview map
+     (components/clinics/ClinicMap) plays it once on load, one pin after the other; the desktop
+     card map (ClinicLocationMap) when the card is hovered or gets keyboard focus. */
   --animate-pin-pulse: pin-pulse 1.6s cubic-bezier(0.2, 0.6, 0.35, 1) 2 both;
   /* A clinic card reached from a map pin or a #slug link: a short accent ring that fades. */
   --animate-target-flash: target-flash 1.8s ease-out both;

@@ -1,6 +1,5 @@
 import type { ImageRef } from "../types";
 import { ui } from "../ui";
-import { photos as clinicPhotos } from "../photos";
 import { routes } from "../routes";
 
 /**
@@ -11,7 +10,7 @@ import { routes } from "../routes";
  * Where the mobile design words a text differently, the mobile version is in `*Short`.
  */
 
-/** A pin on the mobile clinic map. x/y are percentages of the map artwork (350 × 220). */
+/** A pin on the clinic map (mobile overview, desktop card crops). x/y are percentages of the map artwork (350 × 220). */
 export type ClinicMapPin = {
   slug: string;
   x: number;
@@ -63,45 +62,9 @@ export const clinicsPage = {
   listLabel: "Vores klinikker",
 
   card: {
-    /**
-     * Desktop card photo for every clinic without its own entry in `photos`: one of the clinic's
-     * treatment rooms (content/photos.ts; which clinic is not known, so it stands for the three
-     * clinics without a photo of their own). The same photo on three cards adds nothing for screen
-     * readers, so it is decorative (alt="").
-     *
-     * The file is a portrait (1086 × 1448); the card shows a 7:3 strip of it (up to 752 × 322 CSS
-     * px on the 1600 canvas), the plant and the chair at 60% × 60%. 1086px covers the slot at 1x,
-     * not at 2x: real landscape photos per clinic (see `photos`) will look sharper.
-     */
-    // TODO: copy review (image choice)
-    photo: { ...clinicPhotos.behandlingsrum, alt: "" } satisfies ImageRef,
-    /**
-     * One photo per clinic, keyed by clinic slug (content/clinics.ts); replaces the
-     * placeholder on that clinic's card. Needs, per clinic:
-     *  - a landscape photo at least 1600px wide (the card slot is up to 752 CSS px),
-     *    ideally framed for a 7:3 strip (e.g. 1600 × 686 or larger): the card crops it to
-     *    7:3 from 1280px and to about 1.75:1–2.4:1 on tablets and small laptops;
-     *  - its own alt text describing that clinic (e.g. "Venteværelset i Fillox City2");
-     *  - `position` (CSS object-position) when the subject isn't centred, so it survives
-     *    the 7:3 crop.
-     * Also point that clinic's `seoImage` (content/clinics.ts) at the same file. Files go in
-     * public/images/clinics/<slug>.jpg.
-     */
-    // TODO: real photo + alt text for city2, amager-centret and osterbro.
-    photos: {
-      // Fillox Frederiksberg's waiting room and its window on the street (Drive "KLINIKKEN", the
-      // owner 2026-12-01; the neighbours' signs are fine). 16:9, 1077px: 1x in the 752px slot,
-      // not 2x. 60%: the 7:3 strip from 1280px keeps both armchairs whole and the window in view
-      // (the round table's base falls below it).
-      // TODO: copy review (alt text)
-      frederiksberg: {
-        src: "/images/clinics/frederiksberg.jpg",
-        alt: "Venteværelset i Fillox Frederiksberg med lænestole, blomster og et stort vindue ud mod gaden",
-        position: "50% 60%",
-        width: 1077,
-        height: 606,
-      },
-    } as Partial<Record<string, ImageRef>>,
+    // Desktop cards show a crop of the clinic map (components/clinics/ClinicLocationMap, the owner
+    // 2026-12-07) instead of a photo; until then three cards repeated one treatment-room photo and
+    // Frederiksberg showed its waiting room (still the clinic's seoImage, content/clinics.ts).
     /**
      * Desktop booking button with the clinic's full name: "Book i Fillox Frederiksberg" (the design's
      * "Book i Frederiksberg" / "Book i Østerbro" took the wrong preposition: "på Frederiksberg").

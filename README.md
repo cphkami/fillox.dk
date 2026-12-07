@@ -2250,9 +2250,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       sociale medier. Det er gjort:
   - **Stemningsbilleder** (`public/images/fillox/`, `content/photos.ts`) i stedet for alle
     stockfotos: forsiden (top, de tre behandlingskort, anmeldelserne), `/behandlinger` og alle
-    behandlingssider, Om os (gruppebilledet), Ny hos Fillox?, `/klinikker`
-    (Frederiksberg har sit eget foto siden 1/12-2026; behandlingsrummet på de tre andre kort og
-    i Googles strukturerede data for dem), `/priser`,
+    behandlingssider, Om os (gruppebilledet), Ny hos Fillox?, `/klinikker` (kun i Googles
+    strukturerede data: Frederiksbergs eget foto, behandlingsrummet for de tre andre; kortene viser
+    siden 7/12-2026 et kortudsnit), `/priser`,
     `/ledige-stillinger` (gruppebilledet), `/content-creator`, bloggen og delingsbillederne
     (`og-*.jpg`: et bredt udsnit af hvert foto, så ansigterne ikke skæres af, når Facebook,
     LinkedIn og X viser et link). Tom, Alberte, Annika og Mike har deres fotos som portrætter (se
@@ -2392,11 +2392,11 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       over hovedet; sprøjten ses stadig nederst til højre.
 - [ ] **Billeder**: der er **ingen stockfotos** tilbage på siden (de ni filer i
       `public/images/hero/` og `public/images/results/` er slettet; logovæggen "Fillox-Behandling-3"
-      findes stadig i `design-reference/uploads/`). Mangler stadig: et foto + alt-tekst pr. klinik
-      for City2, Amager Centret og Østerbro (`content/pages/clinics.ts` → `card.photos`, og
-      `seoImage` i `content/clinics.ts`; Frederiksberg har sit eget siden 1/12-2026, de tre andre
-      kort viser samme behandlingsrum), og gerne større originaler af jeres fotos (se
-      "Opløsning" ovenfor).
+      findes stadig i `design-reference/uploads/`). Klinikkortene på /klinikker viser siden
+      7/12-2026 et kortudsnit pr. klinik i stedet for fotos (`components/clinics/ClinicLocationMap`).
+      Mangler stadig: et foto pr. klinik for City2, Amager Centret og Østerbro som delingsbillede
+      (`seoImage` i `content/clinics.ts`; Frederiksberg har sit eget siden 1/12-2026), og gerne
+      større originaler af jeres fotos (se "Opløsning" ovenfor).
 - [x] **Titler i søgeresultaterne** (skrevet 3/12-2026, ejeren: "ja skriv nye titler med
       København"): alle behandlingssider og Behandlinger, For mænd, Fillers, Priser, Klinikker, Om os,
       Kontakt, Behandlere og Booking har en titel med behandlingsform og by, højst 60 tegn, fx "Filler
@@ -2821,12 +2821,12 @@ fakta ændret):
 - [ ] **Billeder:** blogartiklernes topbillede og flere store billeder er uskarpe på computer og
       MacBook, fordi filerne er små (782–1135 px brede). Der skal originalfiler til: liggende
       topbilleder mindst 2880 px brede, stående mindst 1600 px.
-- [ ] **Samme billede flere steder:** tre af klinikkortene på /klinikker viser samme billede
-      (Frederiksberg har sit eget siden 1/12-2026), og seks fillersider åbner med samme
+- [ ] **Samme billede flere steder:** seks fillersider åbner med samme
       behandlingsbillede (fillersiden, kindben, kæbelinje, hage, tindinger og Fillox Signatur; det
       står også på forsidens kæbelinje-kort; tear trough og næsekorrektion viser behandlingsrummet,
-      Linjer og folder et andet behandlingsrum). Ét billede pr.
-      klinik (liggende, mindst 1600 px) og gerne flere behandlingsbilleder.
+      Linjer og folder et andet behandlingsrum). Gerne flere behandlingsbilleder. (Klinikkortene på
+      /klinikker viser siden 7/12-2026 et kortudsnit; fotos pr. klinik som delingsbillede: se
+      "Billeder".)
 - [ ] **Faktabokse på fem sider** (Hage, Tindinger, Linjer og folder, Fillox Signatur, PolyPhil
       Hair): siden 3/12-2026 viser de pris, varighed, holdbarhed (PolyPhil: antal behandlinger) og
       restitution som alle andre sider (se "Sundhed+-side og ens faktakort"). Bekræft de foreslåede
@@ -3229,8 +3229,11 @@ TIMMA-id'erne fra den nuværende fillox.no: `filloxdrammen`, `filloxlillestrom`,
 - **Syv klinikker**: klinik-rækkerne på forsiden, i footeren og på `/kontakt` har fire kolonner
   (designet til fire danske klinikker) og bliver 4 + 3 med syv. Kræver en designbeslutning
   (fx gruppering efter region som på den nuværende fillox.no).
-- **Klinikkortet på mobil** (`/klinikker`) er tegnet over København: nyt kort
-  (`public/images/clinics/kort.svg`) og nye pin-positioner i `content/pages/clinics.ts` → `map.pins`.
+- **Klinikkortet** (`/klinikker`: oversigtskortet på mobil og udsnittet på hvert klinikkort fra
+  768 px) er tegnet over København: nyt kort (`public/images/clinics/kort.svg`) og nye
+  pin-positioner i `content/pages/clinics.ts` → `map.pins`; har det nye kort en anden størrelse,
+  skal `ART_WIDTH` / `ART_HEIGHT` og udsnittets størrelse i
+  `components/clinics/ClinicLocationMap.tsx` passe til det.
 - **Adresser og åbningstider**: sidste adresselinje `<postnr> <sted>` (fx `0161 Oslo`), tider
   som `10–20`, og dag-labels (`Man–fre`, `Lør–søn` …) skal stå i `content/seo.ts` →
   `openingDays` — ellers mangler de i Googles strukturerede data (`check:market` fanger det).
@@ -3251,7 +3254,7 @@ TIMMA-id'erne fra den nuværende fillox.no: `filloxdrammen`, `filloxlillestrom`,
   `public/images/resultater/` og `results` / `resultsTitle` / `resultsIntro` i `content/treatments.ts`
   (`chinResults` på Hage), og brug kun billeder, I har lov til at bruge dér (`content/photos.ts`, med
   `share`-udsnittene til delingsbilleder; fotoene fra "KLINIKKEN" er Fillox Frederiksberg, og
-  `public/images/clinics/frederiksberg.jpg` hører til Frederiksbergs kort og `seoImage`). Lægens foto på Om os (`content/pages/about.ts` →
+  `public/images/clinics/frederiksberg.jpg` hører til Frederiksbergs `seoImage`). Lægens foto på Om os (`content/pages/about.ts` →
   `doctor.image`) er i dag Dr. Toms portræt, uzoomet. Uden nøglen viser afsnittet hans
   udsnit fra behandlerkortet, som så står to gange på siden.
 - **Gamle URL'er**: `content/redirects.ts` er den danske WordPress-liste — erstat den med

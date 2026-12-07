@@ -118,8 +118,8 @@ export const clinics: Clinic[] = withBookingLinks([
     // TODO: add the clinic's Gecko calendar id (Gecko admin), e.g. { geckoCalendarId: "12" }, to preselect it.
     booking: {},
     // No transport / parking note: fillox.dk has none for Frederiksberg.
-    // The waiting room, the same file as the clinic's /klinikker card (content/pages/clinics.ts →
-    // card.photos.frederiksberg; owner 2026-12-01).
+    // The waiting room (owner 2026-12-01; on the /klinikker card until 2026-12-07, when the cards
+    // got a location map).
     seoImage: "/images/clinics/frederiksberg.jpg",
     // maps.app.goo.gl/ChCW4xzJXGcjcr2h6 → Google place "Fillox Frederiksberg".
     directionsHref:

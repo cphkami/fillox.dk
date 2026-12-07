@@ -163,8 +163,9 @@ components/
 app/                           routes (see below)
 design-reference/              the source design: screens/*.png, sections/*.html, uploads/
 public/images/                 fillox/ (the clinic's mood photos), resultater/ (before/after halves),
-                               team/ (portraits), clinics/kort.svg (the mobile clinic map),
-                               clinics/<slug>.jpg (a clinic's own /klinikker card photo and seoImage)
+                               team/ (portraits), clinics/kort.svg (the clinic map: the mobile
+                               overview and, from 768px, each /klinikker card's crop),
+                               clinics/<slug>.jpg (a clinic's seoImage)
 ```
 
 ## Routes
@@ -184,7 +185,7 @@ public/images/                 fillox/ (the clinic's mood photos), resultater/ (
 | `/behandlinger/andre-behandlingsmuligheder` | no design: long-form page under the hub (breadcrumb via `detail.parentSlug`, compact H1). Replaces the live `/ovrige-botox-behandlinger` and the lip flip, gummy smile, hyperhidrose and Traptox pages, which redirect here (the first three to their sections `#lip-flip`, `#gummy-smile`, `#svedtendens`; Traptox has no section) |
 | `/behandlinger/for-maend` | no design (owner, round 3: fewer treatments, cleaner, more masculine). Static route (`routes.men`, wins over `[slug]`); copy `content/pages/men.ts`, components `components/men/`. Darker neutrals only: espresso (`bg-heading`) hero + closing band with offwhite text, Sandbeige accents, offwhite pills (sand on hover) and an offwhite focus ring (`components/men/surface.ts`); cream sections on straight hairlines; one sand panel; no rose bands, no reviews (its wrinkle row is "Rynkebehandling", linking to the hub). Prices sit on the treatment rows; the laser packages fold out under the list (`MenPrices`, a native `<details>`: the "Laserpakker, overkrop" card from `content/prices.ts`, the same prices for everyone, never called prices for men). Every "For mænd" link goes here (`content/navigation.ts` → `categoryPages` / `treatmentCategoryHref`); /behandlinger shows a teaser with `id="for-maend"` instead of the category section |
 | `/ny-hos-fillox` | no design: "Ny hos Fillox?", the guide for first-time visitors (`routes.newHere`; see "Ny hos Fillox?") |
-| `/klinikker` | `6kl` / `mk`. Opening hours (`content/clinics.ts`): Frederiksberg and Østerbro share `streetHours` (Man–fre 9–18, Lør 10–17: Alberte, 2026-12-02, "mandag–fredag kl. 9–18 og lørdag kl. 10–17"; from 2026-11-26 Frederiksberg's live-site hours Man–tir 8–20, Ons–fre 8–16, Lør 9–17, given to Østerbro on Alberte's note and the owner's answer), City2 and Amager Centret `centreHours` (Man–fre 10–19, Lør 10–17); all four are closed on Sundays, and a closed day is not listed (owner 2026-11-28: "Søn lukket behøvess ikke a tskriv det"; "Søn lukket" was written out on 27–28 November after Alberte's "City2 og Amager skal begge stå som lukket om søndagen"). The support stays: an entry with `closed: true` (`content/types.ts` → `OpeningHours.closed`) would be shown wherever the hours are (the /klinikker table capitalises "Lukket" with `first-letter:uppercase` in `ClinicCard`) and left out of the Organization JSON-LD (schema.org reads a day without hours as closed; check:market rule 8 checks its day label and that it has no hours) |
+| `/klinikker` | `6kl` / `mk`. From 768px each card shows a crop of the clinic map around that clinic instead of 6kl's photo (`components/clinics/ClinicLocationMap`: the same artwork and pins as the mobile overview map, the clinic's pin labelled, the others as muted dots; the slot keeps 6kl's 200 / 260px, 7:3 from 1280px; the owner, 2026-12-07). Opening hours (`content/clinics.ts`): Frederiksberg and Østerbro share `streetHours` (Man–fre 9–18, Lør 10–17: Alberte, 2026-12-02, "mandag–fredag kl. 9–18 og lørdag kl. 10–17"; from 2026-11-26 Frederiksberg's live-site hours Man–tir 8–20, Ons–fre 8–16, Lør 9–17, given to Østerbro on Alberte's note and the owner's answer), City2 and Amager Centret `centreHours` (Man–fre 10–19, Lør 10–17); all four are closed on Sundays, and a closed day is not listed (owner 2026-11-28: "Søn lukket behøvess ikke a tskriv det"; "Søn lukket" was written out on 27–28 November after Alberte's "City2 og Amager skal begge stå som lukket om søndagen"). The support stays: an entry with `closed: true` (`content/types.ts` → `OpeningHours.closed`) would be shown wherever the hours are (the /klinikker table capitalises "Lukket" with `first-letter:uppercase` in `ClinicCard`) and left out of the Organization JSON-LD (schema.org reads a day without hours as closed; check:market rule 8 checks its day label and that it has no hours) |
 | `/kontakt` | `6ko` / `mc`. The form links to the privacy policy's "14. Kontaktformular" (`/privatlivspolitik#kontaktformular`, `content/pages/legal.ts` → `privacyContactFormAnchor`) with a `text-fine` line above the button at every width (copy `content/pages/contact.ts` → `form.privacy`; link in the text pages' style, one unbroken line, an invisible 15px hit area above and below). mc's consent checkbox was removed (owner 2026-11-26: "ja fjern krydset"; the policy does not rest on consent) |
 | `/blog`, `/blog/[slug]` | `6blog`, `6art` / `mbl`, `mar` (see "Blog"). A post without its written article (`content/blog.ts` → `hasArticleBody`) gets an excerpt page (noindex, not in the sitemap) and shows no reading time anywhere: article header, blog cards, "Læs også" and the treatment pages' article cards (`components/blog/postView.ts` → `readingTime`, `shortReadingTime`) |
 | `/booking` | no design: intro band (eyebrow, H1, then the intro, the 18-year line (`content/layout.ts` → `booking.ageNote`, BEK 834/2014 § 3; also an FAQ on `/ny-hos-fillox`) and the laser line, all three in the intro's style: 16px, `text-lead` from 768px, one gap between them; from 1280px the band splits as `/priser`'s hero: eyebrow + H1 left, the three paragraphs right, bottom-aligned) + the booking provider's embed (`components/booking/BookingEmbed.tsx`, see "Booking providers") + the help block ("Brug for hjælp til at booke?" + phone / e-mail pills; a compact sand band after the card at every width, pills on the right from 768px; hidden while the card shows `BookingUnavailable`, which offers the same phone and e-mail). Owner, 2026-12-01: "Man skal scrolle for at se booking sektionen fordi der så meget tekst på toppen. Kan vi måske rykke det med brug for hjælp til booking til efter booking frame" (before, the help block sat under the intro, beside it from 1280px, and the two notes were `text-small`) |
@@ -694,8 +695,8 @@ left in `public/images/`.
   category's photo) heroes
   (`content/pages/treatments.ts`, `content/treatments.ts`), the /om-os hero (the group photo; the
   doctor section shows Tom's team photo, see "People"), /ny-hos-fillox hero (`behandlerBlyant`)
-  and closing band, the /klinikker cards and the clinics' JSON-LD image (`content/seo.ts`; Fillox
-  Frederiksberg has its own card photo and `seoImage`, `public/images/clinics/frederiksberg.jpg`),
+  and closing band, the clinics' JSON-LD image (`content/seo.ts`; Fillox Frederiksberg has its own
+  `seoImage`, `public/images/clinics/frederiksberg.jpg`),
   /priser's financing box, /ledige-stillinger (the group photo), /content-creator (`spejl`: the
   page names Annika, so no practitioner's face), every blog post, and the default share image
   (`og-spejl.jpg`, 1200 × 630, `content/layout.ts` → `meta.ogImage`). `categoryImages`:
@@ -703,8 +704,7 @@ left in `public/images/`.
   the room without the laser), `"laser-harfjerning"` = `behandlingsrumLaser` (88% 55%), `"for-maend"` =
   `behandlingsrum` (also the men's page share image). The "KLINIKKEN" photos are all Fillox
   Frederiksberg (owner 2026-12-01); `behandlingsrum2` and `behandlingsrumLaser` are one photo cut
-  two ways and never share a page. A photo is shown once per page, except on /klinikker (the room
-  on the three cards without a photo of their own) and Tom on /om-os.
+  two ways and never share a page. A photo is shown once per page, except Tom on /om-os.
 - **Share images** — link previews centre-crop og:image to 1.91 : 1, which cut the faces off the
   portrait photos. Every photo that is a page's share image has a `share` crop
   (`og-<file>.jpg`, ≈ 1.91 : 1, cut at the subject, at the file's own width up to 1200px: no
@@ -2033,7 +2033,7 @@ at rest keeps the brown hover (hover / focus classes outrank a breakpoint class)
   - Uppercase labels: the eyebrow (`Eyebrow`: `text-micro` bold +2px, accent / `band-accent` /
     `footer-accent`, one colour at every width; the dropdowns' fixed 12px, the Priser dropdown's
     category labels muted so the accent stays on the price, on one line; the mega menu's
-    +.2em) and the shared badge (`text-micro` semibold +.12em: the /klinikker photo badge, the
+    +.2em) and the shared badge (`text-micro` semibold +.12em: the /klinikker card badge (over the map), the
     Før / Efter photo labels, "Åbner snart" on a card), both at every width. The home hero eyebrow
     is the standard one (6a drew it muted 14px 600 +.2em), the /priser one accent (6b: taupe).
     The home hero's proof line is running text, not eyebrows (2026-12-03; uppercase muted 12px

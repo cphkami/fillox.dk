@@ -52,14 +52,15 @@ export default function ClinicsPage() {
       <section aria-label={clinicsPage.listLabel} className={cn(containerClasses("surface"), "md:pt-surface")}>
         {/* Cards in a row stretch to the same height (buttons at the bottom, as in 6kl). */}
         <ul className="flex flex-col gap-2.5 md:grid md:grid-cols-2 md:gap-surface">
-          {clinics.map((clinic, i) => (
+          {clinics.map((clinic) => (
             <li key={clinic.slug}>
               <ClinicCard
                 clinic={clinic}
                 copy={clinicsPage.card}
                 practitioners={clinic.status === "open" ? practitionersAt(clinic.slug) : undefined}
                 comingSoon={clinicsPage.comingSoon[clinic.slug]}
-                priorityPhoto={i < 2}
+                map={map}
+                clinics={clinics}
               />
             </li>
           ))}
