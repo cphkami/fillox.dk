@@ -3,8 +3,9 @@
  * the "Cookies" section of the privacy policy (content/pages/legal.ts → privacyPage).
  *
  * TODO: copy review (owner/jurist). All of this file is NEW copy (owner 2026-11-25: "cookiebanner
- * ja"), not from the live site or the design. The cookie list follows the tracking inventory of
- * 2026-11-25 (GTM-KDBJMVF2: GA4, Google Ads Conversion Linker, Meta Pixel); lifetimes from Google's
+ * ja"), not from the live site or the design. The cookie list names the tools the clinic used on the
+ * old site (GA4, Google Ads Conversion Linker, Meta Pixel), which the new container GTM-NZFBQ6MG
+ * (2026-12-07) is to get again (README → "Google Tag Manager (GTM-NZFBQ6MG)"); lifetimes from Google's
  * cookie list (business.safety.google/adscookies) and Meta's fbevents.js (90 days). Update it, and
  * `consentVersion` in config/site.ts, whenever the container gets another tag or vendor.
  */

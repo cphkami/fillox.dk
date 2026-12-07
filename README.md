@@ -275,7 +275,7 @@ væk fra Netlify" for mulighederne bagefter.
 
 - Første besøg: et banner nederst på siden ("Accepter alle", "Afvis alle" og "Tilpas" med
   Statistik og Marketing, intet sat til på forhånd). Indtil et ja indlæses **intet** fra Google
-  eller Meta: Google Tag Manager (`config/site.ts` → `analytics.gtmId`, GTM-KDBJMVF2) hentes først,
+  eller Meta: Google Tag Manager (`config/site.ts` → `analytics.gtmId`, GTM-NZFBQ6MG) hentes først,
   når Statistik eller Marketing er valgt, efter Google Consent Mode v2 (alt afvist som standard,
   så valget som `update`). "Afvis alle" sletter de gamle `_ga`/`_gcl_*`/`_fbp`-cookies fra
   WordPress-sitet og PixelYourSite-pluginnets cookies (`pys*`, `last_pys*`, `pbid`; navnene er
@@ -362,8 +362,9 @@ Kun det, der skal gøres for at gå live. Resten af listen nedenfor er åbne sp�
       Business-profilen".
 - [x] **Gecko-tema** (du, 4/12-2026: sat ind): kopiér `integrations/gecko/indsaet-i-gecko.html` ind i Gecko-admin
       (ca. 5 minutter; rettet til hjemmesiden 2/12-2026). → "Gecko-tema".
-- [ ] **Google Tag Manager** (den, der styrer containeren): bekræft GTM-KDBJMVF2, ret udløsere og
-      samtykke, og flyt Google Ads-konverteringen. → "Bekræft GTM-KDBJMVF2", "GA4 og Google Ads".
+- [ ] **Google Tag Manager** (jer): den nye container GTM-NZFBQ6MG er sat ind (7/12-2026; den gamle
+      er fjernet). Den er tom: læg GA4, Google Ads og Meta Pixel ind. → "Google Tag Manager
+      (GTM-NZFBQ6MG)".
 
 **Lanceringsdagen (sitet gik live 4/12-2026 om aftenen)**
 
@@ -2458,53 +2459,30 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
         formuleringer uden løfter ("for at mindske risikoen for infektion", "som regel ikke et tegn
         på, at noget er galt"), "0,5 ml" og "1 ml" deles ikke over to linjer, og kommaer og et par
         oversatte vendinger er rettet.
-- [ ] **Cookiebanner og måling** (du, 25/11-2026: "cookiebanner ja"; se afsnittet "Cookiebanner og
-      måling" ovenfor). Gennemgangen af det live site 25/11-2026 fandt GTM-KDBJMVF2 (GA4
-      G-TE9JGYM0GM med Google signals og Ads-link, Google Ads Conversion Linker og Meta Pixel
-      342699568558593) plus to WordPress-plugins uden for containeren: Site Kit (GA4 G-QMXBXHY79B)
-      og PixelYourSite (Meta Pixel 155084197640287 med Conversions API). Det live site har intet
-      cookiebanner.
-  - [ ] **Bekræft GTM-KDBJMVF2** som containeren til det nye site (`config/site.ts` →
-        `analytics.gtmId`), og få containerens administrator til at lave ændringerne her (før
-        lanceringen, så målingen virker fra dag ét):
-    1. Tag 37 (Custom HTML, Meta Pixel 342699568558593) og tag 38 (`fbq('track','Schedule')`):
-       Avancerede indstillinger → Samtykkeindstillinger → "Kræv yderligere samtykke, for at tagget
-       udløses": `ad_storage`, `ad_user_data` og `ad_personalization`. I dag udløses Meta Pixel
-       uanset samtykke.
-    2. Tag 19 (Custom HTML, `bekraeft_booking`) og tag 32 (Custom HTML, lytter efter
-       `custom.postMessage.*` fra Gecko-kalenderen): "Intet yderligere samtykke kræves" (de sætter
-       ingen cookies; de GA4-events, de udløser, styres af GA4-taggenes samtykke, punkt 3).
-    3. GA4-taggene: tag 3 og 33 (Google-tagget G-TE9JGYM0GM) og GA4-events 6, 10, 22, 26, 34 og
-       35 → Samtykkeindstillinger → "Kræv yderligere samtykke": `analytics_storage`. Tag 11
-       (Conversion Linker) → `ad_storage`. I dag har de kun Googles indbyggede tjek, som ved
-       afvist Statistik stadig sender cookieløse GA4-hits (Consent Mode "advanced"), også når kun
-       Marketing er valgt — banneret lover, at det kun sker, hvis man siger ja. (Vil juristen
-       hellere acceptere de cookieløse hits, skal "13. Cookies" i `content/consent.ts` sige det.)
-    4. Udløseren for tag 19, "Page Path indeholder `/booking/`": det nye site har ingen skråstreg
-       til sidst. Ret til "Page Path er lig med `/booking`".
-    5. Tag 26 (`form_submit` på "Page Path indeholder `/kontakt/`"): eventet kom fra WordPress'
-       formular-plugin, og det nye site sender det ikke. Sæt tagget på pause (eller se spørgsmålet
-       om kontaktformularen nedenfor) og ret stien til "er lig med `/kontakt`".
-    6. Tag 6 (`indsend_knap`, Click Text "Indsend") og tag 10 (`booking_forside`, Click Text
-       "BOOKING"): knapperne hedder nu "Send besked" og "Book tid". Ret udløserne.
-    7. Læg **ikke** en Consent Mode-standard eller en CMP-skabelon ind i GTM: sitet sætter selv
+- [ ] **Google Tag Manager (GTM-NZFBQ6MG)** (du, 7/12-2026: ny container, "vi har ikke adgang til den
+      gamle så du skal fjerne alle de gamle fra systemet"). Sitet indlæser den nye container, og alt
+      om den gamle container (dens GA4- og Meta-ID'er og de to WordPress-plugins) er fjernet.
+      Indsæt **ikke** GTM's kodestump nogen steder: sitet indlæser GTM selv, først når den besøgende
+      har sagt ja i cookiebanneret. Containeren er tom, så målingen begynder først, når der er tags i
+      den. Sådan:
+    1. **GA4:** opret en ny GA4-ejendom (analytics.google.com), og læg et "Google-tag" med dens
+       måle-ID (G-…) i GTM med udløseren "Initialization – All Pages". Under Avancerede
+       indstillinger → Samtykkeindstillinger: "Kræv yderligere samtykke" → `analytics_storage`.
+    2. **Google Ads** (hvis I annoncerer): "Conversion Linker" og jeres konverteringstag med samtykke
+       `ad_storage` (og `ad_user_data`).
+    3. **Meta Pixel:** brug Metas skabelon fra skabelongalleriet (ikke "Brugerdefineret HTML") med
+       samtykke `ad_storage`, `ad_user_data` og `ad_personalization`.
+    4. Læg **ikke** en samtykke-skabelon eller et cookiebanner ind i GTM: sitet sætter selv
        standarden (alt afvist) og opdateringen, før containeren indlæses. Slå "Aktivér
-       samtykkeoversigt" til under Containerindstillinger for at se hvert tags samtykke.
-    8. Test i Tag Assistant på Netlify-preview'et: "Afvis alle" → GTM indlæses ikke; kun
-       Statistik → GA4 udløses, tag 37/38 ikke; kun Marketing → ingen GA4-hits (heller ikke
-       cookieløse), tag 37/38 udløses; "Accepter alle" → alle tags. Udgiv containeren.
-    9. Derefter: sæt `analytics.blockCustomHtmlWithoutMarketing` til `false` i `config/site.ts`
-       (ellers er tag 19 og 32, og dermed booking- og købsmålingen i GA4, slået fra, når kun
-       Statistik er valgt).
-  - [ ] **GA4 og Google Ads** (uden for containeren): Site Kit-pluginnet (G-QMXBXHY79B) stopper med
-        WordPress. Det ser ud til at levere Google Ads-konverteringen "Book appointment" (sidevisning
-        på `/booking`). Flyt den til G-TE9JGYM0GM (fx nøglebegivenheden `bekraeft_booking` eller
-        `purchase`, importeret i Google Ads) før lanceringen, hvis Ads-kontoen byder på den.
-  - [ ] **Meta**: PixelYourSite-pixlen 155084197640287 (med Conversions API) stopper med WordPress;
-        kun GTM-pixlen 342699568558593 følger med. Hvilken pixel bruger jeres annoncer?
-  - [ ] **GA4 G-TE9JGYM0GM** har "automatisk registrering af brugerleverede data" slået til (e-mail
-        og telefon fra formularer sendes hashet til Google). Slå det fra (GA4 → Datastrømme →
-        Google-tagindstillinger), eller få det beskrevet i privatlivspolitikken.
+       samtykkeoversigt" til under Containerindstillinger.
+    5. Test i Tag Assistant på fillox.dk: "Afvis alle" → GTM indlæses ikke; kun Statistik → kun
+       GA4; kun Marketing → kun Ads/Meta; "Accepter alle" → alle. Udgiv containeren.
+    6. Booking-målingen fra Gecko-kalenderen (en booking som konvertering) kræver et lille
+       tag, der lytter efter Geckos beskeder: sig til, når GA4 er oprettet, så sætter jeg det op.
+    7. Nyt værktøj (Hotjar, TikTok …): sig til, så kommer det i CSP'en og cookielisten.
+  - [ ] **GA4: "automatisk registrering af brugerleverede data"** skal være slået fra i den nye
+        GA4-ejendom (GA4 → Datastrømme → Google-tagindstillinger), ellers sendes e-mail og telefon
+        fra formularer hashet til Google.
   - [ ] **Gecko-kalenderen** indlæser Google Tag Manager (GTM-K388CKJQ, GTM-5JMDCX4G) i sin egen
         iframe på `/booking`, uanset cookievalget. Bed Gecko om at fjerne det eller vente på
         samtykke, eller få juristen til at vurdere, om privatlivspolitikken skal nævne det.

@@ -32,14 +32,15 @@
  *   lancering"). fillox.no (TIMMA): frame-src https://bestill.timma.no instead of Gecko's hosts,
  *   and no Gecko script host (check:market compares the hosts with config/site.ts → booking).
  * - Measurement, only after cookie consent (config/site.ts → analytics, components/consent): the
- *   hosts of the tags in GTM-KDBJMVF2 (inventory 2026-11-25), nothing else.
+ *   hosts a Google tag / GA4 with Google Ads and a Meta Pixel need (the tags the clinic used on the
+ *   old site; the container is GTM-NZFBQ6MG since 2026-12-07), nothing else.
  *   · Google Tag Manager + GA4 (Google signals and Ads link on) + Conversion Linker, as Google's CSP
  *     guide lists them for "Google tag / GA4": script www.googletagmanager.com; img and connect
  *     *.google-analytics.com, *.g.doubleclick.net, *.google.com, *.google.dk (Google lists each
  *     ccTLD; the audience is Denmark), www.googletagmanager.com; connect also
  *     pagead2.googlesyndication.com; frame www.googletagmanager.com. Plus, in img and connect,
- *     ad.doubleclick.net and www.googleadservices.com: the GA4 tag's own endpoint table (gtag.js of
- *     G-TE9JGYM0GM, inventory 2026-11-25) calls them with the Ads link on ("/ccm/s/collect",
+ *     ad.doubleclick.net and www.googleadservices.com: the GA4 tag's own endpoint table (gtag.js,
+ *     checked 2026-11-25) calls them with the Ads link on ("/ccm/s/collect",
  *     "/ccm/conversion"); "*.g.doubleclick.net" does not match ad.doubleclick.net.
  *   · Meta Pixel (a Custom HTML tag, hence 'unsafe-inline'): script connect.facebook.net (fbevents.js,
  *     /signals/config), connect connect.facebook.net (telemetry) and www.facebook.com, img

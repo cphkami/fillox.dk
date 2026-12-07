@@ -45,7 +45,7 @@ export type BookingProvider = BookingConfig["provider"];
  */
 export type AnalyticsConfig = {
   /**
-   * Google Tag Manager container id, e.g. "GTM-KDBJMVF2". `null` switches everything off: no
+   * Google Tag Manager container id, e.g. "GTM-NZFBQ6MG". `null` switches everything off: no
    * banner, no "Cookieindstillinger" button, no tags.
    */
   gtmId: string | null;
@@ -69,9 +69,10 @@ export type AnalyticsConfig = {
   };
   /**
    * Block the container's Custom HTML tags (GTM `gtm.blocklist: ["customScripts"]`) unless
-   * "Marketing" is granted. GTM-KDBJMVF2's Meta Pixel is a Custom HTML tag WITHOUT a consent
-   * check: Consent Mode cannot stop it, so with "Statistik" only it would still fire. Set to
-   * false once the container gates its Custom HTML tags on consent (README → "Før lancering").
+   * "Marketing" is granted. A Custom HTML tag (a Meta Pixel pasted as code, a listener) has no
+   * consent check of its own: Consent Mode cannot stop it, so with "Statistik" only it would
+   * still fire. Keep it true unless every Custom HTML tag in the container requires consent in GTM
+   * and one of them must also run with "Statistik" only.
    */
   blockCustomHtmlWithoutMarketing: boolean;
 };

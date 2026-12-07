@@ -883,10 +883,11 @@ no footer button, no tags), `consentVersion` (a change asks everyone again), `co
 - **Stored choice**: localStorage (first party, never sent), with `consentVersion` and a
   timestamp; an unreadable, older-version or > 12-month-old choice counts as none. Storage blocked:
   the banner asks on every page and nothing loads.
-- **Custom HTML guard**: GTM-KDBJMVF2's Meta Pixel is a Custom HTML tag without a consent check,
-  which Consent Mode cannot stop. While `blockCustomHtmlWithoutMarketing` is true, the loader
-  pushes `gtm.blocklist: ["customScripts"]` before `gtm.js` unless Marketing is granted. Set it to
-  false once the container gates those tags (README → "Før lancering" → "Cookiebanner og måling").
+- **Custom HTML guard**: a Custom HTML tag (a Meta Pixel pasted as code, a listener) has no consent
+  check of its own, which Consent Mode cannot stop. While `blockCustomHtmlWithoutMarketing` is
+  true, the loader pushes `gtm.blocklist: ["customScripts"]` before `gtm.js` unless Marketing is
+  granted. The container is GTM-NZFBQ6MG since 2026-12-07 (the old WordPress container is gone);
+  README → "Google Tag Manager (GTM-NZFBQ6MG)".
 - **Withdrawal**: "Cookieindstillinger" in the footer reopens the banner on "Tilpas" with the
   current choice; withdrawing a category while GTM runs deletes its cookies and reloads the page
   (tags that ran cannot be unloaded). Other open tabs follow: `consentStore.init()` listens for the

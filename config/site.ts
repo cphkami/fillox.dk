@@ -130,16 +130,14 @@ export const site: SiteConfig = {
 
   /**
    * Statistics and marketing behind the cookie banner (config/types.ts → AnalyticsConfig).
-   * GTM-KDBJMVF2 is the container the live WordPress site loads (inventory 2026-11-25): GA4
-   * G-TE9JGYM0GM (+ Google signals, Ads link), the Google Ads Conversion Linker and Meta Pixel
-   * 342699568558593. The two WordPress plugins (Site Kit: GA4 G-QMXBXHY79B; PixelYourSite: Meta
-   * Pixel 155084197640287) are NOT in it and stop with the old site.
-   * TODO (owner): confirm this container for the new site and have its owner make the changes in
-   * README → "Før lancering" → "Cookiebanner og måling" (consent checks, triggers).
+   * GTM-NZFBQ6MG: the owner's new container (2026-12-07; empty when created). The old WordPress
+   * site's container and its tags are gone: nobody had access to it any more (the owner: "vi har
+   * ikke adgang til den gamle så du skal fjerne alle de gamle fra systemet"). What to put in the
+   * new container: README → "Google Tag Manager (GTM-NZFBQ6MG)".
    * fillox.no: its own container id, or null until it has one.
    */
   analytics: {
-    gtmId: "GTM-KDBJMVF2",
+    gtmId: "GTM-NZFBQ6MG",
     consentVersion: "2026-11-25",
     consentMaxAgeDays: 365,
     consentStorageKey: "fillox-consent",
