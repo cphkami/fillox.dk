@@ -187,8 +187,10 @@ sidevisning. Inde i kalenderen kører ingen kode fra Google eller Meta.
   guide "Erstatningskoder: Booking" (`[servicesTotalPrice]`, `[PRIS]`, `[YDELSEID]`,
   `[servicePrice]`, `[BOOKINGID]`) udfylder Gecko ikke i e-handelsteksten (heller set 7/12-2026).
   De står derfor skjult i **"Booking - Gennemført (side 5) - Bund"** (`gennemfoert-bund-data.html`,
-  kode-editor, alle tre sprog), og scriptet læser dem, når siden er indlæst. Mangler de, bruges
-  e-handelskoderne.
+  kode-editor, alle tre sprog), og scriptet læser dem, når siden er indlæst. Fjerde testbooking
+  (B6707124, 999 kr.): `[YDELSEID]` og `[servicePrice]` kom med (ydelse 66148, 999 kr.), men
+  `[servicesTotalPrice]` gav "0,00". Beløbet er derfor det første beløb over 0 af: samlet pris,
+  `[PRIS]`, ydelsernes pris × antal, onlinebetaling (ellers 0).
 - **Meta:** Meta har selv begrænset hændelsen "Purchase" for pixel 1769395847939325
   (pixelens konfiguration hos Meta: `restrictedEventNames: ["Purchase"]` og "Protected Data
   Mode", set 7/12-2026; Metas regler for sundhedsvirksomheder). Pixlen undertrykker derfor

@@ -72,9 +72,24 @@
       var bookingId = field(data, "booking-id");
       if (!transactionId && digits(bookingId)) transactionId = "B" + bookingId;
       var message = { event: "custom.postMessage.purchase", transaction_id: transactionId, currency: "DKK", items: items };
-      var value = number(field(data, "services-total"));
-      if (value === undefined) value = number(field(data, "price-text"));
-      if (value === undefined) value = number(field(box, "value"));
+      // The first amount above 0: the booking's total, its price text, the items' prices or the
+      // online payment (the booking total code gave 0,00 on a 999 kr booking, 7/12-2026); else 0.
+      var itemsTotal;
+      items.forEach(function (it) {
+        if (it.price !== undefined) itemsTotal = (itemsTotal || 0) + it.price * it.quantity;
+      });
+      var amounts = [];
+      amounts.push(number(field(data, "services-total")));
+      amounts.push(number(field(data, "price-text")));
+      amounts.push(itemsTotal);
+      amounts.push(number(field(box, "value")));
+      var value;
+      amounts.forEach(function (amount) {
+        if (value === undefined && amount > 0) value = amount;
+      });
+      amounts.forEach(function (amount) {
+        if (value === undefined && amount !== undefined) value = amount;
+      });
       if (value !== undefined) message.value = value;
       var json = JSON.stringify(message);
       targets.forEach(function (origin) {

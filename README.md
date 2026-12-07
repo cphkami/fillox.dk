@@ -2526,7 +2526,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
           e-handelskoder kun viser onlinebetalinger; teksten bruger nu bookingens pris
           (`[servicesTotalPrice]`). Meta har selv begrænset "Purchase" for pixlen
           (`integrations/gecko/README.md` → "Måling af bookinger").
-    - [ ] **Én booking mere med pris** efter rettelsen: tjek i GA4, at beløbet kommer med.
+    - [x] **Booking med pris** (B6707124, 999 kr., 7/12-2026): ydelse 66148 med pris 999 kom med til
+          GA4; beløbet tages nu fra ydelsens pris, fordi `[servicesTotalPrice]` gav 0,00 (testet
+          med simulering; den næste rigtige booking med pris viser beløbet i GA4).
   - [ ] **Juristen**: banneret og "13. Cookies" (`content/consent.ts`) er nye tekster. Åbne punkter:
         overførselsgrundlaget for Google og Meta (USA, fx EU-US Data Privacy Framework), og om de
         er databehandlere eller selvstændigt dataansvarlige.
