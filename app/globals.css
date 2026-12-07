@@ -101,9 +101,14 @@
   --animate-menu-in: menu-in 200ms ease-out;
   --animate-fade-in: fade-in 150ms ease-out;
   /* Clinic map pins: a soft ring twice, done within 5 s (WCAG 2.2.2). The mobile overview map
-     (components/clinics/ClinicMap) plays it once on load, one pin after the other; the desktop
-     card map (ClinicLocationMap) when the card is hovered or gets keyboard focus. */
+     (components/clinics/ClinicMap) plays it once on load, one pin after the other. The desktop
+     card map (ClinicLocationMap → PinPulse) uses `pin-pulse-card` below: when the map comes into
+     view, in the same order, and again when the card is hovered or gets keyboard focus. */
   --animate-pin-pulse: pin-pulse 1.6s cubic-bezier(0.2, 0.6, 0.35, 1) 2 both;
+  /* The desktop card map's pin (PinPulse): the same twice-1.6s rhythm, but the ring stays visible
+     for most of each beat (the mobile one has faded by 0.8 s, too faint on a 750px map; the owner,
+     2026-12-08: "synes ikke de prikker blinker på desktop"). */
+  --animate-pin-pulse-card: pin-pulse-card 1.6s ease-out 2 both;
   /* A clinic card reached from a map pin or a #slug link: a short accent ring that fades. */
   --animate-target-flash: target-flash 1.8s ease-out both;
 
@@ -133,6 +138,20 @@
     to {
       opacity: 0;
       transform: scale(3.2);
+    }
+  }
+  @keyframes pin-pulse-card {
+    0% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    65% {
+      opacity: 0.28;
+      transform: scale(2.5);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(3.1);
     }
   }
   @keyframes target-flash {

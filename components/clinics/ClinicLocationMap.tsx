@@ -1,6 +1,7 @@
 import type { ClinicMapPin } from "@/content/pages/clinics";
 import type { Clinic, ImageRef } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { PinPulse } from "./PinPulse";
 
 /** The map artwork's own size (public/images/clinics/kort.svg, viewBox 0 0 350 220). */
 const ART_WIDTH = 350;
@@ -37,9 +38,10 @@ type ClinicLocationMapProps = {
  *
  * Decorative for assistive technology (the card's address and "Rutevejledning" carry the
  * information). With a mouse the whole map opens the directions (the same link as
- * "Rutevejledning", out of the tab order), and hovering the card or tabbing into it makes the pin
- * pulse twice (the same finite pulse as the mobile pins, done within 5 s; it plays again on the next
- * hover); nothing moves with prefers-reduced-motion.
+ * "Rutevejledning", out of the tab order). The pin pulses twice when the map comes into view, in
+ * the mobile map's order (450ms per pin, so the four cards pulse one after the other), and again
+ * when the card is hovered or gets keyboard focus (PinPulse; the same finite pulse as the mobile
+ * pins, each done within 5 s); nothing moves with prefers-reduced-motion.
  */
 export function ClinicLocationMap({ clinic, clinics, image, pins, className }: ClinicLocationMapProps) {
   const own = pins.find((pin) => pin.slug === clinic.slug);
@@ -58,7 +60,11 @@ export function ClinicLocationMap({ clinic, clinics, image, pins, className }: C
   const soon = clinic.status === "coming-soon";
 
   return (
-    <div aria-hidden="true" className={cn("relative h-full overflow-hidden bg-sand [container-type:size]", className)}>
+    <div
+      aria-hidden="true"
+      data-pin-map=""
+      className={cn("relative h-full overflow-hidden bg-sand [container-type:size]", className)}
+    >
       <svg
         viewBox={`${viewX.toFixed(2)} ${viewY.toFixed(2)} ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
         preserveAspectRatio="xMidYMid slice"
@@ -100,7 +106,10 @@ export function ClinicLocationMap({ clinic, clinics, image, pins, className }: C
         >
           <span className="relative size-5 shrink-0">
             {soon ? null : (
-              <span className="absolute inset-0 rounded-full bg-accent opacity-0 group-hover/card:animate-pin-pulse group-has-[:focus-visible]/card:animate-pin-pulse motion-reduce:hidden" />
+              <PinPulse
+                delayMs={pins.indexOf(own) * 450}
+                className="absolute inset-0 rounded-full bg-accent group-hover/card:animate-pin-pulse-card group-has-[:focus-visible]/card:animate-pin-pulse-card motion-reduce:hidden"
+              />
             )}
             <span
               className={cn(
