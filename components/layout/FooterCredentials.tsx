@@ -14,7 +14,7 @@ function CredentialIcon({ icon }: { icon: FooterCredential["icon"] }) {
       strokeWidth={1.6}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-[18px]"
+      className="size-4"
     >
       {icon === "shield" ? (
         <>
@@ -40,8 +40,10 @@ function CredentialIcon({ icon }: { icon: FooterCredential["icon"] }) {
  * a sand disc and the text (content/layout.ts → footer.credentials). A line with an `href` is an
  * external link (new tab, 44px row); without one it is plain text, so nothing looks clickable that
  * is not. Aligned like the Trustpilot strip above: centred from 1024px, on the left gutter below.
- * One step smaller than the strip's text (`text-fine`, 32px discs; the owner, 2026-12-07: "lidt
- * mindre … så den ikke stikker længere ud end trustpilot"), so the row is never wider than the strip.
+ * Smaller than the strip's text (`text-micro`, 28px discs, 28px between the two; the owner,
+ * 2026-12-07: "så den ikke stikker længere ud end trustpilot", then "så det flugter med tekster på
+ * trustpilot"): from the first disc to the last word the row lines up with the strip's text
+ * ("Fremragende" … "Trustpilot"), measured 476 vs 478px at 1024–1280 and 507 vs 513px from 1600.
  * Stacked below 768px, one row from 768px.
  */
 export function FooterCredentials({ className }: { className?: string }) {
@@ -53,17 +55,17 @@ export function FooterCredentials({ className }: { className?: string }) {
     <ul
       aria-label={credentialsLabel}
       className={cn(
-        "flex flex-col gap-1 md:flex-row md:flex-wrap md:gap-x-8 md:gap-y-1 lg:justify-center",
+        "flex flex-col gap-1 md:flex-row md:flex-wrap md:gap-x-7 md:gap-y-1 lg:justify-center",
         className,
       )}
     >
       {credentials.map((credential) => {
         const content = (
           <>
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-footer-card text-footer-accent">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-footer-card text-footer-accent">
               <CredentialIcon icon={credential.icon} />
             </span>
-            <span className="text-fine leading-[1.4] font-semibold text-pretty text-on-footer decoration-1 underline-offset-[3px] group-hover:underline group-focus-visible:underline">
+            <span className="text-micro leading-[1.4] font-semibold text-pretty text-on-footer decoration-1 underline-offset-[3px] group-hover:underline group-focus-visible:underline">
               {credential.label}
             </span>
           </>
