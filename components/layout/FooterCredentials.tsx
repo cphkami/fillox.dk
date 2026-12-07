@@ -14,7 +14,7 @@ function CredentialIcon({ icon }: { icon: FooterCredential["icon"] }) {
       strokeWidth={1.6}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-5"
+      className="size-[18px]"
     >
       {icon === "shield" ? (
         <>
@@ -40,6 +40,8 @@ function CredentialIcon({ icon }: { icon: FooterCredential["icon"] }) {
  * a sand disc and the text (content/layout.ts → footer.credentials). A line with an `href` is an
  * external link (new tab, 44px row); without one it is plain text, so nothing looks clickable that
  * is not. Aligned like the Trustpilot strip above: centred from 1024px, on the left gutter below.
+ * One step smaller than the strip's text (`text-fine`, 32px discs; the owner, 2026-12-07: "lidt
+ * mindre … så den ikke stikker længere ud end trustpilot"), so the row is never wider than the strip.
  * Stacked below 768px, one row from 768px.
  */
 export function FooterCredentials({ className }: { className?: string }) {
@@ -58,10 +60,10 @@ export function FooterCredentials({ className }: { className?: string }) {
       {credentials.map((credential) => {
         const content = (
           <>
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-footer-card text-footer-accent">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-footer-card text-footer-accent">
               <CredentialIcon icon={credential.icon} />
             </span>
-            <span className="text-small leading-[1.4] font-semibold text-pretty text-on-footer decoration-1 underline-offset-[3px] group-hover:underline group-focus-visible:underline">
+            <span className="text-fine leading-[1.4] font-semibold text-pretty text-on-footer decoration-1 underline-offset-[3px] group-hover:underline group-focus-visible:underline">
               {credential.label}
             </span>
           </>
