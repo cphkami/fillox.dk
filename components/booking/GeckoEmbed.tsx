@@ -52,7 +52,8 @@ export function GeckoEmbed({ host, icCode, title, loadingText, fallback, classNa
   );
 
   // Booking measurement: Gecko's booking message to the dataLayer as GA4 "purchase" (lib/analytics.ts
-  // → forwardGeckoMessage: its origin only, no personal data, nothing sent without consent).
+  // → forwardGeckoMessage: its origin only; booking number, amount and service numbers only, no name,
+  // e-mail or treatment name; held until GTM loads after a yes, so nothing is sent without consent).
   useEffect(() => {
     const origin = `https://${host}`;
     const onMessage = (message: MessageEvent) => {

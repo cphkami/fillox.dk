@@ -1,0 +1,13 @@
+{
+  "_note": "Gecko-tekster før ændringen 7/12-2026 (tekstArr[1] = dansk, [2] = engelsk, [6] = norsk). Til at fortryde: se README.md → \"Måling af bookinger\".",
+  "Booking - Gennemført - Google Ecommerce - Tag manager (teksterId 11051)": {
+    "tekstArr[1]": "[GAEcommerceStart]\n<script>\nwindow.dataLayer = window.dataLayer || [];\ndataLayer.push({\n  'purchase':{\n   'transaction_id': '[GAEcommerceTransactionId]',\n   'transactionAffiliation': '[COMPANYNAME]',\n   'value': [GAEcommerceTransactionTotal],\n   'tax': [GAEcommerceTransactionTax],\n   'items': [\n   [GAEcommerceProductStart]\n   {\n       'item_id': '[GAEcommerceProductNo]',\n       'item_name': '[GAEcommerceProductName]',\n       'item_category': '[GAEcommerceProductCategory]',\n       'price': [GAEcommerceProductPrice],\n       'quantity': [GAEcommerceProductQuantity]\n   }[GAEcommerceProductDelimiter]\n   [GAEcommerceProductEnd]\n   ]\n}\n});\n</script>\n[GAEcommerceEnd]",
+    "tekstArr[2]": "[GAEcommerceStart]\n<script>\nwindow.dataLayer = window.dataLayer || [];\ndataLayer.push({\n   'transactionId': '[GAEcommerceTransactionId]',\n   'transactionAffiliation': '[COMPANYNAME]',\n   'transactionTotal': [GAEcommerceTransactionTotal],\n   'transactionTax': [GAEcommerceTransactionTax],\n   'transactionProducts': [\n   [GAEcommerceProductStart]\n   {\n       'sku': '[GAEcommerceProductNo]',\n       'name': '[GAEcommerceProductName]',\n       'category': '[GAEcommerceProductCategory]',\n       'price': [GAEcommerceProductPrice],\n       'quantity': [GAEcommerceProductQuantity]\n   }[GAEcommerceProductDelimiter]\n   [GAEcommerceProductEnd]\n   ]\n});\n</script>\n[GAEcommerceEnd]\n",
+    "tekstArr[6]": ""
+  },
+  "Alle sider - Skabelon (teksterId 2750)": {
+    "tekstArr[1]": "<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-5JMDCX4G\"\nheight=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->\n\n<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-K388CKJQ\"\nheight=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->\n\n[GECKOONLINESYSTEM]",
+    "tekstArr[2]": "[GECKOONLINESYSTEM]",
+    "tekstArr[6]": "[GECKOONLINESYSTEM]"
+  }
+}

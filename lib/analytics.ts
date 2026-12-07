@@ -57,16 +57,71 @@ function dataLayer(): unknown[] {
   return window.dataLayer;
 }
 
+/** Bookings received on this page view before GTM was loaded, passed on once it loads. */
+const pendingPurchases: Record<string, unknown>[] = [];
+/** Transaction ids already passed on (a reloaded receipt page must not count twice). */
+const seenTransactions = new Set<string>();
+
+function finiteNumber(value: unknown): number | undefined {
+  const number = typeof value === "string" && value.trim() !== "" ? Number(value) : value;
+  return typeof number === "number" && Number.isFinite(number) ? number : undefined;
+}
+
+/** A short id token (Gecko's booking and service numbers), never free text such as a name. */
+function idToken(value: unknown): string | undefined {
+  if (typeof value !== "string" && typeof value !== "number") return undefined;
+  const id = String(value).trim();
+  return /^[A-Za-z0-9._-]{1,64}$/.test(id) ? id : undefined;
+}
+
+/**
+ * The GA4 `ecommerce` object of a Gecko booking, built from an allowlist: `transaction_id`, `value`,
+ * `currency`, and per item only `item_id`, `price` and `quantity`. Treatment names and groups are
+ * dropped on purpose: tied to a visitor's cookie at Google or Meta, "Hyperhidrose" or a Botox
+ * treatment is health data (GDPR art. 9; Meta's terms forbid it), so the site never passes them on,
+ * whatever Gecko's text sends.
+ */
+function purchaseEcommerce(record: Record<string, unknown>): Record<string, unknown> {
+  const currency = typeof record.currency === "string" && /^[A-Z]{3}$/.test(record.currency) ? record.currency : "DKK";
+  const ecommerce: Record<string, unknown> = { currency };
+  const transactionId = idToken(record.transaction_id);
+  if (transactionId) ecommerce.transaction_id = transactionId;
+  const value = finiteNumber(record.value);
+  if (value !== undefined) ecommerce.value = value;
+  if (Array.isArray(record.items)) {
+    ecommerce.items = record.items.flatMap((entry: unknown) => {
+      if (!entry || typeof entry !== "object") return [];
+      const item = entry as Record<string, unknown>;
+      const itemId = idToken(item.item_id);
+      if (!itemId) return [];
+      const price = finiteNumber(item.price);
+      return [{ item_id: itemId, ...(price !== undefined ? { price } : {}), quantity: finiteNumber(item.quantity) ?? 1 }];
+    });
+  }
+  return ecommerce;
+}
+
+function pushPurchase(ecommerce: Record<string, unknown>): void {
+  // Google's advice for ecommerce events: clear the previous ecommerce object first.
+  dataLayer().push({ ecommerce: null });
+  dataLayer().push({ event: "purchase", ecommerce });
+}
+
 /**
  * A booking from the Gecko calendar on /booking, put on the dataLayer as GA4's standard `purchase`:
- * Gecko posts JSON to the page when a booking is made ("custom.postMessage.purchase" with
- * `transaction_id`, `value` and `items`; the old WordPress container caught it with a Custom HTML
- * tag, read 2026-12-07). Only that message, only from Gecko's own origin, only those fields (no
- * name or e-mail), as `{ event: "purchase", ecommerce: { … } }` (DKK unless Gecko says otherwise):
+ * Gecko's booking-completed page posts JSON to the page ("custom.postMessage.purchase" with
+ * `transaction_id`, `value`, `currency` and `items`), sent by integrations/gecko/gennemfoert-maaling.html
+ * pasted into Gecko's text "Booking - Gennemført - Google Ecommerce - Tag manager" (since 2026-12-07;
+ * no Google code runs in the iframe). Only that message, only from Gecko's own origin, only the
+ * allowlisted fields (`purchaseEcommerce`: booking number, amount, service numbers; no name, e-mail
+ * or treatment name), as `{ event: "purchase", ecommerce: { … } }` (DKK unless Gecko says otherwise):
  * the GA4 event tag in GTM-NZFBQ6MG sends it to GA4 (consent `analytics_storage`) and the Meta Pixel
- * template maps it to "Purchase" (consent `ad_storage` …). The dataLayer is a plain array until the
- * visitor consents and GTM loads (it then reads what is queued), so nothing is sent without consent.
- * Returns true when a booking was passed on.
+ * template maps it to "Purchase" (consent `ad_storage` …).
+ * Before GTM is loaded (no choice yet, or "Afvis alle") the booking is held in memory, not on the
+ * dataLayer: GTM would evaluate it under the default "denied" state and never fire it again after a
+ * later yes. `loadGtm` passes held bookings on right after `gtm.js`, so a booking made before the
+ * visitor accepts on the same page view is still measured; without a yes it is dropped with the page.
+ * A transaction id is passed on once per page view. Returns true when a booking was accepted.
  */
 export function forwardGeckoMessage(message: MessageEvent, geckoOrigin: string): boolean {
   if (!analyticsEnabled || message.origin !== geckoOrigin) return false;
@@ -81,13 +136,14 @@ export function forwardGeckoMessage(message: MessageEvent, geckoOrigin: string):
   if (!data || typeof data !== "object") return false;
   const record = data as Record<string, unknown>;
   if (record.event !== "custom.postMessage.purchase") return false;
-  const ecommerce: Record<string, unknown> = { currency: typeof record.currency === "string" ? record.currency : "DKK" };
-  for (const field of ["transaction_id", "value", "items"] as const) {
-    if (record[field] !== undefined) ecommerce[field] = record[field];
+  const ecommerce = purchaseEcommerce(record);
+  const transactionId = ecommerce.transaction_id as string | undefined;
+  if (transactionId) {
+    if (seenTransactions.has(transactionId)) return false;
+    seenTransactions.add(transactionId);
   }
-  // Google's advice for ecommerce events: clear the previous ecommerce object first.
-  dataLayer().push({ ecommerce: null });
-  dataLayer().push({ event: "purchase", ecommerce });
+  if (gtmLoaded) pushPurchase(ecommerce);
+  else pendingPurchases.push(ecommerce);
   return true;
 }
 
@@ -208,6 +264,9 @@ function loadGtm(id: string, choice: ConsentChoice): void {
     dataLayer().push({ "gtm.blocklist": ["customScripts"] });
   }
   dataLayer().push({ "gtm.start": Date.now(), event: "gtm.js" });
+  // Bookings made before the yes on this page view: after the consent update and gtm.js, so GTM
+  // evaluates them with the granted state (forwardGeckoMessage).
+  for (const ecommerce of pendingPurchases.splice(0)) pushPurchase(ecommerce);
   const script = document.createElement("script");
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`;

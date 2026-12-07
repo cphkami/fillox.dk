@@ -5,17 +5,18 @@ ligne resten af fillox.dk: Figtree med Poppins i overskrifterne, hjemmesidens fa
 #6B393F på knapper og valgte tilstande, Lys Rosa #E7D3CE, sandbeige og offwhite), pille-knapper,
 afrundede kort, klinikker og tider som "chips" og tydelige valgte tilstande.
 
-> **Status 3/12-2026: temaet er ikke sat ind endnu.** Den rigtige booking viser stadig Geckos
-> standardudseende (grågrøn tekst i Helvetica, små knapper). Temaet er gennemgået mod Geckos side,
-> som den ser ud i dag (Gecko-version v1.1.3-51683-g759be9ae0b), og rettet til hjemmesiden, som den
-> ser ud nu (se "Rettet 2/12-2026" nederst).
+> **Status 7/12-2026: temaet er sat ind.** "Booking - Alle sider - Header" i Gecko er tegn for tegn
+> den nuværende `indsaet-i-gecko.html` (tjekket 7/12-2026) og indeholder ikke andet. Temaet er
+> gennemgået mod Geckos side (Gecko-version v1.1.3-51683-g759be9ae0b) og rettet til hjemmesiden
+> (se "Rettet 2/12-2026" nederst).
 
-**Der er to filer:**
+**Filerne:**
 
 | Fil | Til hvad |
 |---|---|
 | **`indsaet-i-gecko.html`** | **Den, du kopierer ind i Gecko.** Færdig med `<style>` og `</style>`, uden kommentarer (ca. 48 KB). |
 | `fillox-booking-theme.css` | Kilden med forklaringer (til udvikleren). `npm run gecko:paste` bygger den første fil ud fra den, og bygget fejler, hvis de to ikke passer sammen. |
+| **`gennemfoert-maaling.html`** | Sender en gennemført booking videre til fillox.dk's måling (se "Måling af bookinger"). |
 
 Bookingen kører hos Gecko (i en iframe fra `filloxdanmark.app4.geckobooking.dk`), så
 hjemmesidens egen CSS kan ikke nå ind i den. Temaet skal derfor lægges ind **i Gecko**. Det
@@ -31,12 +32,10 @@ Se hvordan det ser ud i mappen [`preview/`](preview/).
 4. Skift editoren til **"Kilde"**-visning (kildekode). Det er vigtigt: i den almindelige
    visning bliver koden til tekst.
 5. **Kopiér det, der allerede står der**, og gem det et sikkert sted (fx i en note). Så kan du
-   altid gå tilbage. Der står i dag Google Tag Manager-kode (`<noscript>` med
-   `googletagmanager.com`): den skal **blive stående**.
-6. Sæt markøren i bunden, **efter** det eksisterende indhold, og indsæt **hele** indholdet af
-   `indsaet-i-gecko.html` (første linje er `<style>`, sidste linje er `</style>`). Første gang
-   tilføjer du bare; der er intet gammelt tema at erstatte. Ved en senere opdatering af temaet:
-   slet alt fra `<style>` til og med `</style>` og indsæt den nye fil samme sted.
+   altid gå tilbage. Der står kun temaet (siden 7/12-2026 ligger der ingen Google Tag
+   Manager-kode i Gecko; målingen af bookinger ligger i en anden tekst, se "Måling af bookinger").
+6. Slet alt fra `<style>` til og med `</style>`, og indsæt **hele** indholdet af den nye
+   `indsaet-i-gecko.html` samme sted (første linje er `<style>`, sidste linje er `</style>`).
 7. Gem/opdatér, mens du stadig er i "Kilde"-visning. Åbn derefter teksten igen og tjek, at
    slutningen kom med: de sidste linjer er `display: none !important;`, `}`, `}` og `</style>`.
 
@@ -156,12 +155,50 @@ På fillox.dk ligger bookingen i det hvide kort under "Book tid"-feltet
 gennemsigtig, så kortet er baggrunden, og der skal ikke ændres noget på hjemmesiden.
 Åbnes bookingen direkte (fx fra et link i en bekræftelsesmail), vises den på hvid baggrund.
 
+## Måling af bookinger
+
+Sat op 7/12-2026. Når en booking er gennemført, sender Geckos side "Gennemført" bookingen til
+fillox.dk: booking-nr., beløb og ydelsernes numre med pris og antal. Den sender aldrig navn,
+e-mail, telefon eller behandlingens navn: et behandlingsnavn som "Hyperhidrose" eller en
+Botox-behandling, knyttet til en besøgendes cookie hos Google eller Meta, er helbredsoplysninger
+(og Metas vilkår forbyder dem). Antal bookinger pr. behandling ses i Geckos egen statistik.
+
+fillox.dk lægger bookingen i dataLayer som GA4's `purchase` (`components/booking/GeckoEmbed.tsx`
+→ `lib/analytics.ts` → `forwardGeckoMessage`, som også selv frasorterer alt andet end numre, beløb
+og antal). Google Tag Manager, og dermed GA4 og Meta, indlæses kun efter et ja i cookiebanneret.
+Bookes der, før den besøgende har svaret, venter bookingen og sendes lige efter et ja på samme
+sidevisning. Inde i kalenderen kører ingen kode fra Google eller Meta.
+
+- **Hvor:** Indstillinger → Tekster og skabeloner → "Booking - Gennemført - Google Ecommerce - Tag
+  manager". Dansk, engelsk og norsk har samme indhold: hele `gennemfoert-maaling.html`. Editoren
+  er kildekode; markér alt i hvert sprogfelt og erstat det. Mangler et sprog, bliver bookinger på
+  det sprog ikke målt.
+- **Skal være slået til:** Indsætningskoder → "default booking" (den, fillox.dk bruger) → "Google
+  Ecommerce" slået til med version "Google Tag manager". Ellers viser Gecko ikke teksten.
+- **Læg ikke** GTM, Google Analytics eller Meta Pixel ind i Geckos header eller andre tekster.
+  Kalenderen har intet cookiebanner, så det ville måle uden samtykke og tælle bookinger to gange.
+- **Modtagere:** scriptet sender kun til `https://fillox.dk`, `https://www.fillox.dk` og
+  `https://fillox-dk.netlify.app` (til test). Får sitet en ny adresse, skal listen i filen rettes
+  og sættes ind i Gecko igen.
+- **Test:** sig ja til Statistik på fillox.dk, book en tid via fillox.dk/booking, og se bookingen
+  som `purchase` i GA4 → Rapporter → Realtid (eller DebugView). Aflys tiden bagefter.
+- **Fortryd:** sæt teksten fra `original/gecko-tekster-2026-12-07.json` ind igen (eller "Nulstil
+  tekst" for Geckos standard). Så måles bookinger ikke.
+- **"Alle sider - Skabelon"** indeholdt to gamle `<noscript>`-linjer med GTM-5JMDCX4G og
+  GTM-K388CKJQ, som kun virkede uden JavaScript. De er fjernet 7/12-2026; teksten er nu kun
+  `[GECKOONLINESYSTEM]` på alle sprog (før: `original/gecko-tekster-2026-12-07.json`).
+- **Historik:** indtil temaet erstattede headeren, indlæste kalenderen GTM-K388CKJQ, hvis eneste
+  tag sendte bookingen videre til siden. Med temaet forsvandt GTM-koden, og bookinger blev ikke
+  målt, indtil denne tekst kom ind 7/12-2026.
+
 ## Filer
 
 | Fil | Indhold |
 |---|---|
 | `indsaet-i-gecko.html` | Det, der indsættes i Gecko (bygget af kilden med `npm run gecko:paste`). |
 | `fillox-booking-theme.css` | Kilden med kommentarer, der forklarer hver sektion. |
+| `gennemfoert-maaling.html` | Teksten til "Booking - Gennemført - Google Ecommerce - Tag manager" (se "Måling af bookinger"). |
+| `original/gecko-tekster-2026-12-07.json` | Geckos to tekster, som de var før 7/12-2026 (til at fortryde). |
 | `preview/` | Skærmbilleder af den rigtige booking med temaet: desktop 1280 px (vist i 75 %), mobil 390 px, 350 og 280 px (så bred er bookingen inde på fillox.dk på en telefon på 390 og 320 px) og fillox.dk/booking. `11-...-simuleret` viser antal-vælgeren (Geckos egen kode, som normalt er skjult) og et rabatkodefelt bygget efter Geckos mønster, uden for den rigtige formular. Opdateret med det nye tema i oktober 2026: trin 1, log ind og Ny kunde er taget på den rigtige booking; trinnene efter **Videre** (uge, måned, tider, venteliste, datovælger) er gemte kopier af de rigtige sider fra 1. oktober med det nye tema, så der ikke blev valgt en ydelse i den rigtige kalender. I `3b` er "7 Dage tilbage" slået til i kopien, så begge knapper ses. **Anettes farver (11. oktober 2026):** `1-tjenester-*`, `1c`, `2`, `8`, `9` og `fillox-dk-booking-*` er taget igen på den rigtige booking med de nye farver. Billederne `3`–`7`, `10` og `11` er stadig fra før farveskiftet (plum-brun, varm creme, lyse feltkanter): kopierne af siderne efter **Videre** findes ikke længere, og vi vælger ikke en ydelse i den rigtige kalender for at tage dem igen. Layoutet er det samme; kun farverne er ændret. |
 
 ## Rettet 2/12-2026

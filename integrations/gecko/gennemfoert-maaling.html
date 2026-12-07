@@ -1,0 +1,54 @@
+[GAEcommerceStart]
+<!-- Fillox: sender den gennemførte booking til fillox.dk (booking-nr., beløb og ydelsernes numre; ingen navne, e-mails eller behandlingsnavne).
+     fillox.dk sender den videre til GA4 og Meta, men kun hvis den besøgende har sagt ja til cookies.
+     Kilde: integrations/gecko/gennemfoert-maaling.html i hjemmesidens repo (se README.md, "Måling af bookinger"). -->
+<div class="fillox-booking" style="display:none !important" aria-hidden="true">
+<span class="fx-transaction-id">[GAEcommerceTransactionId]</span>
+<span class="fx-value">[GAEcommerceTransactionTotal]</span>
+[GAEcommerceProductStart]<span class="fx-item"><span class="fx-item-id">[GAEcommerceProductNo]</span><span class="fx-price">[GAEcommerceProductPrice]</span><span class="fx-quantity">[GAEcommerceProductQuantity]</span></span>[GAEcommerceProductEnd]
+</div>
+<script>
+(function () {
+  var targets = "https://fillox.dk https://www.fillox.dk https://fillox-dk.netlify.app".split(" ");
+  function field(scope, name) {
+    var el = scope.getElementsByClassName("fx-" + name).item(0);
+    return el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+  }
+  function number(value) {
+    var kept = "";
+    for (var i = 0; i < value.length; i++) {
+      if ("0123456789,.-".indexOf(value.charAt(i)) !== -1) kept += value.charAt(i);
+    }
+    if (kept.lastIndexOf(",") > kept.lastIndexOf(".")) kept = kept.split(".").join("").replace(",", ".");
+    else kept = kept.split(",").join("");
+    var n = parseFloat(kept);
+    return isFinite(n) ? n : undefined;
+  }
+  try {
+    if (window.parent === window) return;
+    var boxes = document.getElementsByClassName("fillox-booking");
+    var box = boxes.item(boxes.length - 1);
+    if (!box || box.getAttribute("data-sent")) return;
+    box.setAttribute("data-sent", "1");
+    var items = [];
+    var rows = box.getElementsByClassName("fx-item");
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows.item(r);
+      var item = { item_id: field(row, "item-id") };
+      var price = number(field(row, "price"));
+      if (price !== undefined) item.price = price;
+      var quantity = number(field(row, "quantity"));
+      item.quantity = quantity !== undefined ? quantity : 1;
+      items.push(item);
+    }
+    var message = { event: "custom.postMessage.purchase", transaction_id: field(box, "transaction-id"), currency: "DKK", items: items };
+    var value = number(field(box, "value"));
+    if (value !== undefined) message.value = value;
+    var json = JSON.stringify(message);
+    targets.forEach(function (origin) {
+      window.parent.postMessage(json, origin);
+    });
+  } catch (e) {}
+})();
+</script>
+[GAEcommerceEnd]

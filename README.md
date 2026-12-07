@@ -322,6 +322,12 @@ væk fra Netlify" for mulighederne bagefter.
   `npm run gecko:paste`), vejledning i `integrations/gecko/README.md`. Temaet følger
   hjemmesidens farver og skrifter og henter skrifterne fra hjemmesiden (`public/fonts`); ændres
   de, skal temaet opdateres og sættes ind i Gecko igen.
+- **Måling af bookinger** (7/12-2026): Geckos side "Gennemført" sender bookingen (booking-nr.,
+  beløb og ydelsernes numre; aldrig navn, e-mail eller behandlingens navn) til fillox.dk. Det sker med
+  `integrations/gecko/gennemfoert-maaling.html`, sat ind i Gecko-teksten "Booking - Gennemført -
+  Google Ecommerce - Tag manager". Sitet giver den videre til GA4 og Meta som `purchase`, men kun
+  efter et ja i cookiebanneret. Læg **ikke** GTM, GA4 eller Meta Pixel ind i Gecko: kalenderen har
+  intet cookiebanner. Vejledning: `integrations/gecko/README.md` → "Måling af bookinger".
 
 ## Før lancering
 
@@ -1568,8 +1574,9 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
     - **Google og Meta** (kun efter ja i cookiebanneret): Google Tag Manager, Google Analytics,
       Google Ads og Meta Pixel sender oplysninger om besøget til Google og Meta (USA).
       Overførselsgrundlaget er stadig et åbent punkt (se "Cookiebanner og måling").
-    - **Gecko-kalenderen** på `/booking` indlæser selv Google Tag Manager inde i sin ramme,
-      uanset cookievalget (se "Cookiebanner og måling").
+    - **Gecko-kalenderen** på `/booking` kører ingen kode fra Google eller Meta (siden
+      7/12-2026). Den sender kun en gennemført booking (booking-nr., beløb og ydelsernes numre)
+      til fillox.dk, som giver den videre efter et ja (se "Booking via Gecko").
     - **Mailboksen**, der modtager notifikationer: ligger den hos Google eller Microsoft, er
       det en amerikansk udbyder (derfor "Link only" i mulighed A).
     - **Klaviyo**, hvis I vælger det (se mulighed B).
@@ -2477,11 +2484,18 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
        samtykkeoversigt" til under Containerindstillinger.
     5. Test i Tag Assistant på fillox.dk: "Afvis alle" → GTM indlæses ikke; kun Statistik → kun
        GA4; kun Marketing → kun Ads/Meta; "Accepter alle" → alle. Udgiv containeren.
-    6. **Booking-målingen** (7/12-2026): sitet sender selv Gecko-kalenderens beskeder videre til
+    6. **Booking-målingen** (7/12-2026): Geckos side "Gennemført" sender bookingen til fillox.dk
+       (`integrations/gecko/gennemfoert-maaling.html`, sat ind i Gecko; se
+       `integrations/gecko/README.md` → "Måling af bookinger"). Sitet sender den videre til
        dataLayer (`components/booking/GeckoEmbed.tsx` → `lib/analytics.ts` → `forwardGeckoMessage`:
-       kun fra Geckos egen adresse og kun `transaction_id`, `value`, `currency` og `items`,
-       aldrig navn eller e-mail). En booking (`custom.postMessage.purchase` fra Gecko) lægges i
-       dataLayer som GA4's standard `purchase` med `ecommerce` (DKK). I GTM sender GA4-tagget
+       kun fra Geckos egen adresse og kun `transaction_id`, `value`, `currency` og pr. ydelse
+       `item_id`, `price` og `quantity`; aldrig navn, e-mail eller behandlingens navn, for et
+       behandlingsnavn knyttet til en besøgendes cookie er helbredsoplysninger). En booking
+       (`custom.postMessage.purchase` fra Gecko) lægges i dataLayer som GA4's standard `purchase`
+       med `ecommerce` (DKK), når GTM kører. Bookes der, før den besøgende har svaret på
+       cookiebanneret, venter bookingen i hukommelsen og sendes lige efter et ja på samme
+       sidevisning (ellers ser GTM den med "afvist" og sender den aldrig); uden et ja forsvinder
+       den med siden. I GTM sender GA4-tagget
        "GA4 – purchase (booking)" den til GA4 (samtykke `analytics_storage`), og Meta Pixel-tagget
        gør den til "Purchase" (samtykke `ad_storage`, `ad_user_data`, `ad_personalization`). Intet
        "Brugerdefineret HTML"-tag er nødvendigt.
@@ -2493,13 +2507,19 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
       ind af jer via Meta) og "Tillad brug af brugergenererede data" slået fra under
       Indstillinger. GA4-ejendommen "Fillox.dk": Google-signaler og indsamling af
       brugergenererede data er slået fra. Testet på fillox.dk: "Afvis alle" → intet; kun Statistik
-      → GA4 (sidevisning og en booking som `purchase`); kun Marketing → kun Meta.
-  - [ ] **GA4: "automatisk registrering af brugerleverede data"** skal være slået fra i den nye
-        GA4-ejendom (GA4 → Datastrømme → Google-tagindstillinger), ellers sendes e-mail og telefon
-        fra formularer hashet til Google.
-  - [ ] **Gecko-kalenderen** indlæser Google Tag Manager (GTM-K388CKJQ, GTM-5JMDCX4G) i sin egen
-        iframe på `/booking`, uanset cookievalget. Bed Gecko om at fjerne det eller vente på
-        samtykke, eller få juristen til at vurdere, om privatlivspolitikken skal nævne det.
+      → GA4 (sidevisning og en simuleret Gecko-booking som `purchase`); kun Marketing → kun Meta.
+      En rigtig booking fra Gecko er endnu ikke set i GA4 (se "Din testbooking" nedenfor).
+  - [x] **GA4: "automatisk registrering af brugerleverede data"** (7/12-2026): indsamlingen af
+        brugerleverede data er slået fra på GA4-ejendommen "Fillox.dk", så e-mail og telefon fra
+        formularer sendes ikke til Google.
+  - [x] **Gecko-kalenderen** kører ingen Google-kode længere (7/12-2026). Da temaet erstattede
+        Geckos header, forsvandt GTM-K388CKJQ (den sendte bookingen videre). Derfor blev bookinger
+        ikke målt. Bookingen sendes nu af en tekst i Gecko direkte til fillox.dk, og de to døde
+        `<noscript>`-linjer (GTM-5JMDCX4G, GTM-K388CKJQ) er fjernet
+        (`integrations/gecko/README.md` → "Måling af bookinger").
+    - [ ] **Din testbooking**: sig ja til Statistik på fillox.dk, book en tid via fillox.dk/booking,
+          og aflys den bagefter. Så tjekker udvikleren i GA4 (Realtid), at den kom frem som
+          `purchase`.
   - [ ] **Juristen**: banneret og "13. Cookies" (`content/consent.ts`) er nye tekster. Åbne punkter:
         overførselsgrundlaget for Google og Meta (USA, fx EU-US Data Privacy Framework), og om de
         er databehandlere eller selvstændigt dataansvarlige.

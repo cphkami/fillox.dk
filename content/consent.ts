@@ -149,9 +149,11 @@ function cookieItem(cookie: CookieEntry): RichText {
  * The privacy policy's cookie section, appended after "12. Nyhedsbrev" (content/pages/legal.ts).
  * TODO: copy review (owner/jurist): new section, not from the live site. Open points for the jurist:
  * - the transfer basis for Google and Meta (USA), e.g. the EU–US Data Privacy Framework, and
- *   whether they act as processors or as independent controllers for these data;
- * - the Gecko booking calendar loads Google Tag Manager (GTM-K388CKJQ, GTM-5JMDCX4G) inside its
- *   iframe regardless of the choice here: say so, or have Gecko change it (README → "Før lancering").
+ *   whether they act as processors or as independent controllers for these data.
+ * The Gecko booking calendar runs no Google or Meta code since 2026-12-07: its booking-completed
+ * page only posts the booking (booking number, amount and service numbers; no name, e-mail or
+ * treatment name) to this site, which passes it to GTM after a yes
+ * (integrations/gecko/README.md → "Måling af bookinger").
  */
 export const privacyCookieBlocks: TextBlock[] = [
   { type: "h2", id: privacyCookiesAnchor, text: "13. Cookies" },

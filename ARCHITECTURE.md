@@ -907,7 +907,15 @@ no footer button, no tags), `consentVersion` (a change asks everyone again), `co
   (`config/securityHeaders.ts` → `cspDirectives`, plus the copy in `netlify.toml`), a line in the
   cookie list and a new `consentVersion`.
 - **Gecko**: `/booking`'s calendar iframe is necessary for booking and loads regardless of the
-  choice; Gecko's own page loads Google Tag Manager inside it (outside our control, README).
+  choice; no Google or Meta code runs inside it (since 2026-12-07). Its booking-completed page
+  posts the booking (`custom.postMessage.purchase`: transaction id, value, service numbers with
+  price and quantity; no name, e-mail or treatment name) to the parent, from
+  `integrations/gecko/gennemfoert-maaling.html` pasted into Gecko's text "Booking - Gennemført -
+  Google Ecommerce - Tag manager". `GeckoEmbed` → `forwardGeckoMessage` rebuilds it from an
+  allowlist (treatment names are health data and never passed on) and puts it on the dataLayer as
+  GA4's `purchase` once GTM runs; a booking made before the yes is held in memory and pushed right
+  after `gtm.js`, so GTM evaluates it with the granted state (integrations/gecko/README.md →
+  "Måling af bookinger").
 
 ## Booking providers
 
