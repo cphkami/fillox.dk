@@ -2486,6 +2486,14 @@ sidst i listen under "Albertes rettelser 26.–27/11-2026".
        gør den til "Purchase" (samtykke `ad_storage`, `ad_user_data`, `ad_personalization`). Intet
        "Brugerdefineret HTML"-tag er nødvendigt.
     7. Nyt værktøj (Hotjar, TikTok …): sig til, så kommer det i CSP'en og cookielisten.
+    - **Sat op 7/12-2026 (version 5 af containeren):** "Google Analytics G-6CGPXP49PR" (alle sider,
+      kræver `analytics_storage`), "GA4 – purchase (booking)" (triggeren "Booking – purchase
+      (Gecko)", e-handelsdata fra dataLayer, kræver `analytics_storage`), Metas Pixel-skabelon med
+      pixel 1769395847939325 (kræver `ad_storage`, `ad_user_data`, `ad_personalization`; hentet
+      ind af jer via Meta) og "Tillad brug af brugergenererede data" slået fra under
+      Indstillinger. GA4-ejendommen "Fillox.dk": Google-signaler og indsamling af
+      brugergenererede data er slået fra. Testet på fillox.dk: "Afvis alle" → intet; kun Statistik
+      → GA4 (sidevisning og en booking som `purchase`); kun Marketing → kun Meta.
   - [ ] **GA4: "automatisk registrering af brugerleverede data"** skal være slået fra i den nye
         GA4-ejendom (GA4 → Datastrømme → Google-tagindstillinger), ellers sendes e-mail og telefon
         fra formularer hashet til Google.

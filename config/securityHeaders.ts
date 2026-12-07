@@ -42,9 +42,11 @@
  *     ad.doubleclick.net and www.googleadservices.com: the GA4 tag's own endpoint table (gtag.js,
  *     checked 2026-11-25) calls them with the Ads link on ("/ccm/s/collect",
  *     "/ccm/conversion"); "*.g.doubleclick.net" does not match ad.doubleclick.net.
- *   · Meta Pixel (a Custom HTML tag, hence 'unsafe-inline'): script connect.facebook.net (fbevents.js,
+ *   · Meta Pixel (in GTM-NZFBQ6MG Meta's template, 2026-12-07; a Custom HTML tag before, hence
+ *     'unsafe-inline'), behind ad consent: script connect.facebook.net (fbevents.js,
  *     /signals/config), connect connect.facebook.net (telemetry) and www.facebook.com, img
- *     www.facebook.com (/tr), form-action www.facebook.com (fbevents' form POST fallback to /tr).
+ *     www.facebook.com (/tr), form-action www.facebook.com (fbevents' form POST fallback to /tr); the
+ *     template's Conversions API parameter builder from cdn.jsdelivr.net or unpkg.com (that path only).
  *   A new tag in the container (Hotjar, TikTok, Google Ads remarketing …) needs its hosts here (and
  *   in netlify.toml) AND a line in the cookie list (content/consent.ts) with a new consentVersion.
  * - Forms (config/site.ts → forms; lib/forms.ts sends; config/formProviders.ts has the hosts):
@@ -82,6 +84,10 @@ export const cspDirectives: Record<string, string[]> = {
     "https://filloxdanmark.app4.geckobooking.dk", // Gecko's iframe.js (config/site.ts → booking.geckoHost)
     "https://www.googletagmanager.com",
     "https://connect.facebook.net",
+    // The Meta Pixel template in GTM-NZFBQ6MG (2026-12-07) loads Meta's Conversions API parameter
+    // builder from a public CDN (unpkg as its fallback): that package's path only.
+    "https://cdn.jsdelivr.net/npm/meta-capi-param-builder-clientjs/",
+    "https://unpkg.com/meta-capi-param-builder-clientjs/",
   ],
   "style-src": ["'self'", "'unsafe-inline'"],
   "img-src": [
